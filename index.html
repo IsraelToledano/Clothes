@@ -492,7 +492,7 @@ details summary{cursor:pointer;font-size:14px;color:var(--muted);min-height:32px
    ideas, FLUX draws the photos, Google Shopping finds real products). It turns
    on once the access code is entered in the taste profile. Without it, ideas
    come from the SAMPLE_IDEAS list below and still adapt to your votes. */
-const APP_VERSION = "1.15.0";
+const APP_VERSION = "1.15.1";
 const DEFAULT_WORKER = "https://clothes.srul7022.workers.dev";
 const SERVER_EXPECTED = "1.6.0"; // 1.6.1: the inbox in one value per person // the worker/worker.js version this app was built with
 
@@ -2929,11 +2929,14 @@ function cloudLine(){
 // You mark a piece; the report you send to Claude carries it (its fields and a small photo). Claude finds the
 // exact model, more about it and photos of it online, and answers with an update you paste here. Nothing is
 // changed before you see it; the photos come in through your AI server (/img) and are kept with the piece.
-async function thumbOf(it){
-  try{ const b = await IDB.get(cKey(it, 0)); if (!b) return ""; const u = URL.createObjectURL(b); const img = new Image(); img.src = u; await img.decode();
-    const k = Math.min(1, 256 / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement("canvas"); c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
-    c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u); return c.toDataURL("image/jpeg", 0.7); }catch(e){ return ""; }
+async function thumbOf(it, n = 0, px = 256, q = 0.7){
+  try{ const b = await IDB.get(cKey(it, n)); if (!b) return ""; const u = URL.createObjectURL(b); const img = new Image(); img.src = u; await img.decode();
+    const k = Math.min(1, px / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement("canvas"); c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+    c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u); return c.toDataURL("image/jpeg", q); }catch(e){ return ""; }
 }
+// The piece's other photos go too, big enough to read a label (brand, model or article number), up to
+// about 1.5 MB for the whole report; past that only each piece's first photo goes.
+const CLAUDE_MORE = 2, CLAUDE_MORE_PX = 768, CLAUDE_MORE_BUDGET = 1500000;
 // Every piece goes to Claude once, by itself (the ones it hasn't done yet), ten at a time; a piece it has done
 // goes again only when you ask ("Improve again with Claude"), first in line.
 const CLAUDE_BATCH = 10;
@@ -2941,9 +2944,13 @@ const claudePending = () => CLOSET.filter((x) => x.claude === "asked").concat(CL
 async function claudeTask(){
   const all = claudePending(), want = all.slice(0, CLAUDE_BATCH);
   if (!want.length) return "";
-  const list = [];
-  for (const it of want) list.push({id:it.id, name:it.name, type:it.type, kind:it.kind, colour:it.colour, pattern:it.pattern, fabric:it.fabric, brand:it.brand, size:it.size, fit:it.fit, details:it.details, notes:it.notes, linked:it.match ? it.match.url : "", photo:await thumbOf(it)});
-  return "\nCLAUDE TASK (improve these " + want.length + " closet pieces" + (all.length > want.length ? "; " + (all.length - want.length) + " more come in the next report" : "") + "): find each one's exact model online (brand, model name, colourway), what it's made of and other facts, and 2-4 product photo addresses (https, the photo files themselves). A piece you can't identify: include it with \"tried\":true and what you could tell, so it isn't sent again. Send the update straight into the app: run the repo's claude-inbox workflow (inputs person, and update = the JSON gzipped then base64); the app applies it when it opens. The update:\n" +
+  const list = []; let budget = CLAUDE_MORE_BUDGET;
+  for (const it of want){
+    const more = [];
+    for (let n = 1; n <= CLAUDE_MORE && n < (it.photos || 0); n++){ const u = await thumbOf(it, n, CLAUDE_MORE_PX, 0.75); if (u && u.length <= budget){ more.push(u); budget -= u.length; } }
+    list.push({id:it.id, name:it.name, type:it.type, kind:it.kind, colour:it.colour, pattern:it.pattern, fabric:it.fabric, brand:it.brand, size:it.size, fit:it.fit, details:it.details, notes:it.notes, linked:it.match ? it.match.url : "", photo:await thumbOf(it, 0, 384), more_photos:more});
+  }
+  return "\nCLAUDE TASK (improve these " + want.length + " closet pieces" + (all.length > want.length ? "; " + (all.length - want.length) + " more come in the next report" : "") + "): find each one's exact model online (brand, model name, colourway; \"photo\" is the piece, \"more_photos\" its other photos, often its label: read the brand and any model or article number), what it's made of and other facts, and 2-4 product photo addresses (https, the photo files themselves). A piece you can't identify: include it with \"tried\":true and what you could tell, so it isn't sent again. Send the update straight into the app: run the repo's claude-inbox workflow (inputs person, and update = the JSON gzipped then base64); the app applies it when it opens. The update:\n" +
     '{"kind":"drape-closet-update","person":"' + person().name + '","items":[{"id":"…","set":{"name":"…","brand":"…","model":"…","colour":"…","fabric":"…","details":["…"]},"info":"2-3 sentences","links":[{"title":"…","url":"…"}],"photos":["https://…"]}]}\n' +
     "PIECES: " + JSON.stringify(list) + "\n";
 }
