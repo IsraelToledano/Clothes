@@ -79,6 +79,8 @@ Each one has its own screen and its back arrow returns to Home. The person (and 
 
 ### Claude's updates come in by themselves (since 1.14)
 
+The workflow can also take back an update that hasn't reached the app yet (input `drop` = its key) and lists what's still waiting.
+
 Since 1.15.1 the report also carries each piece's other photos (up to two, 768 px, about 1.5 MB in all) so Claude can read a label's brand and model or article number.
 
 - **No copying**: Claude sends its update straight to your AI server's inbox by running the repo's `claude-inbox` workflow (inputs `person` and `update`, the JSON gzipped then base64; it's read from the event file and never printed). The workflow signs in with GitHub's short-lived token for that workflow on main (audience `drape-claude-inbox`), which only people who can write to the repo can run; the worker puts it in that owner's inbox in KV (`PUT /inbox`, kept 30 days).
