@@ -492,7 +492,7 @@ details summary{cursor:pointer;font-size:14px;color:var(--muted);min-height:32px
    ideas, FLUX draws the photos, Google Shopping finds real products). It turns
    on once the access code is entered in the taste profile. Without it, ideas
    come from the SAMPLE_IDEAS list below and still adapt to your votes. */
-const APP_VERSION = "1.15.1";
+const APP_VERSION = "1.15.2";
 const DEFAULT_WORKER = "https://clothes.srul7022.workers.dev";
 const SERVER_EXPECTED = "1.6.0"; // 1.6.1: the inbox in one value per person // the worker/worker.js version this app was built with
 
@@ -2951,7 +2951,7 @@ async function claudeTask(){
     list.push({id:it.id, name:it.name, type:it.type, kind:it.kind, colour:it.colour, pattern:it.pattern, fabric:it.fabric, brand:it.brand, size:it.size, fit:it.fit, details:it.details, notes:it.notes, linked:it.match ? it.match.url : "", photo:await thumbOf(it, 0, 384), more_photos:more});
   }
   return "\nCLAUDE TASK (improve these " + want.length + " closet pieces" + (all.length > want.length ? "; " + (all.length - want.length) + " more come in the next report" : "") + "): find each one's exact model online (brand, model name, colourway; \"photo\" is the piece, \"more_photos\" its other photos, often its label: read the brand and any model or article number), what it's made of and other facts, and 2-4 product photo addresses (https, the photo files themselves). A piece you can't identify: include it with \"tried\":true and what you could tell, so it isn't sent again. Send the update straight into the app: run the repo's claude-inbox workflow (inputs person, and update = the JSON gzipped then base64); the app applies it when it opens. The update:\n" +
-    '{"kind":"drape-closet-update","person":"' + person().name + '","items":[{"id":"…","set":{"name":"…","brand":"…","model":"…","colour":"…","fabric":"…","details":["…"]},"info":"2-3 sentences","links":[{"title":"…","url":"…"}],"photos":["https://…"]}]}\n' +
+    '{"kind":"drape-closet-update","person":"' + person().name + '","items":[{"id":"…","set":{"name":"…","brand":"…","model":"…","colour":"…","fabric":"…","fit":"…","size":"…","details":["…"]},"info":"2-3 sentences","links":[{"title":"…","url":"…"}],"photos":["https://…"]}]}\n' +
     "PIECES: " + JSON.stringify(list) + "\n";
 }
 async function claudePaste(text){
@@ -3000,6 +3000,9 @@ async function inboxOnce(){
   }catch(e){ S.inboxErr = e instanceof TypeError ? "No connection to the AI server" : e.message; }
   S.inboxBusy = false;
 }
+// What Claude's update can change on a piece: every field you can type in yourself, except your notes.
+const CLAUDE_TEXT = ["name", "brand", "model", "colour", "fabric", "kind", "pattern", "fit", "size"];
+const CLOSET_TYPES = CLOSET_GROUPS.flatMap((g) => g[1]);
 async function claudeApply(){
   const u = S.cupd; if (!u) return;
   u.state = "applying"; if (!u.auto) render();
@@ -3007,7 +3010,9 @@ async function claudeApply(){
   for (const x of u.rows.filter((r) => r.on)){
     const it = CLOSET.find((y) => y.id === x.id); if (!it) continue;
     const set = x.set || {};
-    for (const k of ["name", "brand", "model", "colour", "fabric", "kind", "pattern", "fit"]) if (typeof set[k] === "string" && set[k].trim()) it[k] = set[k].trim().slice(0, 120);
+    for (const k of CLAUDE_TEXT) if ((typeof set[k] === "string" || typeof set[k] === "number") && String(set[k]).trim()) it[k] = String(set[k]).trim().slice(0, 120);
+    if (CLOSET_TYPES.includes(set.type)) it.type = set.type;
+    if (+set.formality >= 1 && +set.formality <= 5) it.formality = Math.round(+set.formality);
     if (Array.isArray(set.details) && set.details.length) it.details = set.details.map(String).slice(0, 8);
     if (x.info) it.info = String(x.info).slice(0, 800);
     if (Array.isArray(x.links)) it.links = x.links.filter((l) => l && /^https:\/\//.test(l.url)).slice(0, 4).map((l) => ({title:String(l.title || l.url).slice(0, 80), url:l.url}));
