@@ -29,7 +29,7 @@
 // On the free plan Cloudflare blocks requests past that instead of charging.
 
 // Bump with the app version so a report shows whether the server was redeployed.
-const SERVER_VERSION = "1.6.2";
+const SERVER_VERSION = "1.6.3";
 const APP_ORIGIN = "https://israeltoledano.github.io";
 // Gemma 4 26B (4B active) is fast and costs about a sixth of Llama 3.3 70B per idea in the free allowance.
 const TEXT_MODEL = "@cf/google/gemma-4-26b-a4b-it";
@@ -179,7 +179,8 @@ async function handle(req, env) {
         const who = await owner(env, url.searchParams.get("code") || req.headers.get("X-Drape-Code"));
         // One value per person holds the waiting updates (a list of keys would lag behind a new one by up to a minute).
         const key = "i:" + who + ":" + personKey(url.searchParams.get("person"));
-        const read = async () => { try { return JSON.parse((await env.DRAPE.get(key)) || "[]"); } catch (e) { return []; } };
+        // KV keeps a read at the edge for a while: 30 s (its least) so a new update shows up soon after it's sent.
+        const read = async () => { try { return JSON.parse((await env.DRAPE.get(key, { cacheTtl: 30 })) || "[]"); } catch (e) { return []; } };
         if (req.method === "PUT") {
           const text = await req.text();
           if (text.length < 20 || text.length > 200 * 1024) throw new HttpError(400, "An update is 20 bytes to 200 KB");

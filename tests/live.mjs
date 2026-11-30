@@ -431,8 +431,13 @@ try {
       const pname = await page.evaluate(() => person().name);
       const put = await fetch(WORKER + "/inbox?person=" + encodeURIComponent(pname), { method: "PUT", headers: { "X-Drape-Code": tok, "Content-Type": "application/json" }, body: JSON.stringify({ kind: "drape-closet-update", person: pname, items: [{ id: sid, set: { model: "Inbox model 2" }, info: "Came in through the inbox." }] }) });
       w.inbox = { put: put.status + " " + (await put.text()).slice(0, 80) };
-      await page.evaluate(() => checkInbox(true));
-      await page.waitForFunction((id) => (CLOSET.find((x) => x.id === id) || {}).model === "Inbox model 2", sid, { timeout: 20000 }).catch(() => {});
+      // KV can show an earlier read for up to 30 s at the edge: look again every 10 s, for up to 80 s
+      const ti = Date.now();
+      for (let k = 0; k < 8; k++) {
+        await page.evaluate(() => checkInbox(true));
+        if (await page.waitForFunction((id) => (CLOSET.find((x) => x.id === id) || {}).model === "Inbox model 2", sid, { timeout: 10000 }).then(() => true, () => false)) break;
+      }
+      w.inbox.ms = Date.now() - ti;
       w.inbox.applied = await page.evaluate((id) => (CLOSET.find((x) => x.id === id) || {}).model, sid);
       w.inbox.err = await page.evaluate(() => S.inboxErr || "");
       const left = await fetch(WORKER + "/inbox?person=" + encodeURIComponent(pname), { headers: { "X-Drape-Code": tok } });
