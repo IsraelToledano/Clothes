@@ -390,6 +390,18 @@ try {
       const sid = await page.evaluate(() => (CLOSET.find((x) => x.type === "Shirts") || CLOSET[CLOSET.length - 1]).id);
       await page.click(`[data-act="closet-open"][data-v="${sid}"]`); await page.waitForSelector("#ci-t");
       v.sheetPhotos = await page.locator(".ci-pics img").count();
+      // 1.17: more photos of a piece, two at once; photos that aren't labels mustn't change its brand
+      try {
+        const before = await page.evaluate((id) => { const it = CLOSET.find((x) => x.id === id); return { photos: it.photos, brand: it.brand, size: it.size, fabric: it.fabric }; }, sid);
+        const more = [path.join(OUT, "closet-piece.jpg")].concat(fs.existsSync(path.join(OUT, "portrait.jpg")) ? [path.join(OUT, "portrait.jpg")] : []);
+        await page.evaluate(() => { CLOSET_IN.dataset.mode = "more"; CLOSET_IN.multiple = true; });
+        const t17 = Date.now();
+        await page.setInputFiles("#closet-in", more);
+        await page.waitForFunction((n) => !S.cbusy && (CLOSET.find((x) => x.id === S.citem) || {}).photos >= n, before.photos + more.length, { timeout: 70000 }).catch(() => {});
+        await page.waitForTimeout(400);
+        v.more = Object.assign({ before, files: more.length, ms: Date.now() - t17 }, await page.evaluate((id) => { const it = CLOSET.find((x) => x.id === id); return { photos: it.photos, brand: it.brand, size: it.size, fabric: it.fabric, claude: it.claude, strip: document.querySelectorAll(".ci-pics .web-ph").length, stripH: Math.round((document.querySelector(".ci-pics") || { getBoundingClientRect: () => ({ height: 0 }) }).getBoundingClientRect().height) }; }, sid));
+        await page.screenshot({ path: path.join(OUT, "v117-more.png") });
+      } catch (e) { v.more = { err: String(e).slice(0, 200) }; }
       const t3 = Date.now();
       await page.click('[data-act="closet-find"]');
       await page.waitForFunction(() => S.cfound && S.cfound.state === "done", null, { timeout: 45000 });
@@ -506,6 +518,7 @@ const md = [
   `1.11 ${(a.v111 && a.v111.onMe) || "ON ME: -"}`,
   `1.12 closet, a piece: ${JSON.stringify(a.v112 && a.v112.piece)}   (the store's photo of: ${a.v112 && a.v112.pieceSource})`,
   `1.12 closet, what I'm wearing: ${JSON.stringify(a.v112 && a.v112.worn)}`,
+  `1.17 more photos of a piece: ${JSON.stringify(a.v112 && a.v112.more)}`,
   `1.12 closet: ${JSON.stringify(a.v112 && { closet: a.v112.closet, idbPhotos: a.v112.idbPhotos, sheetPhotos: a.v112.sheetPhotos, linked: a.v112.linked, error: a.v112.error })}`,
   `1.12 find it online: ${JSON.stringify(a.v112 && a.v112.find)}`,
   `1.13 Claude's task (by itself): ${JSON.stringify(a.v113 && a.v113.task)}   update: ${JSON.stringify(a.v113 && a.v113.update)}   sheet photos ${a.v113 && a.v113.sheetPhotos}   web photos shown (width each): ${JSON.stringify(a.v113 && a.v113.webShownLoaded)}   About it above the fields: ${a.v113 && a.v113.aboutAboveFields}`,

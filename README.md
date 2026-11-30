@@ -67,6 +67,13 @@ On the phone, tap the version badge next to the logo (or **Update app** in the t
 
 AI-drawn photos on the free plan were too generic and too slow, so Drape shows real products: real photos, prices and links.
 
+### Several photos of a piece (since 1.17)
+
+- **A piece** takes several photos at once (front, back, label): they make one piece. The first is read as the piece, the others as labels (brand, size, fabric fill in).
+- On a piece, **Add photos** adds one or more. A real label (two of brand, size, fabric) can correct those fields; any other photo only fills in what's empty. The piece goes back to Claude in the next report with the new photos (up to three more per piece).
+- Tap one of your photos: **Make it the main photo** (the closet card and try-ons use it) or **Remove this photo**.
+- Fixed: on a long piece page the photo strip could shrink to nothing.
+
 ### Doubles (since 1.16)
 
 - A photo of what you're wearing often shows clothes already in your closet. Pieces that look like one you have (same type, a colour in common) start unticked, with "Already in your closet? Looks like your …"; tick one to add it anyway.

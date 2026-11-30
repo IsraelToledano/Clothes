@@ -274,7 +274,7 @@ details summary{cursor:pointer;font-size:14px;color:var(--muted);min-height:32px
 .cf.wide{grid-column:1/-1}
 .cf span{font-size:11.5px;color:var(--muted);font-family:var(--mono);letter-spacing:.04em;text-transform:uppercase}
 .cf input,.cf select,.cf textarea{width:100%;min-height:42px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;font-size:16px;background:var(--bg);color:var(--ink)}
-.ci-pics{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory}
+.ci-pics{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;flex-shrink:0}
 .ci-pics img{height:240px;border-radius:12px;scroll-snap-align:start;flex:none;object-fit:cover;background:var(--soft)}
 .cm-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
 .cm{display:flex;gap:10px;align-items:flex-start}
@@ -296,6 +296,9 @@ details summary{cursor:pointer;font-size:14px;color:var(--muted);min-height:32px
 .lightbox img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;background:#fff}
 .lb-x{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;display:flex;align-items:center;justify-content:center}
 .lb-x svg{width:18px;height:18px}
+.lb-acts{position:absolute;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom));display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:0 16px}
+.lb-acts button,.lb-acts span{background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:999px;padding:11px 16px;font:600 14px var(--body)}
+.lb-acts span{background:none;opacity:.75}
 .cl-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
 .cl-list li{display:flex;gap:10px;align-items:baseline}.cl-list small{color:var(--muted);font-size:12px}
 .cu-diff{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:13.5px}
@@ -498,7 +501,7 @@ details summary{cursor:pointer;font-size:14px;color:var(--muted);min-height:32px
    ideas, FLUX draws the photos, Google Shopping finds real products). It turns
    on once the access code is entered in the taste profile. Without it, ideas
    come from the SAMPLE_IDEAS list below and still adapt to your votes. */
-const APP_VERSION = "1.16.0";
+const APP_VERSION = "1.17.0";
 const DEFAULT_WORKER = "https://clothes.srul7022.workers.dev";
 const SERVER_EXPECTED = "1.6.0"; // 1.6.1: the inbox in one value per person // the worker/worker.js version this app was built with
 
@@ -2698,7 +2701,7 @@ const CLOSET_IN = (() => { const i = document.createElement("input"); i.type = "
   i.addEventListener("change", async () => {
     const f = Array.from(i.files || []), mode = i.dataset.mode || "piece"; i.value = "";
     if (!f.length) return;
-    if (mode === "label"){ const it = CLOSET.find((x) => x.id === S.citem); if (it) closetLabel(it, f[0]); return; }
+    if (mode === "label" || mode === "more"){ const it = CLOSET.find((x) => x.id === S.citem); if (it) closetAddPhotos(it, f); return; }
     if (mode === "manual-photo"){ if (S.cadd){ try{ S.cadd.items[0].src = (await shrinkPhoto(f[0])).url; }catch(e){ toast(e.message); } render(); } return; }
     closetFromPhotos(f, mode);
   }); document.body.appendChild(i); return i; })();
@@ -2717,22 +2720,26 @@ function closetLikely(x){
   return CLOSET.find((it) => it.type === x.type && colourWords(it.colour + " " + it.name).some((c) => w.includes(c))) || null;
 }
 async function closetFromPhotos(files, mode){
-  for (const f of files.slice(0, 6)){
+  // Several photos of a piece (front, back, label) make one piece: the first is read as the piece, the rest as labels.
+  const one = mode === "piece" && files.length > 1, extra = [];
+  if (one) for (const f of files.slice(1, 8)){ try{ extra.push(await shrinkPhoto(f)); }catch(e){} }
+  for (const f of one ? files.slice(0, 1) : files.slice(0, 6)){
     let ph;
     try{ ph = await shrinkPhoto(f); }catch(e){ toast(e.message); continue; }
-    const job = {mode, photo:ph, state:"reading", items:[], at:Date.now()};
+    const job = {mode, photo:ph, extra:extra.map((x) => x.url), state:"reading", items:[], at:Date.now()};
     S.cadd = job; render();
     if (!aiOn()){ Object.assign(job, {state:"review", err:"The AI is off, so fill it in yourself (turn it on in the profile to have photos read).", items:[Object.assign(blankPiece(), {src:ph.url})]}); render(); return; }
     try{
-      const j = await aiCall("/closet", {photo:ph.url, mode}, 55000);
+      const [j, labels] = await Promise.all([aiCall("/closet", {photo:ph.url, mode}, 55000), extra.length ? readLabels(extra) : []]);
       const items = closetOnce((j.items || []).map((x) => Object.assign(blankPiece(), x, {on:true})));
       // What you're wearing is often clothes already in your closet: those start unticked.
       for (const it of items){ const d = closetLikely(it); if (d){ it.dupOf = d.id; if (mode === "worn" && items.length > 1) it.on = false; } }
       for (const it of items){ it.src = ph.url; if (mode === "worn" && it.box){ try{ it.src = (await cropPhoto(ph.url, it.box)) || ph.url; }catch(e){} } }
+      if (items[0] && labels.length) Object.assign(items[0], labelPatch(items[0], labels));
       Object.assign(job, {state:"review", items:items.length ? items : [Object.assign(blankPiece(), {src:ph.url})], err:items.length ? "" : "No clothes found in this photo: fill it in yourself, or try another photo.", model:j.model, ms:j.ms});
     }catch(e){ Object.assign(job, {state:"review", err:"Couldn't read the photo (" + e.message + "). Fill it in yourself, or try again.", items:[Object.assign(blankPiece(), {src:ph.url})]}); }
     if (S.cadd === job) render();
-    if (files.length > 1) return toast("One photo at a time: add the next after this one");
+    if (files.length > 1 && !one) return toast("One photo at a time: add the next after this one");
   }
 }
 async function closetSave(){
@@ -2742,7 +2749,7 @@ async function closetSave(){
   const added = [];
   for (const [k, x] of keep.entries()){
     const it = {id:"c" + Date.now().toString(36) + k, at:Date.now(), name:x.name || cap(x.kind) || x.type, type:x.type, kind:x.kind, colour:x.colour, colours:x.colours || [], pattern:x.pattern, fabric:x.fabric, brand:x.brand, size:x.size || "", fit:x.fit, details:x.details || [], formality:x.formality || 3, seasons:x.seasons || [], notes:x.notes || "", src:job.mode, photos:0, match:null};
-    const shots = uniq([x.src, job.mode === "worn" ? job.photo && job.photo.url : ""].filter(Boolean));
+    const shots = uniq([x.src, job.mode === "worn" ? job.photo && job.photo.url : "", ...(k === 0 ? job.extra || [] : [])].filter(Boolean));
     for (const u of shots){ try{ await IDB.put(cKey(it, it.photos), await dataBlob(u)); it.photos++; }catch(e){} }
     added.push(it);
   }
@@ -2764,24 +2771,58 @@ async function closetRemove(id){
   }};
   render();
 }
-// A label photo (brand, size, composition) fills those fields in.
-async function closetLabel(it, file){
+// What the photos' labels say: a real label (two of brand, size, fabric) can correct a field;
+// any other photo (the back, a detail) only fills in what's empty.
+function labelPatch(it, labels){
+  const patch = {}, notes = [];
+  for (const l of labels){
+    const real = ["brand", "size", "fabric"].filter((k) => l[k]).length >= 2;
+    for (const k of ["brand", "size", "fabric"]) if (l[k] && (real || !(patch[k] || it[k]))) patch[k] = l[k];
+    if (l.made_in) notes.push("Made in " + l.made_in); if (l.care) notes.push("Care: " + l.care);
+  }
+  const add = uniq(notes).filter((t) => !String(it.notes || "").includes(t));
+  if (add.length) patch.notes = [it.notes, ...add].filter(Boolean).join("\n");
+  return patch;
+}
+const readLabels = (shots) => Promise.all(shots.map((ph) => aiCall("/closet", {photo:ph.url, mode:"label"}, 55000).then((j) => j.label || {}, () => ({}))));
+// More photos of a piece you have: the back, a detail, its label. Labels are read by themselves, and the piece
+// goes back to Claude in the next report with the new photos.
+async function closetAddPhotos(it, files){
+  const shots = [];
+  for (const f of files.slice(0, 8)){ try{ shots.push(await shrinkPhoto(f)); }catch(e){ toast(e.message); } }
+  if (!shots.length) return;
   try{
-    const ph = await shrinkPhoto(file);
-    // A new label is new to Claude too: the piece goes in the next report by itself.
-    await IDB.put(cKey(it, it.photos || 0), await dataBlob(ph.url)); closetUpdate(it.id, {photos:(it.photos || 0) + 1, claude:it.claude === "done" ? "" : it.claude || ""}); closetImgs([it]);
+    let n = it.photos || 0;
+    for (const ph of shots){ await IDB.put(cKey(it, n), await dataBlob(ph.url)); n++; }
+    closetUpdate(it.id, {photos:n, claude:it.claude === "done" ? "" : it.claude || ""}); closetImgs([it]);
     claudeTask().then((t) => { S.claudeTask = t; });
-    if (!aiOn()) return;
-    S.cbusy = "Reading the label…"; render();
-    const j = await aiCall("/closet", {photo:ph.url, mode:"label"}, 55000), l = j.label || {};
-    const patch = {};
-    if (l.brand) patch.brand = l.brand; if (l.size) patch.size = l.size; if (l.fabric) patch.fabric = l.fabric;
-    if (l.made_in || l.care) patch.notes = [it.notes, l.made_in && "Made in " + l.made_in, l.care && "Care: " + l.care].filter(Boolean).join("\n");
-    closetUpdate(it.id, patch);
-    toast(Object.keys(patch).length ? "From the label: " + Object.keys(patch).map((k) => k === "notes" ? "care" : k).join(", ") : "Couldn't read much on that label");
-    if (patch.brand) S.cfound = null;
-  }catch(e){ toast("Couldn't read the label: " + e.message); }
+  }catch(e){ return toast("Couldn't keep the photo: " + e.message); }
+  const added = shots.length === 1 ? "Photo added" : shots.length + " photos added";
+  if (!aiOn()){ toast(added); return render(); }
+  S.cbusy = (shots.length === 1 ? "Reading the photo" : "Reading the " + shots.length + " photos") + " (a label fills in brand, size, fabric)…"; render();
+  const patch = labelPatch(it, await readLabels(shots)); closetUpdate(it.id, patch); if (patch.brand) S.cfound = null;
+  const got = Object.keys(patch).map((k) => k === "notes" ? "care" : k);
+  toast(added + (got.length ? "; from the label: " + got.join(", ") : ""));
   S.cbusy = ""; render();
+}
+const closetLabel = (it, file) => closetAddPhotos(it, [file]);
+// Your photos of a piece: the first is the main one (the closet, try-ons); move one there, or take one out.
+function closetForget(it){ for (let n = 0; n <= (it.photos || 0); n++){ const k = cKey(it, n); if (S.cimg[k]) URL.revokeObjectURL(S.cimg[k]); delete S.cimg[k]; } }
+async function closetPhotoMain(id, n){
+  const it = CLOSET.find((x) => x.id === id); if (!it || !n) return;
+  try{ const a = await IDB.get(cKey(it, 0)), b = await IDB.get(cKey(it, n)); if (!a || !b) throw new Error("photo missing");
+    await IDB.put(cKey(it, 0), b); await IDB.put(cKey(it, n), a); }catch(e){ return toast("Couldn't move it: " + e.message); }
+  closetForget(it); closetUpdate(id, {}); S.lightbox = null; S.lbOwn = null; toast("That's the main photo now"); closetImgs([it]); render();
+}
+function closetPhotoDel(id, n){
+  const it = CLOSET.find((x) => x.id === id); if (!it) return;
+  S.lightbox = null; S.lbOwn = null;
+  S.modal = {title:"Remove this photo?", body:"It's deleted from this phone (the cloud backup follows a few minutes later).", ok:"Remove", async run(){
+    const last = (it.photos || 1) - 1;
+    try{ for (let k = n; k < last; k++){ const b = await IDB.get(cKey(it, k + 1)); if (b) await IDB.put(cKey(it, k), b); } await IDB.del(cKey(it, last)); }catch(e){ return toast("Couldn't remove it: " + e.message); }
+    closetForget(it); closetUpdate(id, {photos:last}); toast("Photo removed"); closetImgs([it]); render();
+  }};
+  render();
 }
 // The same piece (or the closest) in the catalog: brand, kind, colour, fabric and the name's words.
 // Words that don't tell one piece from another of its type (the type already narrows the catalog).
@@ -2955,7 +2996,7 @@ async function thumbOf(it, n = 0, px = 256, q = 0.7){
 }
 // The piece's other photos go too, big enough to read a label (brand, model or article number), up to
 // about 1.5 MB for the whole report; past that only each piece's first photo goes.
-const CLAUDE_MORE = 2, CLAUDE_MORE_PX = 768, CLAUDE_MORE_BUDGET = 1500000;
+const CLAUDE_MORE = 3, CLAUDE_MORE_PX = 768, CLAUDE_MORE_BUDGET = 1500000;
 // Every piece goes to Claude once, by itself (the ones it hasn't done yet), ten at a time; a piece it has done
 // goes again only when you ask ("Improve again with Claude"), first in line.
 const CLAUDE_BATCH = 10;
@@ -3093,7 +3134,7 @@ function renderCloset(){
     <section class="hero" style="padding-top:4px"><h1 class="h1" style="font-size:32px">${who} closet</h1>
       <p class="sub">${CLOSET.length ? CLOSET.length + " piece" + (CLOSET.length === 1 ? "" : "s") + " · " + CLOSET_GROUPS.filter(([g]) => by[g]).map(([g]) => by[g] + " " + g.toLowerCase()).join(" · ") : "Add the clothes you have: from a photo of a piece, a photo of you wearing an outfit, or by typing."}</p></section>
     <div class="add-row">
-      <button type="button" class="add-btn" data-act="closet-add" data-v="piece">${ICON.camera}<b>A piece</b><small>photo of it, flat or on a hanger</small></button>
+      <button type="button" class="add-btn" data-act="closet-add" data-v="piece">${ICON.camera}<b>A piece</b><small>photos of it: front, back, label</small></button>
       <button type="button" class="add-btn" data-act="closet-add" data-v="worn">${ICON.person}<b>What I'm wearing</b><small>every piece in the photo</small></button>
       <button type="button" class="add-btn" data-act="closet-add" data-v="manual">${ICON.pen}<b>Type it in</b><small>name, type, colour…</small></button>
     </div>
@@ -3123,11 +3164,12 @@ function pieceFields(x, k){
 function renderClosetAdd(){
   const j = S.cadd, n = j.items.filter((x) => x.on).length;
   const body = j.state === "reading"
-    ? `<div class="to-img busy" style="aspect-ratio:${j.photo.w}/${j.photo.h};max-height:46vh"><img src="${esc(j.photo.url)}" alt="" style="height:100%;width:100%;object-fit:contain"><span class="to-wait">${ICON.sliders}Reading the photo… about 5–20 seconds</span></div>`
+    ? `<div class="to-img busy" style="aspect-ratio:${j.photo.w}/${j.photo.h};max-height:46vh"><img src="${esc(j.photo.url)}" alt="" style="height:100%;width:100%;object-fit:contain"><span class="to-wait">${ICON.sliders}${(j.extra || []).length ? "Reading the " + (j.extra.length + 1) + " photos" : "Reading the photo"}… about 5–20 seconds</span></div>`
     : `${j.err ? `<p class="fit-note bad" style="margin:0">${esc(j.err)}</p>` : `<p class="small-note" style="text-align:left;margin:0">${j.items.length > 1 ? "Found " + j.items.length + " pieces. Untick any you don't want, fix anything wrong, then add them." : "Check it, fix anything wrong, then add it."}</p>`}
       <ul class="cadd-list">${j.items.map((x, k) => `<li class="cadd${x.on ? "" : " off"}">
         <div class="cadd-top">${x.src ? `<img src="${esc(x.src)}" alt="" class="cadd-img">` : `<span class="cadd-img c-ph">${ICON.hanger}</span>`}
           <div class="cadd-head"><b>${esc(x.name || "New piece")}</b><small>${esc([x.colour, x.pattern && x.pattern !== "solid" ? x.pattern : "", x.fabric].filter(Boolean).join(" · "))}</small>${x.dupOf && CLOSET.some((c) => c.id === x.dupOf) ? `<small class="cadd-dup">Already in your closet? Looks like your ${esc(CLOSET.find((c) => c.id === x.dupOf).name)}${x.on || j.items.length < 2 ? "" : ": tick to add it anyway"}</small>` : ""}${j.items.length > 1 ? `<label class="cadd-on"><input type="checkbox" data-cf="on" data-k="${k}"${x.on ? " checked" : ""}> Add this</label>` : ""}</div></div>
+        ${k === 0 && (j.extra || []).length ? `<div class="ci-pics small">${j.extra.map((u) => `<img src="${esc(u)}" alt="">`).join("")}</div><p class="small-note" style="text-align:left;margin:0">+ ${j.extra.length} more photo${j.extra.length === 1 ? "" : "s"} of it (labels read for brand, size and fabric)</p>` : ""}
         ${x.on ? pieceFields(x, k) : ""}</li>`).join("")}</ul>`;
   return `<div class="scrim" data-act="scrim"><section class="sheet tryon" role="dialog" aria-modal="true" aria-labelledby="ca-t">
     <span class="grab" aria-hidden="true"></span>
@@ -3146,10 +3188,10 @@ function renderClosetItem(){
   const f = S.cfound && S.cfound.id === it.id ? S.cfound : null;
   const prod = (p, k, from) => `<li class="cm"><img src="${esc(sized(p.image || (p.images && p.images[0]) || "", 300))}" alt="" loading="lazy"><div><b>${esc(p.title)}</b><small>${esc(p.store)}${p.price ? " · " + esc(money(p.price, p.currency)) : ""}${p.sold || p.available === false ? " · sold out" : ""}</small>
       <span class="cm-act"><button type="button" class="link-btn" data-act="closet-link" data-from="${from}" data-v="${k}">This is it</button><a class="link-btn" href="${esc(p.url)}" target="_blank" rel="noopener">See it ${ICON.ext}</a></span></div></li>`;
-  const pics = Array.from({length:it.photos || 0}, (_, n) => cImg(it, n)).filter(Boolean);
+  const pics = Array.from({length:it.photos || 0}, (_, n) => ({u:cImg(it, n), n})).filter((x) => x.u);
   return `<div class="scrim" data-act="scrim"><section class="sheet tryon" role="dialog" aria-modal="true" aria-labelledby="ci-t">
     <span class="grab" aria-hidden="true"></span>
-    ${pics.length ? `<div class="ci-pics">${pics.map((u) => `<button type="button" class="web-ph" data-act="lightbox" data-v="${esc(u)}"><img src="${esc(u)}" alt=""></button>`).join("")}</div>` : ""}
+    ${pics.length ? `<div class="ci-pics">${pics.map((x) => `<button type="button" class="web-ph" data-act="cphoto-open" data-n="${x.n}" aria-label="Photo ${x.n + 1}${x.n ? "" : ", the main one"}"><img src="${esc(x.u)}" alt=""></button>`).join("")}</div>` : ""}
     <h2 id="ci-t" style="margin:0;font-size:22px">${esc(it.name || it.kind || it.type)}</h2>
     ${it.model || it.info || (it.links || []).length ? `<div class="about-it"><span class="mono-label">About it${it.claude === "done" ? " · from Claude" : ""}</span>
       ${it.model ? `<p><b>${esc(it.model)}</b></p>` : ""}${it.info ? `<p>${esc(it.info)}</p>` : ""}
@@ -3160,7 +3202,8 @@ function renderClosetItem(){
     ${pieceFields(it, "item")}
     <label class="cf wide"><span>Notes</span><textarea data-cf="notes" data-k="item" rows="2" placeholder="Where you bought it, how it fits…">${esc(it.notes || "")}</textarea></label>
     ${(it.details || []).length ? `<p class="small-note" style="text-align:left;margin:0">${esc(it.details.join(" · "))}</p>` : ""}
-    <div class="row2"><button type="button" class="outline-btn" data-act="closet-label">${ICON.camera}Photo of its label</button><button type="button" class="outline-btn" data-act="closet-find">${f && f.state === "busy" ? "Looking…" : "Find it online"}</button></div>
+    <div class="row2"><button type="button" class="outline-btn" data-act="closet-more">${ICON.camera}Add photos</button><button type="button" class="outline-btn" data-act="closet-find">${f && f.state === "busy" ? "Looking…" : "Find it online"}</button></div>
+    <p class="small-note" style="text-align:left;margin:-4px 0 0">Add the back, a detail or its label (labels fill in brand, size and fabric). Tap a photo to make it the main one or remove it.</p>
     <div class="row2">${it.claude === "done" ? `<button type="button" class="outline-btn" data-act="closet-claude">Improve again with Claude</button>` : `<button type="button" class="outline-btn filled" data-act="closet-claude" disabled>${it.claude === "asked" ? "Claude does it again next" : "Claude improves it next"}</button>`}${PHOTOS.length && aiOn() && (it.photos || 0) ? `<button type="button" class="outline-btn" data-act="closet-tryon">${ICON.person}See it on ${youName() === "you" ? "you" : esc(youName())}</button>` : ""}</div>
     ${f ? `<div class="st-sec"><span class="mono-label">${f.state === "busy" && !f.cat.length ? "Looking in the catalog and the stores…" : "Is it one of these?"}</span>
       ${f.cat.length || f.web.length ? `<ul class="cm-list">${f.cat.map((p, k) => prod(p, k, "cat")).join("")}${f.web.map((p, k) => prod(p, k, "web")).join("")}</ul>` : f.state === "done" ? `<p class="small-note" style="text-align:left;margin:0">Nothing close${f.searched ? " in the catalog or at " + esc(f.searched.join(", ")) : " in the catalog"}. Add the brand (or a photo of the label) and look again.</p>` : ""}
@@ -3243,7 +3286,7 @@ function render(){
   if (S.sheet && S.current) html += renderSheet();
   if (S.people) html += renderPeopleSheet();
   if (S.tryon) html += renderTryon();
-  if (S.lightbox) html += `<div class="lightbox" data-act="lightbox-close" role="dialog" aria-label="Photo"><img src="${esc(S.lightbox)}" alt="" referrerpolicy="no-referrer"><span class="lb-x">${ICON.close}</span></div>`;
+  if (S.lightbox) html += `<div class="lightbox" data-act="lightbox-close" role="dialog" aria-label="Photo"><img src="${esc(S.lightbox)}" alt="" referrerpolicy="no-referrer"><span class="lb-x">${ICON.close}</span>${S.lbOwn ? `<div class="lb-acts">${S.lbOwn.n ? `<button type="button" data-act="cphoto-main">Make it the main photo</button>` : `<span>The main photo</span>`}<button type="button" data-act="cphoto-del">Remove this photo</button></div>` : ""}</div>`;
   if (S.cupd) html += renderClaudeUpdate();
   else if (S.cpaste) html += renderPasteSheet();
   else if (S.cadd) html += renderClosetAdd();
@@ -3496,7 +3539,7 @@ const ACTIONS = {
   discover(){ if (S.current && S.round.votes.length){ S.stack = ["hub", "start"]; go("explore"); } else openScreen("start"); },
   "closet-back"(){ backScreen(); },
   "closet-group"(el){ S.cgroup = el.dataset.v; render(); },
-  "closet-add"(el){ const m = el.dataset.v; if (m === "manual"){ S.cadd = {mode:"manual", state:"review", items:[blankPiece()]}; render(); } else closetPick(m); },
+  "closet-add"(el){ const m = el.dataset.v; if (m === "manual"){ S.cadd = {mode:"manual", state:"review", items:[blankPiece()]}; render(); } else closetPick(m, m === "piece"); },
   "closet-manual-photo"(){ CLOSET_IN.dataset.mode = "manual-photo"; CLOSET_IN.multiple = false; CLOSET_IN.click(); },
   "closet-cancel"(){ S.cadd = null; render(); },
   "closet-save"(){ closetSave(); },
@@ -3507,9 +3550,13 @@ const ACTIONS = {
   "closet-link"(el){ const it = CLOSET.find((x) => x.id === S.citem), f = S.cfound; if (it && f){ const p = (el.dataset.from === "cat" ? f.cat : f.web)[+el.dataset.v]; if (p) closetLink(it, p); } },
   "closet-unlink"(){ closetUpdate(S.citem, {match:null}); render(); },
   "closet-label"(){ CLOSET_IN.dataset.mode = "label"; CLOSET_IN.multiple = false; CLOSET_IN.click(); },
+  "closet-more"(){ CLOSET_IN.dataset.mode = "more"; CLOSET_IN.multiple = true; CLOSET_IN.click(); },
+  "cphoto-open"(el){ const it = CLOSET.find((x) => x.id === S.citem); if (!it) return; S.lbOwn = {id:it.id, n:+el.dataset.n}; S.lightbox = cImg(it, +el.dataset.n); render(); },
+  "cphoto-main"(){ if (S.lbOwn) closetPhotoMain(S.lbOwn.id, S.lbOwn.n); },
+  "cphoto-del"(){ if (S.lbOwn) closetPhotoDel(S.lbOwn.id, S.lbOwn.n); },
   "closet-export"(){ closetExport(); },
-  lightbox(el){ S.lightbox = el.dataset.v; render(); },
-  "lightbox-close"(){ S.lightbox = null; render(); },
+  lightbox(el){ S.lightbox = el.dataset.v; S.lbOwn = null; render(); },
+  "lightbox-close"(){ S.lightbox = null; S.lbOwn = null; render(); },
   "cloud-now"(){ cloudBackup(true); },
   "cloud-list"(){ if (S.cloudList) { S.cloudList = null; render(); } else cloudList(); },
   "cloud-restore"(el){ cloudRestore(el.dataset.v); },
