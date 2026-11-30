@@ -67,6 +67,13 @@ On the phone, tap the version badge next to the logo (or **Update app** in the t
 
 AI-drawn photos on the free plan were too generic and too slow, so Drape shows real products: real photos, prices and links.
 
+### Doubles (since 1.16)
+
+- A photo of what you're wearing often shows clothes already in your closet. Pieces that look like one you have (same type, a colour in common) start unticked, with "Already in your closet? Looks like your …"; tick one to add it anyway.
+- A pair of shoes is one piece, not two.
+- Claude's update can say a piece is one you already have (`"same_as": "<id>"`; the report lists the rest of the closet with ids). The closet then shows "Already in your closet?" with Remove or Keep for each.
+- A new label photo on a piece Claude has done sends it back to Claude in the next report, label included.
+
 ### Home: three ways in (since 1.15)
 
 The app opens on Home and asks one thing: what would you like to do?
