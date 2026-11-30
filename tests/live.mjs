@@ -402,6 +402,12 @@ try {
         v.more = Object.assign({ before, files: more.length, ms: Date.now() - t17 }, await page.evaluate((id) => { const it = CLOSET.find((x) => x.id === id); return { photos: it.photos, brand: it.brand, size: it.size, fabric: it.fabric, claude: it.claude, strip: document.querySelectorAll(".ci-pics .web-ph").length, stripH: Math.round((document.querySelector(".ci-pics") || { getBoundingClientRect: () => ({ height: 0 }) }).getBoundingClientRect().height) }; }, sid));
         await page.screenshot({ path: path.join(OUT, "v117-more.png") });
       } catch (e) { v.more = { err: String(e).slice(0, 200) }; }
+      // ...and a real label (drawn here) is still read
+      v.labelRead = await page.evaluate(async () => {
+        const c = document.createElement("canvas"); c.width = 700; c.height = 900; const g = c.getContext("2d"); g.fillStyle = "#f4f1ea"; g.fillRect(0, 0, 700, 900); g.fillStyle = "#111"; g.textAlign = "center";
+        g.font = "bold 64px serif"; g.fillText("HACKETT", 350, 190); g.font = "34px serif"; g.fillText("LONDON", 350, 240); g.font = "40px sans-serif"; g.fillText("SIZE M", 350, 360); g.fillText("100% COTTON", 350, 450); g.fillText("MADE IN PORTUGAL", 350, 540); g.font = "28px sans-serif"; g.fillText("MACHINE WASH 30°", 350, 640);
+        const t = Date.now(); try { const j = await aiCall("/closet", { photo: c.toDataURL("image/jpeg", 0.9), mode: "label" }, 55000); return Object.assign({ ms: Date.now() - t }, j.label); } catch (e) { return { err: e.message }; }
+      });
       const t3 = Date.now();
       await page.click('[data-act="closet-find"]');
       await page.waitForFunction(() => S.cfound && S.cfound.state === "done", null, { timeout: 45000 });
@@ -519,6 +525,7 @@ const md = [
   `1.12 closet, a piece: ${JSON.stringify(a.v112 && a.v112.piece)}   (the store's photo of: ${a.v112 && a.v112.pieceSource})`,
   `1.12 closet, what I'm wearing: ${JSON.stringify(a.v112 && a.v112.worn)}`,
   `1.17 more photos of a piece: ${JSON.stringify(a.v112 && a.v112.more)}`,
+  `1.17 a drawn label: ${JSON.stringify(a.v112 && a.v112.labelRead)}`,
   `1.12 closet: ${JSON.stringify(a.v112 && { closet: a.v112.closet, idbPhotos: a.v112.idbPhotos, sheetPhotos: a.v112.sheetPhotos, linked: a.v112.linked, error: a.v112.error })}`,
   `1.12 find it online: ${JSON.stringify(a.v112 && a.v112.find)}`,
   `1.13 Claude's task (by itself): ${JSON.stringify(a.v113 && a.v113.task)}   update: ${JSON.stringify(a.v113 && a.v113.update)}   sheet photos ${a.v113 && a.v113.sheetPhotos}   web photos shown (width each): ${JSON.stringify(a.v113 && a.v113.webShownLoaded)}   About it above the fields: ${a.v113 && a.v113.aboutAboveFields}`,

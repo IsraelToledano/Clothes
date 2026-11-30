@@ -29,7 +29,7 @@
 // On the free plan Cloudflare blocks requests past that instead of charging.
 
 // Bump with the app version so a report shows whether the server was redeployed.
-const SERVER_VERSION = "1.6.1";
+const SERVER_VERSION = "1.6.2";
 const APP_ORIGIN = "https://israeltoledano.github.io";
 // Gemma 4 26B (4B active) is fast and costs about a sixth of Llama 3.3 70B per idea in the free allowance.
 const TEXT_MODEL = "@cf/google/gemma-4-26b-a4b-it";
@@ -1037,7 +1037,7 @@ const CLOSET_SYSTEM = `You catalogue a man's own clothes from his photo, for his
 The photo is one of:
 - "piece": one piece of clothing (laid flat, on a hanger, folded, or worn), maybe with its label showing. Describe that one piece.
 - "worn": him wearing an outfit. List every piece of clothing and accessory you can see (each layer, trousers, shoes, belt, watch, hat, bag...), one entry each.
-- "label": a label (brand, size, composition, care). Read it.
+- "label": a photo that should show a label or tag (brand, size, composition, care). Read only text you can actually see on a label or tag. If there is no label or tag with readable text (the back of a garment, a detail, a product photo), answer "seen": false and leave everything else empty: never name a brand from the look of the clothes.
 Each piece: {"name": "how a store would name it, e.g. 'Navy wool flannel double-breasted blazer'",
  "type": one of ${JSON.stringify(CLOSET_TYPES)},
  "kind": "e.g. oxford shirt, chinos, penny loafers, belt, watch",
@@ -1050,7 +1050,7 @@ Each piece: {"name": "how a store would name it, e.g. 'Navy wool flannel double-
  "formality": 1 to 5 (1 beach or gym, 3 smart casual, 5 black tie),
  "seasons": ["spring", "summer", "autumn", "winter" that it suits],
  "box": [left, top, right, bottom] as fractions 0-1 of the photo, where the piece is}
-Answer JSON only: {"items": [...]} for "piece" and "worn"; {"label": {"brand": "", "size": "", "fabric": "composition as written", "made_in": "", "care": ""}} for "label".`;
+Answer JSON only: {"items": [...]} for "piece" and "worn"; {"label": {"seen": true or false, "brand": "", "size": "", "fabric": "composition as written", "made_in": "", "care": ""}} for "label".`;
 async function closetRead(env, b) {
   const photo = photoUrl(b.photo, "The photo");
   const mode = ["piece", "worn", "label"].includes(b.mode) ? b.mode : "piece";
@@ -1073,7 +1073,12 @@ async function closetRead(env, b) {
   const str = (x, n) => clip(typeof x === "string" ? x : "", n || 60);
   const list = (a, n, len) => (Array.isArray(a) ? a : []).map((x) => str(x, len || 40).toLowerCase()).filter(Boolean).slice(0, n);
   const res = { model: used.split("/").pop(), ms: Date.now() - t0, mode };
-  if (mode === "label") { const l = out.label || {}; res.label = { brand: str(l.brand), size: str(l.size, 20), fabric: str(l.fabric, 120), made_in: str(l.made_in, 40), care: str(l.care, 160) }; return res; }
+  if (mode === "label") {
+    // No label in the photo: nothing from it (a brand "read" off the back of a shirt is a guess).
+    const l = out.label || {}, seen = l.seen !== false && l.seen !== "false";
+    res.label = seen ? { seen, brand: str(l.brand), size: str(l.size, 20), fabric: str(l.fabric, 120), made_in: str(l.made_in, 40), care: str(l.care, 160) } : { seen, brand: "", size: "", fabric: "", made_in: "", care: "" };
+    return res;
+  }
   res.items = (out.items || []).filter((x) => x && typeof x === "object").slice(0, 12).map((x) => {
     const box = Array.isArray(x.box) && x.box.length === 4 && x.box.every((v) => typeof v === "number" && v >= 0 && v <= 1.001) && x.box[2] > x.box[0] && x.box[3] > x.box[1] ? x.box.map((v) => Math.round(v * 1000) / 1000) : null;
     return { name: str(x.name, 90), type: CLOSET_TYPES.includes(x.type) ? x.type : "", kind: str(x.kind, 40).toLowerCase(), colour: str(x.colour, 30).toLowerCase(), colours: list(x.colours, 3, 20),
