@@ -69,8 +69,9 @@ AI-drawn photos on the free plan were too generic and too slow, so Drape shows r
 
 ### Several photos of a piece (since 1.17)
 
-- **A piece** takes several photos at once (front, back, label): they make one piece. The first is read as the piece, the others as labels (brand, size, fabric fill in).
-- On a piece, **Add photos** adds one or more. A real label (two of brand, size, fabric) can correct those fields; any other photo only fills in what's empty. The piece goes back to Claude in the next report with the new photos (up to three more per piece).
+- **A piece** takes several photos at once (front, back, label): they make one piece. The first is read as the piece; the others are kept with it and go to Claude.
+- On a piece: **Add photos** (one or more: the back, a detail, on you) and **Photo of its label** (read: brand, size, fabric and care fill in). Only a photo you say is a label is read: the live test showed the AI inventing a brand when asked to read the back of a shirt. The server also says when a photo has no label (`seen: false`, since 1.6.2) and then nothing changes.
+- New photos send the piece back to Claude in the next report (up to three more photos per piece).
 - Tap one of your photos: **Make it the main photo** (the closet card and try-ons use it) or **Remove this photo**.
 - Fixed: on a long piece page the photo strip could shrink to nothing.
 

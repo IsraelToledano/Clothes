@@ -501,7 +501,7 @@ details summary{cursor:pointer;font-size:14px;color:var(--muted);min-height:32px
    ideas, FLUX draws the photos, Google Shopping finds real products). It turns
    on once the access code is entered in the taste profile. Without it, ideas
    come from the SAMPLE_IDEAS list below and still adapt to your votes. */
-const APP_VERSION = "1.17.1";
+const APP_VERSION = "1.17.2";
 const DEFAULT_WORKER = "https://clothes.srul7022.workers.dev";
 const SERVER_EXPECTED = "1.6.2"; // 1.6.2: a label read says whether there was a label at all // the worker/worker.js version this app was built with
 
@@ -2701,7 +2701,7 @@ const CLOSET_IN = (() => { const i = document.createElement("input"); i.type = "
   i.addEventListener("change", async () => {
     const f = Array.from(i.files || []), mode = i.dataset.mode || "piece"; i.value = "";
     if (!f.length) return;
-    if (mode === "label" || mode === "more"){ const it = CLOSET.find((x) => x.id === S.citem); if (it) closetAddPhotos(it, f); return; }
+    if (mode === "label" || mode === "more"){ const it = CLOSET.find((x) => x.id === S.citem); if (it) closetAddPhotos(it, f, mode === "label"); return; }
     if (mode === "manual-photo"){ if (S.cadd){ try{ S.cadd.items[0].src = (await shrinkPhoto(f[0])).url; }catch(e){ toast(e.message); } render(); } return; }
     closetFromPhotos(f, mode);
   }); document.body.appendChild(i); return i; })();
@@ -2720,7 +2720,7 @@ function closetLikely(x){
   return CLOSET.find((it) => it.type === x.type && colourWords(it.colour + " " + it.name).some((c) => w.includes(c))) || null;
 }
 async function closetFromPhotos(files, mode){
-  // Several photos of a piece (front, back, label) make one piece: the first is read as the piece, the rest as labels.
+  // Several photos of a piece (front, back, label) make one piece: the first is read, the rest are kept for Claude.
   const one = mode === "piece" && files.length > 1, extra = [];
   if (one) for (const f of files.slice(1, 8)){ try{ extra.push(await shrinkPhoto(f)); }catch(e){} }
   for (const f of one ? files.slice(0, 1) : files.slice(0, 6)){
@@ -2730,12 +2730,11 @@ async function closetFromPhotos(files, mode){
     S.cadd = job; render();
     if (!aiOn()){ Object.assign(job, {state:"review", err:"The AI is off, so fill it in yourself (turn it on in the profile to have photos read).", items:[Object.assign(blankPiece(), {src:ph.url})]}); render(); return; }
     try{
-      const [j, labels] = await Promise.all([aiCall("/closet", {photo:ph.url, mode}, 55000), extra.length ? readLabels(extra) : []]);
+      const j = await aiCall("/closet", {photo:ph.url, mode}, 55000);
       const items = closetOnce((j.items || []).map((x) => Object.assign(blankPiece(), x, {on:true})));
       // What you're wearing is often clothes already in your closet: those start unticked.
       for (const it of items){ const d = closetLikely(it); if (d){ it.dupOf = d.id; if (mode === "worn" && items.length > 1) it.on = false; } }
       for (const it of items){ it.src = ph.url; if (mode === "worn" && it.box){ try{ it.src = (await cropPhoto(ph.url, it.box)) || ph.url; }catch(e){} } }
-      if (items[0] && labels.length) Object.assign(items[0], labelPatch(items[0], labels));
       Object.assign(job, {state:"review", items:items.length ? items : [Object.assign(blankPiece(), {src:ph.url})], err:items.length ? "" : "No clothes found in this photo: fill it in yourself, or try another photo.", model:j.model, ms:j.ms});
     }catch(e){ Object.assign(job, {state:"review", err:"Couldn't read the photo (" + e.message + "). Fill it in yourself, or try again.", items:[Object.assign(blankPiece(), {src:ph.url})]}); }
     if (S.cadd === job) render();
@@ -2788,7 +2787,7 @@ function labelPatch(it, labels){
 const readLabels = (shots) => Promise.all(shots.map((ph) => aiCall("/closet", {photo:ph.url, mode:"label"}, 55000).then((j) => j.label || {}, () => ({}))));
 // More photos of a piece you have: the back, a detail, its label. Labels are read by themselves, and the piece
 // goes back to Claude in the next report with the new photos.
-async function closetAddPhotos(it, files){
+async function closetAddPhotos(it, files, label){
   const shots = [];
   for (const f of files.slice(0, 8)){ try{ shots.push(await shrinkPhoto(f)); }catch(e){ toast(e.message); } }
   if (!shots.length) return;
@@ -2799,14 +2798,15 @@ async function closetAddPhotos(it, files){
     claudeTask().then((t) => { S.claudeTask = t; });
   }catch(e){ return toast("Couldn't keep the photo: " + e.message); }
   const added = shots.length === 1 ? "Photo added" : shots.length + " photos added";
-  if (!aiOn()){ toast(added); return render(); }
+  // Only a photo you say is a label is read: asked to read the back of a shirt, the AI makes a brand up.
+  if (!label || !aiOn()){ toast(added); return render(); }
   S.cbusy = (shots.length === 1 ? "Reading the photo" : "Reading the " + shots.length + " photos") + " (a label fills in brand, size, fabric)…"; render();
   const patch = labelPatch(it, await readLabels(shots)); closetUpdate(it.id, patch); if (patch.brand) S.cfound = null;
   const got = Object.keys(patch).map((k) => k === "notes" ? "care" : k);
   toast(added + (got.length ? "; from the label: " + got.join(", ") : ""));
   S.cbusy = ""; render();
 }
-const closetLabel = (it, file) => closetAddPhotos(it, [file]);
+const closetLabel = (it, file) => closetAddPhotos(it, [file], true);
 // Your photos of a piece: the first is the main one (the closet, try-ons); move one there, or take one out.
 function closetForget(it){ for (let n = 0; n <= (it.photos || 0); n++){ const k = cKey(it, n); if (S.cimg[k]) URL.revokeObjectURL(S.cimg[k]); delete S.cimg[k]; } }
 async function closetPhotoMain(id, n){
@@ -3165,12 +3165,12 @@ function pieceFields(x, k){
 function renderClosetAdd(){
   const j = S.cadd, n = j.items.filter((x) => x.on).length;
   const body = j.state === "reading"
-    ? `<div class="to-img busy" style="aspect-ratio:${j.photo.w}/${j.photo.h};max-height:46vh"><img src="${esc(j.photo.url)}" alt="" style="height:100%;width:100%;object-fit:contain"><span class="to-wait">${ICON.sliders}${(j.extra || []).length ? "Reading the " + (j.extra.length + 1) + " photos" : "Reading the photo"}… about 5–20 seconds</span></div>`
+    ? `<div class="to-img busy" style="aspect-ratio:${j.photo.w}/${j.photo.h};max-height:46vh"><img src="${esc(j.photo.url)}" alt="" style="height:100%;width:100%;object-fit:contain"><span class="to-wait">${ICON.sliders}Reading the photo… about 5–20 seconds</span></div>`
     : `${j.err ? `<p class="fit-note bad" style="margin:0">${esc(j.err)}</p>` : `<p class="small-note" style="text-align:left;margin:0">${j.items.length > 1 ? "Found " + j.items.length + " pieces. Untick any you don't want, fix anything wrong, then add them." : "Check it, fix anything wrong, then add it."}</p>`}
       <ul class="cadd-list">${j.items.map((x, k) => `<li class="cadd${x.on ? "" : " off"}">
         <div class="cadd-top">${x.src ? `<img src="${esc(x.src)}" alt="" class="cadd-img">` : `<span class="cadd-img c-ph">${ICON.hanger}</span>`}
           <div class="cadd-head"><b>${esc(x.name || "New piece")}</b><small>${esc([x.colour, x.pattern && x.pattern !== "solid" ? x.pattern : "", x.fabric].filter(Boolean).join(" · "))}</small>${x.dupOf && CLOSET.some((c) => c.id === x.dupOf) ? `<small class="cadd-dup">Already in your closet? Looks like your ${esc(CLOSET.find((c) => c.id === x.dupOf).name)}${x.on || j.items.length < 2 ? "" : ": tick to add it anyway"}</small>` : ""}${j.items.length > 1 ? `<label class="cadd-on"><input type="checkbox" data-cf="on" data-k="${k}"${x.on ? " checked" : ""}> Add this</label>` : ""}</div></div>
-        ${k === 0 && (j.extra || []).length ? `<div class="ci-pics small">${j.extra.map((u) => `<img src="${esc(u)}" alt="">`).join("")}</div><p class="small-note" style="text-align:left;margin:0">+ ${j.extra.length} more photo${j.extra.length === 1 ? "" : "s"} of it (labels read for brand, size and fabric)</p>` : ""}
+        ${k === 0 && (j.extra || []).length ? `<div class="ci-pics small">${j.extra.map((u) => `<img src="${esc(u)}" alt="">`).join("")}</div><p class="small-note" style="text-align:left;margin:0">+ ${j.extra.length} more photo${j.extra.length === 1 ? "" : "s"} of it: kept with it, and Claude reads them (a label too)</p>` : ""}
         ${x.on ? pieceFields(x, k) : ""}</li>`).join("")}</ul>`;
   return `<div class="scrim" data-act="scrim"><section class="sheet tryon" role="dialog" aria-modal="true" aria-labelledby="ca-t">
     <span class="grab" aria-hidden="true"></span>
@@ -3203,9 +3203,10 @@ function renderClosetItem(){
     ${pieceFields(it, "item")}
     <label class="cf wide"><span>Notes</span><textarea data-cf="notes" data-k="item" rows="2" placeholder="Where you bought it, how it fits…">${esc(it.notes || "")}</textarea></label>
     ${(it.details || []).length ? `<p class="small-note" style="text-align:left;margin:0">${esc(it.details.join(" · "))}</p>` : ""}
-    <div class="row2"><button type="button" class="outline-btn" data-act="closet-more">${ICON.camera}Add photos</button><button type="button" class="outline-btn" data-act="closet-find">${f && f.state === "busy" ? "Looking…" : "Find it online"}</button></div>
-    <p class="small-note" style="text-align:left;margin:-4px 0 0">Add the back, a detail or its label (labels fill in brand, size and fabric). Tap a photo to make it the main one or remove it.</p>
-    <div class="row2">${it.claude === "done" ? `<button type="button" class="outline-btn" data-act="closet-claude">Improve again with Claude</button>` : `<button type="button" class="outline-btn filled" data-act="closet-claude" disabled>${it.claude === "asked" ? "Claude does it again next" : "Claude improves it next"}</button>`}${PHOTOS.length && aiOn() && (it.photos || 0) ? `<button type="button" class="outline-btn" data-act="closet-tryon">${ICON.person}See it on ${youName() === "you" ? "you" : esc(youName())}</button>` : ""}</div>
+    <div class="row2"><button type="button" class="outline-btn" data-act="closet-more">${ICON.camera}Add photos</button><button type="button" class="outline-btn" data-act="closet-label">${ICON.camera}Photo of its label</button></div>
+    <p class="small-note" style="text-align:left;margin:-4px 0 0">Add photos: the back, a detail, on you; Claude sees them all. A label photo also fills in brand, size and fabric. Tap a photo to make it the main one or remove it.</p>
+    <div class="row2"><button type="button" class="outline-btn" data-act="closet-find">${f && f.state === "busy" ? "Looking…" : "Find it online"}</button>${PHOTOS.length && aiOn() && (it.photos || 0) ? `<button type="button" class="outline-btn" data-act="closet-tryon">${ICON.person}See it on ${youName() === "you" ? "you" : esc(youName())}</button>` : ""}</div>
+    <div class="row2">${it.claude === "done" ? `<button type="button" class="outline-btn" data-act="closet-claude">Improve again with Claude</button>` : `<button type="button" class="outline-btn filled" data-act="closet-claude" disabled>${it.claude === "asked" ? "Claude does it again next" : "Claude improves it next"}</button>`}</div>
     ${f ? `<div class="st-sec"><span class="mono-label">${f.state === "busy" && !f.cat.length ? "Looking in the catalog and the stores…" : "Is it one of these?"}</span>
       ${f.cat.length || f.web.length ? `<ul class="cm-list">${f.cat.map((p, k) => prod(p, k, "cat")).join("")}${f.web.map((p, k) => prod(p, k, "web")).join("")}</ul>` : f.state === "done" ? `<p class="small-note" style="text-align:left;margin:0">Nothing close${f.searched ? " in the catalog or at " + esc(f.searched.join(", ")) : " in the catalog"}. Add the brand (or a photo of the label) and look again.</p>` : ""}
       ${f.err ? `<p class="small-note" style="text-align:left;margin:0">The stores' search didn't answer: ${esc(f.err)}</p>` : ""}</div>` : ""}
