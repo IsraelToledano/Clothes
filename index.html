@@ -779,7 +779,7 @@ details.pc-edit .cf-grid{padding:0 0 18px}
    ideas, FLUX draws the photos, Google Shopping finds real products). It turns
    on once the access code is entered in the taste profile. Without it, ideas
    come from the SAMPLE_IDEAS list below and still adapt to your votes. */
-const APP_VERSION = "1.19.0";
+const APP_VERSION = "1.19.1";
 const DEFAULT_WORKER = "https://clothes.srul7022.workers.dev";
 const SERVER_EXPECTED = "1.8.0"; // 1.8.0: /studio, a shop's photo of a piece from your own photos // the worker/worker.js version this app was built with
 
@@ -2875,7 +2875,7 @@ function onChip(i){
 async function tryOnCloset(it){
   const c = coverN(it), ph = PHOTOS[0], order = uniq([c].concat(it.web || [], Array.from({length:it.photos || 0}, (_, n) => n))).filter((n) => n < (it.photos || 0));
   const files = [];
-  for (const n of order.slice(0, 2)){ try{ const b = await IDB.get(cKey(it, n)); if (b) files.push(b); }catch(e){} }
+  for (const n of order.slice(0, 2)){ try{ const b = await IDB.get(cKey(it, n)); if (b) files.push(await refBlob(b)); }catch(e){} }
   const item = {id:"closet:" + it.id, title:it.name, store:"Your closet", type:it.type || "Shirts", kind:it.kind, colour:it.colour, images:[], files};
   S.citem = null; S.tryon = {item, state:"busy", at:Date.now(), k:0}; render();
   const t = S.tryon;
@@ -3026,7 +3026,7 @@ async function studioFetch(it, again){
   const fd = new FormData();
   const f = {code:AI.code, type:it.type || "", kind:it.kind || "", title:it.name || "", colour:it.colour || "", fabric:it.fabric || "", pattern:it.pattern || "", details:(it.details || []).join("; ")};
   for (const k in f) fd.append(k, f[k]);
-  for (const n of ownPhotos(it).slice(0, 2)){ const b = await IDB.get(cKey(it, n)); if (b) fd.append("photo_files", b, "p" + n + ".jpg"); }
+  for (const n of ownPhotos(it).slice(0, 2)){ const b = await IDB.get(cKey(it, n)); if (b) fd.append("photo_files", await refBlob(b), "p" + n + ".jpg"); }
   const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 58000);
   try{
     const r = await fetch(workerBase() + "/studio", {method:"POST", body:fd, signal:ctl.signal});
@@ -3040,10 +3040,22 @@ async function studioFetch(it, again){
     return await r.blob();
   }catch(e){
     if (ctl.signal.aborted) throw new Error("The AI didn't finish in a minute");
-    if (!again && (e instanceof TypeError || /3030|flagged/i.test(e.message))){ clearTimeout(timer); await new Promise((ok) => setTimeout(ok, 1200)); return studioFetch(it, true); }
+    if (!again && (e instanceof TypeError || (/3030|flagged/i.test(e.message) && !/invalid input/i.test(e.message)))){ clearTimeout(timer); await new Promise((ok) => setTimeout(ok, 1200)); return studioFetch(it, true); }
     if (e instanceof TypeError) throw new Error("No connection to the AI server");
     throw e;
   }finally{ clearTimeout(timer); }
+}
+// A photo for the image model: at least 384 px on its short side (a pair of shoes cropped from a photo of you can
+// be tiny, and the model refuses anything under 64 px), at most 1024 on its long side.
+async function refBlob(b){
+  try{
+    const u = URL.createObjectURL(b), img = new Image(); img.src = u; await img.decode(); URL.revokeObjectURL(u);
+    const w = img.naturalWidth, h = img.naturalHeight, up = Math.max(1, 384 / Math.min(w, h)), k = Math.min(up, 1024 / Math.max(w, h));
+    if (k === 1 && b.size < 380000) return b;
+    const c = document.createElement("canvas"); c.width = Math.round(w * k); c.height = Math.round(h * k);
+    const g = c.getContext("2d"); g.imageSmoothingQuality = "high"; g.drawImage(img, 0, 0, c.width, c.height);
+    return await new Promise((ok) => c.toBlob(ok, "image/jpeg", 0.88));
+  }catch(e){ return b; }
 }
 // The picture kept as a JPEG of up to 900 px (the model may answer with a big PNG).
 async function studioJpeg(blob){
