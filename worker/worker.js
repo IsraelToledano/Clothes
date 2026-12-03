@@ -29,7 +29,7 @@
 // On the free plan Cloudflare blocks requests past that instead of charging.
 
 // Bump with the app version so a report shows whether the server was redeployed.
-const SERVER_VERSION = "1.6.3";
+const SERVER_VERSION = "1.7.0";
 const APP_ORIGIN = "https://israeltoledano.github.io";
 // Gemma 4 26B (4B active) is fast and costs about a sixth of Llama 3.3 70B per idea in the free allowance.
 const TEXT_MODEL = "@cf/google/gemma-4-26b-a4b-it";
@@ -220,6 +220,13 @@ async function handle(req, env) {
         await checkCode(env, url.searchParams.get("code"));
         const bytes = await imageBytes(await timeLimit(runAI(env, IMAGE_MODEL, { prompt: "Full-length photo of a man in his thirties standing straight and facing the camera, arms relaxed at his sides, plain white crew-neck t-shirt, dark blue jeans, white sneakers, in front of a plain light grey wall, soft daylight, photorealistic, sharp, whole body from head to shoes in frame", steps: 4 }), 20000, "schnell"));
         return new Response(bytes, { headers: { "Content-Type": bytes[0] === 0x89 ? "image/png" : "image/jpeg", "Cache-Control": "no-store", ...cors(origin) } });
+      }
+
+      if (req.method === "POST" && url.pathname === "/outfits") {
+        let body;
+        try { body = JSON.parse(await req.text()); } catch (e) { throw new HttpError(400, "Request isn't valid JSON"); }
+        await checkCode(env, body && body.code);
+        return json(await outfits(env, body), 200, origin);
       }
 
       if (req.method === "POST" && url.pathname === "/ideas") {
@@ -1089,6 +1096,27 @@ async function closetRead(env, b) {
   return res;
 }
 // Search the stores the app names (their public search), sold-out pieces too: a piece you own may be gone.
+// Looks from his own closet: the stylist may only use the ids it's given; anything else is dropped.
+async function outfits(env, b) {
+  const s = (x, n) => clip(typeof x === "string" ? x : x == null ? "" : String(x), n || 60);
+  const pieces = (Array.isArray(b.pieces) ? b.pieces : []).slice(0, 80).map((p) => ({ id: s(p.id, 40), name: s(p.name, 80), type: s(p.type, 30), kind: s(p.kind, 40), colour: s(p.colour, 40), pattern: s(p.pattern, 30), fabric: s(p.fabric, 60), brand: s(p.brand, 40), formality: Math.max(0, Math.min(5, +p.formality || 0)) })).filter((p) => p.id && p.type);
+  if (pieces.length < 2) throw new HttpError(400, "Add at least two pieces to the closet first");
+  const ids = new Set(pieces.map((p) => p.id)), occasion = s(b.occasion, 30) || "Any day", must = ids.has(s(b.must, 40)) ? s(b.must, 40) : "";
+  const list = (v, n) => (Array.isArray(v) ? v : []).map((x) => s(x, 160)).filter(Boolean).slice(0, n);
+  const liked = list(b.liked, 8), disliked = list(b.disliked, 8), styles = list(b.styles, 8);
+  const sys = `You are a menswear stylist dressing one man from his own closet, for ${occasion === "Any day" ? "everyday wear" : occasion.toLowerCase()}. Put together 4 looks using only the pieces listed, by their ids.
+Each look: one top (shirt, tee, polo or knit) and one bottom, or a suit; shoes when he has any; at most one layer on top (overshirt, jacket, blazer or coat) when it helps.
+Colours that sit together: tonal, or quiet neutrals (navy, white, grey, olive, beige, brown, black) with at most one stronger colour. Keep every piece within one step of the same dress level. Make the 4 looks different from each other; use a piece in at most two looks.${must ? ` Every look must include ${must}.` : ""}
+Answer JSON only: {"looks":[{"title":"3 to 5 plain words","ids":["..."],"why":"one sentence on why it works: colour, texture, proportion"}]}`;
+  const user = `His closet:\n${pieces.map((p) => p.id + ": " + [p.name, p.type, p.kind, p.colour, p.pattern, p.fabric, p.brand, p.formality ? "dress level " + p.formality + "/5" : ""].filter(Boolean).join(" | ")).join("\n")}${b.me ? "\nAbout him: " + s(b.me, 300) : ""}${styles.length ? "\nStyles he likes: " + styles.join(", ") : ""}${liked.length ? "\nLooks he loved: " + liked.join("; ") : ""}${disliked.length ? "\nLooks he turned down: " + disliked.join("; ") : ""}`;
+  const messages = [{ role: "system", content: sys }, { role: "user", content: user }];
+  let out = null, model = TEXT_MODEL;
+  try { out = await mainText(env, messages); } catch (e) { if (e instanceof HttpError && e.status === 429) throw e; }
+  if (!out || !Array.isArray(out.looks)) { model = TEXT_BACKUP; out = parseJSON(textOf(await timeLimit(runAI(env, TEXT_BACKUP, { messages, max_tokens: 1600, temperature: 0.7 }), 40000, "Llama"))); }
+  const looks = (out && Array.isArray(out.looks) ? out.looks : []).map((l) => ({ title: s(l && l.title, 60), why: s(l && l.why, 240), ids: [...new Set((l && Array.isArray(l.ids) ? l.ids : []).map((x) => s(x, 40)).filter((x) => ids.has(x)))].slice(0, 6) })).filter((l) => l.ids.length >= 2).slice(0, 6);
+  return { looks, model: model.replace("@cf/", "") };
+}
+
 async function findPiece(b) {
   const q = clip(b.q, 80);
   if (q.length < 3) throw new HttpError(400, "Say what to look for");

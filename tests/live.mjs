@@ -421,6 +421,26 @@ try {
       await page.click('[data-act="closet-close"]').catch(() => {});
       v.report = await page.evaluate(() => askSnapshot().split("\n").find((l) => l.startsWith("CLOSET:")));
       log("1.12", v);
+      // 1.18: Looks from the closet, put together by the AI stylist on the server
+      try {
+        const x = (R.app.v118 = {});
+        await page.evaluate(() => { S.citem = null; S.cfound = null; S.screen = "hub"; S.stack = []; render(); });
+        x.home = await page.evaluate(() => [...document.querySelectorAll(".hub-tile .ht-cap b, .hub-row b")].map((b) => b.innerText));
+        const t8 = Date.now();
+        await page.click('.hub-tile[data-act="outfits"]');
+        await page.waitForFunction(() => S.looks && S.looks.state === "done", null, { timeout: 75000 }).catch(() => {});
+        x.looks = await page.evaluate(() => S.looks ? { state: S.looks.state, src: S.looks.src, model: S.looks.model, err: S.looks.err, ms: S.looks.ms, list: S.looks.list.map((l) => ({ title: l.title, why: l.why, pieces: l.ids.map((id) => (CLOSET.find((y) => y.id === id) || {}).name), ok: lookOk(l.ids) })) } : null);
+        x.wallMs = Date.now() - t8;
+        x.collages = await page.locator(".look-col").count();
+        await page.screenshot({ path: path.join(OUT, "v118-looks.png"), fullPage: true });
+        if (x.looks && x.looks.list.length) { await page.click('[data-act="lk-love"][data-v="0"]'); await page.waitForTimeout(300); x.saved = await page.evaluate(() => OUTFITS.saved.length); }
+        await page.click('[data-act="hub"]'); await page.waitForTimeout(300);
+        x.homeAfter = await page.evaluate(() => (document.querySelector('.hub-tile[data-act="outfits"] small') || {}).innerText);
+        await page.screenshot({ path: path.join(OUT, "v118-home.png"), fullPage: true });
+        await page.click('.hub-tile[data-act="closet"]'); await page.waitForTimeout(800);
+        await page.screenshot({ path: path.join(OUT, "v118-closet.png"), fullPage: true });
+        log("1.18", x);
+      } catch (e) { R.app.v118 = Object.assign(R.app.v118 || {}, { err: String(e).slice(0, 300) }); }
       // 1.13: Claude's update for the shirt (with two store photos, in through /img), a try-on of it, the cloud backup and back
       const w = (R.app.v113 = {});
       w.task = await page.evaluate(async () => { const t = await claudeTask(); const l = t ? JSON.parse(t.split("PIECES: ")[1]) : []; return { pending: claudePending().length, inReport: l.length, withPhoto: l.filter((x) => x.photo).length, morePhotos: l.reduce((n, x) => n + (x.more_photos || []).length, 0), kb: Math.round(t.length / 1024) }; });
@@ -444,8 +464,9 @@ try {
       w.inbox.leftAfter = (await left.json()).updates.length;
       await page.click(`[data-act="closet-open"][data-v="${sid}"]`); await page.waitForSelector("#ci-t"); await page.waitForTimeout(3000);
       w.sheetPhotos = await page.locator(".ci-pics:not(.web) img").count();
-      w.webShownLoaded = await page.evaluate(() => [...document.querySelectorAll(".ci-pics.web img")].map((i) => i.naturalWidth));
-      w.aboutAboveFields = await page.evaluate(() => { const a = document.querySelector(".about-it"), f = document.querySelector('[data-cf="name"][data-k="item"]'); return !!a && a.getBoundingClientRect().top < f.getBoundingClientRect().top; });
+      w.webShownLoaded = await page.evaluate(() => [...document.querySelectorAll(".pc-gal img, .pc-web img")].map((i) => i.naturalWidth));
+      w.mainPhoto = await page.evaluate((id) => { const it = CLOSET.find((x) => x.id === id); return { cover: coverN(it), web: it.web, photos: it.photos }; }, sid);
+      w.aboutAboveFields = await page.evaluate(() => { const a = document.querySelector(".about-it"), f = document.querySelector("details.pc-edit"); return !!a && !!f && a.getBoundingClientRect().top < f.getBoundingClientRect().top; });
       await page.screenshot({ path: path.join(OUT, "v113-piece.png") });
       if (await page.locator('[data-act="closet-tryon"]').count()) {
         const t4 = Date.now(); await page.click('[data-act="closet-tryon"]');
@@ -532,11 +553,12 @@ const md = [
   `1.11 ${(a.v111 && a.v111.onMe) || "ON ME: -"}`,
   `1.12 closet, a piece: ${JSON.stringify(a.v112 && a.v112.piece)}   (the store's photo of: ${a.v112 && a.v112.pieceSource})`,
   `1.12 closet, what I'm wearing: ${JSON.stringify(a.v112 && a.v112.worn)}`,
+  `1.18 Looks: ${JSON.stringify(a.v118)}`,
   `1.17 more photos of a piece: ${JSON.stringify(a.v112 && a.v112.more)}`,
   `1.17 then a label photo (drawn): ${JSON.stringify(a.v112 && a.v112.labelRead)}`,
   `1.12 closet: ${JSON.stringify(a.v112 && { closet: a.v112.closet, idbPhotos: a.v112.idbPhotos, sheetPhotos: a.v112.sheetPhotos, linked: a.v112.linked, error: a.v112.error })}`,
   `1.12 find it online: ${JSON.stringify(a.v112 && a.v112.find)}`,
-  `1.13 Claude's task (by itself): ${JSON.stringify(a.v113 && a.v113.task)}   update: ${JSON.stringify(a.v113 && a.v113.update)}   sheet photos ${a.v113 && a.v113.sheetPhotos}   web photos shown (width each): ${JSON.stringify(a.v113 && a.v113.webShownLoaded)}   About it above the fields: ${a.v113 && a.v113.aboutAboveFields}`,
+  `1.13 Claude's task (by itself): ${JSON.stringify(a.v113 && a.v113.task)}   update: ${JSON.stringify(a.v113 && a.v113.update)}   sheet photos ${a.v113 && a.v113.sheetPhotos}   photos shown (width each): ${JSON.stringify(a.v113 && a.v113.webShownLoaded)}   main photo: ${JSON.stringify(a.v113 && a.v113.mainPhoto)}   About it above the fields: ${a.v113 && a.v113.aboutAboveFields}`,
   `1.14 Claude's inbox: ${JSON.stringify(a.v113 && a.v113.inbox)}`,
   `1.13 try on a closet piece: ${JSON.stringify(a.v113 && a.v113.tryon)}`,
   `1.13 cloud backup: ${JSON.stringify(a.v113 && a.v113.backup)}   list: ${JSON.stringify(a.v113 && a.v113.list)}   restored: ${JSON.stringify(a.v113 && a.v113.restored)}`,

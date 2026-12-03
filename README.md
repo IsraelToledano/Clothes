@@ -30,6 +30,7 @@ Everything you do is saved on the phone (`localStorage`, keys prefixed `clothes:
 
 | Route | What it does | Model |
 |---|---|---|
+| `POST /outfits` | Looks from your closet: 4 outfits using only your pieces' ids (anything else is dropped), for an occasion, learning from the looks you loved or turned down | Gemma 4 26B; Llama 3.3 70B as backup |
 | `POST /ideas` | Writes new ideas from the brief, today's swipes and long-term taste | Gemma 4 26B (`@cf/google/gemma-4-26b-a4b-it`); Llama 3.3 70B as backup |
 | `GET /diag` | One tiny test call per model with Cloudflare's exact answer ("Run a quick AI check" in the app; the result goes into the Drape report) | all three |
 | `GET /image` | Draws a product photo for one idea (the garment alone on an invisible mannequin, no person) | First five cards of a search: FLUX.1 schnell (1–2s, about 150 neurons). The rest: FLUX.2 klein 4B at 512×768 (9–14s, about 50 neurons), drawn ahead while you look at the current card. Each is the other's backup. |
@@ -66,6 +67,25 @@ On the phone, tap the version badge next to the logo (or **Update app** in the t
 ## Real products (since 1.0)
 
 AI-drawn photos on the free plan were too generic and too slow, so Drape shows real products: real photos, prices and links.
+
+### The 1.18 look
+
+- **Maison design**: white, black and a warm Montaigne grey; Bodoni Moda for names and titles, Jost for everything else; square edges, hairlines instead of boxes, one black button per screen. Empty picture tiles carry a quilted *cannage* pattern.
+- **Home**: Drape centred like a fashion house; your closet as a large picture (its best photos), Looks and Find something new side by side, Saved & liked as one line, About you at the foot.
+- **Find something new**: two tabs (Find a style, Shop) and four quiet rows: Piece, Mood (the style chips moved into a sheet), Seen (On their own, On me) and Note.
+- **The closet as a shop**: the brand above the name, a 3:4 photo, category tabs; Add opens the three ways in; Claude and Backup sit at the foot.
+- **The best photo**: each piece shows the photo you chose, else the shop photo Claude kept, else your own. On a piece, tap any photo (yours or one from the web) and **Make it the main photo**; a web photo is kept on the phone first.
+- **More photos while adding**: after the first photo of a new piece, **Another photo of it** adds the next one (camera or library), as many as you like.
+- **A piece**: photos first (the main one first), then the brand, the name in Bodoni, the model, Claude's notes and the details; four actions (Add photos, Photo of its label, Find it online, See it on you or Looks with it); the fields are under **Edit the details**.
+
+### Looks (since 1.18)
+
+A fourth way in from Home. Looks are put together from your own clothes for an occasion (Any day, Work, Evening, Weekend, Travel) by the AI stylist on your server (`/outfits`), as a collage of each piece's main photo, a title and one line on why it works.
+
+- **Love it** keeps the look in *Your looks*; **Not for me** takes it away. Both are remembered (per person, backed up) and sent with the next request, so the next looks lean your way; a look you turned down doesn't come back.
+- **Looks with it**, on a piece, puts looks together around that piece.
+- Without the AI (or when it doesn't answer) the app puts looks together itself, by colour (quiet neutrals, at most one stronger colour) and dress level, and says so.
+- Every look has one top and one bottom (or a suit), at most one layer and one pair of shoes; anything else from the AI is dropped.
 
 ### Several photos of a piece (since 1.17)
 
