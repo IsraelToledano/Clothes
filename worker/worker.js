@@ -30,7 +30,7 @@
 // On the free plan Cloudflare blocks requests past that instead of charging.
 
 // Bump with the app version so a report shows whether the server was redeployed.
-const SERVER_VERSION = "1.8.0";
+const SERVER_VERSION = "1.8.1";
 const APP_ORIGIN = "https://israeltoledano.github.io";
 // Gemma 4 26B (4B active) is fast and costs about a sixth of Llama 3.3 70B per idea in the free allowance.
 const TEXT_MODEL = "@cf/google/gemma-4-26b-a4b-it";
@@ -1005,7 +1005,7 @@ async function studio(env, b, origin) {
     `In the photos it may be worn by a person, hung, folded, wrinkled, badly lit or partly cut off. ` +
     `Make a professional e-commerce studio photo of this exact piece alone, ${STUDIO_POSE[shape]}, the whole piece in frame and centred, with room around it. ` +
     `Keep it exactly as in the photos: the same colour and shade, the same fabric and texture, pattern, collar, buttons, pockets, seams, logo and proportions. Complete any hidden or cut-off part naturally and add nothing that isn't there. ` +
-    `Soft even studio light, a seamless warm light-grey background, a soft natural shadow, crisp and sharp. No person, no face, no skin, no hands, no hanger, no props, no text, no watermark.`;
+    `Soft even studio light, a seamless very light warm-grey background (almost white, the same flat tone edge to edge), a soft natural shadow, crisp and sharp. No person, no face, no skin, no hands, no mannequin or neck form, no hanger, no props, no text, no watermark.`;
   const form = new FormData();
   form.append("prompt", prompt);
   files.forEach((f, k) => form.append("input_image_" + k, f, "piece" + k + ".jpg"));

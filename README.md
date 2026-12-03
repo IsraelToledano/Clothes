@@ -30,6 +30,7 @@ Everything you do is saved on the phone (`localStorage`, keys prefixed `clothes:
 
 | Route | What it does | Model |
 |---|---|---|
+| `POST /studio` | A shop-style photo of a piece from your closet, from your own photos of it | FLUX.2 klein 4B |
 | `POST /outfits` | Looks from your closet: 4 outfits using only your pieces' ids (anything else is dropped), for an occasion, learning from the looks you loved or turned down | Gemma 4 26B; Llama 3.3 70B as backup |
 | `POST /ideas` | Writes new ideas from the brief, today's swipes and long-term taste | Gemma 4 26B (`@cf/google/gemma-4-26b-a4b-it`); Llama 3.3 70B as backup |
 | `GET /diag` | One tiny test call per model with Cloudflare's exact answer ("Run a quick AI check" in the app; the result goes into the Drape report) | all three |
@@ -67,6 +68,18 @@ On the phone, tap the version badge next to the logo (or **Update app** in the t
 ## Real products (since 1.0)
 
 AI-drawn photos on the free plan were too generic and too slow, so Drape shows real products: real photos, prices and links.
+
+### Studio photos (since 1.19)
+
+The closet should look like a shop, so every piece gets a shop-style main photo:
+
+1. **A shop photo Claude found** (the exact model, from the store) comes first.
+2. **Otherwise a studio photo**: the AI server (`/studio`, FLUX.2 klein) draws the piece alone, from your own photos of it (worn, hung, folded or cut off; not the label), on a ghost mannequin (tops), laid flat (trousers) or as a pair (shoes), on an almost-white warm grey. They're made by themselves, one at a time, when the closet opens (up to 8 a visit), and the closet says so; a piece's page marks the photo *AI studio photo* and has **New studio photo**.
+3. **Otherwise your own photo.**
+
+Your choice always wins: tap any photo and **Make it the main photo**. Remove a studio photo and it isn't made again by itself. If the AI doesn't answer, the piece waits six hours before the next try. Studio photos aren't sent to Claude (only your own photos and labels are).
+
+Also in 1.19: darker greys, bigger small text, and Bodoni heavier and cut for its size, so everything reads easily on white.
 
 ### The 1.18 look
 
