@@ -1,0 +1,1459 @@
+{
+  "started": "2026-12-03T18:00:43.630Z",
+  "worker": "https://clothes.srul7022.workers.dev",
+  "log": [
+    "server version 1.8.1 (as expected)",
+    "health {\"ok\":true,\"ms\":588,\"status\":200,\"body\":{\"ok\":true,\"ideas\":true,\"images\":true,\"version\":\"1.8.1\",\"textModel\":\"gemma-4-26b-a4b-it\",\"imageModel\":\"schnell for the first cards, klein after\"}}",
+    "keywords (API) {\"ok\":true,\"ms\":2650,\"status\":200,\"body\":{\"keywords\":[\"oxford\",\"button down\",\"madras\",\"gingham\",\"chambray\",\"rugby stripe\",\"poplin\",\"linen\",\"navy\",\"stripe\"],\"avoid\":[\"avant garde\",\"streetwear\",\"oversized\",\"technical\",\"minimalist\",\"black\"],\"stores\":[\"Todd Snyder\",\"Rowing Blazers\",\"Drake's\",\"Alex Mill\",\"Percival\"],\"why\":\"classic american preppy heritage\",\"model\":\"gemma\"}}",
+    "first card 447ms",
+    "card 1 Tonal Plaid Lightweight Flannel Shirt | photo 84ms | swipe later",
+    "card 2 Made-in-USA Blue University Stripe Oxford Club Collar Dress Shirt - Classic Fit | photo 6ms | swipe like",
+    "card 3 Cotton-Cashmere Sport Shirt | photo 5ms | swipe later",
+    "card 4 Made-in-USA Blue with Guard Stripe Placket Oxford Cloth Sport Shirt - Regular Fit | photo 6ms | swipe later",
+    "card 5 Blue Stripe Cotton Oxford Cloth Pocket Button-Down Shirt | photo 7ms | swipe later",
+    "card 6 Made-in-USA Blue University Stripe Oxford Cloth Button Down Shirt - Slim Fit | photo 6ms | swipe like",
+    "card 7 Spread Collar Poplin Dress Shirt in Navy Mini Gingham | photo 5ms | swipe later",
+    "card 8 Made-in-USA Mister Mort Green with Blue Contrast Collar Oxford Sport Shirt | photo 7ms | swipe later",
+    "gallery & details {\"card\":{\"title\":\"OCBD Shirt Reverse Stripe Blue Oxford\",\"store\":\"Anglo-Italian\",\"photos\":2,\"onPhoto\":0,\"layout\":{\"photoBottom\":722,\"titleBottom\":816,\"screen\":844}},\"flipMs\":418,\"tapVoted\":false,\"cardZoom\":{\"opened\":true,\"photo\":2,\"opensAt\":{\"scale\":1.46,\"fill\":1.46,\"shown\":\"1\"},\"sharpMs\":2028,\"closed\":true},\"zoomScale\":2.2,\"moreMs\":1,\"details\":{\"thumbs\":2,\"desc\":\"Oxford Cloth Button Down Shirts have always been at the heart of what we do. Worn by our sartorial heroes, the shirts form a versatile cornerstone of the contemporary wardrobe, as formal or casual as required. The cloth is synonymous with the garment, and we’ve had this latest batch woven for us in \",\"sizes\":[\"14½\",\"15\",\"15½\",\"15¾\",\"16\",\"16½\",\"17\",\"17½\"],\"specs\":[\"COLOUR: Blue\",\"FABRIC: Oxford\"]},\"back\":{\"was\":\"OCBD Shirt Reverse Stripe Blue Oxford\",\"nowShowing\":\"Made-in-USA Mister Mort Green with Blue Contrast Collar Oxford Sport Shirt\",\"expected\":\"Made-in-USA Mister Mort Green with Blue Contrast Collar Oxford Sport Shirt\",\"ok\":true,\"thenNext\":\"OCBD Shirt Reverse Stripe Blue Oxford\"},\"saved\":{\"screen\":\"saved\",\"cards\":1,\"photos\":1},\"liked\":{\"cards\":[\"Made-in-USA Blue University Stripe Oxford Cloth Button Down Shirt - Slim Fit\",\"Made-in-USA Blue University Stripe Oxford Club Collar Dress Shirt - Classic Fit\"],\"hearted\":[\"Made-in-USA Blue University Stripe Oxford Club Collar Dress Shirt - Classic Fit\",\"Made-in-USA Blue University Stripe Oxford Cloth Button Down Shirt - Slim Fit\"]}}",
+    "shoes {\"cards\":[\"Anglo-Italian | Chukkas & desert boots | Desert Boot Crepe Sole Black Suede\",\"Drake's | Running sneakers | New Balance 'Elevated Essentials' Insignia Blue Made in UK 991v2 Trainers\",\"New & Lingwood | Loafers | Espresso Calf Suede Butterfly Loafers\",\"Turnbull & Asser | Derbies | Blue Weekend Fit Linen Finch Shirt With Derby Collar And Chest Pocket\",\"Anglo-Italian | Oxfords | Crockett & Jones Hurlingham Oxford Dark Brown Suede City Sole\",\"Drake's | Leather | Aurora for Drake's Middle English Snuff Roughout Leather Shoe\",\"New & Lingwood | Mules & clogs | Chocolate Suede All Day Slipper\",\"Velasca | Loafers | Magnasass\",\"Anglo-Italian | Boat shoes | Deck Shoe Canvas Ecru\",\"Drake's | Derbies | Alden for Drake's Tobacco Suede Plain-Toe Blucher with Double Crepe Sole\",\"Huntsman | Mules & clogs | Blue Devon Four Point Star Cashmere Slippers\",\"Velasca | Boots | Bajaffée\",\"Anglo-Italian | Loafers | Crockett & Jones Unley Loafer Black Calf City Sole\",\"Drake's | Boat shoes | Paraboot Malo Vel Sand Suede Boat Shoe\",\"Orlebar Brown | Sneakers | Hydro\",\"Velasca | Suede | Dolz\",\"New & Lingwood | Monk straps | Chestnut Single Buckle Monk Shoes\",\"Beckett Simonon | Oxfords | Dean Oxfords - Suede - Men's\",\"Todd Snyder | Boots | Nomad Hiking Boot\",\"Turnbull & Asser | Derbies | Grey & White Stripe Weekend Fit Shirt with Derby Collar and 1 Button Cuffs\"],\"sameModel\":[],\"kinds\":12,\"topMaker\":[\"New & Lingwood\",3]}",
+    "categories {\"Suits\":{\"pool\":539,\"first\":[\"Castaway Nantucket | Sandbar Swim Suit Blue Stripe with Flamingo | Preppy: stripe\",\"Cordings | Grey 10oz Three Button Chalk Stripe Suit | Preppy: stripe\",\"Haspel | Audubon 100% Cotton White Seersucker Dinner Jacket | Preppy: seersucker\",\"J.Press | Made-in-USA Fox Brothers Charcoal Chalk Stripe Double-Breasted Mayfair Model Suit | Preppy: stripe\",\"Folk | Assembly Suit - Navy Bronze Brushed Stripe | Preppy: stripe\"]},\"Swimwear\":{\"pool\":1260,\"first\":[\"Southern Tide | Seersucker Stripe Maritime Swim Trunk | Preppy: seersucker, stripe\",\"Orlebar Brown | Bulldog | Preppy: seersucker, stripe\",\"Haspel | Sherwood Lt. Blue Seersucker Stretch Swimsuit | Preppy: seersucker\",\"Fair Harbor | SMU Bayberry Trunk | Light Blue Seersucker | Preppy: seersucker\",\"Percival | Rowan Seersucker Swim Shorts | Cotton | Navy Stripe | Preppy: seersucker, stripe\"]},\"Coats\":{\"pool\":884,\"first\":[\"J.Press | Made-in-USA Camelhair Polo Coat | Preppy: polo\",\"Taylor Stitch | The Mariner Coat in Dark Navy Wool | Preppy: chino\",\"Cordings | Schoffel Hunter Green Ptarmigan Classic II Coat | Hunter green suits fair skin\",\"New & Lingwood | Navy Stripe Lined Rain Mac | Preppy: stripe\",\"J.Press | Made-in-USA Charcoal Wool/Cashmere Topcoat | Charcoal suits fair skin\"]},\"Sneakers\":{\"pool\":947,\"first\":[\"Kith | Nike Air Foamposite One - Black / Varsity Red | Preppy: varsity\",\"Johnnie-O | Boutique Sneaker | Sneakers\",\"J.Press | Made-in-Japan White Gym Classic Canvas Sneaker | Court & canvas sneakers\",\"Todd Snyder | CQP Stillo Sneaker | Sneakers\",\"Kith | Nike Air Bakin High SP - Varsity Royal / Black / Metallic Silver / White | Preppy: varsity\"]},\"Hats\":{\"pool\":2748,\"first\":[\"Drake's | Red and Blue Stripe Geelongora Ribbed Knit Cap | Preppy: stripe\",\"J.Press | Made-in-USA Ivy Guy Rugby Dad Hat | Preppy: rugby\",\"Todd Snyder | Chino Dad Cap | Preppy: chino\",\"Aimé Leon Dore | Stripe Knit Beanie | Preppy: stripe\",\"Drake's | Navy Madras 'D' Appliqué Cotton Twill Baseball Cap | Preppy: madras\"]}}",
+    "about you {\"notSet\":{\"long\":0,\"suitYou\":0,\"first\":[\"J.Press | Vito's Postal Blue Carry-All Jacket | Cotton\",\"Dehen 1920 | Varsity Jacket - Light Oxford | Bomber\",\"Cordings | Blue Wantage Hacking Jacket | Wool\",\"Linksoul | Maverick Waterproof Full-Zip Jacket | Jackets\",\"J.Press | Made-in-England Beech Baracuta G9 Harrington Jacket | Harrington\",\"Anglo-Italian | Creek Jacket Waxed Cotton Olive | Cotton\"]},\"shortSlim\":{\"long\":0,\"suitYou\":20,\"first\":[\"J.Press | Made-in-England Beech Baracuta G9 Harrington Jacket | Cropped, good for your height\",\"Rowing Blazers | Bella Tailored Stretch Button Jacket Brown | Cropped, good for your height\",\"Stoffa | Flight Jacket (Dark Chocolate Plongé Leather) | Cropped, good for your height\",\"Jungmaven | Denim Falcon Vest | Cropped, good for your height\",\"J.Press | Cornell Wool Varsity Jacket | Cropped, good for your height\",\"Wythe | Embroidered Bedford Cord Ranch Jacket - Off White | Cropped, good for your height\"]}}",
+    "1.8 {\"again\":{\"answered\":8,\"waiting\":36,\"shownAgain\":[]},\"words\":{\"read\":\"184 cm (over 182) · 95 kg (broad build) · fair skin · for a wedding\",\"styles\":[\"Tailored\",\"Wedding\"],\"first\":[\"Huntsman | Ecru Barathea Shawl Lapel Dinner Jacket | Wedding: tuxedo, dinner | \",\"Anglo-Italian | Suit Double Breasted Charcoal Wool Cavalry Twill | Tailored: wool, suit | Charcoal suits fair skin\",\"Richard James | Hepworth Jacket – Grey Wool Chalk Stripe | Tailored: tailored, wool | Grey suits fair skin\",\"Oliver Brown | Marcella Waistcoat, Backed - White | Wedding: waistcoat, tie | \",\"Turnbull & Asser | Black Single Breasted Dinner Suit | Tailored: suit, tuxedo | \",\"J.Press | Made-in-USA Fox Brothers Charcoal Chalk Stripe Double-Breasted Mayfair Model Suit | Tailored: suit, double-breasted | Charcoal suits fair skin\"]},\"style\":{\"pool\":539,\"soldInPool\":14,\"cards\":36,\"soldOut\":2,\"notShipping\":4},\"shop\":{\"pool\":539,\"soldInPool\":14,\"cards\":36,\"soldOut\":0,\"notShipping\":0},\"brief\":{\"saved\":true,\"text\":\"Like this: Blue Mix Herringbone Wool Sport Coat - Trim Fit (J.Press)\\nPhotos: https://jpressonline.com/products/blue-mix-herringbone-wool-sport-coat-trim-fit\\n\\nPiece: Tweed & wool · Blazers\\nCloth: Blue · wool, herringbone\\nDetails: three buttons, an undarted sack cut, patch pockets, a centre vent, a soft natural shoulder\\nCut for me: jacket length just covering the seat, a slightly higher button stance and moderate lapels, so the line stays long; close through the chest and waist without pulling; a little structure in the shoulder\\n\\nFrom the store: • Trim Fit - Campus Model • 100% Wool • 3 Button Sack Model • Natural Shoulder • Hook Center Vent • Soft Construction • Dry Clean Only • Imported\"}}",
+    "people {\"before\":{\"votes\":9,\"saved\":2},\"dan\":{\"name\":\"Dan\",\"screen\":\"profile\",\"votes\":0,\"saved\":0,\"about\":\"About Dan\",\"header\":\"DAN · SUITS · 0 VOTES\",\"first\":\"Todd Snyder | Italian Wool Glenplaid Wythe Suit | A relaxed cut for your build\"},\"back\":{\"name\":\"Me\",\"votes\":9,\"saved\":2,\"people\":[\"Me\",\"Dan\"]},\"same\":true}",
+    "1.11 {\"portrait\":{\"ok\":true,\"ms\":2453,\"status\":200,\"bytes\":424744,\"error\":\"\"},\"kb\":{\"1.10\":[31,31,31],\"1.11\":[19,19,19],\"heavy\":[82,82,82]},\"stylist 1.10\":{\"status\":200,\"ms\":8236,\"model\":\"gemma-4-26b-a4b-it\",\"summary\":\"Build a wardrobe around medium-contrast neutrals and rich, earthy tones. Focus on slim, structured silhouettes that complement a lean, athletic build.\"},\"stylist 1.11\":{\"status\":200,\"ms\":3583,\"model\":\"gemma-4-26b-a4b-it\",\"summary\":\"Build a wardrobe around medium-contrast neutrals and earthy tones to complement your warm complexion. Focus on slim, structured silhouettes that define your lean build.\"},\"stylist heavy\":{\"status\":200,\"ms\":8519,\"model\":\"gemma-4-26b-a4b-it\",\"summary\":\"Build a wardrobe around medium-contrast neutrals and earthy tones to complement your natural coloring. Focus on slim, structured silhouettes that define your frame without being overly tight.\"},\"photos\":[\"336x448 35KB\",\"336x448 35KB\",\"336x448 35KB\"],\"stylist\":{\"model\":\"gemma-4-26b-a4b-it\",\"ms\":8165,\"summary\":\"Build a wardrobe around classic Americana and smart-casual textures that emphasize a streamlined silhouette. Focus on mid-to-high rise bottoms and structured layers to balance your slim build and shorter stature.\",\"best\":[\"navy\",\"sky blue\",\"cream\",\"olive\",\"camel\",\"burgundy\",\"denim\",\"stone\"],\"less\":[\"stark white\",\"neon\",\"black\",\"bright yellow\",\"magenta\"],\"lookFor\":[\"mid rise\",\"slim fit\",\"club collar\",\"button down collar\",\"herringbone texture\",\"tapered leg\",\"structured shoulder\"],\"avoid\":[\"low rise\",\"oversized\",\"longline tees\",\"wide leg\",\"heavy vertical stripes\"],\"wallMs\":6730},\"cards\":[{\"piece\":\"J.Press | Navy Wool / Cotton Knit Blazer\",\"state\":\"ok\",\"ms\":5932,\"err\":\"\",\"waitedMs\":5918},{\"piece\":\"Anglo-Italian | Sport Jacket Camel Dark Taupe Grey Windowpane\",\"state\":\"ok\",\"ms\":5103,\"err\":\"\",\"waitedMs\":4,\"looks\":1},{\"piece\":\"Grayers | Corduroy Stretch Slim Fit Blazer - India Ink\",\"state\":\"ok\",\"ms\":4702,\"err\":\"\",\"waitedMs\":2},{\"piece\":\"Percival | Slim Fit Classic Blazer | Linen | Forest\",\"state\":\"ok\",\"ms\":4082,\"err\":\"\",\"waitedMs\":3},{\"piece\":\"Orlebar Brown | Rainer Pique\",\"state\":\"ok\",\"ms\":6352,\"err\":\"\",\"waitedMs\":3212},{\"piece\":\"Billy Reid | Hopsack Silk Wool Archie Jacket\",\"state\":\"ok\",\"ms\":4581,\"err\":\"\",\"waitedMs\":2694}],\"onMe\":\"ON ME: on   drawn 8, drawing 2, failed 0, median 5103ms   stylist: read 2026-12-03T18:02:14.300Z\"}",
+    "1.12 {\"pieceSource\":\"Reigning Champ | Cotton Oxford Windsor Standard Shirt\",\"piece\":{\"model\":\"gemma-4-26b-a4b-it\",\"ms\":4118,\"err\":\"\",\"items\":[\"Light blue oxford shirt | Shirts | oxford shirt | light blue | cotton oxford |  | 3 | 0.15,0.09,0.85,0.9\"],\"wallMs\":4179},\"worn\":{\"model\":\"gemma-4-26b-a4b-it\",\"ms\":6231,\"err\":\"\",\"items\":[\"White crew neck t-shirt | T-shirts | t-shirt | white | cotton |  | 1 | -\",\"Blue slim jeans | Jeans | jeans | blue | denim |  | 2 | -\",\"White sneakers | Shoes | sneakers | white |  |  | 1 | -\"],\"wallMs\":6280},\"closet\":{\"n\":4,\"groups\":{\"Tops\":2,\"Bottoms\":1,\"Shoes\":1},\"photos\":4},\"idbPhotos\":4,\"sheetPhotos\":1,\"more\":{\"before\":{\"photos\":1,\"brand\":\"\",\"size\":\"\",\"fabric\":\"cotton oxford\"},\"files\":2,\"ms\":443,\"photos\":3,\"brand\":\"\",\"size\":\"\",\"fabric\":\"cotton oxford\",\"claude\":\"\",\"strip\":3,\"stripH\":406},\"labelRead\":{\"ms\":1713,\"photos\":4,\"brand\":\"HACKETT LONDON\",\"size\":\"M\",\"fabric\":\"100% COTTON\",\"notes\":\"Made in PORTUGAL\\nCare: MACHINE WASH 30°\"},\"find\":{\"catalog\":[\"Turnbull & Asser | Light Blue Royal Oxford Cotton Shirt with Button-Down Collar and 3-Button Cuffs\",\"Turnbull & Asser | Light Blue Royal Oxford Cotton Shirt with Button-Down Collar and 3-Button Cuffs\",\"Drake's | Light Blue Ticking Stripe Cotton Oxford Cloth Button-Down Shirt\",\"Drake's | Blue Stripe Cotton Oxford Cloth Pocket Button-Down Shirt\"],\"stores\":[\"Saman Amel | Camp Washed Silk Shirt Jacket - Sky Blue\",\"Criquet | Oxford Knit Button Down - Light Gray\",\"Albam | Oxford Stripe Fenton Shirt in Pale Blue\",\"Saman Amel | Dom Washed Silk Shirt Jacket - Black\"],\"searched\":[\"Saman Amel\",\"S.N.S. Herning\",\"Turnbull & Asser\",\"Criquet\",\"Albam\"],\"err\":\"\",\"wallMs\":621},\"linked\":\"Light Blue Royal Oxford Cotton Shirt with Button-Down Collar and 3-Button Cuffs\",\"report\":\"CLOSET: 4 pieces {\\\"Tops\\\":2,\\\"Bottoms\\\":1,\\\"Shoes\\\":1}, linked 1\"}",
+    "1.18 {\"home\":[\"My closet\",\"Looks\",\"Find something new\",\"Saved & liked\"],\"looks\":{\"state\":\"done\",\"src\":\"ai\",\"model\":\"google/gemma-4-26b-a4b-it\",\"err\":\"\",\"ms\":3722,\"list\":[{\"title\":\"Clean Minimalist Base\",\"why\":\"A classic, bright combination of white and blue denim that is perfect for casual daily wear.\",\"pieces\":[\"White crew neck t-shirt\",\"Blue slim jeans\",\"White sneakers\"],\"ok\":true},{\"title\":\"Smart Casual Layering\",\"why\":\"The light blue oxford shirt paired with denim creates a cohesive, tonal blue aesthetic.\",\"pieces\":[\"Light blue oxford shirt\",\"Blue slim jeans\"],\"ok\":true}]},\"wallMs\":3756,\"collages\":2,\"saved\":1,\"homeAfter\":\"1 saved look\"}",
+    "1.19 {\"made\":[{\"name\":\"White crew neck t-shirt\",\"studio\":1,\"cover\":1,\"bytes\":25049,\"w\":675,\"h\":900,\"wallMs\":3459},{\"name\":\"Blue slim jeans\",\"studio\":1,\"cover\":1,\"bytes\":53540,\"w\":675,\"h\":900,\"wallMs\":3751}],\"wanted\":3,\"after\":[{\"name\":\"White crew neck t-shirt\",\"studio\":1,\"cover\":1,\"err\":\"\"},{\"name\":\"Blue slim jeans\",\"studio\":1,\"cover\":1,\"err\":\"\"},{\"name\":\"White sneakers\",\"studio\":1,\"cover\":1,\"err\":\"\"},{\"name\":\"Light blue oxford shirt\",\"studio\":4,\"cover\":4,\"err\":\"\"}]}",
+    "1.13 {\"task\":{\"pending\":4,\"inReport\":4,\"withPhoto\":4,\"morePhotos\":3,\"kb\":85},\"update\":{\"before\":5,\"after\":9,\"web\":[5,6,7,8],\"webShown\":4,\"webErr\":\"\",\"model\":\"Test model 1\",\"last\":{\"at\":1796321008382,\"pieces\":1,\"kept\":4,\"failed\":0,\"err\":\"\"}},\"inbox\":{\"put\":\"200 {\\\"ok\\\":true,\\\"key\\\":\\\"1796321008847\\\",\\\"waiting\\\":1}\",\"ms\":461,\"applied\":\"Inbox model 2\",\"err\":\"\",\"leftAfter\":1},\"sheetPhotos\":9,\"webShownLoaded\":[448,448,448,448,348,675,448,448,448],\"mainPhoto\":{\"cover\":5,\"web\":[5,6,7,8],\"photos\":9},\"aboutAboveFields\":true,\"tryon\":{\"state\":\"ok\",\"ms\":5556,\"err\":\"\",\"wallMs\":5646},\"backup\":{\"line\":\"In the cloud: backed up just now (4 pieces, 546 KB)\",\"bytes\":558662,\"err\":\"\",\"ms\":1212},\"list\":{\"state\":\"done\",\"list\":[{\"at\":\"2026-12-03T18:03:38.944Z\",\"bytes\":558662,\"items\":4,\"app\":\"1.19.1\",\"key\":\"latest\"},{\"at\":\"2026-12-03T18:03:38.944Z\",\"bytes\":558662,\"items\":4,\"app\":\"1.19.1\",\"key\":\"2026-12-03\"},{\"at\":\"2026-11-30T21:29:19.191Z\",\"bytes\":337396,\"items\":4,\"app\":\"1.17.2\",\"key\":\"2026-11-30\"},{\"at\":\"2026-11-29T07:32:34.412Z\",\"bytes\":325571,\"items\":4,\"app\":\"1.15.2\",\"key\":\"2026-11-29\"},{\"at\":\"2026-11-28T15:09:46.773Z\",\"bytes\":337634,\"items\":4,\"app\":\"1.15.1\",\"key\":\"2026-11-28\"},{\"at\":\"2026-11-27T17:08:32.997Z\",\"bytes\":332562,\"items\":5,\"app\":\"1.15.0\",\"key\":\"2026-11-27\"},{\"at\":\"2026-11-26T20:05:43.975Z\",\"bytes\":318546,\"items\":3,\"app\":\"1.14.1\",\"key\":\"2026-11-26\"}]},\"restored\":{\"before\":[4,15],\"after\":[4,15],\"idb\":15}}",
+    "deployed {\"version\":\"1.19.1\",\"home\":\"hub\",\"firstCardMs\":786,\"base\":\"https://raw.githubusercontent.com/IsraelToledano/Clothes/catalog-data/catalog/\",\"pool\":539,\"catalogFiles\":[{\"file\":\"stores.json\",\"status\":200,\"bytes\":94053},{\"file\":\"suits.json\",\"status\":200,\"bytes\":285846},{\"file\":\"details/032.json\",\"status\":200,\"bytes\":329837},{\"file\":\"details/055.json\",\"status\":200,\"bytes\":303277}],\"first\":\"Todd Snyder | Portuguese Flannel Pinstripe Wythe Suit\"}"
+  ],
+  "expectedServer": "1.8.1",
+  "deployed": "1.8.1",
+  "health": {
+    "ok": true,
+    "ms": 588,
+    "status": 200,
+    "body": {
+      "ok": true,
+      "ideas": true,
+      "images": true,
+      "version": "1.8.1",
+      "textModel": "gemma-4-26b-a4b-it",
+      "imageModel": "schnell for the first cards, klein after"
+    }
+  },
+  "catalog": {
+    "updated": "2026-12-03T00:30:36.335Z",
+    "counts": {
+      "Knitwear": 5599,
+      "Trousers": 5335,
+      "Overshirts": 1150,
+      "Jackets": 4822,
+      "T-shirts": 5527,
+      "Polos": 4260,
+      "Accessories": 12043,
+      "Shirts": 9966,
+      "Blazers": 968,
+      "Sweatshirts": 2870,
+      "Coats": 884,
+      "Shorts": 1967,
+      "Shoes": 3959,
+      "Suits": 539,
+      "Swimwear": 1260,
+      "Jeans": 1499
+    },
+    "failedStores": [
+      "bonobos.com: gave up after retries"
+    ],
+    "format": 2,
+    "photosPerShirt": {
+      "median": 3,
+      "min": 1,
+      "max": 3,
+      "oneOnly": 550,
+      "of": 9966
+    },
+    "details": {
+      "files": 128,
+      "pieces": 62648,
+      "withDescription": 59721,
+      "withSoldOutSizes": 35610,
+      "onSale": "2752 shirts"
+    }
+  },
+  "photosApi": [
+    {
+      "title": "Sky Fil A Fil Square Pocket Shirt",
+      "store": "Universal Works",
+      "width": 900,
+      "ok": true,
+      "ms": 122,
+      "status": 200,
+      "bytes": 66081
+    },
+    {
+      "title": "Sky Fil A Fil Square Pocket Shirt",
+      "store": "Universal Works",
+      "width": 2000,
+      "ok": true,
+      "ms": 156,
+      "status": 200,
+      "bytes": 381058
+    },
+    {
+      "title": "Malo Shirt - Loose-fit almond green striped shirt",
+      "store": "A.P.C.",
+      "width": 900,
+      "ok": true,
+      "ms": 69,
+      "status": 200,
+      "bytes": 156303
+    },
+    {
+      "title": "Malo Shirt - Loose-fit almond green striped shirt",
+      "store": "A.P.C.",
+      "width": 2000,
+      "ok": true,
+      "ms": 148,
+      "status": 200,
+      "bytes": 641130
+    },
+    {
+      "title": "Brown Blue Nelson Tattersall Shirt",
+      "store": "Cordings",
+      "width": 900,
+      "ok": true,
+      "ms": 146,
+      "status": 200,
+      "bytes": 355115
+    },
+    {
+      "title": "Brown Blue Nelson Tattersall Shirt",
+      "store": "Cordings",
+      "width": 2000,
+      "ok": true,
+      "ms": 72,
+      "status": 200,
+      "bytes": 672199
+    },
+    {
+      "title": "Mols Hunting Stripe Shirt",
+      "store": "Norse Projects",
+      "width": 900,
+      "ok": true,
+      "ms": 107,
+      "status": 200,
+      "bytes": 158435
+    },
+    {
+      "title": "Mols Hunting Stripe Shirt",
+      "store": "Norse Projects",
+      "width": 2000,
+      "ok": true,
+      "ms": 66,
+      "status": 200,
+      "bytes": 712621
+    },
+    {
+      "title": "Bespoke Fabric 0007 07",
+      "store": "Turnbull & Asser",
+      "width": 900,
+      "ok": true,
+      "ms": 55,
+      "status": 200,
+      "bytes": 157489
+    },
+    {
+      "title": "Bespoke Fabric 0007 07",
+      "store": "Turnbull & Asser",
+      "width": 2000,
+      "ok": true,
+      "ms": 103,
+      "status": 200,
+      "bytes": 185904
+    },
+    {
+      "title": "Exotic Paisley Silk Cravat in Blue",
+      "store": "Budd",
+      "width": 900,
+      "ok": true,
+      "ms": 179,
+      "status": 200,
+      "bytes": 223457
+    },
+    {
+      "title": "Exotic Paisley Silk Cravat in Blue",
+      "store": "Budd",
+      "width": 2000,
+      "ok": true,
+      "ms": 155,
+      "status": 200,
+      "bytes": 332437
+    }
+  ],
+  "keywordsApi": {
+    "ok": true,
+    "ms": 2650,
+    "status": 200,
+    "body": {
+      "keywords": [
+        "oxford",
+        "button down",
+        "madras",
+        "gingham",
+        "chambray",
+        "rugby stripe",
+        "poplin",
+        "linen",
+        "navy",
+        "stripe"
+      ],
+      "avoid": [
+        "avant garde",
+        "streetwear",
+        "oversized",
+        "technical",
+        "minimalist",
+        "black"
+      ],
+      "stores": [
+        "Todd Snyder",
+        "Rowing Blazers",
+        "Drake's",
+        "Alex Mill",
+        "Percival"
+      ],
+      "why": "classic american preppy heritage",
+      "model": "gemma"
+    }
+  },
+  "app": {
+    "requests": [
+      {
+        "kind": "/health",
+        "status": 200,
+        "ms": 151,
+        "at": 1796320850217
+      },
+      {
+        "kind": "/inbox",
+        "status": 200,
+        "ms": 581,
+        "at": 1796320853144
+      },
+      {
+        "kind": "/keywords",
+        "status": 200,
+        "ms": 2962,
+        "at": 1796320854705
+      },
+      {
+        "kind": "/keywords",
+        "status": 200,
+        "ms": 3925,
+        "at": 1796320860012
+      },
+      {
+        "kind": "/keywords",
+        "status": 200,
+        "ms": 2616,
+        "at": 1796320867422
+      },
+      {
+        "kind": "/keywords",
+        "status": 200,
+        "ms": 2650,
+        "at": 1796320884742
+      },
+      {
+        "kind": "/keywords",
+        "status": 200,
+        "ms": 2296,
+        "at": 1796320885530
+      },
+      {
+        "kind": "/keywords",
+        "status": 200,
+        "ms": 2895,
+        "at": 1796320887095
+      },
+      {
+        "kind": "/keywords",
+        "status": 200,
+        "ms": 2837,
+        "at": 1796320888179
+      },
+      {
+        "kind": "/keywords",
+        "status": 200,
+        "ms": 2486,
+        "at": 1796320889425
+      },
+      {
+        "kind": "/keywords",
+        "status": 200,
+        "ms": 2200,
+        "at": 1796320890263
+      },
+      {
+        "kind": "/keywords",
+        "status": 200,
+        "ms": 2097,
+        "at": 1796320892673
+      },
+      {
+        "kind": "/keywords",
+        "status": 200,
+        "ms": 3267,
+        "at": 1796320892973
+      },
+      {
+        "kind": "/keywords",
+        "status": 200,
+        "ms": 2170,
+        "at": 1796320894698
+      },
+      {
+        "kind": "/keywords",
+        "status": 200,
+        "ms": 2554,
+        "at": 1796320896181
+      },
+      {
+        "kind": "/keywords",
+        "status": 200,
+        "ms": 4720,
+        "at": 1796320896402
+      },
+      {
+        "kind": "/keywords",
+        "status": 200,
+        "ms": 2701,
+        "at": 1796320896962
+      },
+      {
+        "kind": "/keywords",
+        "status": 200,
+        "ms": 2864,
+        "at": 1796320897778
+      },
+      {
+        "kind": "/health",
+        "status": 200,
+        "ms": 26,
+        "at": 1796320899108
+      },
+      {
+        "kind": "/inbox",
+        "status": 200,
+        "ms": 150,
+        "at": 1796320901772
+      },
+      {
+        "kind": "/keywords",
+        "failed": "net::ERR_ABORTED",
+        "ms": 1840
+      },
+      {
+        "kind": "/health",
+        "status": 200,
+        "ms": 44,
+        "at": 1796320902414
+      },
+      {
+        "kind": "/inbox",
+        "status": 200,
+        "ms": 218,
+        "at": 1796320905093
+      },
+      {
+        "kind": "/stylist",
+        "status": 200,
+        "ms": 8231,
+        "at": 1796320913889
+      },
+      {
+        "kind": "/stylist",
+        "status": 200,
+        "ms": 3580,
+        "at": 1796320917476
+      },
+      {
+        "kind": "/stylist",
+        "status": 200,
+        "ms": 8509,
+        "at": 1796320926007
+      },
+      {
+        "kind": "/stylist",
+        "status": 200,
+        "ms": 8189,
+        "at": 1796320934301
+      },
+      {
+        "kind": "/keywords",
+        "status": 200,
+        "ms": 3265,
+        "at": 1796320938353
+      },
+      {
+        "kind": "/tryon",
+        "status": 200,
+        "ms": 5053,
+        "at": 1796320940167
+      },
+      {
+        "kind": "/tryon",
+        "status": 200,
+        "ms": 5889,
+        "at": 1796320941001
+      },
+      {
+        "kind": "/tryon",
+        "status": 200,
+        "ms": 4686,
+        "at": 1796320944874
+      },
+      {
+        "kind": "/tryon",
+        "status": 200,
+        "ms": 4056,
+        "at": 1796320945697
+      },
+      {
+        "kind": "/tryon",
+        "status": 200,
+        "ms": 5129,
+        "at": 1796320950848
+      },
+      {
+        "kind": "/tryon",
+        "status": 200,
+        "ms": 6335,
+        "at": 1796320951233
+      },
+      {
+        "kind": "/tryon",
+        "status": 200,
+        "ms": 4566,
+        "at": 1796320955429
+      },
+      {
+        "kind": "/tryon",
+        "status": 200,
+        "ms": 4737,
+        "at": 1796320955990
+      },
+      {
+        "kind": "/inbox",
+        "status": 200,
+        "ms": 175,
+        "at": 1796320957657
+      },
+      {
+        "kind": "/tryon",
+        "status": 200,
+        "ms": 5316,
+        "at": 1796320960766
+      },
+      {
+        "kind": "/tryon",
+        "status": 200,
+        "ms": 5708,
+        "at": 1796320961728
+      },
+      {
+        "kind": "/closet",
+        "status": 200,
+        "ms": 4140,
+        "at": 1796320962047
+      },
+      {
+        "kind": "/tryon",
+        "status": 200,
+        "ms": 5055,
+        "at": 1796320965837
+      },
+      {
+        "kind": "/closet",
+        "status": 200,
+        "ms": 6248,
+        "at": 1796320969669
+      },
+      {
+        "kind": "/closet",
+        "status": 200,
+        "ms": 1698,
+        "at": 1796320973625
+      },
+      {
+        "kind": "/find",
+        "status": 200,
+        "ms": 525,
+        "at": 1796320974228
+      },
+      {
+        "kind": "/outfits",
+        "status": 200,
+        "ms": 3718,
+        "at": 1796320978521
+      },
+      {
+        "kind": "/studio",
+        "status": 200,
+        "ms": 3369,
+        "at": 1796320983847
+      },
+      {
+        "kind": "/studio",
+        "status": 200,
+        "ms": 3634,
+        "at": 1796320987578
+      },
+      {
+        "kind": "/studio",
+        "status": 502,
+        "ms": 4751,
+        "at": 1796320992446
+      },
+      {
+        "kind": "/studio",
+        "status": 200,
+        "ms": 4334,
+        "at": 1796320998011
+      },
+      {
+        "kind": "/studio",
+        "status": 200,
+        "ms": 5135,
+        "at": 1796321003279
+      },
+      {
+        "kind": "/img",
+        "status": 200,
+        "ms": 695,
+        "at": 1796321005215
+      },
+      {
+        "kind": "/img",
+        "status": 200,
+        "ms": 620,
+        "at": 1796321006531
+      },
+      {
+        "kind": "/img",
+        "status": 200,
+        "ms": 560,
+        "at": 1796321007994
+      },
+      {
+        "kind": "/img",
+        "status": 200,
+        "ms": 72,
+        "at": 1796321008348
+      },
+      {
+        "kind": "/inbox",
+        "status": 200,
+        "ms": 165,
+        "at": 1796321009177
+      },
+      {
+        "kind": "/inbox",
+        "status": 200,
+        "ms": 284,
+        "at": 1796321009466
+      },
+      {
+        "kind": "/tryon",
+        "status": 200,
+        "ms": 5531,
+        "at": 1796321018599
+      },
+      {
+        "kind": "/backup",
+        "status": 200,
+        "ms": 1140,
+        "at": 1796321020056
+      },
+      {
+        "kind": "/backups",
+        "status": 200,
+        "ms": 228,
+        "at": 1796321020325
+      },
+      {
+        "kind": "/backup",
+        "status": 200,
+        "ms": 50,
+        "at": 1796321020431
+      }
+    ],
+    "errors": [
+      "console: Failed to load resource: the server responded with a status of 502 ()"
+    ],
+    "cards": [
+      {
+        "n": 1,
+        "id": "p-clubmonaco-6935009460296",
+        "title": "Tonal Plaid Lightweight Flannel Shirt",
+        "why": "Like Ralph Lauren: madras, flannel",
+        "colour": "",
+        "fabric": "Flannel",
+        "store": "Club Monaco",
+        "brand": "Club Monaco",
+        "price": 69,
+        "currency": "USD",
+        "url": "https://clubmonaco.com/products/tonal-plaid-lightweight-flannel-shirt-795102306-410",
+        "boost": 0,
+        "waitedMs": 447,
+        "photoMs": 84,
+        "swipe": "later"
+      },
+      {
+        "n": 2,
+        "id": "p-jpressonline-8321619525679",
+        "title": "Made-in-USA Blue University Stripe Oxford Club Collar Dress Shirt - Classic Fit",
+        "why": "Like Ralph Lauren: oxford, stripe",
+        "colour": "Blue",
+        "fabric": "Oxford",
+        "store": "J.Press",
+        "brand": "J.Press",
+        "price": 225,
+        "currency": "USD",
+        "url": "https://jpressonline.com/products/blue-university-stripe-oxford-club-collar-dress-shirt-classic-fit",
+        "boost": 0,
+        "waitedMs": 513,
+        "photoMs": 6,
+        "swipe": "like"
+      },
+      {
+        "n": 3,
+        "id": "p-toddsnyder-7240036778055",
+        "title": "Cotton-Cashmere Sport Shirt",
+        "why": "Smart-casual: cashmere, flannel",
+        "colour": "Navy",
+        "fabric": "Flannel",
+        "store": "Todd Snyder",
+        "brand": "Todd Snyder",
+        "price": 198,
+        "currency": "USD",
+        "url": "https://toddsnyder.com/products/cotton-cashmere-windowpane-sport-shirtnavy",
+        "boost": 0,
+        "waitedMs": 530,
+        "photoMs": 5,
+        "swipe": "later"
+      },
+      {
+        "n": 4,
+        "id": "p-jpressonline-8166187073583",
+        "title": "Made-in-USA Blue with Guard Stripe Placket Oxford Cloth Sport Shirt - Regular Fit",
+        "why": "More like: Made-in-USA Blue University Stripe",
+        "colour": "Blue",
+        "fabric": "Oxford",
+        "store": "J.Press",
+        "brand": "J.Press",
+        "price": 195,
+        "currency": "USD",
+        "url": "https://jpressonline.com/products/blue-with-guard-stripe-placket-oxford-cloth-sport-shirt-regular-fit",
+        "boost": 10,
+        "waitedMs": 511,
+        "photoMs": 6,
+        "swipe": "later"
+      },
+      {
+        "n": 5,
+        "id": "p-drakes-9541795807445",
+        "title": "Blue Stripe Cotton Oxford Cloth Pocket Button-Down Shirt",
+        "why": "More like: Made-in-USA Blue University Stripe",
+        "colour": "Blue",
+        "fabric": "Oxford",
+        "store": "Drake's",
+        "brand": "Drake's",
+        "price": 275,
+        "currency": "GBP",
+        "url": "https://drakes.com/products/blue-stripe-cotton-oxford-cloth-pocket-button-down-shirt",
+        "boost": 10,
+        "waitedMs": 516,
+        "photoMs": 7,
+        "swipe": "later"
+      },
+      {
+        "n": 6,
+        "id": "p-jpressonline-8419090989103",
+        "title": "Made-in-USA Blue University Stripe Oxford Cloth Button Down Shirt - Slim Fit",
+        "why": "More like: Made-in-USA Blue University Stripe",
+        "colour": "Blue",
+        "fabric": "Oxford",
+        "store": "J.Press",
+        "brand": "J.Press",
+        "price": 185,
+        "currency": "USD",
+        "url": "https://jpressonline.com/products/made-in-usa-blue-university-stripe-oxford-cloth-button-down-shirt-slim-fit",
+        "boost": 10,
+        "waitedMs": 508,
+        "photoMs": 6,
+        "swipe": "like"
+      },
+      {
+        "n": 7,
+        "id": "p-toddsnyder-6746889617479",
+        "title": "Spread Collar Poplin Dress Shirt in Navy Mini Gingham",
+        "why": "Like Club Monaco: poplin, madras",
+        "colour": "NAVY",
+        "fabric": "Poplin",
+        "store": "Todd Snyder",
+        "brand": "Todd Snyder",
+        "price": 54,
+        "currency": "USD",
+        "url": "https://toddsnyder.com/products/navy-mini-gingham-spread-collar-dress-shirt-navy",
+        "boost": 0,
+        "waitedMs": 531,
+        "photoMs": 5,
+        "swipe": "later"
+      },
+      {
+        "n": 8,
+        "id": "p-jpressonline-8274755026991",
+        "title": "Made-in-USA Mister Mort Green with Blue Contrast Collar Oxford Sport Shirt",
+        "why": "More like: Made-in-USA Blue University Stripe",
+        "colour": "Blue",
+        "fabric": "Oxford",
+        "store": "J.Press",
+        "brand": "J.Press",
+        "price": 225,
+        "currency": "USD",
+        "url": "https://jpressonline.com/products/mister-mort-green-with-blue-contrast-collar-oxford-sport-shirt",
+        "boost": 10,
+        "waitedMs": 514,
+        "photoMs": 7,
+        "swipe": "later"
+      }
+    ],
+    "home": {
+      "screen": "hub",
+      "tiles": [
+        "My closet",
+        "Looks",
+        "Find something new"
+      ]
+    },
+    "firstCardMs": 447,
+    "samePiece": [],
+    "gallery": {
+      "card": {
+        "title": "OCBD Shirt Reverse Stripe Blue Oxford",
+        "store": "Anglo-Italian",
+        "photos": 2,
+        "onPhoto": 0,
+        "layout": {
+          "photoBottom": 722,
+          "titleBottom": 816,
+          "screen": 844
+        }
+      },
+      "flipMs": 418,
+      "tapVoted": false,
+      "cardZoom": {
+        "opened": true,
+        "photo": 2,
+        "opensAt": {
+          "scale": 1.46,
+          "fill": 1.46,
+          "shown": "1"
+        },
+        "sharpMs": 2028,
+        "closed": true
+      },
+      "zoomScale": 2.2,
+      "moreMs": 1,
+      "details": {
+        "thumbs": 2,
+        "desc": "Oxford Cloth Button Down Shirts have always been at the heart of what we do. Worn by our sartorial heroes, the shirts form a versatile cornerstone of the contemporary wardrobe, as formal or casual as required. The cloth is synonymous with the garment, and we’ve had this latest batch woven for us in ",
+        "sizes": [
+          "14½",
+          "15",
+          "15½",
+          "15¾",
+          "16",
+          "16½",
+          "17",
+          "17½"
+        ],
+        "specs": [
+          "COLOUR: Blue",
+          "FABRIC: Oxford"
+        ]
+      },
+      "back": {
+        "was": "OCBD Shirt Reverse Stripe Blue Oxford",
+        "nowShowing": "Made-in-USA Mister Mort Green with Blue Contrast Collar Oxford Sport Shirt",
+        "expected": "Made-in-USA Mister Mort Green with Blue Contrast Collar Oxford Sport Shirt",
+        "ok": true,
+        "thenNext": "OCBD Shirt Reverse Stripe Blue Oxford"
+      },
+      "saved": {
+        "screen": "saved",
+        "cards": 1,
+        "photos": 1
+      },
+      "liked": {
+        "cards": [
+          "Made-in-USA Blue University Stripe Oxford Cloth Button Down Shirt - Slim Fit",
+          "Made-in-USA Blue University Stripe Oxford Club Collar Dress Shirt - Classic Fit"
+        ],
+        "hearted": [
+          "Made-in-USA Blue University Stripe Oxford Club Collar Dress Shirt - Classic Fit",
+          "Made-in-USA Blue University Stripe Oxford Cloth Button Down Shirt - Slim Fit"
+        ]
+      }
+    },
+    "shoes": {
+      "cards": [
+        "Anglo-Italian | Chukkas & desert boots | Desert Boot Crepe Sole Black Suede",
+        "Drake's | Running sneakers | New Balance 'Elevated Essentials' Insignia Blue Made in UK 991v2 Trainers",
+        "New & Lingwood | Loafers | Espresso Calf Suede Butterfly Loafers",
+        "Turnbull & Asser | Derbies | Blue Weekend Fit Linen Finch Shirt With Derby Collar And Chest Pocket",
+        "Anglo-Italian | Oxfords | Crockett & Jones Hurlingham Oxford Dark Brown Suede City Sole",
+        "Drake's | Leather | Aurora for Drake's Middle English Snuff Roughout Leather Shoe",
+        "New & Lingwood | Mules & clogs | Chocolate Suede All Day Slipper",
+        "Velasca | Loafers | Magnasass",
+        "Anglo-Italian | Boat shoes | Deck Shoe Canvas Ecru",
+        "Drake's | Derbies | Alden for Drake's Tobacco Suede Plain-Toe Blucher with Double Crepe Sole",
+        "Huntsman | Mules & clogs | Blue Devon Four Point Star Cashmere Slippers",
+        "Velasca | Boots | Bajaffée",
+        "Anglo-Italian | Loafers | Crockett & Jones Unley Loafer Black Calf City Sole",
+        "Drake's | Boat shoes | Paraboot Malo Vel Sand Suede Boat Shoe",
+        "Orlebar Brown | Sneakers | Hydro",
+        "Velasca | Suede | Dolz",
+        "New & Lingwood | Monk straps | Chestnut Single Buckle Monk Shoes",
+        "Beckett Simonon | Oxfords | Dean Oxfords - Suede - Men's",
+        "Todd Snyder | Boots | Nomad Hiking Boot",
+        "Turnbull & Asser | Derbies | Grey & White Stripe Weekend Fit Shirt with Derby Collar and 1 Button Cuffs"
+      ],
+      "sameModel": [],
+      "kinds": 12,
+      "topMaker": [
+        "New & Lingwood",
+        3
+      ]
+    },
+    "categories": {
+      "Suits": {
+        "pool": 539,
+        "first": [
+          "Castaway Nantucket | Sandbar Swim Suit Blue Stripe with Flamingo | Preppy: stripe",
+          "Cordings | Grey 10oz Three Button Chalk Stripe Suit | Preppy: stripe",
+          "Haspel | Audubon 100% Cotton White Seersucker Dinner Jacket | Preppy: seersucker",
+          "J.Press | Made-in-USA Fox Brothers Charcoal Chalk Stripe Double-Breasted Mayfair Model Suit | Preppy: stripe",
+          "Folk | Assembly Suit - Navy Bronze Brushed Stripe | Preppy: stripe"
+        ]
+      },
+      "Swimwear": {
+        "pool": 1260,
+        "first": [
+          "Southern Tide | Seersucker Stripe Maritime Swim Trunk | Preppy: seersucker, stripe",
+          "Orlebar Brown | Bulldog | Preppy: seersucker, stripe",
+          "Haspel | Sherwood Lt. Blue Seersucker Stretch Swimsuit | Preppy: seersucker",
+          "Fair Harbor | SMU Bayberry Trunk | Light Blue Seersucker | Preppy: seersucker",
+          "Percival | Rowan Seersucker Swim Shorts | Cotton | Navy Stripe | Preppy: seersucker, stripe"
+        ]
+      },
+      "Coats": {
+        "pool": 884,
+        "first": [
+          "J.Press | Made-in-USA Camelhair Polo Coat | Preppy: polo",
+          "Taylor Stitch | The Mariner Coat in Dark Navy Wool | Preppy: chino",
+          "Cordings | Schoffel Hunter Green Ptarmigan Classic II Coat | Hunter green suits fair skin",
+          "New & Lingwood | Navy Stripe Lined Rain Mac | Preppy: stripe",
+          "J.Press | Made-in-USA Charcoal Wool/Cashmere Topcoat | Charcoal suits fair skin"
+        ]
+      },
+      "Sneakers": {
+        "pool": 947,
+        "first": [
+          "Kith | Nike Air Foamposite One - Black / Varsity Red | Preppy: varsity",
+          "Johnnie-O | Boutique Sneaker | Sneakers",
+          "J.Press | Made-in-Japan White Gym Classic Canvas Sneaker | Court & canvas sneakers",
+          "Todd Snyder | CQP Stillo Sneaker | Sneakers",
+          "Kith | Nike Air Bakin High SP - Varsity Royal / Black / Metallic Silver / White | Preppy: varsity"
+        ]
+      },
+      "Hats": {
+        "pool": 2748,
+        "first": [
+          "Drake's | Red and Blue Stripe Geelongora Ribbed Knit Cap | Preppy: stripe",
+          "J.Press | Made-in-USA Ivy Guy Rugby Dad Hat | Preppy: rugby",
+          "Todd Snyder | Chino Dad Cap | Preppy: chino",
+          "Aimé Leon Dore | Stripe Knit Beanie | Preppy: stripe",
+          "Drake's | Navy Madras 'D' Appliqué Cotton Twill Baseball Cap | Preppy: madras"
+        ]
+      }
+    },
+    "aboutYou": {
+      "notSet": {
+        "long": 0,
+        "suitYou": 0,
+        "first": [
+          "J.Press | Vito's Postal Blue Carry-All Jacket | Cotton",
+          "Dehen 1920 | Varsity Jacket - Light Oxford | Bomber",
+          "Cordings | Blue Wantage Hacking Jacket | Wool",
+          "Linksoul | Maverick Waterproof Full-Zip Jacket | Jackets",
+          "J.Press | Made-in-England Beech Baracuta G9 Harrington Jacket | Harrington",
+          "Anglo-Italian | Creek Jacket Waxed Cotton Olive | Cotton"
+        ]
+      },
+      "shortSlim": {
+        "long": 0,
+        "suitYou": 20,
+        "first": [
+          "J.Press | Made-in-England Beech Baracuta G9 Harrington Jacket | Cropped, good for your height",
+          "Rowing Blazers | Bella Tailored Stretch Button Jacket Brown | Cropped, good for your height",
+          "Stoffa | Flight Jacket (Dark Chocolate Plongé Leather) | Cropped, good for your height",
+          "Jungmaven | Denim Falcon Vest | Cropped, good for your height",
+          "J.Press | Cornell Wool Varsity Jacket | Cropped, good for your height",
+          "Wythe | Embroidered Bedford Cord Ranch Jacket - Off White | Cropped, good for your height"
+        ]
+      }
+    },
+    "v18": {
+      "again": {
+        "answered": 8,
+        "waiting": 36,
+        "shownAgain": []
+      },
+      "words": {
+        "read": "184 cm (over 182) · 95 kg (broad build) · fair skin · for a wedding",
+        "styles": [
+          "Tailored",
+          "Wedding"
+        ],
+        "first": [
+          "Huntsman | Ecru Barathea Shawl Lapel Dinner Jacket | Wedding: tuxedo, dinner | ",
+          "Anglo-Italian | Suit Double Breasted Charcoal Wool Cavalry Twill | Tailored: wool, suit | Charcoal suits fair skin",
+          "Richard James | Hepworth Jacket – Grey Wool Chalk Stripe | Tailored: tailored, wool | Grey suits fair skin",
+          "Oliver Brown | Marcella Waistcoat, Backed - White | Wedding: waistcoat, tie | ",
+          "Turnbull & Asser | Black Single Breasted Dinner Suit | Tailored: suit, tuxedo | ",
+          "J.Press | Made-in-USA Fox Brothers Charcoal Chalk Stripe Double-Breasted Mayfair Model Suit | Tailored: suit, double-breasted | Charcoal suits fair skin"
+        ]
+      },
+      "style": {
+        "pool": 539,
+        "soldInPool": 14,
+        "cards": 36,
+        "soldOut": 2,
+        "notShipping": 4
+      },
+      "shop": {
+        "pool": 539,
+        "soldInPool": 14,
+        "cards": 36,
+        "soldOut": 0,
+        "notShipping": 0
+      },
+      "brief": {
+        "saved": true,
+        "text": "Like this: Blue Mix Herringbone Wool Sport Coat - Trim Fit (J.Press)\nPhotos: https://jpressonline.com/products/blue-mix-herringbone-wool-sport-coat-trim-fit\n\nPiece: Tweed & wool · Blazers\nCloth: Blue · wool, herringbone\nDetails: three buttons, an undarted sack cut, patch pockets, a centre vent, a soft natural shoulder\nCut for me: jacket length just covering the seat, a slightly higher button stance and moderate lapels, so the line stays long; close through the chest and waist without pulling; a little structure in the shoulder\n\nFrom the store: • Trim Fit - Campus Model • 100% Wool • 3 Button Sack Model • Natural Shoulder • Hook Center Vent • Soft Construction • Dry Clean Only • Imported"
+      }
+    },
+    "people": {
+      "before": {
+        "votes": 9,
+        "saved": 2
+      },
+      "dan": {
+        "name": "Dan",
+        "screen": "profile",
+        "votes": 0,
+        "saved": 0,
+        "about": "About Dan",
+        "header": "DAN · SUITS · 0 VOTES",
+        "first": "Todd Snyder | Italian Wool Glenplaid Wythe Suit | A relaxed cut for your build"
+      },
+      "back": {
+        "name": "Me",
+        "votes": 9,
+        "saved": 2,
+        "people": [
+          "Me",
+          "Dan"
+        ]
+      },
+      "same": true
+    },
+    "v111": {
+      "portrait": {
+        "ok": true,
+        "ms": 2453,
+        "status": 200,
+        "bytes": 424744,
+        "error": ""
+      },
+      "kb": {
+        "1.10": [
+          31,
+          31,
+          31
+        ],
+        "1.11": [
+          19,
+          19,
+          19
+        ],
+        "heavy": [
+          82,
+          82,
+          82
+        ]
+      },
+      "stylist 1.10": {
+        "status": 200,
+        "ms": 8236,
+        "model": "gemma-4-26b-a4b-it",
+        "summary": "Build a wardrobe around medium-contrast neutrals and rich, earthy tones. Focus on slim, structured silhouettes that complement a lean, athletic build."
+      },
+      "stylist 1.11": {
+        "status": 200,
+        "ms": 3583,
+        "model": "gemma-4-26b-a4b-it",
+        "summary": "Build a wardrobe around medium-contrast neutrals and earthy tones to complement your warm complexion. Focus on slim, structured silhouettes that define your lean build."
+      },
+      "stylist heavy": {
+        "status": 200,
+        "ms": 8519,
+        "model": "gemma-4-26b-a4b-it",
+        "summary": "Build a wardrobe around medium-contrast neutrals and earthy tones to complement your natural coloring. Focus on slim, structured silhouettes that define your frame without being overly tight."
+      },
+      "photos": [
+        "336x448 35KB",
+        "336x448 35KB",
+        "336x448 35KB"
+      ],
+      "stylist": {
+        "model": "gemma-4-26b-a4b-it",
+        "ms": 8165,
+        "summary": "Build a wardrobe around classic Americana and smart-casual textures that emphasize a streamlined silhouette. Focus on mid-to-high rise bottoms and structured layers to balance your slim build and shorter stature.",
+        "best": [
+          "navy",
+          "sky blue",
+          "cream",
+          "olive",
+          "camel",
+          "burgundy",
+          "denim",
+          "stone"
+        ],
+        "less": [
+          "stark white",
+          "neon",
+          "black",
+          "bright yellow",
+          "magenta"
+        ],
+        "lookFor": [
+          "mid rise",
+          "slim fit",
+          "club collar",
+          "button down collar",
+          "herringbone texture",
+          "tapered leg",
+          "structured shoulder"
+        ],
+        "avoid": [
+          "low rise",
+          "oversized",
+          "longline tees",
+          "wide leg",
+          "heavy vertical stripes"
+        ],
+        "wallMs": 6730
+      },
+      "cards": [
+        {
+          "piece": "J.Press | Navy Wool / Cotton Knit Blazer",
+          "state": "ok",
+          "ms": 5932,
+          "err": "",
+          "waitedMs": 5918
+        },
+        {
+          "piece": "Anglo-Italian | Sport Jacket Camel Dark Taupe Grey Windowpane",
+          "state": "ok",
+          "ms": 5103,
+          "err": "",
+          "waitedMs": 4,
+          "looks": 1
+        },
+        {
+          "piece": "Grayers | Corduroy Stretch Slim Fit Blazer - India Ink",
+          "state": "ok",
+          "ms": 4702,
+          "err": "",
+          "waitedMs": 2
+        },
+        {
+          "piece": "Percival | Slim Fit Classic Blazer | Linen | Forest",
+          "state": "ok",
+          "ms": 4082,
+          "err": "",
+          "waitedMs": 3
+        },
+        {
+          "piece": "Orlebar Brown | Rainer Pique",
+          "state": "ok",
+          "ms": 6352,
+          "err": "",
+          "waitedMs": 3212
+        },
+        {
+          "piece": "Billy Reid | Hopsack Silk Wool Archie Jacket",
+          "state": "ok",
+          "ms": 4581,
+          "err": "",
+          "waitedMs": 2694
+        }
+      ],
+      "onMe": "ON ME: on   drawn 8, drawing 2, failed 0, median 5103ms   stylist: read 2026-12-03T18:02:14.300Z"
+    },
+    "v112": {
+      "pieceSource": "Reigning Champ | Cotton Oxford Windsor Standard Shirt",
+      "piece": {
+        "model": "gemma-4-26b-a4b-it",
+        "ms": 4118,
+        "err": "",
+        "items": [
+          "Light blue oxford shirt | Shirts | oxford shirt | light blue | cotton oxford |  | 3 | 0.15,0.09,0.85,0.9"
+        ],
+        "wallMs": 4179
+      },
+      "worn": {
+        "model": "gemma-4-26b-a4b-it",
+        "ms": 6231,
+        "err": "",
+        "items": [
+          "White crew neck t-shirt | T-shirts | t-shirt | white | cotton |  | 1 | -",
+          "Blue slim jeans | Jeans | jeans | blue | denim |  | 2 | -",
+          "White sneakers | Shoes | sneakers | white |  |  | 1 | -"
+        ],
+        "wallMs": 6280
+      },
+      "closet": {
+        "n": 4,
+        "groups": {
+          "Tops": 2,
+          "Bottoms": 1,
+          "Shoes": 1
+        },
+        "photos": 4
+      },
+      "idbPhotos": 4,
+      "sheetPhotos": 1,
+      "more": {
+        "before": {
+          "photos": 1,
+          "brand": "",
+          "size": "",
+          "fabric": "cotton oxford"
+        },
+        "files": 2,
+        "ms": 443,
+        "photos": 3,
+        "brand": "",
+        "size": "",
+        "fabric": "cotton oxford",
+        "claude": "",
+        "strip": 3,
+        "stripH": 406
+      },
+      "labelRead": {
+        "ms": 1713,
+        "photos": 4,
+        "brand": "HACKETT LONDON",
+        "size": "M",
+        "fabric": "100% COTTON",
+        "notes": "Made in PORTUGAL\nCare: MACHINE WASH 30°"
+      },
+      "find": {
+        "catalog": [
+          "Turnbull & Asser | Light Blue Royal Oxford Cotton Shirt with Button-Down Collar and 3-Button Cuffs",
+          "Turnbull & Asser | Light Blue Royal Oxford Cotton Shirt with Button-Down Collar and 3-Button Cuffs",
+          "Drake's | Light Blue Ticking Stripe Cotton Oxford Cloth Button-Down Shirt",
+          "Drake's | Blue Stripe Cotton Oxford Cloth Pocket Button-Down Shirt"
+        ],
+        "stores": [
+          "Saman Amel | Camp Washed Silk Shirt Jacket - Sky Blue",
+          "Criquet | Oxford Knit Button Down - Light Gray",
+          "Albam | Oxford Stripe Fenton Shirt in Pale Blue",
+          "Saman Amel | Dom Washed Silk Shirt Jacket - Black"
+        ],
+        "searched": [
+          "Saman Amel",
+          "S.N.S. Herning",
+          "Turnbull & Asser",
+          "Criquet",
+          "Albam"
+        ],
+        "err": "",
+        "wallMs": 621
+      },
+      "linked": "Light Blue Royal Oxford Cotton Shirt with Button-Down Collar and 3-Button Cuffs",
+      "report": "CLOSET: 4 pieces {\"Tops\":2,\"Bottoms\":1,\"Shoes\":1}, linked 1"
+    },
+    "v118": {
+      "home": [
+        "My closet",
+        "Looks",
+        "Find something new",
+        "Saved & liked"
+      ],
+      "looks": {
+        "state": "done",
+        "src": "ai",
+        "model": "google/gemma-4-26b-a4b-it",
+        "err": "",
+        "ms": 3722,
+        "list": [
+          {
+            "title": "Clean Minimalist Base",
+            "why": "A classic, bright combination of white and blue denim that is perfect for casual daily wear.",
+            "pieces": [
+              "White crew neck t-shirt",
+              "Blue slim jeans",
+              "White sneakers"
+            ],
+            "ok": true
+          },
+          {
+            "title": "Smart Casual Layering",
+            "why": "The light blue oxford shirt paired with denim creates a cohesive, tonal blue aesthetic.",
+            "pieces": [
+              "Light blue oxford shirt",
+              "Blue slim jeans"
+            ],
+            "ok": true
+          }
+        ]
+      },
+      "wallMs": 3756,
+      "collages": 2,
+      "saved": 1,
+      "homeAfter": "1 saved look"
+    },
+    "v119": {
+      "made": [
+        {
+          "name": "White crew neck t-shirt",
+          "studio": 1,
+          "cover": 1,
+          "bytes": 25049,
+          "w": 675,
+          "h": 900,
+          "wallMs": 3459
+        },
+        {
+          "name": "Blue slim jeans",
+          "studio": 1,
+          "cover": 1,
+          "bytes": 53540,
+          "w": 675,
+          "h": 900,
+          "wallMs": 3751
+        }
+      ],
+      "wanted": 3,
+      "after": [
+        {
+          "name": "White crew neck t-shirt",
+          "studio": 1,
+          "cover": 1,
+          "err": ""
+        },
+        {
+          "name": "Blue slim jeans",
+          "studio": 1,
+          "cover": 1,
+          "err": ""
+        },
+        {
+          "name": "White sneakers",
+          "studio": 1,
+          "cover": 1,
+          "err": ""
+        },
+        {
+          "name": "Light blue oxford shirt",
+          "studio": 4,
+          "cover": 4,
+          "err": ""
+        }
+      ]
+    },
+    "v113": {
+      "task": {
+        "pending": 4,
+        "inReport": 4,
+        "withPhoto": 4,
+        "morePhotos": 3,
+        "kb": 85
+      },
+      "update": {
+        "before": 5,
+        "after": 9,
+        "web": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "webShown": 4,
+        "webErr": "",
+        "model": "Test model 1",
+        "last": {
+          "at": 1796321008382,
+          "pieces": 1,
+          "kept": 4,
+          "failed": 0,
+          "err": ""
+        }
+      },
+      "inbox": {
+        "put": "200 {\"ok\":true,\"key\":\"1796321008847\",\"waiting\":1}",
+        "ms": 461,
+        "applied": "Inbox model 2",
+        "err": "",
+        "leftAfter": 1
+      },
+      "sheetPhotos": 9,
+      "webShownLoaded": [
+        448,
+        448,
+        448,
+        448,
+        348,
+        675,
+        448,
+        448,
+        448
+      ],
+      "mainPhoto": {
+        "cover": 5,
+        "web": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "photos": 9
+      },
+      "aboutAboveFields": true,
+      "tryon": {
+        "state": "ok",
+        "ms": 5556,
+        "err": "",
+        "wallMs": 5646
+      },
+      "backup": {
+        "line": "In the cloud: backed up just now (4 pieces, 546 KB)",
+        "bytes": 558662,
+        "err": "",
+        "ms": 1212
+      },
+      "list": {
+        "state": "done",
+        "list": [
+          {
+            "at": "2026-12-03T18:03:38.944Z",
+            "bytes": 558662,
+            "items": 4,
+            "app": "1.19.1",
+            "key": "latest"
+          },
+          {
+            "at": "2026-12-03T18:03:38.944Z",
+            "bytes": 558662,
+            "items": 4,
+            "app": "1.19.1",
+            "key": "2026-12-03"
+          },
+          {
+            "at": "2026-11-30T21:29:19.191Z",
+            "bytes": 337396,
+            "items": 4,
+            "app": "1.17.2",
+            "key": "2026-11-30"
+          },
+          {
+            "at": "2026-11-29T07:32:34.412Z",
+            "bytes": 325571,
+            "items": 4,
+            "app": "1.15.2",
+            "key": "2026-11-29"
+          },
+          {
+            "at": "2026-11-28T15:09:46.773Z",
+            "bytes": 337634,
+            "items": 4,
+            "app": "1.15.1",
+            "key": "2026-11-28"
+          },
+          {
+            "at": "2026-11-27T17:08:32.997Z",
+            "bytes": 332562,
+            "items": 5,
+            "app": "1.15.0",
+            "key": "2026-11-27"
+          },
+          {
+            "at": "2026-11-26T20:05:43.975Z",
+            "bytes": 318546,
+            "items": 3,
+            "app": "1.14.1",
+            "key": "2026-11-26"
+          }
+        ]
+      },
+      "restored": {
+        "before": [
+          4,
+          15
+        ],
+        "after": [
+          4,
+          15
+        ],
+        "idb": 15
+      }
+    },
+    "deployed": {
+      "version": "1.19.1",
+      "home": "hub",
+      "firstCardMs": 786,
+      "base": "https://raw.githubusercontent.com/IsraelToledano/Clothes/catalog-data/catalog/",
+      "pool": 539,
+      "catalogFiles": [
+        {
+          "file": "stores.json",
+          "status": 200,
+          "bytes": 94053
+        },
+        {
+          "file": "suits.json",
+          "status": 200,
+          "bytes": 285846
+        },
+        {
+          "file": "details/032.json",
+          "status": 200,
+          "bytes": 329837
+        },
+        {
+          "file": "details/055.json",
+          "status": 200,
+          "bytes": 303277
+        }
+      ],
+      "first": "Todd Snyder | Portuguese Flannel Pinstripe Wythe Suit"
+    },
+    "report": "app: 1.19.1   when: 2026-12-03T18:03:43.774Z   person: Me (2 on this phone: Me, Dan)\nscreen: closet\nua: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/130.0.6723.31 Safari/537.36\nai: on   server: https://clothes.srul7022.workers.dev   health: {\"ideas\":true,\"images\":true,\"version\":\"1.8.1\",\"textModel\":\"gemma-4-26b-a4b-it\",\"imageModel\":\"schnell for the first cards, klein after\"}\nai request: idle   last error: none   waiting ideas: 36\nserver version: 1.8.1   (app expects 1.8.0 or newer)\nidea model: gemma (last reply)   server says: gemma-4-26b-a4b-it\ncatalog: 104 stores, updated 2026-12-03T00:30:36.335Z, {\"Knitwear\":5599,\"Trousers\":5335,\"Overshirts\":1150,\"Jackets\":4822,\"T-shirts\":5527,\"Polos\":4260,\"Accessories\":12043,\"Shirts\":9966,\"Blazers\":968,\"Sweatshirts\":2870,\"Coats\":884,\"Shorts\":1967,\"Shoes\":3959,\"Suits\":539,\"Swimwear\":1260,\"Jeans\":1499}   pool for this search: 968   AI words: cropped, slim, tailored, structured, short, slim fit   avoid: oversized, longline, boxy, wide, relaxed, long\nlast photo error: none\n\nSEARCH: mode=find a style  type=Blazers (Blazers & sport coats)  styles=-  text=\"\"\nANSWERED BEFORE: 15 answers; 7 of this search's pieces not shown again\nYOUR WORDS READ AS: brands -; styles -; look for -; avoid -; store styles +- --; stores -\nLIKED: Blue Mix Herringbone Wool Sport Coat - Trim Fit; Made-in-USA Blue University Stripe Oxford Cloth Button Down Shirt - Slim Fit; Made-in-USA Blue University Stripe Oxford Club Collar Dress Shirt - Classic Fit\nPREFS: {\"budget\":\"any\",\"size\":\"M\",\"shoe\":\"43\",\"shipIL\":true,\"me\":{\"height\":\"short\",\"build\":\"slim\",\"fit\":\"\",\"skin\":\"fair\"}}\nON ME: on   drawn 11, drawing 0, failed 0, median 5103ms   stylist: read 2026-12-03T18:02:14.300Z\nCLOSET: 4 pieces {\"Tops\":2,\"Bottoms\":1,\"Shoes\":1}, linked 1\n  White crew neck t-shirt / T-shirts / white | claude - | photos 2 (web kept 0, web shown 0)\n  Blue slim jeans / Jeans / blue | claude - | photos 2 (web kept 0, web shown 0)\n  White sneakers / Shoes / white | claude - | photos 2 (web kept 0, web shown 0)\n  Light blue oxford shirt / Shirts / light blue / Test brand / size M | claude done | model Inbox model 2 | info yes | photos 9 (web kept 4, web shown 4)\n  LAST UPDATE: {\"at\":1796321009179,\"pieces\":1,\"kept\":0,\"failed\":0,\"err\":\"\"}\nCLOUD: In the cloud: backed up just now (4 pieces, 546 KB)   INBOX: looked now, ok, last came in: Light blue oxford shirt\n\nCLAUDE TASK (improve these 3 closet pieces): find each one's exact model online (brand, model name, colourway; \"photo\" is the piece, \"more_photos\" its other photos, often its label: read the brand and any model or article number), what it's made of and other facts, and 2-4 product photo addresses (https, the photo files themselves). A piece you can't identify: include it with \"tried\":true and what you could tell, so it isn't sent again. Send the update straight into the app: run the repo's claude-inbox workflow (inputs person, and update = the JSON gzipped then base64); the app applies it when it opens. The update:\n{\"kind\":\"drape-closet-update\",\"person\":\"Me\",\"items\":[{\"id\":\"…\",\"set\":{\"name\":\"…\",\"brand\":\"…\",\"model\":\"…\",\"colour\":\"…\",\"fabric\":\"…\",\"fit\":\"…\",\"size\":\"…\",\"details\":[\"…\"]},\"info\":\"2-3 sentences\",\"links\":[{\"title\":\"…\",\"url\":\"…\"}],\"photos\":[\"https://…\"]}]}\nA piece that is one already in the closet (the same piece from another photo): add \"same_as\":\"<that piece's id>\" and the app offers to remove it. The rest of the closet: [{\"id\":\"cmx7v4d5i0\",\"name\":\"Light blue oxford shirt\",\"type\":\"Shirts\",\"colour\":\"light blue\"}]\nPIECES: [{\"id\":\"cmx7v4j1h0\",\"name\":\"White crew neck t-shirt\",\"type\":\"T-shirts\",\"kind\":\"t-shirt\",\"colour\":\"white\",\"pattern\":\"solid\",\"fabric\":\"cotton\",\"brand\":\"\",\"size\":\"\",\"fit\":\"regular\",\"details\":[\"crew neck\",\"short sleeves\"],\"notes\":\"\",\"linked\":\"\",\"photo\":\"data:image/jpeg;base64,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\",\"more_photos\":[]},{\"id\":\"cmx7v4j1k1\",\"name\":\"Blue slim jeans\",\"type\":\"Jeans\",\"kind\":\"jeans\",\"colour\":\"blue\",\"pattern\":\"solid\",\"fabric\":\"denim\",\"brand\":\"\",\"size\":\"\",\"fit\":\"slim\",\"details\":[\"five pockets\",\"waistband\"],\"notes\":\"\",\"linked\":\"\",\"photo\":\"data:image/jpeg;base64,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\",\"more_photos\":[]},{\"id\":\"cmx7v4j1m2\",\"name\":\"White sneakers\",\"type\":\"Shoes\",\"kind\":\"sneakers\",\"colour\":\"white\",\"pattern\":\"solid\",\"fabric\":\"\",\"brand\":\"\",\"size\":\"\",\"fit\":\"\",\"details\":[\"laces\",\"flat sole\"],\"notes\":\"\",\"linked\":\"\",\"photo\":\"data:image/jpeg;base64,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\",\"more_photos\":[]}]\n\nPHOTOS: 336x448 35KB, 336x448 35KB, 336x448 35KB   LOOKS saved: 1\nSTYLIST (gemma-4-26b-a4b-it, 8165ms): Build a wardrobe around classic Americana and smart-casual textures that emphasize a streamlined silhouette. Focus on mid-to-high rise bottoms and structured layers to balance your slim build and shorter stature. | best navy, sky blue, cream, olive, camel, burgundy, denim, stone | less stark white, neon, black, bright yellow, magenta | look for mid rise, slim fit, club collar, button down collar, herringbone texture, tapered leg, structured shoulder | avoid low rise, oversized, longline tees, wide leg, heavy vertical stripes\nFOR YOU: +2.5 Blue suits fair skin   cut: -\n\nON SCREEN: Navy Fresco® Wool Tailored Jacket — Drake's at Drake's, £1,395 [Blue, Wool, Navy] https://drakes.com/products/navy-fresco-r-wool-tailored-jacket-1\n  why: \"Blue suits fair skin\"   search: \"Navy Fresco® Wool Tailored Jacket\"   photo 1 of 9\nNEXT UP: Traveler Navy Knit Blazer - Tailored Fit; Tailored 3 Button Blazer | Lyocell | Cream; Herringbone Archie Jacket; Navy Pinstripe Wool-Cotton Double-Breasted Tailored Jacket; Hepworth Jacket – Navy Wool Chalk Stripe\n\nTHIS ROUND (6 votes, oldest first):\n  LATER Navy Wool / Cotton Knit Blazer\n  LATER Sport Jacket Camel Dark Taupe Grey Windowpane\n  LATER Corduroy Stretch Slim Fit Blazer - India Ink\n  LATER Slim Fit Classic Blazer | Linen | Forest\n  LATER Rainer Pique\n  LATER Hopsack Silk Wool Archie Jacket\nAI insight: focus on proportion and slim silhouettes\n\nTASTE: more of: Anglo-Italian, Blue, J.Press, Oxford, Oxford   less of: -\nPICKS: Blue Mix Herringbone Wool Sport Coat - Trim Fit\nSAVED: OCBD Shirt Reverse Stripe Blue Oxford; Blue Mix Herringbone Wool Sport Coat - Trim Fit; Sport Jacket Camel Dark Taupe Grey Windowpane"
+  }
+}
