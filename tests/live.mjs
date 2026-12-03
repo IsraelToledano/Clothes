@@ -103,6 +103,7 @@ try {
   await page.goto("http://localhost:" + (+process.env.APP_PORT || 8000) + "/");
   await page.evaluate(([w, t, v, q]) => {
     localStorage.setItem("clothes:ai", JSON.stringify({ url: w, code: t, on: true, health: { ideas: true, images: true, version: v } }));
+    localStorage.setItem("clothes:studio-auto", JSON.stringify("off")); // made on purpose in the 1.19 step
     localStorage.setItem("clothes:query", JSON.stringify(q));
   }, [WORKER, (tok = await token()), expected, BRIEF]);
   await page.reload();
@@ -441,6 +442,31 @@ try {
         await page.screenshot({ path: path.join(OUT, "v118-closet.png"), fullPage: true });
         log("1.18", x);
       } catch (e) { R.app.v118 = Object.assign(R.app.v118 || {}, { err: String(e).slice(0, 300) }); }
+      // 1.19: studio photos for the pieces with no shop photo, from the "what I'm wearing" crops (the real image model)
+      try {
+        const x = (R.app.v119 = { made: [] });
+        const worn = await page.evaluate(() => CLOSET.filter((it) => it.type !== "Shirts" && studioWanted(it)).map((it) => it.id));
+        x.wanted = worn.length;
+        for (const id of worn.slice(0, 2)) {
+          const t9 = Date.now();
+          const r = await page.evaluate(async (id) => { const it = CLOSET.find((y) => y.id === id); try { await studioMake(it); } catch (e) { return { err: e.message }; }
+            const cur = CLOSET.find((y) => y.id === id), b = await IDB.get(cKey(cur, cur.studio));
+            const url = await new Promise((ok) => { const f = new FileReader(); f.onload = () => ok(f.result); f.readAsDataURL(b); });
+            const img = new Image(); img.src = url; await img.decode();
+            return { name: cur.name, studio: cur.studio, cover: coverN(cur), bytes: b.size, w: img.naturalWidth, h: img.naturalHeight, url }; }, id);
+          if (r.url) { fs.writeFileSync(path.join(OUT, "v119-studio-" + x.made.length + ".jpg"), Buffer.from(r.url.split(",")[1], "base64")); delete r.url; }
+          x.made.push(Object.assign(r, { wallMs: Date.now() - t9 }));
+        }
+        // the rest by themselves, as the app does when the closet opens
+        await page.evaluate(() => { localStorage.setItem("clothes:studio-auto", JSON.stringify("on")); studioQueue(); });
+        await page.waitForTimeout(500);
+        await page.waitForFunction(() => !STUDIO_RUN, null, { timeout: 120000 }).catch(() => {});
+        x.after = await page.evaluate(() => CLOSET.map((it) => ({ name: it.name, studio: it.studio == null ? null : it.studio, cover: coverN(it), err: it.studioErr || "" })));
+        await page.evaluate(() => localStorage.setItem("clothes:studio-auto", JSON.stringify("off")));
+        await page.waitForTimeout(800);
+        await page.screenshot({ path: path.join(OUT, "v119-closet.png"), fullPage: true });
+        log("1.19", x);
+      } catch (e) { R.app.v119 = Object.assign(R.app.v119 || {}, { err: String(e).slice(0, 300) }); }
       // 1.13: Claude's update for the shirt (with two store photos, in through /img), a try-on of it, the cloud backup and back
       const w = (R.app.v113 = {});
       w.task = await page.evaluate(async () => { const t = await claudeTask(); const l = t ? JSON.parse(t.split("PIECES: ")[1]) : []; return { pending: claudePending().length, inReport: l.length, withPhoto: l.filter((x) => x.photo).length, morePhotos: l.reduce((n, x) => n + (x.more_photos || []).length, 0), kb: Math.round(t.length / 1024) }; });
@@ -554,6 +580,7 @@ const md = [
   `1.12 closet, a piece: ${JSON.stringify(a.v112 && a.v112.piece)}   (the store's photo of: ${a.v112 && a.v112.pieceSource})`,
   `1.12 closet, what I'm wearing: ${JSON.stringify(a.v112 && a.v112.worn)}`,
   `1.18 Looks: ${JSON.stringify(a.v118)}`,
+  `1.19 studio photos: ${JSON.stringify(a.v119)}`,
   `1.17 more photos of a piece: ${JSON.stringify(a.v112 && a.v112.more)}`,
   `1.17 then a label photo (drawn): ${JSON.stringify(a.v112 && a.v112.labelRead)}`,
   `1.12 closet: ${JSON.stringify(a.v112 && { closet: a.v112.closet, idbPhotos: a.v112.idbPhotos, sheetPhotos: a.v112.sheetPhotos, linked: a.v112.linked, error: a.v112.error })}`,

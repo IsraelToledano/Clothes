@@ -9,6 +9,7 @@
 //   GET  /diag    → a tiny test call to each AI model, with Cloudflare's exact answer (for the Drape report)
 //   GET  /image   → an AI product photo for one idea (FLUX.1 schnell, FLUX.2 klein 4B as backup)
 //   POST /tryon   → you wearing a piece: your photo and the store's photo of it, drawn by FLUX.2 klein 4B
+//   POST /studio  → a shop's photo of a piece from your closet, from your own photos of it (FLUX.2 klein 4B)
 //   POST /stylist → what suits you, read from your photos by Gemma 4 (vision) the way a stylist would
 //   POST /closet  → your own clothes, from a photo (one piece, an outfit you're wearing, or a label), read by
 //                   Gemma 4 (vision) into the fields of your closet: name, type, colour, fabric, brand...
@@ -29,7 +30,7 @@
 // On the free plan Cloudflare blocks requests past that instead of charging.
 
 // Bump with the app version so a report shows whether the server was redeployed.
-const SERVER_VERSION = "1.7.0";
+const SERVER_VERSION = "1.8.0";
 const APP_ORIGIN = "https://israeltoledano.github.io";
 // Gemma 4 26B (4B active) is fast and costs about a sixth of Llama 3.3 70B per idea in the free allowance.
 const TEXT_MODEL = "@cf/google/gemma-4-26b-a4b-it";
@@ -129,13 +130,14 @@ async function handle(req, env) {
         return json(url.pathname === "/closet" ? await closetRead(env, body) : await findPiece(body), 200, origin);
       }
 
-      if (req.method === "POST" && (url.pathname === "/tryon" || url.pathname === "/stylist")) {
+      if (req.method === "POST" && (url.pathname === "/tryon" || url.pathname === "/stylist" || url.pathname === "/studio")) {
         let body;
         // The app (1.11.1+) sends try-ons as a form with the photo as a file: parsed natively, no decoding in JS.
         if (/multipart\/form-data/i.test(req.headers.get("Content-Type") || "")) {
           const fd = await req.formData().catch(() => { throw new HttpError(400, "Request isn't a valid form"); });
           body = {};
-          for (const k of ["code", "type", "kind", "title", "colour", "fit", "w", "h", "garment"]) body[k] = fd.get(k) || "";
+          for (const k of ["code", "type", "kind", "title", "colour", "fit", "w", "h", "garment", "fabric", "pattern", "details"]) body[k] = fd.get(k) || "";
+          body.photoFiles = fd.getAll("photo_files").filter((f) => f && typeof f === "object" && "size" in f && f.size > 500 && f.size < 400000).slice(0, 2);
           body.garments = fd.getAll("garments").map(String);
           body.garmentFiles = fd.getAll("garment_files").filter((f) => f && typeof f === "object" && "size" in f && f.size > 500 && f.size < 400000).slice(0, 2);
           body.photoFile = fd.get("photo");
@@ -143,7 +145,7 @@ async function handle(req, env) {
           try { body = JSON.parse(await req.text()); } catch (e) { throw new HttpError(400, "Request isn't valid JSON"); }
         }
         await checkCode(env, body && body.code);
-        return url.pathname === "/tryon" ? await tryon(env, body, origin) : json(await stylist(env, body), 200, origin);
+        return url.pathname === "/tryon" ? await tryon(env, body, origin) : url.pathname === "/studio" ? await studio(env, body, origin) : json(await stylist(env, body), 200, origin);
       }
 
       if (url.pathname === "/backup" || url.pathname === "/backups") {
@@ -968,7 +970,11 @@ async function tryon(env, b, origin) {
   const r = new Response(form);
   const t0 = Date.now();
   const out = await timeLimit(runAI(env, IMAGE_BACKUP, { multipart: { body: r.body, contentType: r.headers.get("content-type") } }), +env.TRYON_LIMIT_MS || 50000, "FLUX.2 klein");
-  const ms = Date.now() - t0, head = { "Cache-Control": "no-store", "X-Drape-Image-Model": "flux-2-klein-4b", "X-Drape-Ms": String(ms), "Access-Control-Expose-Headers": "X-Drape-Image-Model, X-Drape-Ms", ...cors(origin) };
+  return imageOut(out, Date.now() - t0, origin);
+}
+// The picture back as the model gave it: base64 in JSON (the phone turns it into an image), or the bytes as they are.
+function imageOut(out, ms, origin) {
+  const head = { "Cache-Control": "no-store", "X-Drape-Image-Model": "flux-2-klein-4b", "X-Drape-Ms": String(ms), "Access-Control-Expose-Headers": "X-Drape-Image-Model, X-Drape-Ms", ...cors(origin) };
   let b64 = out && (out.image || out.result);
   if (b64 && typeof b64 === "object" && b64.image) b64 = b64.image;
   if (typeof b64 === "string" && b64.length > 100) {
@@ -978,6 +984,36 @@ async function tryon(env, b, origin) {
   // Bytes already (a stream or a buffer): pass them on as they are.
   if (out instanceof ReadableStream || out instanceof ArrayBuffer || ArrayBuffer.isView(out)) return new Response(out, { headers: { "Content-Type": "image/jpeg", ...head } });
   throw new HttpError(502, "The image model returned nothing usable (" + Object.keys(out || {}).join(",") + ")");
+}
+
+// A shop's photo of a piece from your closet, drawn from your own photos of it (worn, hung, folded, cut off):
+// the piece alone, on the closet's warm light grey, the way a store shows it.
+const STUDIO_SHAPE = { Shirts: "top", "T-shirts": "top", Polos: "top", Knitwear: "top", Sweatshirts: "top", Overshirts: "top", Jackets: "top", Coats: "top", Blazers: "top", Suits: "top", Trousers: "bottom", Jeans: "bottom", Shorts: "bottom", Shoes: "shoes" };
+const STUDIO_POSE = {
+  top: "shown on an invisible ghost mannequin (no person, no mannequin visible), front view, collar and sleeves in their natural shape, buttoned the way the photos show",
+  bottom: "laid perfectly flat, front view, full length, the legs straight and side by side",
+  shoes: "the pair side by side at a three-quarter angle, the right shoe slightly in front",
+  flat: "laid flat, front view",
+};
+async function studio(env, b, origin) {
+  const files = (b.photoFiles || []).slice(0, 2);
+  if (!files.length) throw new HttpError(400, "Missing a photo of the piece");
+  const type = clip(b.type, 30), shape = STUDIO_SHAPE[type] || "flat";
+  const what = clip([b.colour, b.kind && b.kind.toLowerCase() !== type.toLowerCase() ? b.kind : "", b.title].filter(Boolean).join(" · "), 200);
+  const more = clip([b.fabric, b.pattern && b.pattern !== "solid" ? b.pattern : "", b.details].filter(Boolean).join("; "), 260);
+  const prompt = `${files.length > 1 ? "Images 0 and 1 are photos" : "Image 0 is a photo"} of one piece of men's clothing (${(type || "a piece").toLowerCase()}${what ? ": " + what : ""}${more ? "; " + more : ""}). ` +
+    `In the photos it may be worn by a person, hung, folded, wrinkled, badly lit or partly cut off. ` +
+    `Make a professional e-commerce studio photo of this exact piece alone, ${STUDIO_POSE[shape]}, the whole piece in frame and centred, with room around it. ` +
+    `Keep it exactly as in the photos: the same colour and shade, the same fabric and texture, pattern, collar, buttons, pockets, seams, logo and proportions. Complete any hidden or cut-off part naturally and add nothing that isn't there. ` +
+    `Soft even studio light, a seamless warm light-grey background, a soft natural shadow, crisp and sharp. No person, no face, no skin, no hands, no hanger, no props, no text, no watermark.`;
+  const form = new FormData();
+  form.append("prompt", prompt);
+  files.forEach((f, k) => form.append("input_image_" + k, f, "piece" + k + ".jpg"));
+  form.append("width", "768"); form.append("height", "1024");
+  const r = new Response(form);
+  const t0 = Date.now();
+  const out = await timeLimit(runAI(env, IMAGE_BACKUP, { multipart: { body: r.body, contentType: r.headers.get("content-type") } }), +env.STUDIO_LIMIT_MS || 50000, "FLUX.2 klein");
+  return imageOut(out, Date.now() - t0, origin);
 }
 
 const VISION_BACKUP = "@cf/google/gemma-3-12b-it";
