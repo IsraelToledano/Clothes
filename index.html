@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#F7F2E9">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -14,7 +14,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400&family=Jost:wght@300..600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:ital,wght@0,400..700;1,400..700&family=Jost:ital,wght@0,300..600;1,400&display=swap">
 <style>
 :root{
   --bg:#EEF0F3;--card:#FFFFFF;--ink:#16181D;--muted:#4A505C;--line:#C9CDD5;--soft:#E3E6EB;--hate:#DCE0E6;
@@ -766,6 +766,43 @@ details.pc-edit .cf-grid{padding:0 0 18px}
 .lk-wait{display:flex;flex-direction:column;align-items:center;gap:10px;padding:40px 0;text-align:center;color:var(--muted);font-size:14px}
 .lk-wait .ht-mark{position:static;font-size:20px}
 @media (prefers-reduced-motion:no-preference){.lk-wait .ht-mark{animation:pulse 1.6s ease-in-out infinite}}
+/* ---- 1.20: warm ivory paper and sturdier type. The page is a soft, warm white (lighter than eggshell) instead of
+   pure white; names are set in Libre Bodoni, the Bodoni cut for reading sizes (firmer hairlines than Bodoni Moda);
+   Jost is a step heavier and the greys darker, so small text reads on the ivory. ---- */
+:root{
+  --bg:#F7F2E9;--card:#F7F2E9;--soft:#EEE7DA;--hate:#EEE7DA;--grey:#E9E1D3;--line:#D8CFBF;
+  --ink:#14110E;--muted:#4A453F;--accent:#14110E;
+  --display:'Libre Bodoni','Bodoni 72',Didot,'Times New Roman',serif;
+}
+html,body{background:var(--bg);color:var(--ink);font-weight:450;letter-spacing:.008em;-webkit-font-smoothing:antialiased}
+::selection{background:var(--ink);color:var(--bg)}
+textarea::placeholder,input::placeholder{color:#6E685F}
+.rowx .rv.ph{color:#6E685F}
+/* names and headings: Libre Bodoni at 500 (600 for the wordmark), no optical-size axis */
+.wordmark{font-weight:600;letter-spacing:.32em;margin-right:-.32em}
+.h1{font-weight:500;letter-spacing:0}
+.pc-name,.look-t,.ht-cap b,.hub-row b,.card h2,.c-care-row h2,.add-way b,.mood-g h3,.sheet h2[id],.sheet > h2,.idea-title,.dt-title,.modal h2,.picked h2,.ctx h1,.look-col .lk-name{font-weight:500!important;font-variation-settings:normal}
+.lk-hero span,.ht-mark{font-weight:400;font-variation-settings:normal}
+/* body text a step heavier */
+.chip,.seg-btn,.sv-t,.tab,.c-tab,.lk-occ button,.rowx .rv,.rowx .inline button,.modes button small,.add-btn small,.cadd-head small,.dup-t small{font-weight:450}
+.label,.outline-btn,.btn,.person .pt b,.cadd-head b,.store b,.sv-open .t,.ai-status,.price,.card-price,.dt-price,.pc-acts button,.look-acts button,.c-add{font-weight:500}
+.cta{font-weight:600;letter-spacing:.22em}
+.meta,.sv-b,.pc-brand{font-weight:600}
+.small-note,.mono-label,.cf span,.rowx > span:first-child,.sv-s,.tab-note,.c-care-row p,.ht-cap small,.hub-row small,.pc-model,.look-items,.about-line,.because,.sub,.idea-desc,.card p,.modal p{color:var(--muted)}
+.c-tab small,.seg-n{color:var(--muted)}
+/* surfaces that were pure white */
+.pc-gal,.ht-mosaic,.look-col{background:var(--bg)}
+.pc-acts button,.look-acts button,.rbtn .c,.stamp,.card-zoom,.tag{background:var(--bg)}
+.look-acts button.on{background:var(--ink);color:var(--bg)}
+.pc-web button{background:var(--soft)}
+.pc-gal .pc-main{background:var(--bg)}
+.pc-ai{background:rgba(247,242,233,.94)}
+.screen.roomy .bottom.sticky{background:linear-gradient(to bottom,rgba(247,242,233,0),var(--bg) 22px)}
+.chip[aria-pressed="true"],.modes button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+/* a piece still waiting for its studio photo: its name, like a lookbook card */
+.c-pend{flex-direction:column;gap:8px;padding:14px;text-align:center;background:var(--soft)}
+.c-pend i{font-family:var(--display);font-style:italic;font-size:17px;line-height:1.25;color:var(--ink)}
+.c-pend small{font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -779,7 +816,7 @@ details.pc-edit .cf-grid{padding:0 0 18px}
    ideas, FLUX draws the photos, Google Shopping finds real products). It turns
    on once the access code is entered in the taste profile. Without it, ideas
    come from the SAMPLE_IDEAS list below and still adapt to your votes. */
-const APP_VERSION = "1.19.1";
+const APP_VERSION = "1.20.0";
 const DEFAULT_WORKER = "https://clothes.srul7022.workers.dev";
 const SERVER_EXPECTED = "1.8.0"; // 1.8.0: /studio, a shop's photo of a piece from your own photos // the worker/worker.js version this app was built with
 
@@ -2873,7 +2910,7 @@ function onChip(i){
   return curPh() === 0 ? `<span class="on-chip ok">On ${who} · AI picture</span>` : "";
 }
 async function tryOnCloset(it){
-  const c = coverN(it), ph = PHOTOS[0], order = uniq([c].concat(it.web || [], Array.from({length:it.photos || 0}, (_, n) => n))).filter((n) => n < (it.photos || 0));
+  const c = coverN(it), ph = PHOTOS[0], order = uniq([c].concat(it.web || [], Array.from({length:it.photos || 0}, (_, n) => n))).filter((n) => photoOk(it, n));
   const files = [];
   for (const n of order.slice(0, 2)){ try{ const b = await IDB.get(cKey(it, n)); if (b) files.push(await refBlob(b)); }catch(e){} }
   const item = {id:"closet:" + it.id, title:it.name, store:"Your closet", type:it.type || "Shirts", kind:it.kind, colour:it.colour, images:[], files};
@@ -2971,15 +3008,24 @@ async function closetImgs(items){
 }
 const cImg = (it, n) => S.cimg[cKey(it, n || 0)] || "";
 /* ---------------- the closet's best photos ---------------- */
-// The photo the closet shows for a piece: the one you picked, else the shop photo Claude kept, else your own.
+// The photo the closet shows for a piece (since 1.20): always the piece on its own, the way a catalogue shows it,
+// never you and never a model. In order: a photo you made the main one (a shop or studio photo, or one of your
+// own picked since 1.20); a shop photo Claude sent as the piece alone (`pack`); the studio photo; a shop photo
+// from before 1.20 (it may show a model, so the studio photo goes first). Else -1: the closet shows a quiet card
+// with the piece's name while its studio photo is made. Your own photos stay in the piece's page.
+const photoOk = (it, n) => Number.isInteger(n) && n >= 0 && n < (it.photos || 0);
+const packN = (it) => (it.pack || []).filter((n) => photoOk(it, n) && (it.web || []).includes(n));
 function coverN(it){
-  const n = it.cover, k = it.photos || 0;
-  if (Number.isInteger(n) && n >= 0 && n < k) return n;
-  const w = (it.web || []).filter((x) => x < k);
-  if (w.length) return w[0];
-  return Number.isInteger(it.studio) && it.studio < k ? it.studio : 0;
+  const web = (it.web || []).filter((n) => photoOk(it, n)), pack = packN(it);
+  if (photoOk(it, it.cover) && (it.coverMine || web.includes(it.cover) || it.cover === it.studio)) return it.cover;
+  if (pack.length) return pack[0];
+  if (photoOk(it, it.studio)) return it.studio;
+  if (web.length) return web[0];
+  return -1;
 }
 const cover = (it) => cImg(it, coverN(it));
+// What the closet shows, for the report: pack / studio / shop / mine / none.
+const coverKind = (it) => { const c = coverN(it); return c < 0 ? "none" : packN(it).includes(c) ? "pack" : c === it.studio ? "studio" : (it.web || []).includes(c) ? "shop" : "mine"; };
 // A name without the brand in front (the brand sits above it, like in a shop).
 function shortName(it){
   const n = String(it.name || it.kind || it.type || "Piece"), b = String(it.brand || "").trim();
@@ -3008,9 +3054,10 @@ async function closetWebMain(id, url){
 }
 
 /* ---------------- studio photos: every piece shown the way a shop shows it ---------------- */
-// A piece with no shop photo (Claude didn't find one, or hasn't looked yet) gets one made: the AI draws the
-// piece alone, from your own photos of it, on the closet's warm grey. A shop photo Claude finds later wins.
-const STUDIO_AUTO = 8;   // made by themselves per visit; any piece can get one (or a new one) on its page
+// A piece without a shop photo of it alone (Claude didn't find one, hasn't looked yet, or found one from before
+// 1.20, which may show a model) gets one made: the AI draws the piece alone, from your own photos of it, on the
+// closet's warm grey. A shop photo of the piece alone that Claude finds later wins.
+const STUDIO_AUTO = 20;  // made by themselves per visit (the whole closet at once); any piece can get a new one on its page
 const serverAtLeast = (v) => { const n = (x) => String(x || "").split(".").map((p) => parseInt(p, 10) || 0), a = n(AI.health && AI.health.version), b = n(v); for (let i = 0; i < 3; i++){ if ((a[i] || 0) !== (b[i] || 0)) return (a[i] || 0) > (b[i] || 0); } return true; };
 const studioOn = () => aiOn() && serverAtLeast("1.8.0");
 // Your own photos of a piece: not the shop photos Claude kept, not the label, not the studio photo.
@@ -3020,7 +3067,7 @@ function ownPhotos(it){
 }
 function studioWanted(it){
   // not when you removed one: then only the button on its page makes another
-  return !it.sameAs && !it.studioOff && !(it.web || []).length && !Number.isInteger(it.studio) && ownPhotos(it).length > 0 && !(it.studioErr && Date.now() - (it.studioAt || 0) < 6 * 3600e3);
+  return !it.sameAs && !it.studioOff && !packN(it).length && !Number.isInteger(it.studio) && ownPhotos(it).length > 0 && !(it.studioErr && Date.now() - (it.studioAt || 0) < 6 * 3600e3);
 }
 async function studioFetch(it, again){
   const fd = new FormData();
@@ -3340,7 +3387,7 @@ const closetLabel = (it, file) => closetAddPhotos(it, [file], true);
 function closetForget(it){ for (let n = 0; n <= (it.photos || 0); n++){ const k = cKey(it, n); if (S.cimg[k]) URL.revokeObjectURL(S.cimg[k]); delete S.cimg[k]; } }
 async function closetPhotoMain(id, n){
   const it = CLOSET.find((x) => x.id === id); if (!it || !(n >= 0) || n >= (it.photos || 0)) return;
-  closetUpdate(id, {cover:n}); S.lightbox = null; S.lbOwn = null; toast("That's the main photo now"); render();
+  closetUpdate(id, {cover:n, coverMine:true}); S.lightbox = null; S.lbOwn = null; toast("That's the main photo now"); render();
 }
 function closetPhotoDel(id, n){
   const it = CLOSET.find((x) => x.id === id); if (!it) return;
@@ -3352,7 +3399,8 @@ function closetPhotoDel(id, n){
     const web = (it.web || []).filter((k) => k !== n).map((k) => k > n ? k - 1 : k);
     const one = (v) => v === n ? null : Number.isInteger(v) && v > n ? v - 1 : v;
     const labels = (it.labels || []).filter((k) => k !== n).map((k) => k > n ? k - 1 : k);
-    closetForget(it); closetUpdate(id, {photos:last, web, webSrc, labels, cover:one(it.cover), studio:one(it.studio), studioOff:it.studioOff || n === it.studio}); toast("Photo removed"); closetImgs([it]); render();
+    const pack = (it.pack || []).filter((k) => k !== n).map((k) => k > n ? k - 1 : k);
+    closetForget(it); closetUpdate(id, {photos:last, web, webSrc, labels, pack, cover:one(it.cover), studio:one(it.studio), studioOff:it.studioOff || n === it.studio}); toast("Photo removed"); closetImgs([it]); render();
   }};
   render();
 }
@@ -3543,8 +3591,8 @@ async function claudeTask(){
     for (const n of mine){ const u = await thumbOf(it, n, CLAUDE_MORE_PX, 0.75); if (u && u.length <= budget){ more.push(u); budget -= u.length; } }
     list.push({id:it.id, name:it.name, type:it.type, kind:it.kind, colour:it.colour, pattern:it.pattern, fabric:it.fabric, brand:it.brand, size:it.size, fit:it.fit, details:it.details, notes:it.notes, linked:it.match ? it.match.url : "", photo:await thumbOf(it, 0, 384), more_photos:more});
   }
-  return "\nCLAUDE TASK (improve these " + want.length + " closet pieces" + (all.length > want.length ? "; " + (all.length - want.length) + " more come in the next report" : "") + "): find each one's exact model online (brand, model name, colourway; \"photo\" is the piece, \"more_photos\" its other photos, often its label: read the brand and any model or article number), what it's made of and other facts, and 2-4 product photo addresses (https, the photo files themselves). A piece you can't identify: include it with \"tried\":true and what you could tell, so it isn't sent again. Send the update straight into the app: run the repo's claude-inbox workflow (inputs person, and update = the JSON gzipped then base64); the app applies it when it opens. The update:\n" +
-    '{"kind":"drape-closet-update","person":"' + person().name + '","items":[{"id":"…","set":{"name":"…","brand":"…","model":"…","colour":"…","fabric":"…","fit":"…","size":"…","details":["…"]},"info":"2-3 sentences","links":[{"title":"…","url":"…"}],"photos":["https://…"]}]}\n' +
+  return "\nCLAUDE TASK (improve these " + want.length + " closet pieces" + (all.length > want.length ? "; " + (all.length - want.length) + " more come in the next report" : "") + "): find each one's exact model online (brand, model name, colourway; \"photo\" is the piece, \"more_photos\" its other photos, often its label: read the brand and any model or article number), what it's made of and other facts, and 2-4 product photo addresses (https, the photo files themselves) that show the piece ALONE, the way a catalogue does: a flat lay, a ghost mannequin, or the piece on a plain background (the first is the main photo in the closet). Never a person, a model, a face, hands or feet in shoes, or a styled scene; check each photo before you send it. If you can't find this exact piece alone, send no photos: the app draws a studio photo of it from its own photos. A piece you can't identify: include it with \"tried\":true and what you could tell, so it isn't sent again. Send the update straight into the app: run the repo's claude-inbox workflow (inputs person, and update = the JSON gzipped then base64); the app applies it when it opens. The update:\n" +
+    '{"kind":"drape-closet-update","packshots":true,"person":"' + person().name + '","items":[{"id":"…","set":{"name":"…","brand":"…","model":"…","colour":"…","fabric":"…","fit":"…","size":"…","details":["…"]},"info":"2-3 sentences","links":[{"title":"…","url":"…"}],"photos":["https://…"]}]}\n' +
     "A piece that is one already in the closet (the same piece from another photo): add \"same_as\":\"<that piece's id>\" and the app offers to remove it. The rest of the closet: " + JSON.stringify(CLOSET.filter((it) => !want.includes(it)).map((it) => ({id:it.id, name:it.name, type:it.type, colour:it.colour}))) + "\n" +
     "PIECES: " + JSON.stringify(list) + "\n";
 }
@@ -3556,7 +3604,7 @@ async function claudePaste(text){
   if (!d || d.kind !== "drape-closet-update" || !Array.isArray(d.items)) return toast("That isn't an update from Claude (copy the whole block it gave you)");
   const rows = d.items.filter((x) => x && CLOSET.some((it) => it.id === x.id));
   if (!rows.length) return toast("None of those pieces are in this closet" + (d.person && d.person !== person().name ? " (it's for " + d.person + ")" : ""));
-  S.cupd = {rows:rows.map((x) => Object.assign({on:true}, x)), state:"review"}; render();
+  S.cupd = {rows:rows.map((x) => Object.assign({on:true}, x)), top:{packshots:d.packshots === true}, state:"review"}; render();
 }
 async function addWebPhoto(it, url){
   const r = await fetch(workerBase() + "/img?code=" + encodeURIComponent(AI.code) + "&u=" + encodeURIComponent(url));
@@ -3586,7 +3634,7 @@ async function inboxOnce(){
     for (const u of j.updates || []){
       const d = u.body || {};
       const rows = (Array.isArray(d.items) ? d.items : []).filter((x) => x && CLOSET.some((it) => it.id === x.id)).map((x) => Object.assign({on:true}, x));
-      if (rows.length){ S.cupd = {rows, state:"review", auto:true}; await claudeApply(); names.push(...rows.map((x) => (CLOSET.find((it) => it.id === x.id) || {}).name).filter(Boolean)); }
+      if (rows.length){ S.cupd = {rows, top:{packshots:d.packshots === true}, state:"review", auto:true}; await claudeApply(); names.push(...rows.map((x) => (CLOSET.find((it) => it.id === x.id) || {}).name).filter(Boolean)); }
       await fetch(base + "&key=" + encodeURIComponent(u.key), {method:"DELETE", headers:{"X-Drape-Code":AI.code}}).catch(() => {});
     }
     if (names.length){ S.inboxNote = {at:Date.now(), names}; toast("Claude improved " + (names.length === 1 ? names[0] : names.length + " pieces") + ": open " + (names.length === 1 ? "it" : "them") + " to see"); if (S.screen === "closet" || S.screen === "start" || S.screen === "hub") render(); }
@@ -3599,6 +3647,7 @@ const CLAUDE_TEXT = ["name", "brand", "model", "colour", "fabric", "kind", "patt
 const CLOSET_TYPES = CLOSET_GROUPS.flatMap((g) => g[1]);
 async function claudeApply(){
   const u = S.cupd; if (!u) return;
+  const d0 = u.top || {};
   u.state = "applying"; if (!u.auto) render();
   let n = 0, ph = 0, bad = 0;
   for (const x of u.rows.filter((r) => r.on)){
@@ -3612,11 +3661,16 @@ async function claudeApply(){
     if (x.same_as && x.same_as !== it.id && CLOSET.some((y) => y.id === x.same_as)) it.sameAs = x.same_as;
     if (Array.isArray(x.links)) it.links = x.links.filter((l) => l && /^https:\/\//.test(l.url)).slice(0, 4).map((l) => ({title:String(l.title || l.url).slice(0, 80), url:l.url}));
     const urls = (Array.isArray(x.photos) ? x.photos : []).filter((v) => /^https:\/\//.test(v)).slice(0, 8);
-    it.webPhotos = uniq((it.webPhotos || []).concat(urls)).slice(-12);
+    // Since 1.20 the task asks for the piece alone (no person, no model): such an update says "packshots":true,
+    // and its photos can be the main one. Shop photos from before stay, behind the studio photo.
+    const alone = d0.packshots === true || x.packshots === true;
+    it.webPhotos = uniq((alone ? urls : []).concat(it.webPhotos || [], alone ? [] : urls)).slice(0, 12);
     it.webSrc = it.webSrc || []; it.webErr = "";
-    for (const url of urls.filter((v) => !it.webSrc.includes(v))){
-      if ((it.web || []).length >= 4) break;
-      try{ await addWebPhoto(it, url); it.webSrc.push(url); ph++; }catch(e){ bad++; it.webErr = e.message; }
+    for (const url of urls){
+      const had = it.webSrc.indexOf(url);
+      if (had >= 0){ if (alone && Number.isInteger((it.web || [])[had])) it.pack = uniq((it.pack || []).concat([it.web[had]])); continue; }
+      if (alone ? packN(it).length >= 4 : (it.web || []).length >= 4) break;
+      try{ await addWebPhoto(it, url); it.webSrc.push(url); ph++; if (alone) it.pack = uniq((it.pack || []).concat([it.photos - 1])); }catch(e){ bad++; it.webErr = e.message; }
     }
     it.claude = "done"; it.improvedAt = Date.now(); n++;
   }
@@ -3671,7 +3725,7 @@ function renderCloset(){
       ${S.cdups ? `<ul class="dup-list">${dups.map((it) => `<li>${cover(it) ? `<img src="${esc(cover(it))}" alt="" class="dup-img">` : `<span class="dup-img c-ph">${ICON.hanger}</span>`}<span class="dup-t"><b>${esc(it.name)}</b><small>Same as your ${esc(CLOSET.find((y) => y.id === it.sameAs).name)}</small></span>
         <button type="button" class="outline-btn" data-act="dup-remove" data-v="${esc(it.id)}">Remove</button><button type="button" class="link-btn" data-act="dup-keep" data-v="${esc(it.id)}">Keep</button></li>`).join("")}</ul>` : ""}</section>` : ""}
     ${CLOSET.length ? `<nav class="c-tabs" aria-label="Show">${tab("All", CLOSET.length)}${CLOSET_GROUPS.filter(([g]) => by[g]).map(([g]) => tab(g, by[g])).join("")}${by.Other ? tab("Other", by.Other) : ""}</nav>
-    <ul class="sv-grid">${list.map((it) => `<li><button type="button" class="sv-card" data-act="closet-open" data-v="${esc(it.id)}"><span class="sv-ph">${cover(it) ? `<img src="${esc(cover(it))}" alt="" loading="lazy">` : `<span class="c-ph">${ICON.hanger}</span>`}</span><span class="sv-b">${it.brand ? esc(it.brand) : "&nbsp;"}</span><span class="sv-t">${esc(shortName(it))}</span>${it.colour && !String(it.name || "").toLowerCase().includes(String(it.colour).toLowerCase().split(/[ ,]/)[0]) ? `<span class="sv-s">${esc(it.colour)}</span>` : ""}</button></li>`).join("")}</ul>` : ""}
+    <ul class="sv-grid">${list.map((it) => `<li><button type="button" class="sv-card" data-act="closet-open" data-v="${esc(it.id)}"><span class="sv-ph">${cover(it) ? `<img src="${esc(cover(it))}" alt="" loading="lazy">` : `<span class="c-ph c-pend"><i>${esc(shortName(it))}</i>${studioOn() && (studioWanted(it) || S.studioNow === it.id) ? `<small>Studio photo on its way</small>` : ""}</span>`}</span><span class="sv-b">${it.brand ? esc(it.brand) : "&nbsp;"}</span><span class="sv-t">${esc(shortName(it))}</span>${it.colour && !String(it.name || "").toLowerCase().includes(String(it.colour).toLowerCase().split(/[ ,]/)[0]) ? `<span class="sv-s">${esc(it.colour)}</span>` : ""}</button></li>`).join("")}</ul>` : ""}
     ${STUDIO_RUN ? `<p class="insight-line" style="margin:0" role="status">${ICON.sliders}<span>Making studio photos for the pieces without a shop photo: ${Math.min(STUDIO_RUN.done + 1, STUDIO_RUN.n)} of ${STUDIO_RUN.n}…</span></p>` : ""}
     ${S.inboxNote && Date.now() - S.inboxNote.at < 30 * 60000 ? `<p class="insight-line" style="margin:0">${ICON.check}<span>Claude's update came in: ${esc(S.inboxNote.names.join(", "))}. Open ${S.inboxNote.names.length === 1 ? "it" : "them"} to see.</span></p>` : ""}
     <section class="c-care" aria-label="Claude and backup">
@@ -3732,7 +3786,7 @@ function renderClosetItem(){
   const prod = (p, k, from) => `<li class="cm"><img src="${esc(sized(p.image || (p.images && p.images[0]) || "", 300))}" alt="" loading="lazy"><div><b>${esc(p.title)}</b><small>${esc(p.store)}${p.price ? " · " + esc(money(p.price, p.currency)) : ""}${p.sold || p.available === false ? " · sold out" : ""}</small>
       <span class="cm-act"><button type="button" class="link-btn" data-act="closet-link" data-from="${from}" data-v="${k}">This is it</button><a class="link-btn" href="${esc(p.url)}" target="_blank" rel="noopener">See it ${ICON.ext}</a></span></div></li>`;
   const c = coverN(it);
-  const order = (it.photos || 0) ? [c].concat(Array.from({length:it.photos}, (_, n) => n).filter((n) => n !== c)) : [];
+  const order = uniq([c, ...packN(it), it.studio, ...(it.web || []), ...Array.from({length:it.photos || 0}, (_, n) => n)]).filter((n) => photoOk(it, n));
   const pics = order.map((n) => ({u:cImg(it, n), n})).filter((x) => x.u);
   const webOnly = (it.webPhotos || []).filter((u) => !(it.webSrc || []).includes(u));
   const tryOk = PHOTOS.length && aiOn() && (it.photos || 0);
@@ -4353,7 +4407,7 @@ function askSnapshot(){
   L.push(`PREFS: ${JSON.stringify(PREFS)}`);
   { const tr = [...TRY.values()], ok = tr.filter((r) => r.state === "ok"); L.push(`ON ME: ${Q.onMe ? (onMe() ? "on" : "chosen, but " + (!PHOTOS.length ? "no photo" : "AI off")) : "off"}   drawn ${ok.length}, drawing ${tr.filter((r) => r.state === "busy").length}, failed ${tr.filter((r) => r.state === "err").length}${ok.length ? ", median " + ok.map((r) => r.ms).sort((a, b) => a - b)[Math.floor(ok.length / 2)] + "ms" : ""}${tr.some((r) => r.err) ? "   last error: " + tr.filter((r) => r.err).pop().err : ""}${S.tryOff ? "   stopped: " + S.tryOff : ""}   stylist: ${S.stylistBusy ? "reading" : S.stylistErr ? "failed: " + S.stylistErr : STYLIST ? "read " + new Date(STYLIST.at).toISOString() : "-"}`); }
   L.push(`CLOSET: ${CLOSET.length} pieces ${JSON.stringify(closetSummary())}, linked ${CLOSET.filter((x) => x.match).length}${S.cadd ? "   ADDING: " + S.cadd.mode + " " + S.cadd.state + " " + (S.cadd.items || []).length + " found" + (S.cadd.err ? " — " + S.cadd.err : "") + (S.cadd.ms ? " in " + S.cadd.ms + "ms" : "") : ""}${S.cfound ? "   FIND: " + S.cfound.state + " catalog " + S.cfound.cat.length + ", stores " + S.cfound.web.length + (S.cfound.err ? " — " + S.cfound.err : "") : ""}`);
-  for (const x of CLOSET.slice(0, 20)) L.push(`  ${[x.name, x.type, x.colour, x.brand, x.size && "size " + x.size].filter(Boolean).join(" / ")} | claude ${x.claude || "-"}${x.model ? " | model " + x.model : ""}${x.info ? " | info yes" : ""} | photos ${x.photos || 0} (web kept ${(x.web || []).length}, web shown ${(x.webPhotos || []).length})${x.webErr ? " | photo error: " + x.webErr : ""}`);
+  for (const x of CLOSET.slice(0, 40)) L.push(`  ${[x.name, x.type, x.colour, x.brand, x.size && "size " + x.size].filter(Boolean).join(" / ")} | id ${x.id} | added ${x.src || "-"} | claude ${x.claude || "-"}${x.model ? " | model " + x.model : ""}${x.info ? " | info yes" : ""} | photos ${x.photos || 0} (web kept ${(x.web || []).length}, alone ${packN(x).length}, web shown ${(x.webPhotos || []).length}) | main ${coverKind(x)} | studio ${Number.isInteger(x.studio) ? "yes" : x.studioErr ? "failed: " + x.studioErr : studioWanted(x) ? "waiting" : "-"}${x.webErr ? " | photo error: " + x.webErr : ""}${(x.webSrc || []).length ? " | shop photos: " + x.webSrc.join(" ") : ""}`);
   if (S.lastUpdate) L.push(`  LAST UPDATE: ${JSON.stringify(S.lastUpdate)}`);
   L.push(`CLOUD: ${cloudLine()}   INBOX: ${S.inboxAt ? "looked " + ago(S.inboxAt) + (S.inboxErr ? ", error: " + S.inboxErr : ", ok") : "not yet"}${S.inboxNote ? ", last came in: " + S.inboxNote.names.join(", ") : ""}`);
   if (S.claudeTask) L.push(S.claudeTask);

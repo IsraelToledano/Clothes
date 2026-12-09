@@ -69,6 +69,20 @@ On the phone, tap the version badge next to the logo (or **Update app** in the t
 
 AI-drawn photos on the free plan were too generic and too slow, so Drape shows real products: real photos, prices and links.
 
+### Catalogue main photos and ivory paper (since 1.20)
+
+The closet's main photo for a piece is always the piece on its own, like a catalogue: never you, never a model.
+
+1. **A photo you made the main one**: a shop or studio photo, or one of your own picked since 1.20 (own photos picked before 1.20 no longer count).
+2. **A shop photo Claude sent as the piece alone**: the task now asks for flat lays, ghost mannequins or the piece on a plain background only, never a person, and to send none rather than a photo with a model. Such an update says `"packshots":true`; its photos are marked (`pack`) and up to four are kept even when older shop photos already fill the piece.
+3. **The studio photo.** Every piece without a shop photo of it alone gets one, including pieces with shop photos from before 1.20 (those may show a model, so they come after it). Up to 20 a visit, so the whole closet at once.
+4. **A shop photo from before 1.20.**
+5. **Otherwise no photo yet**: the closet shows the piece's name in italics and *Studio photo on its way*. Your own photos stay on the piece's page, after the photos of the piece alone.
+
+The report lists, for each piece, its id, how it was added, what its main photo is (`pack`, `studio`, `shop`, `mine`, `none`), the studio photo's state and the shop photos' addresses.
+
+The look: a warm ivory page (`#F7F2E9`, softer than eggshell) instead of pure white; names and headings in **Libre Bodoni** (the Bodoni cut for reading sizes, firmer hairlines than Bodoni Moda) at 500; Jost a step heavier (450) and the greys darker, so small text reads easily.
+
 ### Studio photos (since 1.19)
 
 The closet should look like a shop, so every piece gets a shop-style main photo:
