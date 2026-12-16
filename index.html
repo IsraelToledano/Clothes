@@ -803,6 +803,58 @@ textarea::placeholder,input::placeholder{color:#6E685F}
 .c-pend{flex-direction:column;gap:8px;padding:14px;text-align:center;background:var(--soft)}
 .c-pend i{font-family:var(--display);font-style:italic;font-size:17px;line-height:1.25;color:var(--ink)}
 .c-pend small{font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+/* ---- 1.21: Home is today. The date and the weather in one quiet line, the day's look as a catalogue plate (the
+   pieces alone on a warm ground, their white backgrounds melted into it), then the rest of Drape as an index. ---- */
+.hub .td{display:flex;flex-direction:column;gap:14px}
+.td-head{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.td-date{margin:0;font-family:var(--display);font-weight:500;font-size:31px;line-height:1.08;letter-spacing:0}
+.td-wx{all:unset;cursor:pointer;align-self:flex-start;font-size:15.5px;line-height:1.45;color:var(--muted)}
+.td-wx.link-btn{min-height:0;color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.td-wx:focus-visible{outline:1.5px solid var(--ink);outline-offset:3px}
+.plate{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;aspect-ratio:4/5;margin:6px -20px 0;padding:26px 22px;background:var(--soft);gap:6px}
+.plate > button{all:unset;cursor:pointer;position:relative;display:grid;place-items:center;min-width:0;min-height:0;overflow:hidden}
+.plate > button:focus-visible{outline:1.5px solid var(--ink);outline-offset:-2px}
+.plate img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;filter:brightness(1.05) contrast(1.04);display:block}
+.plate i{font-family:var(--display);font-style:italic;font-size:17px;line-height:1.25;text-align:center;padding:10px;color:var(--ink)}
+.plate.n3{grid-template-columns:1.15fr 1fr;grid-template-rows:1.55fr 1fr}
+.plate.n3 > :first-child{grid-row:1/3}
+.plate.n4{grid-template-columns:1.1fr 1fr;grid-template-rows:1fr 1.3fr .8fr}
+.plate.n4 > :first-child{grid-row:1/4}
+.plate.n5{grid-template-columns:1.1fr 1fr;grid-template-rows:1fr 1fr 1.2fr .8fr}
+.plate.n5 > :first-child{grid-row:1/5}
+.plate.quiet{display:grid;place-items:center;grid-template-columns:1fr;aspect-ratio:5/4}
+.plate.quiet i{color:var(--muted);max-width:16em}
+.td-t{margin:8px 0 0;font-family:var(--display);font-weight:500;font-size:28px;line-height:1.12;letter-spacing:0}
+.td-why{margin:-4px 0 0;font-size:16px;line-height:1.5;color:var(--muted);max-width:34em}
+.td-acts{display:flex;align-items:center;gap:24px;margin-top:4px}
+.td-acts .cta{width:auto;flex:none;padding:0 30px}
+.td-acts .outline-btn{width:auto;padding:0 24px}
+.td-worn{font-family:var(--display);font-style:italic;font-size:19px}
+.idx ul{list-style:none;margin:10px 0 0;padding:0;border-top:1px solid var(--line)}
+.idx li{border-bottom:1px solid var(--line)}
+.idx button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:baseline;justify-content:space-between;gap:12px;width:100%;min-height:58px;padding:16px 0}
+.idx button:focus-visible{outline:1.5px solid var(--ink);outline-offset:2px}
+.idx b{font-family:var(--display);font-weight:500;font-size:22px;line-height:1.15}
+.idx small{font-size:14.5px;color:var(--muted);white-space:nowrap}
+.hub .hub-foot{flex-direction:row;justify-content:space-between;align-items:center;gap:12px;padding-top:0}
+.wx-credit{font-size:12px;color:var(--muted);text-decoration:none}
+.pc-worn{margin:6px 0 0;font-size:14.5px;color:var(--muted)}
+/* What's missing: a short edit, ranked */
+.gaps{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.gap{display:flex;flex-direction:column;gap:8px;padding:20px 0 18px;border-bottom:1px solid var(--line)}
+.gp-h{display:flex;align-items:baseline;justify-content:space-between;gap:14px}
+.gp-h h2{margin:0;font-family:var(--display);font-weight:500;font-size:24px;line-height:1.15}
+.gp-n{font-size:14.5px;color:var(--muted);white-space:nowrap}
+.gap p{margin:0;font-size:15.5px;line-height:1.5;color:var(--muted)}
+.gp-acts{display:flex;align-items:center;gap:20px;margin-top:6px}
+.gp-acts .outline-btn{width:auto;min-height:40px;padding:0 22px;font-size:13.5px}
+/* the place for the weather */
+.pl-form{margin:0}
+.pl-form input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:16px;color:var(--ink);padding:8px 0}
+.pl-res{list-style:none;margin:-6px 0 0;padding:0}
+.pl-res button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:2px;width:100%;padding:12px 0;border-bottom:1px solid var(--line)}
+.pl-res b{font-weight:500;font-size:16px}.pl-res small{font-size:13.5px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -816,7 +868,7 @@ textarea::placeholder,input::placeholder{color:#6E685F}
    ideas, FLUX draws the photos, Google Shopping finds real products). It turns
    on once the access code is entered in the taste profile. Without it, ideas
    come from the SAMPLE_IDEAS list below and still adapt to your votes. */
-const APP_VERSION = "1.20.0";
+const APP_VERSION = "1.21.0";
 const DEFAULT_WORKER = "https://clothes.srul7022.workers.dev";
 const SERVER_EXPECTED = "1.8.0"; // 1.8.0: /studio, a shop's photo of a piece from your own photos // the worker/worker.js version this app was built with
 
@@ -825,7 +877,7 @@ const LS = "clothes:";
 // People on this phone: each person has their own About you, sizes, budget, taste, votes, saved and liked
 // pieces and last search; the AI connection, the catalog and the app are shared. The first person ("me")
 // keeps the original keys (clothes:taste...); others are clothes:<id>:taste...
-const PER_PERSON = ["query", "taste", "prefs", "saved", "liked", "picks", "session", "photos", "stylist", "looks", "closet", "cloud", "outfits"];
+const PER_PERSON = ["query", "taste", "prefs", "saved", "liked", "picks", "session", "photos", "stylist", "looks", "closet", "cloud", "outfits", "worn", "today", "gaps"];
 const PEOPLE_MAX = 8;
 let PEOPLE = (() => { try{ return JSON.parse(localStorage.getItem(LS + "people")) || null; }catch(e){ return null; } })();
 if (!PEOPLE || !Array.isArray(PEOPLE.list) || !PEOPLE.list.length) PEOPLE = {list:[{id:"me", name:"Me"}], active:"me"};
@@ -1959,33 +2011,42 @@ function restoreSession(){
 }
 
 /* ---------------- screens ---------------- */
-// Home: who it's for, then three ways in: the closet (your clothes), finding something new (the swipe search),
-// and what you saved and liked.
+// Home (1.21): today. The date and the weather, one look from your closet for the day (Wear this / Another look),
+// then the rest of Drape as a short index.
 function renderHub(){
-  closetImgs(CLOSET.slice(0, 24));
+  closetImgs(CLOSET.slice(0, 40));
   const kept = SAVED.concat((LIKED || []).filter((x) => !SAVED.some((y) => y.id === x.id)));
-  const by = closetSummary(), groups = CLOSET_GROUPS.filter(([g]) => by[g]).map(([g]) => by[g] + " " + g.toLowerCase()).join(", ");
-  const show = closetShowcase(), covers = show.map(cover).filter(Boolean);
-  const lk = OUTFITS.saved[0], lkPics = lk ? lk.ids.map((id) => CLOSET.find((x) => x.id === id)).filter(Boolean).map(cover).filter(Boolean) : [];
-  const spics = kept.slice(0, 4).map((p) => photosOf(p)[0]).filter(Boolean);
-  const img = (u, w) => esc(u.startsWith("blob:") ? u : sized(u, w || 600));
-  const pic = (l, mark) => `<span class="ht-pic${l.length ? "" : " cannage"}" aria-hidden="true">${l.length ? `<span class="ht-mosaic n${Math.min(3, l.length)}">${l.slice(0, 3).map((u) => `<img src="${img(u)}" alt="" loading="lazy">`).join("")}</span>` : `<span class="ht-mark">${mark}</span>`}</span>`;
-  const last = Q.type ? catLabel(Q.type) + ((Q.styles || []).length ? ", " + Q.styles.slice(0, 2).join(", ").toLowerCase() : "") : "";
-  const going = S.current && S.round.votes.length;
-  const me = [meLabel("height"), meLabel("build"), PREFS.sizeSet ? "size " + PREFS.size : "", PREFS.me.skin ? meLabel("skin").toLowerCase() + " skin" : ""].filter(Boolean).join(", ");
-  const who = youName() === "you" ? "you" : esc(youName());
-  const nLooks = OUTFITS.saved.length;
+  const who = youName() === "you" ? "" : esc(youName());
+  const date = new Date().toLocaleDateString("en-GB", {weekday:"long", day:"numeric", month:"long"});
+  const d = S.wx ? wxDay(S.wx) : null, worn = wornToday(), l = worn ? {ids:worn.ids, title:worn.title, why:""} : todayLook(), busy = !!S.todayBusy;
+  const nGaps = CLOSET.length ? gapsList().length : 0, going = S.current && S.round.votes.length, nLooks = OUTFITS.saved.length;
+  const wx = !PLACE ? `<button type="button" class="link-btn td-wx" data-act="place">Add the weather</button>`
+    : `<button type="button" class="td-wx" data-act="place" aria-label="Weather: change the place">${d ? esc((PLACE.name ? PLACE.name + ". " : "") + wxLine(d)) : S.wxErr ? "No weather just now" : "The weather…"}</button>`;
+  let hero;
+  if (!looksReady()) hero = `<div class="plate quiet"><i>${CLOSET.length ? "A top and a pair of trousers, and looks begin" : "Your closet starts with a photo"}</i></div>
+      <h2 class="td-t">${CLOSET.length ? "Almost there" : "Start your closet"}</h2>
+      <p class="td-why">${CLOSET.length ? "Add a top and a pair of trousers (or a suit) and Drape suggests what to wear each day, for the day's weather." : "Photograph your clothes, one at a time or as you wear them. Drape then suggests what to wear each day, for the day's weather."}</p>
+      <div class="td-acts"><button type="button" class="cta" data-act="closet">${CLOSET.length ? "Add to my closet" : "Add my first piece"}</button></div>`;
+  else if (!l) hero = `<div class="plate quiet" role="status"><i>${busy ? "Choosing what to wear…" : S.todayErr ? "No look just now" : "…"}</i></div>${!busy ? `<div class="td-acts"><button type="button" class="outline-btn" data-act="td-next">Suggest a look</button></div>` : ""}`;
+  else hero = `${lookPlate(l.ids)}<h2 class="td-t">${esc(l.title)}</h2>${l.why ? `<p class="td-why">${esc(l.why)}</p>` : ""}
+      <div class="td-acts">${worn ? `<span class="td-worn">Wearing it today</span><button type="button" class="link-btn" data-act="td-undo">Undo</button>`
+        : `<button type="button" class="cta" data-act="td-wear">Wear this</button><button type="button" class="link-btn" data-act="td-next"${busy ? " disabled" : ""}>${busy ? "Choosing…" : "Another look"}</button>`}</div>`;
+  const row = (act, name, note) => `<li><button type="button" data-act="${act}"><b>${name}</b>${note ? `<small>${note}</small>` : ""}</button></li>`;
+  const pl = (n, w) => n + " " + w + (n === 1 ? "" : "s");
   return `<main class="screen roomy hub" aria-labelledby="hub-h">
     <header class="hub-top"><span class="hb-l who"><button type="button" class="av-btn" data-act="people" aria-label="${PEOPLE.list.length > 1 ? "Switch person: now " + esc(person().name) : "Add a person"}"><span class="av">${esc((person().name || "?")[0].toUpperCase())}</span></button></span><span class="wordmark">Drape</span>${hbtns(true)}</header>
-    <h1 id="hub-h" class="h1 hub-h">${youName() === "you" ? "What would you like to do?" : "What would " + esc(youName()) + " like to do?"}</h1>
-    <nav class="hub-tiles" aria-label="Ways in">
-      <button type="button" class="hub-tile wide" data-act="closet">${pic(covers, "Your closet")}<span class="ht-cap"><b>${youName() === "you" ? "My closet" : who + "'s closet"}</b><small>${CLOSET.length ? CLOSET.length + " piece" + (CLOSET.length === 1 ? "" : "s") + (groups ? ": " + esc(groups) : "") : "Empty for now: start with a photo of a piece"}</small></span></button>
-      <button type="button" class="hub-tile" data-act="outfits">${pic(lkPics, "Looks")}<span class="ht-cap"><b>Looks</b><small>${nLooks ? nLooks + " saved look" + (nLooks === 1 ? "" : "s") : "Outfits from your own clothes"}</small></span></button>
-      <button type="button" class="hub-tile" data-act="discover">${pic(spics.slice(0, 1), "New")}<span class="ht-cap"><b>Find something new</b><small>${going ? "Carry on: " + esc(catLabel(Q.type)) : last ? "Last time: " + esc(last) : "From 100+ stores"}</small></span></button>
-    </nav>
-    <button type="button" class="hub-row" data-act="saved"><b>Saved &amp; liked</b>${spics.length ? `<span class="ht-thumbs" aria-hidden="true">${spics.slice(0, 3).map((u) => `<img src="${img(u, 200)}" alt="" loading="lazy">`).join("")}</span>` : ""}<small>${kept.length || "None yet"}</small>${ICON.fwd}</button>
-    <footer class="hub-foot"><p class="about-line hub-about">${me ? `For ${who}: ${esc(me)}. ` : ""}<button type="button" class="link-btn" data-act="about">${me ? "Change" : "Add " + (youName() === "you" ? "your" : esc(youName()) + "'s") + " height and build"}</button></p>
-      <button type="button" class="ver" data-act="refresh" aria-label="Update the app (version ${APP_VERSION})">Drape ${APP_VERSION} · update</button></footer>
+    <section class="td" aria-labelledby="hub-h">
+      <div class="td-head"><h1 id="hub-h" class="td-date">${who ? who + ", " + esc(date.replace(/^\w/, (c) => c.toLowerCase())) : esc(date)}</h1>${wx}</div>
+      ${hero}
+    </section>
+    <nav class="idx" aria-label="More in Drape"><ul>
+      ${row("closet", who ? who + "'s closet" : "Closet", CLOSET.length ? pl(CLOSET.length, "piece") : "Empty")}
+      ${row("outfits", "Looks", nLooks ? nLooks + " saved" : "")}
+      ${row("missing", "What's missing", nGaps ? pl(nGaps, "idea") : "")}
+      ${row("discover", "Find something new", going ? "Carry on" : "")}
+      ${row("saved", "Saved", kept.length ? String(kept.length) : "")}
+    </ul></nav>
+    <footer class="hub-foot"><button type="button" class="ver" data-act="refresh" aria-label="Update the app (version ${APP_VERSION})">Drape ${APP_VERSION} · update</button>${PLACE ? `<a class="wx-credit" href="https://open-meteo.com/" target="_blank" rel="noopener">Weather data by Open-Meteo.com</a>` : ""}</footer>
   </main>`;
 }
 function renderStart(){
@@ -3161,8 +3222,11 @@ function lookOrder(ids){ return ids.map((id) => CLOSET.find((x) => x.id === id))
 function lookOk(ids){
   const items = ids.map((id) => CLOSET.find((x) => x.id === id)).filter(Boolean), r = items.map(roleOf);
   const n = (x) => r.filter((y) => y === x).length;
-  return items.length >= 2 && (n("suit") === 1 ? n("bottom") === 0 : n("top") >= 1 && n("bottom") === 1) && n("shoes") <= 1 && n("layer") <= 1 && n("top") <= 1;
+  // a knit can go over a shirt or tee (1.21: cool days)
+  const tops = items.filter((x) => roleOf(x) === "top"), topsOk = tops.length <= 1 || (tops.length === 2 && tops.filter(knitLike).length === 1);
+  return items.length >= 2 && (n("suit") === 1 ? n("bottom") === 0 : n("top") >= 1 && n("bottom") === 1) && n("shoes") <= 1 && n("layer") <= 1 && topsOk;
 }
+function knitLike(it){ return it.type === "Knitwear" || it.type === "Sweatshirts"; }
 function lookTitle(items){
   const cs = uniq(items.filter((it) => roleOf(it) !== "shoes").map(pieceColour).filter(Boolean));
   const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -3178,19 +3242,24 @@ function lookWhy(items){
   return a + ", and " + b + ".";
 }
 // Without the AI (or when it doesn't answer): by colour and dress level, nudged by the looks you loved or turned down.
-function composeLooks(occ, count){
-  const P = lookPieces(), by = (r) => P.filter((it) => roleOf(it) === r);
+function composeLooks(occ, count, opt){
+  opt = opt || {};
+  const P = opt.pieces || lookPieces(), by = (r) => P.filter((it) => roleOf(it) === r), lay = opt.layer || "", skip = opt.skip || new Set();
   const tops = by("top"), bottoms = by("bottom"), shoes = by("shoes"), layers = by("layer"), suits = by("suit");
   const loved = new Set(OUTFITS.votes.filter((v) => v.v > 0).flatMap((v) => v.ids)), no = new Set(OUTFITS.votes.filter((v) => v.v < 0).map((v) => v.key));
   const want = OCC_LEVEL[occ] || 0, cands = [], must = S.lkWith && P.some((x) => x.id === S.lkWith) ? S.lkWith : "";
   const bases = suits.map((s) => [s]).concat(tops.flatMap((t) => bottoms.map((b) => [t, b])));
-  for (const base of bases) for (const sh of shoes.length ? shoes : [null]) for (const ly of [null].concat(base.length === 1 ? [] : layers)){
-    const items = [ly, ...base, sh].filter(Boolean), key = outfitKey(items.map((x) => x.id));
-    if (no.has(key) || (must && !items.some((x) => x.id === must))) continue;
+  const mids = lay === "need" || lay === "coat" ? tops.filter(knitLike) : [];
+  for (const base of bases) for (const sh of shoes.length ? shoes : [null]) for (const ly of [null].concat(base.length === 1 ? [] : layers)) for (const mid of [null].concat(base.length === 2 && !knitLike(base[0]) ? mids : [])){
+    const items = [ly, mid, ...base, sh].filter(Boolean), key = outfitKey(items.map((x) => x.id));
+    if (no.has(key) || skip.has(key) || (must && !items.some((x) => x.id === must)) || (lay === "none" && ly)) continue;
     const loud = uniq(items.map(pieceColour).filter((c) => c && !NEUTRALS.has(c) && c !== "blue"));
     const lv = items.map(dressLevel), avg = lv.reduce((a, b) => a + b, 0) / lv.length;
     let s = Math.random() * 0.9 - (loud.length > 1 ? 3 : 0) - (Math.max(...lv) - Math.min(...lv)) * 0.7 - (want ? Math.abs(avg - want) * 0.8 : 0);
     s += items.filter((x) => loved.has(x.id)).length * 0.6 + (ly && (occ === "Work" || occ === "Evening" || occ === "Travel") ? 0.5 : 0) + (ly && occ === "Weekend" ? -0.2 : 0);
+    // the weather (1.21): a cool day wants a layer or a knit, a cold one a jacket or coat
+    if (lay === "need" && (layers.length || mids.length)) s += ly ? 1.6 : mid ? 1.2 : base.some(knitLike) ? 0.4 : -2.2;
+    if (lay === "coat" && layers.length) s += (ly && (ly.type === "Coats" || ly.type === "Jackets") ? 2.4 : ly ? 0.6 : -3) + (mid ? 0.5 : 0);
     cands.push({items, s, key});
   }
   cands.sort((a, b) => b.s - a.s);
@@ -3203,16 +3272,17 @@ function composeLooks(occ, count){
     for (const x of c.items) used[x.id] = (used[x.id] || 0) + 1;
     out.push(c);
   }
-  return out.map((c) => ({ids:lookOrder(c.items.map((x) => x.id)).map((x) => x.id), title:lookTitle(c.items), why:lookWhy(c.items)}));
+  return out.map((c) => ({ids:lookOrder(c.items.map((x) => x.id)).map((x) => x.id), title:lookTitle(c.items), why:lookWhy(c.items) + (opt.day ? wxWhy(c.items, opt.day) : "")}));
 }
-async function composeAI(occ){
-  const P = lookPieces().slice(0, 80), nm = (id) => (CLOSET.find((x) => x.id === id) || {}).name;
+async function composeAI(occ, opt){
+  opt = opt || {};
+  const P = (opt.pieces || lookPieces()).slice(0, 80), nm = (id) => (CLOSET.find((x) => x.id === id) || {}).name, inP = new Set(P.map((x) => x.id)), skip = opt.skip || new Set();
   const said = (v) => OUTFITS.votes.filter((x) => x.v === v).slice(-8).map((x) => x.ids.map(nm).filter(Boolean).join(" + ")).filter(Boolean);
   const j = await aiCall("/outfits", {occasion:occ, pieces:P.map((p) => ({id:p.id, name:p.name, type:p.type, kind:p.kind, colour:p.colour, pattern:p.pattern, fabric:p.fabric, formality:p.formality, brand:p.brand})),
-    liked:said(1), disliked:said(-1), me:textMeLine(), styles:(Q.styles || []).slice(0, 8), must:S.lkWith || ""}, 60000);
+    liked:said(1), disliked:said(-1), me:textMeLine(), styles:(Q.styles || []).slice(0, 8), must:opt.today ? "" : S.lkWith || "", weather:opt.weather || "", count:opt.count || 4, worn:opt.worn || []}, 60000);
   const no = new Set(OUTFITS.votes.filter((v) => v.v < 0).map((v) => v.key)), seen = new Set();
   const looks = (j.looks || []).map((l) => ({ids:lookOrder(uniq((l.ids || []).map(String))).map((x) => x.id), title:String(l.title || "").slice(0, 60), why:String(l.why || "").slice(0, 240)}))
-    .filter((l) => lookOk(l.ids) && (!S.lkWith || l.ids.includes(S.lkWith)) && !no.has(outfitKey(l.ids)) && !seen.has(outfitKey(l.ids)) && seen.add(outfitKey(l.ids)));
+    .filter((l) => lookOk(l.ids) && l.ids.every((id) => inP.has(id)) && (opt.today || !S.lkWith || l.ids.includes(S.lkWith)) && !no.has(outfitKey(l.ids)) && !skip.has(outfitKey(l.ids)) && !seen.has(outfitKey(l.ids)) && seen.add(outfitKey(l.ids)));
   for (const l of looks) if (!l.title) l.title = lookTitle(lookOrder(l.ids));
   return {looks, model:j.model || ""};
 }
@@ -3257,6 +3327,253 @@ function renderLooks(){
     <button type="button" class="cta" data-act="lk-go"${busy ? " disabled" : ""}>${L && L.list.length ? "Compose new looks" : "Compose looks"}</button>`}
     ${OUTFITS.saved.length ? `<section class="card" aria-label="Your looks"><h2>Your looks</h2><ul class="lk-saved">${OUTFITS.saved.map((l) => `<li class="look">${lookCollage(l.ids)}<h3 class="look-t">${esc(l.title)}</h3><button type="button" class="link-btn" style="align-self:flex-start;min-height:30px;padding:0" data-act="lk-unsave" data-v="${esc(l.id)}">Remove</button></li>`).join("")}</ul></section>` : ""}
   </main>`;
+}
+
+/* ---------------- Today (1.21): what to wear, from your closet and the day's weather ---------------- */
+// The weather comes from Open-Meteo: free, no key, data under CC BY 4.0 (credited at the foot of Home).
+// Where: your location (asked once) or a city you choose. It's kept on this phone, for everyone on it.
+let PLACE = load("place", null);   // {name, lat, lon, by:"here" | "city"}
+let WORN = load("worn", []);       // per person, newest first: {d:"2026-12-17", ids, title, at}
+let TODAY = load("today", null);   // per person: {d, looks:[{ids, title, why}], k, src, model, worn}
+let GAPS = load("gaps", {no:[]});  // per person: what's missing that you said isn't for you
+const pad2 = (n) => String(n).padStart(2, "0");
+const dayKey = (t) => { t = t || new Date(); return t.getFullYear() + "-" + pad2(t.getMonth() + 1) + "-" + pad2(t.getDate()); };
+const daysAgo = (d) => Math.round((new Date(dayKey() + "T12:00") - new Date(d + "T12:00")) / 864e5);
+const WMO = {0:"clear", 1:"mostly clear", 2:"partly cloudy", 3:"overcast", 45:"foggy", 48:"foggy", 51:"drizzle", 53:"drizzle", 55:"drizzle", 56:"freezing drizzle", 57:"freezing drizzle",
+  61:"light rain", 63:"rain", 65:"heavy rain", 66:"freezing rain", 67:"freezing rain", 71:"light snow", 73:"snow", 75:"heavy snow", 77:"snow", 80:"showers", 81:"showers", 82:"heavy showers",
+  85:"snow showers", 86:"snow showers", 95:"thunderstorms", 96:"thunderstorms", 99:"thunderstorms"};
+const WX_API = "https://api.open-meteo.com/v1/forecast", GEO_API = "https://geocoding-api.open-meteo.com/v1/search";
+async function wxFetch(force){
+  if (!PLACE) return null;
+  const c = S.wx || load("wx", null);
+  if (!force && c && c.lat === PLACE.lat && c.lon === PLACE.lon && c.day === dayKey() && Date.now() - c.at < 3 * 3600e3) return (S.wx = c);
+  const q = "?latitude=" + PLACE.lat + "&longitude=" + PLACE.lon + "&timezone=auto&forecast_days=16&daily=weather_code,temperature_2m_max,temperature_2m_min,apparent_temperature_max,apparent_temperature_min,precipitation_probability_max,wind_speed_10m_max";
+  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 12000);
+  let j;
+  try{ const r = await fetch(WX_API + q, {signal:ctl.signal}); if (!r.ok) throw new Error("the weather service answered " + r.status); j = await r.json(); }
+  catch(e){ throw new Error(e.name === "AbortError" ? "the weather didn't come in time" : e.message); }
+  finally{ clearTimeout(t); }
+  const D = j.daily || {}, n = (a, k) => (Array.isArray(a) && a[k] != null ? +a[k] : null);
+  const days = (D.time || []).map((date, k) => ({date, code:n(D.weather_code, k), max:n(D.temperature_2m_max, k), min:n(D.temperature_2m_min, k), fmax:n(D.apparent_temperature_max, k), fmin:n(D.apparent_temperature_min, k), rain:n(D.precipitation_probability_max, k) || 0, wind:n(D.wind_speed_10m_max, k) || 0})).filter((x) => x.max != null);
+  if (!days.length) throw new Error("no forecast for this place");
+  const d = {at:Date.now(), day:dayKey(), lat:PLACE.lat, lon:PLACE.lon, days};
+  save("wx", d); return (S.wx = d);
+}
+const wxDay = (wx, date) => (wx && wx.days.find((x) => x.date === (date || dayKey()))) || null;
+const feels = (d) => (d.fmax != null ? d.fmax : d.max);
+function wxBand(d){ const f = feels(d); return f >= 28 ? "hot" : f >= 23 ? "warm" : f >= 17 ? "mild" : f >= 11 ? "cool" : "cold"; }
+const deg = (x) => Math.round(x) + "°";
+function wxLine(d){
+  if (!d) return "";
+  const w = WMO[d.code] || "";
+  return deg(d.max) + (w ? (/s$|ing$/.test(w) ? " with " : " and ") + w : "") + ", " + deg(d.min) + " at night." + (d.rain >= 50 ? " Rain likely." : d.rain >= 30 ? " A chance of rain." : "") + (d.wind >= 35 ? " Windy." : "");
+}
+const wxBrief = (d) => `high ${Math.round(d.max)}°C (feels like ${Math.round(feels(d))}°C), low ${Math.round(d.min)}°C, ${WMO[d.code] || "mixed"}, ${Math.round(d.rain)}% chance of rain, wind up to ${Math.round(d.wind)} km/h`;
+// Pieces that don't suit the day are left out before the looks are put together.
+const WARM_W = /\b(wool|woollen|woolen|cashmere|merino|alpaca|mohair|lambswool|fleece|flannel|tweed|corduroy|cord|cords|shearling|down|puffer|quilted|padded|sherpa|heavyweight|cable)\b/;
+const LIGHT_W = /\b(linen|seersucker|mesh|short sleeves?|short-sleeved?|lightweight|sandals?|slides?|espadrilles?)\b/;
+const pieceText = (it) => [it.name, it.kind, it.fabric, it.pattern, (it.details || []).join(" ")].join(" ").toLowerCase();
+function wxOk(it, d){
+  if (!d) return true;
+  const b = wxBand(d), t = it.type, h = pieceText(it), warm = WARM_W.test(h), light = LIGHT_W.test(h);
+  const se = (it.seasons || []).map((x) => String(x).toLowerCase()), only = (l) => se.length > 0 && se.every((x) => l.includes(x));
+  if (t === "Shoes" && d.rain >= 50 && /\bsuede\b/.test(h)) return false;
+  if (b === "hot") return !(["Coats", "Jackets", "Blazers", "Knitwear", "Sweatshirts"].includes(t) || warm || /\bboots?\b|chukka/.test(h) || only(["autumn", "fall", "winter"]));
+  if (b === "warm") return !(t === "Coats" || (["Jackets", "Knitwear", "Sweatshirts"].includes(t) && warm) || /\b(puffer|down|shearling)\b/.test(h) || only(["winter"]));
+  if (b === "mild") return !((t === "Coats" && d.fmin != null && d.fmin >= 12) || /\b(puffer|down|shearling)\b/.test(h) || (t === "Shorts" && feels(d) < 21));
+  return !(t === "Shorts" || t === "Swimwear" || (light && t !== "Shoes") || /\b(sandals?|slides?|espadrilles?)\b/.test(h) || only(["summer"]));
+}
+function layerNeed(d){
+  if (!d) return "";
+  const b = wxBand(d), low = d.fmin != null ? d.fmin : d.min;
+  return b === "cold" ? "coat" : b === "cool" || (b === "mild" && low < 13) ? "need" : b === "hot" || (b === "warm" && low >= 17) ? "none" : "";
+}
+// A short clause for looks put together without the AI.
+function wxWhy(items, d){
+  const b = wxBand(d), ly = items.find((x) => roleOf(x) === "layer") || (items.filter((x) => roleOf(x) === "top").length === 2 ? items.find(knitLike) : null);
+  if (ly && (b === "cool" || b === "cold" || b === "mild")) return ` The ${shortName(ly).toLowerCase()} is for the ${deg(d.min)} morning and evening.`;
+  if (b === "hot") return ` Light pieces for ${deg(d.max)}.`;
+  if (d.rain >= 50) return " Nothing that minds the rain.";
+  return "";
+}
+const readyOf = (P) => { const has = (r) => P.some((it) => roleOf(it) === r); return has("suit") || (has("top") && has("bottom")); };
+const lookLive = (l) => l && l.ids.length && l.ids.every((id) => CLOSET.some((x) => x.id === id && !x.sameAs));
+function todayLook(){
+  if (!TODAY || TODAY.d !== dayKey()) return null;
+  const l = TODAY.looks[TODAY.k];
+  return lookLive(l) ? l : null;
+}
+const wornToday = () => WORN.find((w) => w.d === dayKey()) || null;
+function lastWorn(it){ const w = WORN.find((x) => x.ids.includes(it.id)); return w ? {d:w.d, n:WORN.filter((x) => x.ids.includes(it.id)).length} : null; }
+async function todayEnsure(){
+  if (PLACE && !S.wx && !S.wxBusy){ S.wxBusy = true; wxFetch().then(() => { S.wxErr = ""; }).catch((e) => { S.wxErr = e.message; }).then(() => { S.wxBusy = false; if (S.screen === "hub") render(); }); }
+  if (S.todayBusy || !looksReady() || todayLook() || wornToday()) return;
+  await todayCompose(false);
+}
+async function todayCompose(more){
+  if (S.todayBusy) return;
+  S.todayBusy = true; S.todayErr = ""; if (S.screen === "hub") render();
+  try{
+    let d = null;
+    try{ d = wxDay(await wxFetch()); S.wxErr = ""; }catch(e){ S.wxErr = e.message; }
+    const keep = more && TODAY && TODAY.d === dayKey() ? TODAY : null;
+    const skip = new Set(keep ? keep.looks.map((l) => outfitKey(l.ids)) : []);
+    const week = dayKey(new Date(Date.now() - 6 * 864e5)), recent = WORN.filter((w) => w.d >= week && w.d !== dayKey());
+    for (const w of recent) skip.add(outfitKey(w.ids));
+    const nm = (id) => shortName(CLOSET.find((x) => x.id === id) || {name:""});
+    let P = lookPieces().filter((it) => wxOk(it, d));
+    if (!readyOf(P)) P = lookPieces();
+    let looks = [], src = "rules", model = "";
+    if (aiOn()){
+      try{ const r = await composeAI("Any day", {today:true, pieces:P, weather:d ? wxBrief(d) : "", count:3, worn:recent.slice(0, 6).map((w) => w.ids.map(nm).join(" + ")), skip}); if (r.looks.length){ looks = r.looks.slice(0, 3); src = "ai"; model = r.model; } }
+      catch(e){ S.todayErr = e.message; }
+    }
+    if (!looks.length) looks = composeLooks("Any day", 3, {pieces:P, layer:layerNeed(d), skip, day:d});
+    if (!looks.length && skip.size) looks = composeLooks("Any day", 3, {pieces:P, layer:layerNeed(d), day:d});
+    if (keep){ const k = keep.looks.length; keep.looks = keep.looks.concat(looks).slice(-24); keep.k = looks.length ? Math.min(k, keep.looks.length - looks.length) : 0; Object.assign(keep, {src, model}); }
+    else TODAY = {d:dayKey(), looks, k:0, src, model};
+    save("today", TODAY);
+  } finally { S.todayBusy = false; }
+  closetImgs(CLOSET); if (S.screen === "hub") render();
+}
+function todayNext(){
+  if (!TODAY || TODAY.d !== dayKey()) return todayCompose(false);
+  for (let k = TODAY.k + 1; k < TODAY.looks.length; k++) if (lookLive(TODAY.looks[k])){ TODAY.k = k; save("today", TODAY); return render(); }
+  todayCompose(true);
+}
+function todayWear(){
+  const l = todayLook(); if (!l) return;
+  WORN = [{d:dayKey(), ids:l.ids.slice(), title:l.title, at:Date.now()}].concat(WORN.filter((w) => w.d !== dayKey())).slice(0, 500);
+  save("worn", WORN); cloudDirty(); render();
+}
+function todayUndo(){ WORN = WORN.filter((w) => w.d !== dayKey()); save("worn", WORN); cloudDirty(); render(); }
+async function placeHere(){
+  if (!navigator.geolocation) return toast("This phone can't share its location: type a city instead");
+  S.place = Object.assign(S.place || {}, {busy:"here"}); render();
+  navigator.geolocation.getCurrentPosition((p) => placeSet({name:"", lat:+p.coords.latitude.toFixed(3), lon:+p.coords.longitude.toFixed(3), by:"here"}),
+    (e) => { S.place = Object.assign(S.place || {}, {busy:"", err:e.code === 1 ? "Location is off for Drape: type a city instead" : "Couldn't find where you are: type a city instead"}); render(); }, {timeout:15000, maximumAge:3600e3});
+}
+async function placeSearch(q){
+  q = String(q || "").trim(); if (q.length < 2) return;
+  S.place = Object.assign(S.place || {}, {q, busy:"search", err:"", res:[]}); render();
+  try{
+    const r = await fetch(GEO_API + "?count=6&language=en&format=json&name=" + encodeURIComponent(q)); if (!r.ok) throw new Error("the search answered " + r.status);
+    const j = await r.json();
+    S.place.res = (j.results || []).map((x) => ({name:x.name, where:[x.admin1, x.country].filter(Boolean).join(", "), lat:+(+x.latitude).toFixed(3), lon:+(+x.longitude).toFixed(3)}));
+    if (!S.place.res.length) S.place.err = "No place by that name";
+  }catch(e){ S.place.err = "Couldn't search: " + e.message; }
+  S.place.busy = ""; render();
+}
+function placeSet(pl){
+  PLACE = pl; save("place", PLACE); S.place = null; S.wx = null; S.wxErr = "";
+  if (TODAY && TODAY.d === dayKey() && !wornToday()){ TODAY = null; save("today", TODAY); }
+  render(); todayEnsure();
+}
+function renderPlaceSheet(){
+  const P = S.place || {};
+  return `<div class="scrim" data-act="scrim"><section class="sheet" role="dialog" aria-modal="true" aria-labelledby="pl-h">
+    <h2 id="pl-h">The weather for your looks</h2>
+    <p class="sub" style="margin:-6px 0 0">Today's look is put together for the day's weather where you are.</p>
+    <button type="button" class="outline-btn" data-act="place-here"${P.busy ? " disabled" : ""}>${P.busy === "here" ? "Finding where you are…" : "Use where I am"}</button>
+    <form class="pl-form" data-form="place"><label class="rowx"><span>City</span><input id="pl-q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Or type a city" value="${esc(P.q || "")}"></label></form>
+    ${P.busy === "search" ? `<p class="small-note" role="status">Looking…</p>` : ""}
+    ${P.err ? `<p class="small-note" role="status">${esc(P.err)}</p>` : ""}
+    ${(P.res || []).length ? `<ul class="pl-res">${P.res.map((x, k) => `<li><button type="button" data-act="place-pick" data-v="${k}"><b>${esc(x.name)}</b><small>${esc(x.where)}</small></button></li>`).join("")}</ul>` : ""}
+    ${PLACE ? `<button type="button" class="link-btn" data-act="place-clear">No weather</button>` : ""}
+  </section></div>`;
+}
+// A look laid out like a catalogue plate: the pieces alone on ivory (a piece still without its catalogue photo shows its name).
+function lookPlate(ids){
+  const items = lookOrder(ids);
+  return `<div class="plate n${Math.min(5, items.length)}">${items.map((it) => `<button type="button" class="pl-${roleOf(it)}" data-act="closet-open" data-v="${esc(it.id)}" aria-label="${esc(it.name)}">${cover(it) ? `<img src="${esc(cover(it))}" alt="" loading="lazy">` : `<i>${esc(shortName(it))}</i>`}</button>`).join("")}</div>`;
+}
+
+/* ---------------- What's missing (1.21): the pieces that would do the most with what you have ---------------- */
+const STAPLES = [
+  {k:"white-oxford", name:"White oxford shirt", type:"Shirts", col:["white", "ecru", "cream"], level:3, find:"white oxford shirt"},
+  {k:"blue-oxford", name:"Light blue oxford shirt", type:"Shirts", col:["blue", "sky"], level:3, find:"light blue oxford shirt"},
+  {k:"white-tee", name:"White T-shirt", type:"T-shirts", col:["white", "ecru", "cream"], level:1, light:true, find:"white heavyweight t-shirt"},
+  {k:"navy-polo", name:"Navy polo", type:"Polos", col:["navy"], level:2, light:true, find:"navy knitted polo"},
+  {k:"navy-knit", name:"Navy merino knit", type:"Knitwear", col:["navy"], level:3, warm:true, find:"navy merino crew neck"},
+  {k:"grey-knit", name:"Grey crew neck", type:"Knitwear", col:["grey", "charcoal"], level:3, warm:true, find:"grey crew neck sweater"},
+  {k:"stone-chinos", name:"Stone chinos", type:"Trousers", col:["stone", "beige", "khaki", "sand", "tan"], level:3, find:"stone chinos"},
+  {k:"navy-trousers", name:"Navy trousers", type:"Trousers", col:["navy"], level:3, find:"navy pleated trousers"},
+  {k:"grey-trousers", name:"Grey wool trousers", type:"Trousers", col:["grey", "charcoal"], level:4, warm:true, find:"grey wool trousers"},
+  {k:"dark-jeans", name:"Dark jeans", type:"Jeans", col:["blue", "indigo", "navy", "denim"], level:2, find:"dark indigo jeans"},
+  {k:"chino-shorts", name:"Chino shorts", type:"Shorts", col:null, level:1, light:true, find:"chino shorts"},
+  {k:"navy-blazer", name:"Navy blazer", type:"Blazers", col:["navy"], level:4, find:"navy unstructured blazer"},
+  {k:"overshirt", name:"An overshirt", type:"Overshirts", col:null, level:2, find:"overshirt"},
+  {k:"light-jacket", name:"A light jacket", type:"Jackets", col:null, level:2, find:"harrington jacket"},
+  {k:"short-coat", name:"A hip-length coat", type:"Coats", col:null, level:4, warm:true, find:"short wool coat"},
+  {k:"white-sneakers", name:"White sneakers", type:"Shoes", shoe:"sneaker", cat:"Sneakers", col:["white"], level:2, find:"white leather sneakers"},
+  {k:"loafers", name:"Brown loafers", type:"Shoes", shoe:"smart", cat:"Smart shoes", col:["brown", "tan", "burgundy", "cognac"], level:4, find:"brown suede loafers"},
+  {k:"boots", name:"Chukka or Chelsea boots", type:"Shoes", shoe:"boot", cat:"Boots", col:null, level:3, warm:true, find:"suede chukka boots"},
+];
+function shoeKind(it){
+  const h = pieceText(it) + " " + String(it.brand || "").toLowerCase();
+  return /boot|chukka|chelsea/.test(h) ? "boot" : /loafer|derby|oxford shoe|brogue|monk|moccasin|driver|dress shoe/.test(h) ? "smart" : /sandal|slide|espadrille/.test(h) ? "sandal" : "sneaker";
+}
+function hasStaple(st, P){
+  return P.some((it) => it.type === st.type && (!st.shoe || shoeKind(it) === st.shoe) && (!st.col || colourWords(it.colour + " " + it.name + (it.type === "Jeans" ? " denim" : "")).some((c) => st.col.includes(c))));
+}
+// How many looks a piece would make with the closet: same rules as composeLooks (one loud colour, close dress levels).
+function looksWith(x, P){
+  const all = P.concat([x]), by = (r) => all.filter((it) => roleOf(it) === r);
+  const tops = by("top"), bottoms = by("bottom"), shoes = by("shoes"), layers = by("layer"), suits = by("suit");
+  const bases = suits.map((s) => [s]).concat(tops.flatMap((t) => bottoms.map((b) => [t, b])));
+  let n = 0; const mates = new Set();
+  for (const base of bases) for (const sh of shoes.length ? shoes : [null]) for (const ly of [null].concat(base.length === 1 ? [] : layers)){
+    const items = [ly, ...base, sh].filter(Boolean);
+    if (!items.includes(x)) continue;
+    const loud = uniq(items.map(pieceColour).filter((c) => c && !NEUTRALS.has(c) && c !== "blue")), lv = items.map(dressLevel);
+    if (loud.length > 1 || Math.max(...lv) - Math.min(...lv) > 2) continue;
+    n++; for (const it of items) if (it !== x) mates.add(it.id);
+  }
+  return {n, mates:mates.size};
+}
+function gapsList(all){
+  const P = lookPieces(), role = (r) => P.some((it) => roleOf(it) === r), m = new Date().getMonth() + 1, south = PLACE && PLACE.lat < 0;
+  const wx = S.wx && S.wx.days ? S.wx.days.slice(0, 7) : [], when = wx.length ? " this week." : " ahead.";
+  const coolSoon = wx.length ? wx.some((d) => feels(d) < 18) : south ? m >= 5 && m <= 9 : m >= 11 || m <= 3;
+  const hotSoon = wx.length ? wx.some((d) => feels(d) >= 26) : south ? m >= 11 || m <= 3 : m >= 5 && m <= 9;
+  const hasWarm = P.some((it) => knitLike(it) || it.type === "Coats" || (roleOf(it) === "layer" && WARM_W.test(pieceText(it))));
+  const hasLight = P.some((it) => it.type === "T-shirts" || it.type === "Polos" || it.type === "Shorts");
+  const dressy = P.some((it) => roleOf(it) !== "shoes" && dressLevel(it) >= 4), shoes = P.filter((it) => roleOf(it) === "shoes");
+  const no = new Set(GAPS.no || []), out = [];
+  for (const st of STAPLES){
+    if (no.has(st.k) || hasStaple(st, P)) continue;
+    const x = {id:"gap:" + st.k, name:st.name, type:st.type, colour:(st.col || ["navy"])[0], formality:st.level};
+    const w = looksWith(x, P), r = ROLES[st.type];
+    let need = 0, why = "";
+    if (r === "shoes" && !shoes.length){ need = 30; why = "No shoes in the closet yet: every look needs a pair."; }
+    else if ((r === "top" && !role("top")) || (r === "bottom" && !role("bottom"))){ need = 30; why = r === "top" ? "Looks need a top to start from." : "Looks need a pair of trousers to stand on."; }
+    else if (st.type === "Coats" && coolSoon && !P.some((it) => it.type === "Coats")){ need = hasWarm ? 9 : 13; why = "No coat yet for the cold days" + when; }
+    else if (st.warm && !hasWarm && coolSoon){ need = 12; why = "Nothing warm yet for the cool days" + when; }
+    else if (st.shoe === "boot" && coolSoon && !shoes.some((it) => shoeKind(it) === "boot")){ need = 5; why = "For cold and wet days: no boots yet."; }
+    else if (st.shoe === "smart" && !shoes.some((it) => shoeKind(it) === "smart")){ need = 6; why = "Every pair you have is casual: these take a look to dinner."; }
+    else if (r === "layer" && !role("layer")){ need = 8; why = "Nothing yet to wear over a shirt."; }
+    else if (st.light && !hasLight && hotSoon){ need = 8; why = "Nothing light yet for the hot days" + when; }
+    else if (st.type === "Blazers" && !dressy){ need = 7; why = "Nothing dressier than a shirt yet: a blazer covers dinners and meetings."; }
+    if (!w.n && !need) continue;
+    out.push({st, looks:w.n, mates:w.mates, why:[why, w.mates ? "Goes with " + w.mates + " of your pieces." : ""].filter(Boolean).join(" "), s:need + Math.min(w.n, 40) * 0.6 + w.mates * 0.3});
+  }
+  out.sort((a, b) => b.s - a.s);
+  return all ? out : out.slice(0, 6);
+}
+function renderMissing(){
+  const G = gapsList(), hidden = (GAPS.no || []).length;
+  return `<main class="screen roomy" aria-labelledby="ms-h">
+    <header class="top"><button type="button" class="icon-btn" data-act="hub" aria-label="Home">${ICON.back}</button><span class="meta">What's missing</span>${hbtns(true)}</header>
+    <div><h1 id="ms-h" class="h1">What's missing</h1><p class="sub">${CLOSET.length ? "The pieces that would do the most with what you already have." : "Add a few pieces to your closet first: what's missing is worked out from them."}</p></div>
+    ${CLOSET.length && G.length ? `<ul class="gaps">${G.map((g) => `<li class="gap"><div class="gp-h"><h2>${esc(g.st.name)}</h2>${g.looks ? `<span class="gp-n">${g.looks > 40 ? "40+" : g.looks} new look${g.looks === 1 ? "" : "s"}</span>` : ""}</div>
+      <p>${esc(g.why)}</p><div class="gp-acts"><button type="button" class="outline-btn" data-act="gap-find" data-v="${g.st.k}">Find it</button><button type="button" class="link-btn" data-act="gap-no" data-v="${g.st.k}">Not for me</button></div></li>`).join("")}</ul>` : CLOSET.length ? `<p class="sub">Nothing obvious is missing: your closet covers the basics.</p>` : `<button type="button" class="outline-btn" data-act="closet">Go to my closet</button>`}
+    ${hidden ? `<button type="button" class="link-btn" style="align-self:flex-start" data-act="gap-reset">Show the ${hidden} you hid</button>` : ""}
+  </main>`;
+}
+function gapFind(k){
+  const st = STAPLES.find((x) => x.k === k); if (!st) return;
+  Q.type = st.cat || st.type; Q.text = st.find; save("query", Q);
+  openScreen("start");
 }
 
 const dataBlob = async (url) => (await fetch(url)).blob();
@@ -3498,6 +3815,9 @@ async function closetImportData(d, quiet){
     if (Array.isArray(m.liked) && !(LIKED || []).length){ LIKED = m.liked; save("liked", LIKED); }
     if (Array.isArray(m.myPhotos) && !PHOTOS.length) storePhotos(m.myPhotos);
     if (m.stylist && !STYLIST){ STYLIST = m.stylist; save("stylist", STYLIST); }
+    if (m.outfits && Array.isArray(m.outfits.saved) && !OUTFITS.saved.length && !OUTFITS.votes.length){ OUTFITS = m.outfits; save("outfits", OUTFITS); }
+    if (Array.isArray(m.worn) && !WORN.length){ WORN = m.worn; save("worn", WORN); }
+    if (m.gaps && Array.isArray(m.gaps.no) && !(GAPS.no || []).length){ GAPS = m.gaps; save("gaps", GAPS); }
     if (m.prefs && !(PREFS.me && (PREFS.me.height || PREFS.me.build))){ PREFS = Object.assign(PREFS, m.prefs); save("prefs", PREFS); }
     return add.length;
   }
@@ -3521,7 +3841,7 @@ async function backupData(){
     try{ const b = await IDB.get(cKey(it, n)); if (b) photos[it.id + "|" + n] = await new Promise((ok) => { const r = new FileReader(); r.onload = () => ok(r.result); r.readAsDataURL(b); }); }catch(e){}
   }
   return {app:"drape", kind:"closet", version:2, appVersion:APP_VERSION, person:person().name, at:new Date().toISOString(), items:CLOSET, photos,
-    more:{prefs:PREFS, taste:TASTE, saved:SAVED, liked:LIKED, picks:PICKS, myPhotos:PHOTOS, stylist:STYLIST}};
+    more:{prefs:PREFS, taste:TASTE, saved:SAVED, liked:LIKED, picks:PICKS, myPhotos:PHOTOS, stylist:STYLIST, outfits:OUTFITS, worn:WORN, gaps:GAPS}};
 }
 async function cloudBackup(force){
   if (!cloudOn() || S.cloudBusy) return;
@@ -3793,7 +4113,7 @@ function renderClosetItem(){
   return `<div class="scrim" data-act="scrim"><section class="sheet tryon" role="dialog" aria-modal="true" aria-labelledby="ci-t">
     <span class="grab" aria-hidden="true"></span>
     ${pics.length ? `<div class="pc-gal ci-pics">${pics.map((x) => `<button type="button" class="web-ph" data-act="cphoto-open" data-n="${x.n}" aria-label="Photo ${x.n + 1}${x.n === c ? ", the main one" : ""}"><img src="${esc(x.u)}" alt="">${x.n === c && pics.length > 1 ? `<span class="pc-main">Main photo</span>` : ""}${x.n === it.studio ? `<span class="pc-ai">AI studio photo</span>` : ""}</button>`).join("")}</div>` : ""}
-    <div>${it.brand ? `<p class="pc-brand">${esc(it.brand)}</p>` : ""}<h2 id="ci-t" class="pc-name">${esc(shortName(it))}</h2>${it.model ? `<p class="pc-model">${esc(it.model)}</p>` : ""}</div>
+    <div>${it.brand ? `<p class="pc-brand">${esc(it.brand)}</p>` : ""}<h2 id="ci-t" class="pc-name">${esc(shortName(it))}</h2>${it.model ? `<p class="pc-model">${esc(it.model)}</p>` : ""}${(() => { const w = lastWorn(it); if (!w) return ""; const a = daysAgo(w.d); return `<p class="pc-worn">${a <= 0 ? "Worn today" : a === 1 ? "Worn yesterday" : "Last worn " + new Date(w.d + "T12:00").toLocaleDateString("en-GB", {day:"numeric", month:"long"})}${w.n > 1 ? ", " + w.n + " times in Drape" : ""}</p>`; })()}</div>
     ${it.info || (it.links || []).length ? `<div class="about-it">${it.info ? `<p>${esc(it.info)}</p>` : ""}${(it.links || []).length ? `<p class="about-links">${it.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.title)} ${ICON.ext}</a>`).join("")}</p>` : ""}</div>` : ""}
     ${(it.details || []).length ? `<ul class="look-items">${it.details.map((d) => `<li>${esc(d)}</li>`).join("")}</ul>` : ""}
     ${webOnly.length ? `<div class="st-sec"><span class="mono-label">More photos from the web: tap one to see it, or make it the main photo</span><div class="pc-web">${webOnly.map((u) => `<button type="button" data-act="pweb-open" data-v="${esc(u)}" aria-label="A photo from the web"><img src="${esc(u)}" alt="" referrerpolicy="no-referrer" loading="lazy"></button>`).join("")}</div>${it.webErr ? `<p class="small-note" style="text-align:left;margin:0">Some couldn't be kept on the phone: ${esc(it.webErr)}.</p>` : ""}</div>` : ""}
@@ -3881,9 +4201,10 @@ function render(){
   const app = document.getElementById("app");
   // Re-drawing keeps the details view where you had scrolled it.
   const dt = document.getElementById("detail"), keepTop = dt && S.detail && dt.dataset.id === S.detail.item.id ? dt.scrollTop : 0;
-  let html = S.screen === "explore" ? renderExplore() : S.screen === "shop" ? renderShop() : S.screen === "profile" ? renderProfile() : S.screen === "saved" ? renderSaved() : S.screen === "closet" ? renderCloset() : S.screen === "outfits" ? renderLooks() : S.screen === "start" ? renderStart() : renderHub();
+  let html = S.screen === "explore" ? renderExplore() : S.screen === "shop" ? renderShop() : S.screen === "profile" ? renderProfile() : S.screen === "saved" ? renderSaved() : S.screen === "closet" ? renderCloset() : S.screen === "outfits" ? renderLooks() : S.screen === "missing" ? renderMissing() : S.screen === "start" ? renderStart() : renderHub();
   if (S.sheet && S.current) html += renderSheet();
   if (S.people) html += renderPeopleSheet();
+  if (S.place) html += renderPlaceSheet();
   if (S.tryon) html += renderTryon();
   if (S.lightbox) html += `<div class="lightbox" data-act="lightbox-close" role="dialog" aria-label="Photo"><img src="${esc(S.lightbox)}" alt="" referrerpolicy="no-referrer"><span class="lb-x">${ICON.close}</span>${S.lbOwn ? `<div class="lb-acts">${S.lbOwn.n !== coverN(CLOSET.find((x) => x.id === S.lbOwn.id) || {}) ? `<button type="button" data-act="cphoto-main">Make it the main photo</button>` : `<span>The main photo</span>`}<button type="button" data-act="cphoto-del">Remove this photo</button></div>` : S.lbWeb ? `<div class="lb-acts"><button type="button" data-act="web-main">Make it the main photo</button></div>` : ""}</div>`;
   if (S.moods && S.screen === "start") html += renderMoods();
@@ -3896,7 +4217,7 @@ function render(){
   if (S.modal) html += renderModal();
   if (S.toast && !S.toast.undo) html += renderToast();
   app.innerHTML = html;
-  document.body.classList.toggle("lock", !!(S.sheet || S.people || S.tryon || S.cadd || S.citem || S.cupd || S.cpaste || S.modal || S.detail || Z.open || (S.moods && S.screen === "start") || (S.cways && S.screen === "closet")));
+  document.body.classList.toggle("lock", !!(S.sheet || S.people || S.place || S.tryon || S.cadd || S.citem || S.cupd || S.cpaste || S.modal || S.detail || Z.open || (S.moods && S.screen === "start") || (S.cways && S.screen === "closet")));
   if (S.detail){ const d2 = document.getElementById("detail"); if (d2) d2.scrollTop = keepTop; bindDetail(); }
   if (S.screen === "explore"){ tryAhead(); bindSwipe(); if (S.current){ preloadUrl(photoAt(S.current, curPh() + 1, 900)); loadCardMore(S.current); } }
   const f = S.focus && document.querySelector(S.focus);
@@ -4133,10 +4454,21 @@ const ACTIONS = {
     if (S.sheet) setTimeout(() => { S.sheet = false; render(); }, 300);
   },
   broaden(){ Q.type = "Surprise me"; save("query", Q); S.current = nextIdea(); render(); },
-  scrim(el, e){ if (e.target !== el) return; if (S.modal){ S.modal = null; } else if (S.cupd){ if (S.cupd.state !== "applying") S.cupd = null; } else if (S.cpaste){ S.cpaste = false; } else if (S.cadd){ if (S.cadd.state !== "reading") S.cadd = null; } else if (S.citem){ S.citem = null; S.cfound = null; } else if (S.tryon){ if (S.tryon.state !== "busy") S.tryon = null; } else if (S.people){ S.people = false; } else if (S.moods && S.screen === "start"){ S.moods = false; } else if (S.cways && S.screen === "closet"){ S.cways = false; } else S.sheet = false; render(); },
+  scrim(el, e){ if (e.target !== el) return; if (S.modal){ S.modal = null; } else if (S.place){ S.place = null; } else if (S.cupd){ if (S.cupd.state !== "applying") S.cupd = null; } else if (S.cpaste){ S.cpaste = false; } else if (S.cadd){ if (S.cadd.state !== "reading") S.cadd = null; } else if (S.citem){ S.citem = null; S.cfound = null; } else if (S.tryon){ if (S.tryon.state !== "busy") S.tryon = null; } else if (S.people){ S.people = false; } else if (S.moods && S.screen === "start"){ S.moods = false; } else if (S.cways && S.screen === "closet"){ S.cways = false; } else S.sheet = false; render(); },
   "photo-add"(){ FILE_IN.click(); },
   closet(){ openScreen("closet"); checkInbox(); studioQueue(); },
-  hub(){ S.sheet = false; S.stack = []; go("hub"); },
+  hub(){ S.sheet = false; S.stack = []; go("hub"); todayEnsure(); },
+  missing(){ openScreen("missing"); },
+  "td-wear"(){ todayWear(); },
+  "td-undo"(){ todayUndo(); },
+  "td-next"(){ todayNext(); },
+  place(){ S.place = {q:"", res:[]}; render(); S.focus = null; },
+  "place-here"(){ placeHere(); },
+  "place-pick"(el){ const x = ((S.place || {}).res || [])[+el.dataset.v]; if (x) placeSet({name:x.name, lat:x.lat, lon:x.lon, by:"city"}); },
+  "place-clear"(){ PLACE = null; save("place", null); S.place = null; S.wx = null; render(); },
+  "gap-find"(el){ gapFind(el.dataset.v); },
+  "gap-no"(el){ GAPS.no = uniq((GAPS.no || []).concat([el.dataset.v])); save("gaps", GAPS); cloudDirty(); render(); },
+  "gap-reset"(){ GAPS.no = []; save("gaps", GAPS); cloudDirty(); render(); },
   discover(){ if (S.current && S.round.votes.length){ S.stack = ["hub", "start"]; go("explore"); } else openScreen("start"); },
   "closet-back"(){ backScreen(); },
   "closet-group"(el){ S.cgroup = el.dataset.v; render(); },
@@ -4234,6 +4566,10 @@ document.addEventListener("click", (e) => {
   if (!el) return;
   const fn = ACTIONS[el.dataset.act];
   if (fn) fn(el, e);
+});
+document.addEventListener("submit", (e) => {
+  const f = e.target; if (!f || !f.dataset || f.dataset.form !== "place") return;
+  e.preventDefault(); const q = f.querySelector("#pl-q"); if (q){ q.blur(); placeSearch(q.value); }
 });
 document.addEventListener("input", (e) => {
   if (e.target.id === "txt"){ Q.text = e.target.value; save("query", Q); }
@@ -4556,6 +4892,8 @@ slimPhotos().then(() => setTimeout(maybeStylist, 1500));
 render();
 afterUpdate();
 checkServer();
+if (S.screen === "hub") setTimeout(todayEnsure, 400);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && S.screen === "hub" && !S.todayBusy && !todayLook()) todayEnsure(); });
 // Back to a search in progress: reload the catalog (cached), then carry on where you were.
 if (S.screen === "explore" && !S.sampleRound && (S.current || S.round.votes.length)) loadCatalog().then((pool) => { S.pool = pool; if (S.queue.length <= LOW_QUEUE) refill(); if (!S.current){ S.current = takeNext(); render(); } else preloadAhead(); }).catch(() => {});
 if ("serviceWorker" in navigator && location.protocol === "https:"){

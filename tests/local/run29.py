@@ -31,7 +31,7 @@ async def main():
         assert t["size"] == "S" and t["model"] == "Performance Tee" and t["type"] == "T-shirts" and t["formality"] == 3 and t["info"] == "second"
         assert pz["size"] == "S (waist 68-76 cm)" and pz["formality"] == 2 and sh["size"] == "40.5"
         # the piece's page shows the size
-        await page.click('.hub-tile[data-act="closet"]'); await page.wait_for_timeout(300)
+        await page.click('.idx [data-act="closet"]'); await page.wait_for_timeout(300)
         await page.evaluate("S.citem = 't1'; render()") if await page.evaluate("'citem' in S") else None
         src = open(HERE + '/../../index.html').read(); assert '"size\":\"…\"' in src or '"size":"…"' in src; print('task format has size')
         assert not errs, errs; print("OK"); await b.close()

@@ -25,7 +25,7 @@ async def main():
         it = await page.evaluate("CLOSET[0]"); print("applied by itself:", it["name"], "|", it["model"], "| size", it["size"], "| photos", it["photos"], "| claude", it["claude"])
         assert it["model"] == "530 · MR530SG" and it["size"] == "40.5" and it["photos"] == 2 and it["claude"] == "done"
         dels = [c for c in calls if c[0] == "DELETE"]; print("taken out of the inbox:", dels[0][1]); assert len(dels) == 1 and "person=Me" in dels[0][1] and dels[0][2] == "x"
-        await page.click('.hub-tile[data-act="closet"]'); await page.wait_for_timeout(500)
+        await page.click('.idx [data-act="closet"]'); await page.wait_for_timeout(500)
         note = await page.inner_text(".screen"); assert "Claude's update came in: New Balance 530 White/Silver/Navy" in note
         n_get = len([c for c in calls if c[0] == "GET" and "/inbox" in c[1]]); print("inbox looked at", n_get, "times")
         await page.screenshot(path=OUT + "e1-inbox.png")

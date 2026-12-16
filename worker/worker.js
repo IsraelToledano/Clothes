@@ -30,7 +30,7 @@
 // On the free plan Cloudflare blocks requests past that instead of charging.
 
 // Bump with the app version so a report shows whether the server was redeployed.
-const SERVER_VERSION = "1.8.1";
+const SERVER_VERSION = "1.9.0";
 const APP_ORIGIN = "https://israeltoledano.github.io";
 // Gemma 4 26B (4B active) is fast and costs about a sixth of Llama 3.3 70B per idea in the free allowance.
 const TEXT_MODEL = "@cf/google/gemma-4-26b-a4b-it";
@@ -1139,12 +1139,15 @@ async function outfits(env, b) {
   if (pieces.length < 2) throw new HttpError(400, "Add at least two pieces to the closet first");
   const ids = new Set(pieces.map((p) => p.id)), occasion = s(b.occasion, 30) || "Any day", must = ids.has(s(b.must, 40)) ? s(b.must, 40) : "";
   const list = (v, n) => (Array.isArray(v) ? v : []).map((x) => s(x, 160)).filter(Boolean).slice(0, n);
-  const liked = list(b.liked, 8), disliked = list(b.disliked, 8), styles = list(b.styles, 8);
-  const sys = `You are a menswear stylist dressing one man from his own closet, for ${occasion === "Any day" ? "everyday wear" : occasion.toLowerCase()}. Put together 4 looks using only the pieces listed, by their ids.
-Each look: one top (shirt, tee, polo or knit) and one bottom, or a suit; shoes when he has any; at most one layer on top (overshirt, jacket, blazer or coat) when it helps.
-Colours that sit together: tonal, or quiet neutrals (navy, white, grey, olive, beige, brown, black) with at most one stronger colour. Keep every piece within one step of the same dress level. Make the 4 looks different from each other; use a piece in at most two looks.${must ? ` Every look must include ${must}.` : ""}
+  const liked = list(b.liked, 8), disliked = list(b.disliked, 8), styles = list(b.styles, 8), worn = list(b.worn, 10);
+  // 1.9: the day's weather (from the app) and how many looks; the app has already left out pieces wrong for the weather.
+  const weather = s(b.weather, 300), count = Math.max(1, Math.min(6, Math.round(+b.count) || 4));
+  const sys = `You are a menswear stylist dressing one man from his own closet, for ${occasion === "Any day" ? "everyday wear" : occasion.toLowerCase()}${weather ? ", today" : ""}. Put together ${count} look${count === 1 ? "" : "s"} using only the pieces listed, by their ids.${weather ? `
+Dress for the weather: ${weather}. Hot (28°C and up): light, breathable pieces, no layer. Cool (under 17°C): a knit or a layer on top. Cold (under 11°C): a jacket or coat. Rain: no suede, a layer that copes with it. Say in "why" how the look suits the weather.` : ""}
+Each look: one top (shirt, tee, polo or knit) and one bottom, or a suit; on a cool day a knit can go over a shirt or tee; shoes when he has any; at most one layer on top (overshirt, jacket, blazer or coat) when it helps.
+Colours that sit together: tonal, or quiet neutrals (navy, white, grey, olive, beige, brown, black) with at most one stronger colour. Keep every piece within one step of the same dress level. Make the ${count} looks different from each other; use a piece in at most two looks.${must ? ` Every look must include ${must}.` : ""}
 Answer JSON only: {"looks":[{"title":"3 to 5 plain words","ids":["..."],"why":"one sentence on why it works: colour, texture, proportion"}]}`;
-  const user = `His closet:\n${pieces.map((p) => p.id + ": " + [p.name, p.type, p.kind, p.colour, p.pattern, p.fabric, p.brand, p.formality ? "dress level " + p.formality + "/5" : ""].filter(Boolean).join(" | ")).join("\n")}${b.me ? "\nAbout him: " + s(b.me, 300) : ""}${styles.length ? "\nStyles he likes: " + styles.join(", ") : ""}${liked.length ? "\nLooks he loved: " + liked.join("; ") : ""}${disliked.length ? "\nLooks he turned down: " + disliked.join("; ") : ""}`;
+  const user = `His closet:\n${pieces.map((p) => p.id + ": " + [p.name, p.type, p.kind, p.colour, p.pattern, p.fabric, p.brand, p.formality ? "dress level " + p.formality + "/5" : ""].filter(Boolean).join(" | ")).join("\n")}${b.me ? "\nAbout him: " + s(b.me, 300) : ""}${styles.length ? "\nStyles he likes: " + styles.join(", ") : ""}${liked.length ? "\nLooks he loved: " + liked.join("; ") : ""}${disliked.length ? "\nLooks he turned down: " + disliked.join("; ") : ""}${worn.length ? "\nWorn lately (don't repeat these exact looks): " + worn.join("; ") : ""}`;
   const messages = [{ role: "system", content: sys }, { role: "user", content: user }];
   let out = null, model = TEXT_MODEL;
   try { out = await mainText(env, messages); } catch (e) { if (e instanceof HttpError && e.status === 429) throw e; }

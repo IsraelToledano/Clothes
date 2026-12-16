@@ -41,7 +41,7 @@ async def main():
         wanted = await page.evaluate("CLOSET.filter(studioWanted).map((x) => x.id)"); print("   wanted:", wanted); assert wanted == ["ln", "ut"]
         # on: the closet opens and they're made, one at a time
         await page.evaluate("localStorage.setItem('clothes:studio-auto', '\"on\"')")
-        await page.click('.hub-tile[data-act="closet"]'); await page.wait_for_timeout(150)
+        await page.click('.idx [data-act="closet"]'); await page.wait_for_timeout(150)
         line = await page.locator('[role="status"]').all_inner_texts(); print("2. while making:", line)
         await page.wait_for_function("!STUDIO_RUN", timeout=15000); await page.wait_for_timeout(500)
         c = await page.evaluate("CLOSET.map((x) => ({id:x.id, photos:x.photos, studio:x.studio, cover:coverN(x)}))"); print("   after:", c, "calls", STUDIO["n"], "files per call", STUDIO["files"])

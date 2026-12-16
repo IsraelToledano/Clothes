@@ -108,8 +108,8 @@ try {
   }, [WORKER, (tok = await token()), expected, BRIEF]);
   await page.reload();
   await page.waitForTimeout(800);
-  R.app.home = await page.evaluate(() => ({ screen: S.screen, tiles: [...document.querySelectorAll(".hub-tile b")].map((b) => b.innerText) }));
-  await page.click('.hub-tile[data-act="discover"]'); await page.waitForTimeout(300);
+  R.app.home = await page.evaluate(() => ({ screen: S.screen, tiles: [...document.querySelectorAll(".idx b")].map((b) => b.innerText) }));
+  await page.click('.idx [data-act="discover"]'); await page.waitForTimeout(300);
   await page.click('[data-act="go"]');
   const t0 = Date.now();
   let tokAt = Date.now();
@@ -290,7 +290,7 @@ try {
       const dan = await page.evaluate(() => ({ name: person().name, screen: S.screen, votes: TASTE.votes.length, saved: SAVED.length, about: document.getElementById("about-h").innerText }));
       await page.click('[data-act="me"][data-k="height"][data-v="tall"]'); await page.click('[data-act="me"][data-k="build"][data-v="broad"]');
       await page.click('[data-act="profile-back"]'); await page.waitForTimeout(300);
-      await page.click('.hub-tile[data-act="discover"]'); await page.waitForTimeout(300);
+      await page.click('.idx [data-act="discover"]'); await page.waitForTimeout(300);
       await page.selectOption("#cat", "Suits"); await page.click('[data-act="go"]'); await page.waitForSelector("#card img.prod.ok", { timeout: 20000 }); await page.waitForTimeout(500);
       dan.header = await page.innerText("header .meta"); dan.first = await page.evaluate(() => S.current.store + " | " + S.current.title + " | " + S.current.why);
       await page.keyboard.press("ArrowLeft"); await page.waitForTimeout(300);
@@ -370,7 +370,7 @@ try {
       fs.writeFileSync(path.join(OUT, "closet-piece.jpg"), Buffer.from(await r.arrayBuffer()));
       if (!fs.existsSync(path.join(OUT, "portrait.jpg"))) { const q = await fetch(WORKER + "/portrait?code=" + encodeURIComponent(tok)); if (q.ok) fs.writeFileSync(path.join(OUT, "portrait.jpg"), Buffer.from(await q.arrayBuffer())); }
       await page.evaluate(() => { S.screen = "hub"; S.stack = []; S.tryon = null; S.sheet = false; render(); });
-      await page.click('.hub-tile[data-act="closet"]'); await page.waitForTimeout(400);
+      await page.click('.idx [data-act="closet"]'); await page.waitForTimeout(400);
       const add = async (mode, file) => {
         const t = Date.now();
         await page.evaluate((m) => { CLOSET_IN.dataset.mode = m; }, mode);
@@ -426,9 +426,9 @@ try {
       try {
         const x = (R.app.v118 = {});
         await page.evaluate(() => { S.citem = null; S.cfound = null; S.screen = "hub"; S.stack = []; render(); });
-        x.home = await page.evaluate(() => [...document.querySelectorAll(".hub-tile .ht-cap b, .hub-row b")].map((b) => b.innerText));
+        x.home = await page.evaluate(() => [...document.querySelectorAll(".idx li")].map((li) => li.innerText.replace("\n", ": ")) || [...document.querySelectorAll(".idx b")].map((b) => b.innerText));
         const t8 = Date.now();
-        await page.click('.hub-tile[data-act="outfits"]');
+        await page.click('.idx [data-act="outfits"]');
         await page.waitForFunction(() => S.looks && S.looks.state === "done", null, { timeout: 75000 }).catch(() => {});
         x.looks = await page.evaluate(() => S.looks ? { state: S.looks.state, src: S.looks.src, model: S.looks.model, err: S.looks.err, ms: S.looks.ms, list: S.looks.list.map((l) => ({ title: l.title, why: l.why, pieces: l.ids.map((id) => (CLOSET.find((y) => y.id === id) || {}).name), ok: lookOk(l.ids) })) } : null);
         x.wallMs = Date.now() - t8;
@@ -436,9 +436,9 @@ try {
         await page.screenshot({ path: path.join(OUT, "v118-looks.png"), fullPage: true });
         if (x.looks && x.looks.list.length) { await page.click('[data-act="lk-love"][data-v="0"]'); await page.waitForTimeout(300); x.saved = await page.evaluate(() => OUTFITS.saved.length); }
         await page.click('[data-act="hub"]'); await page.waitForTimeout(300);
-        x.homeAfter = await page.evaluate(() => (document.querySelector('.hub-tile[data-act="outfits"] small') || {}).innerText);
+        x.homeAfter = await page.evaluate(() => (document.querySelector('.idx [data-act="outfits"] small') || {}).innerText);
         await page.screenshot({ path: path.join(OUT, "v118-home.png"), fullPage: true });
-        await page.click('.hub-tile[data-act="closet"]'); await page.waitForTimeout(800);
+        await page.click('.idx [data-act="closet"]'); await page.waitForTimeout(800);
         await page.screenshot({ path: path.join(OUT, "v118-closet.png"), fullPage: true });
         log("1.18", x);
       } catch (e) { R.app.v118 = Object.assign(R.app.v118 || {}, { err: String(e).slice(0, 300) }); }
@@ -467,6 +467,28 @@ try {
         await page.screenshot({ path: path.join(OUT, "v119-closet.png"), fullPage: true });
         log("1.19", x);
       } catch (e) { R.app.v119 = Object.assign(R.app.v119 || {}, { err: String(e).slice(0, 300) }); }
+      // 1.21: Home is today: a look for the day's weather (Open-Meteo, Tel Aviv) from the real /outfits, Wear this, What's missing
+      try {
+        const x = (R.app.v121 = {});
+        await page.evaluate(() => { localStorage.setItem("clothes:place", JSON.stringify({ name: "Tel Aviv", lat: 32.081, lon: 34.781, by: "city" })); PLACE = load("place", null); TODAY = null; S.wx = null; S.citem = null; S.cfound = null; S.screen = "hub"; S.stack = []; render(); });
+        const sent = [];
+        const onReq = (rq) => { if (rq.url().startsWith(WORKER) && new URL(rq.url()).pathname === "/outfits") { try { const b = JSON.parse(rq.postData() || "{}"); sent.push({ weather: b.weather, count: b.count, pieces: (b.pieces || []).length }); } catch (e) {} } };
+        page.on("request", onReq);
+        const t10 = Date.now();
+        await page.evaluate(() => todayCompose(false));
+        await page.waitForFunction(() => !S.todayBusy, null, { timeout: 90000 }).catch(() => {});
+        x.ms = Date.now() - t10; x.sent = sent; page.off("request", onReq);
+        await page.waitForTimeout(800);
+        x.today = await page.evaluate(() => ({ wxLine: (document.querySelector(".td-wx") || {}).innerText, wxErr: S.wxErr || "", day: S.wx ? wxDay(S.wx) : null, src: TODAY && TODAY.src, model: TODAY && TODAY.model, err: S.todayErr || "",
+          looks: TODAY ? TODAY.looks.map((l) => ({ title: l.title, why: l.why, pieces: l.ids.map((id) => (CLOSET.find((y) => y.id === id) || {}).name) })) : [], plate: document.querySelectorAll(".plate img, .plate i").length }));
+        await page.screenshot({ path: path.join(OUT, "v121-home.png"), fullPage: true });
+        if (await page.locator('[data-act="td-wear"]').count()) { await page.click('[data-act="td-wear"]'); await page.waitForTimeout(200); x.worn = await page.evaluate(() => WORN.map((w) => w.title)); await page.click('[data-act="td-undo"]'); }
+        await page.click('.idx [data-act="missing"]'); await page.waitForTimeout(500);
+        x.missing = await page.evaluate(() => gapsList().map((g) => g.st.name + ": " + g.looks + " looks. " + g.why));
+        await page.screenshot({ path: path.join(OUT, "v121-missing.png"), fullPage: true });
+        await page.click('[data-act="hub"]'); await page.waitForTimeout(300);
+        log("1.21", x);
+      } catch (e) { R.app.v121 = Object.assign(R.app.v121 || {}, { err: String(e).slice(0, 300) }); }
       // 1.13: Claude's update for the shirt (with two store photos, in through /img), a try-on of it, the cloud backup and back
       const w = (R.app.v113 = {});
       w.task = await page.evaluate(async () => { const t = await claudeTask(); const l = t ? JSON.parse(t.split("PIECES: ")[1]) : []; return { pending: claudePending().length, inReport: l.length, withPhoto: l.filter((x) => x.photo).length, morePhotos: l.reduce((n, x) => n + (x.more_photos || []).length, 0), kb: Math.round(t.length / 1024) }; });
@@ -527,7 +549,7 @@ try {
       await pg.evaluate(() => { localStorage.clear(); localStorage.setItem("clothes:query", JSON.stringify({ type: "Suits", styles: ["Tailored"], text: "", mode: "style" })); });
       await pg.reload(); await pg.waitForTimeout(800);
       const ver = await pg.evaluate(() => APP_VERSION);
-      const home = await pg.evaluate(() => S.screen); await pg.click('.hub-tile[data-act="discover"]'); await pg.waitForTimeout(300);
+      const home = await pg.evaluate(() => S.screen); await pg.click('.idx [data-act="discover"]'); await pg.waitForTimeout(300);
       await pg.click('[data-act="go"]'); const t1 = Date.now();
       const ok = await pg.waitForSelector("#card img.prod.ok", { timeout: 30000 }).then(() => true).catch(() => false);
       R.app.deployed = { version: ver, home, firstCardMs: ok ? Date.now() - t1 : null, base: await pg.evaluate(() => CAT_BASE), pool: await pg.evaluate(() => (S.pool || []).length), catalogFiles: cat, first: ok ? await pg.evaluate(() => S.current.store + " | " + S.current.title) : "" };
@@ -581,6 +603,7 @@ const md = [
   `1.12 closet, what I'm wearing: ${JSON.stringify(a.v112 && a.v112.worn)}`,
   `1.18 Looks: ${JSON.stringify(a.v118)}`,
   `1.19 studio photos: ${JSON.stringify(a.v119)}`,
+  `1.21 today and what's missing: ${JSON.stringify(a.v121)}`,
   `1.17 more photos of a piece: ${JSON.stringify(a.v112 && a.v112.more)}`,
   `1.17 then a label photo (drawn): ${JSON.stringify(a.v112 && a.v112.labelRead)}`,
   `1.12 closet: ${JSON.stringify(a.v112 && { closet: a.v112.closet, idbPhotos: a.v112.idbPhotos, sheetPhotos: a.v112.sheetPhotos, linked: a.v112.linked, error: a.v112.error })}`,

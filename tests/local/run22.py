@@ -37,7 +37,7 @@ async def main():
         await page.evaluate(f"() => {{ localStorage.clear(); {AI} }}"); await page.evaluate("indexedDB.deleteDatabase('drape')")
         await page.reload(); await page.wait_for_timeout(500)
         # 1. The closet, from the header
-        await page.click('.hub-tile[data-act="closet"]'); await page.wait_for_timeout(300)
+        await page.click('.idx [data-act="closet"]'); await page.wait_for_timeout(300)
         assert await page.evaluate("S.screen") == "closet"
         await page.click('[data-act="closet-ways"]'); await page.wait_for_timeout(200)
         adds = await page.locator(".add-way").all_inner_texts(); print("1. ways to add:", [a.split("\n")[0] for a in adds]); assert len(adds) == 3
@@ -115,7 +115,7 @@ async def main():
         assert await page.evaluate("CLOSET.length") == 0; print("10. Nadav's closet is empty; Me's has", len(json.loads(await page.evaluate("localStorage.getItem('clothes:closet')"))))
         # 11. The search still works
         await page.click('[data-act="profile-back"]'); await page.wait_for_timeout(200)
-        await page.click('.hub-tile[data-act="discover"]'); await page.wait_for_timeout(200)
+        await page.click('.idx [data-act="discover"]'); await page.wait_for_timeout(200)
         await page.select_option("#cat", "Shirts"); await page.click('[data-act="go"]'); await page.wait_for_selector("#card", timeout=10000)
         print("11. search card:", await page.evaluate("S.current.title"))
         assert not errs, errs

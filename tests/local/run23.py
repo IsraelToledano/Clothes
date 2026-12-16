@@ -37,7 +37,7 @@ async def main():
         await page.goto("http://localhost:8000/"); await page.wait_for_timeout(200)
         await page.evaluate(f"() => {{ localStorage.clear(); {AI} }}"); await page.evaluate("indexedDB.deleteDatabase('drape')")
         await page.reload(); await page.wait_for_timeout(500)
-        await page.click('.hub-tile[data-act="closet"]'); await page.wait_for_timeout(300)
+        await page.click('.idx [data-act="closet"]'); await page.wait_for_timeout(300)
         line = await page.inner_text('[aria-label="Backup"] p'); print("1. backup line:", line)
         # a shoe from a photo
         async with page.expect_file_chooser() as fc: await page.click('[data-act="closet-ways"]'); await page.click('[data-act="closet-add"][data-v="piece"]')

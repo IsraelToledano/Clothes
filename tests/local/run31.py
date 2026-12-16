@@ -26,7 +26,7 @@ async def main():
         await page.evaluate("""() => { localStorage.clear(); localStorage.setItem('clothes:ai', JSON.stringify({url:'http://drape-ai.test', code:'x', on:true, health:{version:'1.6.1'}}));
           localStorage.setItem('clothes:closet', JSON.stringify([{id:'uq', name:'UNIQLO tee', type:'T-shirts', colour:'navy', brand:'UNIQLO', size:'S', photos:0, claude:'done'}])); }""")
         await page.reload(); await page.wait_for_timeout(500)
-        await page.click('.hub-tile[data-act="closet"]'); await page.wait_for_timeout(300)
+        await page.click('.idx [data-act="closet"]'); await page.wait_for_timeout(300)
         # the button asks for several photos
         await page.evaluate("window.__pick = []; CLOSET_IN.click = () => window.__pick.push([CLOSET_IN.dataset.mode, CLOSET_IN.multiple]); 0")
         await page.click('[data-act="closet-ways"]'); await page.click('[data-act="closet-add"][data-v="piece"]'); await page.wait_for_timeout(200); print("1. A piece asks for:", await page.evaluate("__pick"))

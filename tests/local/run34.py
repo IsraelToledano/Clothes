@@ -37,11 +37,11 @@ async def main():
         # an empty closet: no looks yet, a way to the closet
         await page.evaluate("""() => { localStorage.clear(); localStorage.setItem('clothes:ai', JSON.stringify({url:'http://drape-ai.test', code:'x', on:true, health:{version:'1.7.0'}})); localStorage.setItem('clothes:closet', JSON.stringify([{id:'x', name:'Tee', type:'T-shirts'}])); }""")
         await page.reload(); await page.wait_for_timeout(400)
-        await page.click('.hub-tile[data-act="outfits"]'); await page.wait_for_timeout(300)
+        await page.click('.idx [data-act="outfits"]'); await page.wait_for_timeout(300)
         t = await page.inner_text("main"); assert "Add at least a top and a pair of trousers" in t and await page.locator('[data-act="lk-go"]').count() == 0 and not state["bodies"]; print("1. one tee: no looks, a way to the closet")
         # a closet to dress from: the AI's looks, minus the ones that break the rules
         await page.evaluate(f"(c) => {{ localStorage.setItem('clothes:closet', JSON.stringify(c)); }}", CLOSET); await page.reload(); await page.wait_for_timeout(400)
-        await page.click('.hub-tile[data-act="outfits"]'); await page.wait_for_function("S.looks && S.looks.state === 'done'", timeout=8000); await page.wait_for_timeout(200)
+        await page.click('.idx [data-act="outfits"]'); await page.wait_for_function("S.looks && S.looks.state === 'done'", timeout=8000); await page.wait_for_timeout(200)
         L = await page.evaluate("S.looks"); print("2. AI looks:", [l["title"] for l in L["list"]], L["src"])
         assert [l["title"] for l in L["list"]] == ["Navy over olive", "Soft pink", "All navy"] and L["src"] == "ai"
         assert L["list"][0]["ids"] == ["hm", "nt", "uq", "nb"]  # layer, top, bottom, shoes
@@ -74,6 +74,6 @@ async def main():
         # the fallback never pairs two loud colours and keeps to the rules, over many tries
         bad = await page.evaluate("""() => { let bad = 0; for (let k = 0; k < 40; k++) for (const l of composeLooks(['Any day','Work','Evening','Weekend','Travel'][k % 5], 4)) if (!lookOk(l.ids)) bad++; return bad; }"""); print("6. fallback, 40 runs: looks breaking the rules:", bad); assert bad == 0
         # Home shows the saved look
-        await page.click('[data-act="hub"]'); await page.wait_for_timeout(300); t = await page.inner_text('.hub-tile[data-act="outfits"]'); print("7. Home:", t.replace("\n", " | ")); assert "1 saved look" in t
+        await page.click('[data-act="hub"]'); await page.wait_for_timeout(300); t = await page.inner_text('.idx [data-act="outfits"]'); print("7. Home:", t.replace("\n", " | ")); assert "1 saved" in t
         assert not errs, errs; print("OK"); await b.close()
 asyncio.run(main())

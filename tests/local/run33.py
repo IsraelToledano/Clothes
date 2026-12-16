@@ -24,7 +24,7 @@ async def main():
           localStorage.setItem('clothes:query', JSON.stringify({type:'Shirts', styles:['Tailored'], text:'', mode:'style'})); }""")
         await page.reload(); await page.wait_for_timeout(500)
         async def shot(n, full=False): await page.screenshot(path=OUT + f"v18-{n}.png", full_page=full)
-        await page.click('.hub-tile[data-act="discover"]'); await page.click('[data-act="go"]'); await page.wait_for_selector("#card", timeout=15000); await page.wait_for_timeout(1500); await shot("cards")
+        await page.click('.idx [data-act="discover"]'); await page.click('[data-act="go"]'); await page.wait_for_selector("#card", timeout=15000); await page.wait_for_timeout(1500); await shot("cards")
         await page.keyboard.press("ArrowRight"); await page.wait_for_timeout(1200)
         await page.evaluate("ACTIONS.details ? 0 : 0")
         btn = page.locator('.idea-body.row, [data-act="details"]').first

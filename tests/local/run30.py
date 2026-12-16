@@ -34,7 +34,7 @@ async def main():
             {id:'uq', name:'UNIQLO Corduroy Easy Ankle Pants, Olive', type:'Trousers', colour:'olive', photos:0, claude:'done'},
             {id:'hm', name:'H&M Regular Fit Textured Shirt, Navy', type:'Overshirts', colour:'navy', photos:0, claude:'done'}])); }""")
         await page.reload(); await page.wait_for_timeout(500)
-        await page.click('.hub-tile[data-act="closet"]'); await page.wait_for_timeout(300)
+        await page.click('.idx [data-act="closet"]'); await page.wait_for_timeout(300)
         # 1. what I'm wearing
         await page.evaluate(f"(async () => {{ const f = await ({MK})('worn'); await closetFromPhotos([f], 'worn'); }})()"); await page.wait_for_timeout(500)
         rows = await page.evaluate("S.cadd.items.map((x) => ({name:x.name, on:x.on, dupOf:x.dupOf || ''}))"); print("1. review:", rows)

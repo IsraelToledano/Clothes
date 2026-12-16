@@ -18,9 +18,8 @@ async def main():
           localStorage.setItem('clothes:closet', JSON.stringify([{id:'c1', name:'New Balance 530 White/Silver/Navy', type:'Shoes', photos:0, claude:'done'}])); }""")
         await page.reload(); await page.wait_for_timeout(600)
         assert await page.evaluate("S.screen") == "hub"
-        tiles = await page.locator(".hub-tile").all_inner_texts(); print("1. Home:", [t.replace("\n", " | ") for t in tiles])
-        assert len(tiles) == 3 and "My closet" in tiles[0] and "1 piece: 1 shoes" in tiles[0] and "Looks" in tiles[1] and "Find something new" in tiles[2] and "Last time: Polos & rugbys, tailored, quiet luxury" in tiles[2]
-        row = await page.inner_text(".hub-row"); print("   saved row:", row.replace("\n", " | ")); assert "Saved" in row and "3" in row
+        tiles = await page.locator(".idx li").all_inner_texts(); print("1. Home (1.21 index):", [t.replace("\n", " | ") for t in tiles])
+        assert len(tiles) == 5 and tiles[0] == "Closet\n1 piece" and tiles[1] == "Looks" and tiles[3] == "Find something new" and tiles[4] == "Saved\n3"
         hdr = await page.locator("header .icon-btn").count(); print("   header buttons:", hdr)
         await page.screenshot(path=OUT + "h1-home.png")
         # each way in, and back
@@ -34,16 +33,16 @@ async def main():
             assert await page.evaluate("S.screen") == "hub", act + " back"
         print("2. closet, looks, find, saved: each opens and comes back Home")
         # a search: from Home to cards; the cards' back goes to the search's screen, then Home; Home offers to carry on
-        await page.click('.hub-tile[data-act="discover"]'); await page.click('[data-act="go"]'); await page.wait_for_selector("#card", timeout=10000); await page.wait_for_timeout(300)
+        await page.click('.idx [data-act="discover"]'); await page.click('[data-act="go"]'); await page.wait_for_selector("#card", timeout=10000); await page.wait_for_timeout(300)
         await page.keyboard.press("ArrowLeft"); await page.wait_for_timeout(300)
         await page.click('[data-act="home"]'); await page.wait_for_timeout(200); assert await page.evaluate("S.screen") == "start"
         await page.click('[data-act="hub"]'); await page.wait_for_timeout(200)
-        t = await page.inner_text('.hub-tile[data-act="discover"]'); print("3. after a search:", t.replace("\n", " | ")); assert "Carry on: Polos & rugbys" in t
-        await page.click('.hub-tile[data-act="discover"]'); await page.wait_for_timeout(300); assert await page.evaluate("S.screen") == "explore"
+        t = await page.inner_text('.idx [data-act="discover"]'); print("3. after a search:", t.replace("\n", " | ")); assert "Carry on" in t
+        await page.click('.idx [data-act="discover"]'); await page.wait_for_timeout(300); assert await page.evaluate("S.screen") == "explore"
         await page.click('[data-act="home"]'); await page.click('[data-act="hub"]'); await page.wait_for_timeout(200)
         # the person's pill and About you are on Home
-        assert await page.locator('.who [data-act="people"]').count() == 1 and "For you: Under 170 cm, Slim, size S, fair skin" in await page.inner_text(".hub-about")
-        await page.click('.hub-about [data-act="about"]'); await page.wait_for_timeout(300); assert await page.evaluate("S.screen") == "profile"
+        assert await page.locator('.who [data-act="people"]').count() == 1
+        await page.click('.hub-top [data-act="profile"]'); await page.wait_for_timeout(300); assert await page.evaluate("S.screen") == "profile"
         await page.click('[data-act="profile-back"]'); await page.wait_for_timeout(200); assert await page.evaluate("S.screen") == "hub"
         print("4. person and About you on Home; profile comes back Home")
         assert not errs, errs; print("OK"); await b.close()

@@ -31,7 +31,7 @@ Everything you do is saved on the phone (`localStorage`, keys prefixed `clothes:
 | Route | What it does | Model |
 |---|---|---|
 | `POST /studio` | A shop-style photo of a piece from your closet, from your own photos of it | FLUX.2 klein 4B |
-| `POST /outfits` | Looks from your closet: 4 outfits using only your pieces' ids (anything else is dropped), for an occasion, learning from the looks you loved or turned down | Gemma 4 26B; Llama 3.3 70B as backup |
+| `POST /outfits` | Looks from your closet: 4 outfits using only your pieces' ids (anything else is dropped), for an occasion and (since 1.9.0) the day's weather, learning from the looks you loved or turned down and not repeating what you wore this week | Gemma 4 26B; Llama 3.3 70B as backup |
 | `POST /ideas` | Writes new ideas from the brief, today's swipes and long-term taste | Gemma 4 26B (`@cf/google/gemma-4-26b-a4b-it`); Llama 3.3 70B as backup |
 | `GET /diag` | One tiny test call per model with Cloudflare's exact answer ("Run a quick AI check" in the app; the result goes into the Drape report) | all three |
 | `GET /image` | Draws a product photo for one idea (the garment alone on an invisible mannequin, no person) | First five cards of a search: FLUX.1 schnell (1–2s, about 150 neurons). The rest: FLUX.2 klein 4B at 512×768 (9–14s, about 50 neurons), drawn ahead while you look at the current card. Each is the other's backup. |
@@ -68,6 +68,15 @@ On the phone, tap the version badge next to the logo (or **Update app** in the t
 ## Real products (since 1.0)
 
 AI-drawn photos on the free plan were too generic and too slow, so Drape shows real products: real photos, prices and links.
+
+### Home is today; what's missing (since 1.21)
+
+Home opens on today: the date, the day's weather in one line, and **one look from your closet for it**, laid out like a catalogue plate (the pieces' own catalogue photos on a warm ground). **Wear this** marks it worn today (the piece's page then says when you last wore it); **Another look** shows the next. Under it, the rest of Drape as a short index: Closet, Looks, What's missing, Find something new, Saved.
+
+- **The weather**: from [Open-Meteo](https://open-meteo.com/) (free, no key, no sign-up; data under CC BY 4.0, credited at the foot of Home). The place is a city you type or where you are (asked once), kept on this phone. Without it, looks still come, just not for a weather.
+- **The look**: pieces that don't suit the day are left out first (hot: no knits, jackets, coats, wool or boots; cool or cold: no shorts, linen or sandals; rain: no suede), then the AI stylist (`/outfits`, server 1.9.0, which now takes the weather, how many looks, and what you wore this week so it isn't repeated) puts three together. Without the AI, the rules do it and ask for a layer or a knit on cool days, a jacket or coat on cold ones. A knit can now go over a shirt or tee (Looks too).
+- **What's missing**: from a list of menswear staples, the ones your closet doesn't have, ranked by what they'd do: how many new looks each makes with your pieces, and what's missing for the days ahead (no coat for the cold, nothing light for the heat, no shoes, nothing dressy). **Find it** opens Find something new already set to it; **Not for me** hides it.
+- What you wore and what you hid go into the cloud backup with your looks.
 
 ### Catalogue main photos and ivory paper (since 1.20)
 

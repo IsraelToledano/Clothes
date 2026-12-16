@@ -54,15 +54,15 @@ async def main():
         async def shot(name, full=False):
             path = OUT + f"v18-{name}.png"; await page.screenshot(path=path, full_page=full); shots[name] = path
         await shot("hub", True)
-        await page.click('.hub-tile[data-act="closet"]'); await page.wait_for_timeout(900); await shot("closet", True)
+        await page.click('.idx [data-act="closet"]'); await page.wait_for_timeout(900); await shot("closet", True)
         await page.click('[data-act="closet-ways"]'); await page.wait_for_timeout(300); await shot("ways"); await page.click('[data-act="closet-ways-close"]')
         await page.click('[data-act="closet-open"][data-v="hm"]'); await page.wait_for_timeout(700); await shot("piece")
         await page.evaluate("document.querySelector('.sheet').scrollTop = 900"); await page.wait_for_timeout(200); await shot("piece2")
         await page.click('[data-act="closet-close"]'); await page.wait_for_timeout(200)
         await page.click('[data-act="closet-back"]'); await page.wait_for_timeout(300)
-        await page.click('.hub-tile[data-act="outfits"]'); await page.wait_for_function("S.looks && S.looks.state === 'done'", timeout=8000); await page.wait_for_timeout(900); await shot("looks"); await shot("looks-full", True)
+        await page.click('.idx [data-act="outfits"]'); await page.wait_for_function("S.looks && S.looks.state === 'done'", timeout=8000); await page.wait_for_timeout(900); await shot("looks"); await shot("looks-full", True)
         await page.click('[data-act="hub"]'); await page.wait_for_timeout(300)
-        await page.click('.hub-tile[data-act="discover"]'); await page.wait_for_timeout(400); await shot("start")
+        await page.click('.idx [data-act="discover"]'); await page.wait_for_timeout(400); await shot("start")
         await page.click('[data-act="moods"]'); await page.wait_for_timeout(300); await shot("moods")
         print(json.dumps({"errs": errs, "looks": await page.evaluate("S.looks && S.looks.list.map((l) => l.title)")}))
         await b.close()
