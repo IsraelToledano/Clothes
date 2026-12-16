@@ -1,0 +1,89 @@
+# Drape — notes for Claude
+
+Drape is a personal menswear app (a PWA on the owner's phone): a closet of his own clothes from photos,
+looks from that closet, and a swipe search through real products from real stores to find a style.
+
+- App: https://israeltoledano.github.io/Clothes/ (GitHub Pages, this repo, branch `main`)
+- AI server: https://clothes.srul7022.workers.dev (Cloudflare Worker in `worker/`, deployed by Cloudflare's GitHub build on push)
+- History of what each version added: `README.md` (newest sections first under "Real products").
+
+## Rules from the owner
+
+- **100% free.** No API keys, no credit card, no paid plans. Use what's already here: Workers AI (free daily
+  allowance, about 10,000 neurons), Workers KV (free tier), GitHub Pages and Actions, and keyless public APIs
+  (e.g. Open-Meteo for weather, free for non-commercial use, needs attribution).
+- **Full test before saying it works**: the local suite (`tests/local`) and the live test on GitHub Actions,
+  results read. Only then report it as done.
+- **Privacy.** The repo and its `live-results` branch are public. Never commit personal photos, report files,
+  or closet contents. Tests use drawn images only (`tests/local/mkimg.py`). Backups of the closet live in
+  Cloudflare KV, not in git.
+- **Replies in Hebrew, right to left** (wrap in `<div dir="rtl" align="right">`), short. He's a product manager:
+  give the outcome, not a recap of steps.
+- **Design**: the "Maison" look — white, black and warm greys, Bodoni Moda (display) + Jost (text), square
+  edges, a lot of air. Clean, prestigious, minimal (Dior, Chanel, Vogue), never utilitarian or crowded. Text must
+  be easy to read. A piece's main photo in the closet is the garment alone (a shop photo or a drawn studio
+  photo), never him or another model; photos of him are fine elsewhere.
+
+## Map
+
+- `index.html` — the whole app (HTML, CSS, JS in one file). `APP_VERSION`, `SERVER_EXPECTED` near the top of the
+  script. Screens are `render*` functions (`renderHub`, `renderCloset`, `renderClosetItem`, `renderLooks`,
+  `renderStart`, `renderExplore`...), actions are in the `ACTIONS` table (`data-act="..."`), `render()` redraws.
+- Storage: `localStorage` keys `clothes:*`; per-person keys through `keyOf` (`PER_PERSON` list); `load(k, d)` /
+  `save(k, v)`. Closet photos in IndexedDB, key `${person}|${itemId}|${n}`. A closet item has `photos` (count),
+  `web` / `webSrc` (shop photos kept), `cover` (chosen main), `studio` (drawn studio photo), `labels`, `sameAs`,
+  `claude` ("" | "asked" | "done"), and the text fields (name, brand, model, colour, fabric, kind, pattern, fit,
+  size, type, formality 1-5, details[], info, links[]).
+- `sw.js` — service worker; its cache name is `drape-vX.Y.Z` and must change with every app version.
+- `worker/worker.js` — the AI server (`SERVER_VERSION`). Routes are listed in README ("AI server"): ideas and
+  photos, `/outfits` (looks from the closet, Gemma 4 with Llama as backup), `/studio` (FLUX.2 klein studio photos),
+  try-on, label reading, `/backup`, `/inbox`...
+- `tests/live.mjs` + `.github/workflows/live-test.yml` — the live test: the real app against the real worker.
+- `tests/local/` — Playwright tests against a mocked worker (see its README).
+- `.github/workflows/claude-inbox.yml` — sends Claude's closet updates into the app.
+- `catalog/`, `scripts/build-catalog.mjs`, `catalog.yml`, `store-probe.yml` — the product catalog from stores.
+
+## Ship a change
+
+1. Bump `APP_VERSION` and the cache name in `sw.js` (and `SERVER_VERSION` in the worker if it changed; raise
+   `SERVER_EXPECTED` only if the app needs the new server). Add a README section for the version.
+2. `tests/check_js.sh` (syntax of the app's script and the worker).
+3. `tests/local/run_all.sh` — everything passes. Add a test for the new feature (`runNN.py`, next number).
+4. Commit with the usual footer, `git push origin main`.
+5. Wait for the check runs `deploy` (Pages) and `Workers Builds: clothes` to complete:
+   `gh api repos/IsraelToledano/Clothes/commits/$(git rev-parse HEAD)/check-runs --jq '.check_runs[] | [.name, .status, .conclusion] | @tsv'`
+6. `gh workflow run live-test.yml -R IsraelToledano/Clothes`, wait (`gh run list -R IsraelToledano/Clothes --workflow live-test.yml -L 1`),
+   then `git fetch origin live-results && git show origin/live-results:live-results/summary.md`
+   (screenshots are in the same folder). Check the deployed version shown there is the new one.
+7. Then tell the owner, in Hebrew.
+
+## "Drape report"
+
+The owner shares two files from the app: a screenshot and `drape-data-*.txt`. When the closet has pieces waiting
+for Claude, the data holds a `CLAUDE TASK` with `PIECES` (each with its fields, `photo` and `more_photos` as data
+URLs, often labels) and the rest of the closet (ids) for spotting doubles.
+
+For each piece: read the labels, find the exact model online (brand, model name, colourway, article number), what
+it's made of, and shop photos (direct `https://` image URLs). Don't guess a model from a photo with no label: say
+what's unsure in `info`. Then send one update:
+
+```json
+{"kind":"drape-closet-update","person":"Me","items":[{"id":"<piece id>",
+  "set":{"name":"…","brand":"…","model":"…","colour":"…","fabric":"…","kind":"…","pattern":"…","fit":"…","size":"…","type":"<one of the app's types>","formality":3,"details":["…"]},
+  "info":"2-3 sentences","links":[{"title":"…","url":"https://…"}],"photos":["https://…"],"same_as":"<id, only if it's a double>"}]}
+```
+
+```sh
+gh workflow run claude-inbox.yml -R IsraelToledano/Clothes -f person=Me -f update="$(gzip -c update.json | base64 -w0)"
+# take one back before the app picks it up:  -f drop=<key>   (the run's log prints "Waiting: <key> (n pieces)")
+```
+
+The app picks it up the next time it opens. Work on report files outside the repo and never commit them.
+
+## Working here
+
+- Local server: `python3 -m http.server 8000 --bind 127.0.0.1` from the repo root (`run_all.sh` starts it).
+- The sandbox's network is limited: Google Fonts can't load, so `tests/local/setup.sh` installs the two fonts from
+  npm for screenshots. Look at screenshots of anything visual before shipping.
+- Studio photos are made by themselves when the closet opens; tests switch that off with
+  `localStorage['clothes:studio-auto'] = '"off"'`.
