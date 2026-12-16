@@ -52,7 +52,7 @@ async def main():
         await page.click('[data-act="closet-save"]'); await page.wait_for_timeout(800)
         cl = await page.evaluate("CLOSET"); assert len(cl) == 1 and cl[0]["size"] == "M" and cl[0]["photos"] == 1 and cl[0]["type"] == "Shirts"
         assert await page.evaluate("IDB.keys().then(k => k.length)") == 1
-        assert (await page.get_attribute(".sv-grid .sv-ph img", "src")).startswith("blob:"); print("   added, its photo in IndexedDB")
+        assert await page.locator(".sv-grid .c-pend").count() == 1; print("   added, its photo in IndexedDB; the closet shows its name until a catalogue photo comes (1.20)")
         # 3. What I'm wearing: three pieces, each cut out; one unticked
         async with page.expect_file_chooser() as fc: await page.click('[data-act="closet-ways"]'); await page.click('[data-act="closet-add"][data-v="worn"]')
         await (await fc.value).set_files(IMG + "outfit.jpg")

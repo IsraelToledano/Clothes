@@ -28,7 +28,7 @@ async def main():
         await page.goto("http://localhost:8000/"); await page.wait_for_timeout(200)
         closet = [{"id": "ln", "name": "Navy linen trousers", "type": "Trousers", "colour": "navy", "photos": 2, "labels": [1]},
                   {"id": "ut", "name": "Navy crew neck t-shirt", "type": "T-shirts", "colour": "navy", "brand": "UNIQLO", "photos": 1},
-                  {"id": "nb", "name": "New Balance 530", "type": "Shoes", "colour": "white", "photos": 2, "web": [1], "webSrc": ["https://x/nb.jpg"]},
+                  {"id": "nb", "name": "New Balance 530", "type": "Shoes", "colour": "white", "photos": 2, "web": [1], "webSrc": ["https://x/nb.jpg"], "pack": [1]},
                   {"id": "dd", "name": "Double", "type": "T-shirts", "photos": 1, "sameAs": "ut"},
                   {"id": "er", "name": "Erred lately", "type": "Shirts", "photos": 1, "studioErr": "busy", "studioAt": 9999999999999},
                   {"id": "no", "name": "No photo", "type": "Shirts", "photos": 0}]
@@ -56,9 +56,11 @@ async def main():
         await page.screenshot(path=OUT + "s2-piece.png")
         await page.click('[data-act="closet-studio"]'); await page.wait_for_function("!S.studioNow", timeout=10000); await page.wait_for_timeout(300)
         x = await page.evaluate("CLOSET.find((y) => y.id === 'ln')"); print("3. new studio photo: photos", x["photos"], "studio", x["studio"]); assert x["photos"] == 3 and x["studio"] == 2
-        # a shop photo from Claude later wins (you hadn't picked one)
+        # a shop photo from Claude: one that may show a model stays behind the studio photo; one of the piece alone (pack) wins
         await page.evaluate("(async () => { const it = CLOSET.find((y) => y.id === 'ut'); await addWebPhoto(it, 'https://example.com/ut.jpg'); closetUpdate(it.id, {photos:it.photos, web:it.web, webSrc:['https://example.com/ut.jpg']}); })()"); await page.wait_for_timeout(500)
-        cv = await page.evaluate("(() => { const it = CLOSET.find((y) => y.id === 'ut'); return [coverN(it), it.web, it.studio]; })()"); print("4. a shop photo came:", cv); assert cv[0] == cv[1][0]
+        cv = await page.evaluate("(() => { const it = CLOSET.find((y) => y.id === 'ut'); return [coverN(it), it.web, it.studio]; })()"); print("4. a shop photo came:", cv); assert cv[0] == cv[2]
+        await page.evaluate("(() => { const it = CLOSET.find((y) => y.id === 'ut'); closetUpdate(it.id, {pack:[it.web[0]]}); })()")
+        cv = await page.evaluate("(() => { const it = CLOSET.find((y) => y.id === 'ut'); return [coverN(it), it.web, it.studio]; })()"); print("   marked as the piece alone:", cv); assert cv[0] == cv[1][0]
         assert not await page.evaluate("studioWanted(CLOSET.find((y) => y.id === 'ut'))")
         # removing the studio photo: gone, and not made again by itself
         await page.click('[data-act="closet-close"]'); await page.click('[data-act="closet-open"][data-v="ln"]'); await page.wait_for_timeout(300)
@@ -66,7 +68,7 @@ async def main():
         x = await page.evaluate("CLOSET.find((y) => y.id === 'ln')"); print("5. removed:", {k: x.get(k) for k in ["photos", "studio", "studioOff"]}); assert x["photos"] == 2 and x.get("studio") is None and x["studioOff"] and not await page.evaluate("studioWanted(CLOSET.find((y) => y.id === 'ln'))")
         # an error: said on the page, and not tried again for a while
         STUDIO["fail"] = True; n0 = STUDIO["n"]
-        await page.evaluate("closetUpdate('ut', {web:[], webSrc:[], studio:null, cover:null})")
+        await page.evaluate("closetUpdate('ut', {web:[], webSrc:[], pack:[], studio:null, cover:null})")
         await page.evaluate("studioQueue()"); await page.wait_for_function("!STUDIO_RUN", timeout=15000); await page.wait_for_timeout(300)
         x = await page.evaluate("CLOSET.find((y) => y.id === 'ut')"); print("6. the AI busy:", x.get("studioErr"), "calls", STUDIO["n"] - n0); assert "busy" in x["studioErr"] and not await page.evaluate("studioWanted(CLOSET.find((y) => y.id === 'ut'))")
         # a tiny crop (a pair of shoes from a photo of you) goes out big enough for the model

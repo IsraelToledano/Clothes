@@ -19,10 +19,10 @@ looks from that closet, and a swipe search through real products from real store
   Cloudflare KV, not in git.
 - **Replies in Hebrew, right to left** (wrap in `<div dir="rtl" align="right">`), short. He's a product manager:
   give the outcome, not a recap of steps.
-- **Design**: the "Maison" look — white, black and warm greys, Bodoni Moda (display) + Jost (text), square
-  edges, a lot of air. Clean, prestigious, minimal (Dior, Chanel, Vogue), never utilitarian or crowded. Text must
+- **Design**: the "Maison" look (1.18, warmed in 1.20) — a warm ivory page (`#F7F2E9`), near-black ink, warm
+  greys, Libre Bodoni (names, headings) + Jost (text), square edges, a lot of air. Clean, prestigious, minimal (Dior, Chanel, Vogue), never utilitarian or crowded. Text must
   be easy to read. A piece's main photo in the closet is the garment alone (a shop photo or a drawn studio
-  photo), never him or another model; photos of him are fine elsewhere.
+  photo), never him or another model; photos of him are fine elsewhere (see README, 1.20).
 
 ## Map
 
@@ -64,11 +64,13 @@ for Claude, the data holds a `CLAUDE TASK` with `PIECES` (each with its fields, 
 URLs, often labels) and the rest of the closet (ids) for spotting doubles.
 
 For each piece: read the labels, find the exact model online (brand, model name, colourway, article number), what
-it's made of, and shop photos (direct `https://` image URLs). Don't guess a model from a photo with no label: say
-what's unsure in `info`. Then send one update:
+it's made of, and shop photos of the piece **alone** (flat lay, ghost mannequin, plain background; never a person
+or a model; send none rather than one with a model), as direct `https://` image URLs. Don't guess a model from a
+photo with no label: say what's unsure in `info`. Then send one update (`"packshots":true` tells the app the photos
+show the piece alone, so one can be the main photo):
 
 ```json
-{"kind":"drape-closet-update","person":"Me","items":[{"id":"<piece id>",
+{"kind":"drape-closet-update","packshots":true,"person":"Me","items":[{"id":"<piece id>",
   "set":{"name":"…","brand":"…","model":"…","colour":"…","fabric":"…","kind":"…","pattern":"…","fit":"…","size":"…","type":"<one of the app's types>","formality":3,"details":["…"]},
   "info":"2-3 sentences","links":[{"title":"…","url":"https://…"}],"photos":["https://…"],"same_as":"<id, only if it's a double>"}]}
 ```
@@ -81,6 +83,8 @@ gh workflow run claude-inbox.yml -R IsraelToledano/Clothes -f person=Me -f updat
 The app picks it up the next time it opens. Work on report files outside the repo and never commit them.
 
 ## Working here
+
+- Other chats may have pushed: `git pull --rebase origin main` before starting, and read the newest README section.
 
 - Local server: `python3 -m http.server 8000 --bind 127.0.0.1` from the repo root (`run_all.sh` starts it).
 - The sandbox's network is limited: Google Fonts can't load, so `tests/local/setup.sh` installs the two fonts from
