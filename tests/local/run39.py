@@ -13,10 +13,14 @@ VER = {"v": "1.11.0"}
 INBOX = {"updates": [{"key": "k1", "body": {"kind": "drape-closet-update", "packshots": True, "person": "Me", "items": [
     {"match": {"brand": "nike", "types": ["Jackets", "Coats"]}, "set": {"name": "Nike Windrunner jacket", "model": "Sportswear Windrunner", "fabric": "polyester, mesh lining", "pattern": "colour-block"},
      "info": "The classic Windrunner, in blue, teal and navy.", "links": [{"title": "Nike Windrunner", "url": "https://www.nike.com/t/x"}], "photos": []}]}}]}
+POLO = {"kind": "drape-closet-update", "packshots": True, "person": "Me", "items": [{"match": {"or": [{"adding": True}, {"brand": "polo", "types": ["Shoes"]}]},
+    "set": {"name": "Polo Ralph Lauren Train 89 Harris Tweed sneakers", "brand": "Polo Ralph Lauren", "model": "Train 89 Harris Tweed", "colour": "brown herringbone and navy", "type": "Shoes", "kind": "sneakers", "formality": 2},
+    "info": "Polo's '70s-inspired runner in Harris Tweed.", "links": [{"title": "Train 89", "url": "https://www.ralphlauren.com/x"}], "photos": []}]}
 def ai(route):
     r = route.request
     if "/closet" in r.url:
         b = json.loads(r.post_data or "{}"); import io
+        if len(b["photo"]) - b["photo"].index(",") - 1 > 400000: SEEN["closet"].append(("too big", len(b["photo"]))); return route.fulfill(status=413, headers=H, body=json.dumps({"error": "The photo is too big (make it smaller than 512 px)"}))
         from PIL import Image
         im = Image.open(io.BytesIO(base64.b64decode(b["photo"].split(",", 1)[1]))); SEEN["closet"].append((b["mode"], im.size))
         if b["mode"] == "quick":
@@ -80,5 +84,30 @@ async def main():
         # 6. a read that failed is tried again after six hours, not before
         w = await page.evaluate("[quickWanted({name:'', type:'', photos:2, quick:-Date.now()}), quickWanted({name:'', type:'', photos:2, quick:-(Date.now() - 7 * 3600e3)}), quickWanted({name:'', type:'', photos:2, quick:Date.now()})]")
         print("6. after a failed read: now", w[0], "| 7 h later", w[1], "| done", w[2]); assert w == [False, True, False]
+        # 7. big, detailed photos: the sheet is made to fit what the server takes (it never sees one too big)
+        os.system("cp /tmp/noise.jpg " + OUT + "noise.jpg")
+        VER["v"] = "1.11.0"; await page.evaluate("AI.health.version = '1.11.0'")
+        await page.evaluate("S.cadd = {mode:'piece', state:'collect', shots:[], items:[blankPiece()], at:Date.now()}; render()")
+        async with page.expect_file_chooser() as fc: await page.click('[data-act="cadd-add"]')
+        await (await fc.value).set_files([OUT + "noise.jpg", OUT + "noise.jpg", OUT + "noise.jpg"]); await page.wait_for_function("S.cadd.shots.length === 3 && !S.cadd.busy", timeout=15000)
+        await page.click('[data-act="cadd-read"]'); await page.wait_for_function("S.cadd.state === 'review'", timeout=15000)
+        print("7. big photos:", SEEN["closet"][-1], "| err:", await page.evaluate("S.cadd.err")); assert SEEN["closet"][-1][0] == "quick" and not await page.evaluate("S.cadd.err")
+        rb = await page.evaluate("(async () => { const b = await (await fetch('/tests/local/out/noise.jpg')).blob(); const r = await refBlob(b); return [b.size, r.size]; })()"); print("   studio reference:", rb); assert rb[1] < 400000
+        # 8. Claude fills in the piece being added (its update names it as "the piece you're adding"), the rest goes on it once added
+        await page.evaluate("S.cadd = {mode:'piece', state:'collect', shots:[], items:[blankPiece()], at:Date.now()}; render()")
+        async with page.expect_file_chooser() as fc: await page.click('[data-act="cadd-add"]')
+        await (await fc.value).set_files([IMG + "loafer.jpg", IMG + "label.jpg"]); await page.wait_for_function("S.cadd.shots.length === 2 && !S.cadd.busy", timeout=5000)
+        INBOX["updates"] = [{"key": "k2", "body": POLO}]
+        await page.evaluate("inboxOnce()"); await page.wait_for_function("S.cadd.state === 'review' && S.cadd.items[0].brand", timeout=5000)
+        f = await page.evaluate("[S.cadd.items[0].name, S.cadd.items[0].brand, S.cadd.items[0].type, S.cadd.note]"); print("8. filled by Claude:", f)
+        assert f[1] == "Polo Ralph Lauren" and f[2] == "Shoes" and "Claude filled this in" in f[3] and await page.evaluate("CWAIT.length") == 0
+        await page.screenshot(path=OUT + "a3-claude-filled.png")
+        await page.click('[data-act="closet-save"]'); await page.wait_for_timeout(800)
+        it = await page.evaluate("CLOSET[0]"); print("   added:", {k: it.get(k) for k in ("name", "brand", "model", "claude", "info")}); assert it["model"] == "Train 89 Harris Tweed" and it["claude"] == "done" and it["info"].startswith("Polo's")
+        # 9. the same update when nothing is being added: it waits, then fits the Polo piece once one is in the closet
+        INBOX["updates"] = [{"key": "k3", "body": POLO}]; await page.evaluate("CLOSET = CLOSET.filter((x) => x.brand !== 'Polo Ralph Lauren'); save('closet', CLOSET); S.cadd = null")
+        await page.evaluate("inboxOnce()"); await page.wait_for_timeout(400); assert await page.evaluate("CWAIT.length") == 1
+        await page.evaluate("CLOSET.unshift({id:'pl1', at:Date.now(), name:'Sneakers', type:'Shoes', brand:'Polo', photos:0}); save('closet', CLOSET); claudeWaitRetry()"); await page.wait_for_timeout(400)
+        print("9. waited, then:", await page.evaluate("[CWAIT.length, CLOSET[0].model, CLOSET[0].claude]")); assert await page.evaluate("CWAIT.length") == 0 and await page.evaluate("CLOSET[0].model") == "Train 89 Harris Tweed"
         assert not errs, errs; print("OK"); await b.close()
 asyncio.run(main())

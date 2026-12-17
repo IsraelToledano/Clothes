@@ -71,6 +71,8 @@ AI-drawn photos on the free plan were too generic and too slow, so Drape shows r
 
 ### Adding a piece: its photos first (since 1.24)
 
+1.24.2: photos of any size work: what goes to the AI (the contact sheet, the studio photo's reference) is made to fit what the server takes, by lowering the quality and then the size, so "the photo is too big" never comes back. After an error, **Read the photos again**. And Claude's update can fill in the piece you're adding (`"match": {"or": [{"adding": true}, {"brand": "…", "types": ["…"]}]}`): the form fills itself, you check it and add it, and the rest of the update (model, about it, links) goes on the piece.
+
 1.24.1: when that read of an older piece fails (the day's free AI allowance used up, no connection), it's tried again six hours later instead of never.
 
 **A piece** now asks for all its photos before anything is read: add the front, the back, the label, the size tag (in one go or a few at a time, removing any with ×), then tap **Done**. The photos go to the AI together as one numbered contact sheet (`/closet` with `mode:"quick"`, server 1.11.0; 1.11.1 reads a size label that's only letters, like "S P CH"), which reads just the basics: what it is, the colour, the brand, the size, which photo shows the piece best (it becomes the main one) and which are labels (marked as labels, so they're never the main photo or drawn from for the studio photo). The deep reading is left for later: Claude, the studio photo. A label alone is no longer "no clothes found". The piece being added is kept on the phone until it's added or cancelled, so an app update or a closed app doesn't lose it.

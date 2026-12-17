@@ -935,7 +935,7 @@ textarea::placeholder,input::placeholder{color:#6E685F}
    ideas, FLUX draws the photos, Google Shopping finds real products). It turns
    on once the access code is entered in the taste profile. Without it, ideas
    come from the SAMPLE_IDEAS list below and still adapt to your votes. */
-const APP_VERSION = "1.24.1";
+const APP_VERSION = "1.24.2";
 const DEFAULT_WORKER = "https://clothes.srul7022.workers.dev";
 const SERVER_EXPECTED = "1.8.0"; // 1.8.0: /studio, a shop's photo of a piece from your own photos // the worker/worker.js version this app was built with
 
@@ -3231,7 +3231,7 @@ async function refBlob(b){
     if (k === 1 && b.size < 380000) return b;
     const c = document.createElement("canvas"); c.width = Math.round(w * k); c.height = Math.round(h * k);
     const g = c.getContext("2d"); g.imageSmoothingQuality = "high"; g.drawImage(img, 0, 0, c.width, c.height);
-    return await new Promise((ok) => c.toBlob(ok, "image/jpeg", 0.88));
+    return await dataBlob(fitDataUrl(c, 480000));   // 480,000 characters of base64 is about 360 KB
   }catch(e){ return b; }
 }
 // The picture kept as a JPEG of up to 900 px (the model may answer with a big PNG).
@@ -3944,7 +3944,17 @@ async function contactSheet(urls){
     if (imgs.length > 1){ g.fillStyle = "#111"; g.fillRect(x + 8, y + 8, 46, 46); g.fillStyle = "#fff"; g.font = "bold 32px sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(String(k + 1), x + 31, y + 32); }
     g.strokeStyle = "#999"; g.lineWidth = 2; g.strokeRect(x + 1, y + 1, cell - 2, cell - 2);
   });
-  return c.toDataURL("image/jpeg", 0.86);
+  return fitDataUrl(c, 380000);
+}
+// A canvas as a JPEG data URL no longer than max characters: lower the quality, then the size, until it fits.
+function fitDataUrl(c, max){
+  let cv = c;
+  for (let round = 0; round < 6; round++){
+    for (const q of [0.86, 0.76, 0.66, 0.56]){ const u = cv.toDataURL("image/jpeg", q); if (u.length <= max) return u; }
+    const n = document.createElement("canvas"); n.width = Math.round(cv.width * 0.8); n.height = Math.round(cv.height * 0.8);
+    const g = n.getContext("2d"); g.imageSmoothingQuality = "high"; g.drawImage(cv, 0, 0, n.width, n.height); cv = n;
+  }
+  return cv.toDataURL("image/jpeg", 0.5);
 }
 // One read of a piece's photos; numbers on the sheet are 1-based.
 async function quickRead(urls){
@@ -4032,8 +4042,27 @@ async function photoDrop(it, n, extra){
 // Claude's update for a piece it knows by what it is rather than its id ("match"): it waits on this phone until
 // exactly one piece fits (the newest wins when several do), for up to 30 days.
 let CWAIT = load("cwait", []);
+const matchAdding = (m) => !!m && (m.adding === true || (Array.isArray(m.or) && m.or.some((o) => o && o.adding === true)));
+// Claude's update for the piece you're adding: it fills in the form (you check it, then add it); what the form
+// doesn't show (the model, about it, links, shop photos) goes on the piece when it's added.
+function claudeAdding(x){
+  const j = S.cadd;
+  if (!matchAdding(x.match) || !j || j.mode !== "piece" || j.state === "reading" || !(j.shots || []).length) return false;
+  if (j.state === "collect") Object.assign(j, {state:"review", items:[Object.assign(blankPiece(), {src:j.shots[0], on:true})], extra:j.shots.slice(1), labelsAt:[]});
+  const it = j.items[0], set = x.set || {};
+  for (const k of CLAUDE_TEXT) if ((typeof set[k] === "string" || typeof set[k] === "number") && String(set[k]).trim()) it[k] = String(set[k]).trim().slice(0, 120);
+  if (CLOSET_TYPES.includes(set.type)) it.type = set.type;
+  if (+set.formality >= 1 && +set.formality <= 5) it.formality = Math.round(+set.formality);
+  if (Array.isArray(set.details) && set.details.length) it.details = set.details.map(String).slice(0, 8);
+  j.claude = Object.assign({}, x, {set:{model:set.model || ""}, packshots:x.packshots === true});
+  j.err = ""; j.note = "Claude filled this in from your photos. Check it, then add it.";
+  caddKeep(); render(); toast("Claude filled in the piece you're adding");
+  return true;
+}
 function claudeMatch(m){
   if (!m || typeof m !== "object") return null;
+  if (Array.isArray(m.or)){ for (const o of m.or){ if (o && !o.adding){ const it = claudeMatch(o); if (it) return it; } } return null; }
+  if (m.adding === true && Object.keys(m).length === 1) return null;
   const low = (v) => String(v || "").toLowerCase();
   const fits = CLOSET.filter((it) => !it.sameAs && (!m.brand || low(it.brand).includes(low(m.brand))) && (!Array.isArray(m.types) || m.types.includes(it.type))
     && (!Array.isArray(m.words) || m.words.some((w) => (low(it.name) + " " + low(it.kind) + " " + low(it.model)).includes(low(w)))));
@@ -4045,7 +4074,9 @@ async function claudeWaitRetry(){
   for (const w of CWAIT){
     if (Date.now() - (w.at || 0) > 30 * 864e5) continue;
     const it = claudeMatch(w.x.match);
-    if (it && !rows.some((r) => r.id === it.id)) rows.push(Object.assign({on:true}, w.x, {id:it.id, packshots:w.packshots === true || w.x.packshots === true})); else keep.push(w);
+    if (it && !rows.some((r) => r.id === it.id)) rows.push(Object.assign({on:true}, w.x, {id:it.id, packshots:w.packshots === true || w.x.packshots === true}));
+    else if (!it && claudeAdding(Object.assign({}, w.x, {packshots:w.packshots === true || w.x.packshots === true}))) continue;
+    else keep.push(w);
   }
   CWAIT = keep; save("cwait", CWAIT);
   if (rows.length){ S.cupd = {rows, top:{}, state:"review", auto:true}; await claudeApply(); }
@@ -4122,7 +4153,9 @@ async function closetSave(){
     added.push(it);
   }
   CLOSET = added.concat(CLOSET); save("closet", CLOSET); cloudDirty(); claudeTask().then((t) => { S.claudeTask = t; });
-  S.cadd = null; S.cgroup = "All"; caddKeep(); setTimeout(claudeWaitRetry, 300);
+  S.cadd = null; S.cgroup = "All"; caddKeep();
+  if (job.claude && added[0]){ S.cupd = {rows:[Object.assign({on:true}, job.claude, {id:added[0].id})], top:{}, state:"review", auto:true}; await claudeApply(); }
+  setTimeout(claudeWaitRetry, 300);
   toast(added.length === 1 ? "Added to your closet" : added.length + " pieces added to your closet");
   if (S.screen !== "closet") openScreen("closet"); else render();
   closetImgs(added);
@@ -4437,7 +4470,8 @@ async function inboxOnce(){
       for (const x of Array.isArray(d.items) ? d.items : []){
         if (!x || CLOSET.some((it) => it.id === x.id) || !x.match) continue;
         const it = claudeMatch(x.match);
-        if (it) x.id = it.id; else { CWAIT.push({x, packshots:d.packshots === true, at:Date.now()}); save("cwait", CWAIT); }
+        if (it) x.id = it.id;
+        else if (!claudeAdding(Object.assign({}, x, {packshots:d.packshots === true || x.packshots === true}))){ CWAIT.push({x, packshots:d.packshots === true, at:Date.now()}); save("cwait", CWAIT); }
       }
       const rows = (Array.isArray(d.items) ? d.items : []).filter((x) => x && CLOSET.some((it) => it.id === x.id)).map((x) => Object.assign({on:true}, x));
       if (rows.length){ S.cupd = {rows, top:{packshots:d.packshots === true}, state:"review", auto:true}; await claudeApply(); names.push(...rows.map((x) => (CLOSET.find((it) => it.id === x.id) || {}).name).filter(Boolean)); }
@@ -4595,6 +4629,7 @@ function renderClosetAdd(){
     ${body}
     <div class="bottom">
       ${j.state === "review" ? `<button type="button" class="cta" data-act="closet-save"${n ? "" : " disabled"}>${n > 1 ? "Add " + n + " pieces" : "Add to my closet"} ${ICON.arrow}</button>` : ""}
+      ${j.state === "review" && j.mode === "piece" && (j.shots || []).length && j.err ? `<button type="button" class="outline-btn" data-act="cadd-read">Read the photos again</button>` : ""}
       ${j.state === "review" && j.items.length === 1 ? `<button type="button" class="outline-btn" data-act="cadd-more">${ICON.camera}${j.items[0].src ? "Another photo of it" : "Add a photo of it"}</button>` : ""}
       <button type="button" class="link-btn" data-act="closet-cancel">Cancel</button>
     </div>
@@ -5417,7 +5452,7 @@ restoreSession();
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden" && CLOUD.dirty) cloudBackup(true); if (document.visibilityState === "visible") checkInbox(); });
 setTimeout(() => checkInbox(true), 2500);
 setTimeout(() => studioQueue(), 6000);
-setTimeout(() => { caddRestore(); claudeWaitRetry(); }, 500);
+setTimeout(() => { caddRestore().then(claudeWaitRetry); }, 500);
 setTimeout(() => quickQueue(), 4000);
 // A closet made before the cloud backup existed (1.12) never changed since, so it was never marked to go up.
 if (CLOSET.length && !CLOUD.at && !CLOUD.dirty){ CLOUD.dirty = true; save("cloud", CLOUD); }
