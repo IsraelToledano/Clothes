@@ -77,5 +77,8 @@ async def main():
         await (await fc.value).set_files([IMG + "shirt.jpg"]); await page.wait_for_function("S.cadd.shots.length === 1 && !S.cadd.busy", timeout=5000)
         await page.click('[data-act="cadd-read"]'); await page.wait_for_function("S.cadd.state === 'review'", timeout=8000)
         print("5. older server:", SEEN["closet"][-1]); assert SEEN["closet"][-1][0] == "piece" and await page.evaluate("S.cadd.items[0].name") == "Jacket"
+        # 6. a read that failed is tried again after six hours, not before
+        w = await page.evaluate("[quickWanted({name:'', type:'', photos:2, quick:-Date.now()}), quickWanted({name:'', type:'', photos:2, quick:-(Date.now() - 7 * 3600e3)}), quickWanted({name:'', type:'', photos:2, quick:Date.now()})]")
+        print("6. after a failed read: now", w[0], "| 7 h later", w[1], "| done", w[2]); assert w == [False, True, False]
         assert not errs, errs; print("OK"); await b.close()
 asyncio.run(main())

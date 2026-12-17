@@ -935,7 +935,7 @@ textarea::placeholder,input::placeholder{color:#6E685F}
    ideas, FLUX draws the photos, Google Shopping finds real products). It turns
    on once the access code is entered in the taste profile. Without it, ideas
    come from the SAMPLE_IDEAS list below and still adapt to your votes. */
-const APP_VERSION = "1.24.0";
+const APP_VERSION = "1.24.1";
 const DEFAULT_WORKER = "https://clothes.srul7022.workers.dev";
 const SERVER_EXPECTED = "1.8.0"; // 1.8.0: /studio, a shop's photo of a piece from your own photos // the worker/worker.js version this app was built with
 
@@ -3986,7 +3986,9 @@ async function caddRead(){
 // Pieces added before 1.24 with little known about them (no type or name, or no brand and size though there are
 // photos): their own photos are read the same way, once, and only what's empty is filled in.
 function quickWanted(it){
-  if (it.sameAs || it.quick || it.claude === "done" || !(it.photos > 0)) return false;
+  if (it.sameAs || it.quick > 0 || it.claude === "done" || !(it.photos > 0)) return false;
+  // a read that failed (the day's free AI used up, no connection) is tried again after six hours
+  if (it.quick < 0 && Date.now() + it.quick < 6 * 3600e3) return false;
   const nm = String(it.name || "").trim();
   return !it.type || !nm || /^new piece$/i.test(nm) || (!it.brand && !it.size && (it.photos || 0) >= 2);
 }
