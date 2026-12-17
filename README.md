@@ -71,6 +71,8 @@ AI-drawn photos on the free plan were too generic and too slow, so Drape shows r
 
 ### Packing (since 1.23)
 
+1.23.1: a T-shirt or polo marked for summer still counts on a cool day (under a knit or a jacket), for Today's look and for packing; not on a cold one.
+
 **Packing** (on Home's index): a city, the dates and what it's for (City, Work, Evening, Beach). The weather there comes from Open-Meteo: the forecast when the trip is within 16 days, otherwise last year's weather on the same dates (its free archive), and the page says which.
 
 From it, a small capsule from your closet: the trousers that go with the most tops, tops that go with them in different colours (a knit when a day is cool), shoes (a dressier pair for work or an evening), a jacket when a day is cool or wet, a coat when it's cold, a blazer for work or an evening. Then **In the suitcase**, the pieces as catalogue photos you tick off as you pack, and the basics (underwear and socks for the nights, an umbrella when it rains, sun things for heat or a beach); **Day by day**, a look for each day from what's packed, for that day's weather, not the same top two days running; and **Missing for this trip** (no jacket for the rain, no coat for the cold, no swim shorts for a beach), with Find it. Home's index shows the next trip. Trips go into the cloud backup.

@@ -925,7 +925,7 @@ textarea::placeholder,input::placeholder{color:#6E685F}
    ideas, FLUX draws the photos, Google Shopping finds real products). It turns
    on once the access code is entered in the taste profile. Without it, ideas
    come from the SAMPLE_IDEAS list below and still adapt to your votes. */
-const APP_VERSION = "1.23.0";
+const APP_VERSION = "1.23.1";
 const DEFAULT_WORKER = "https://clothes.srul7022.workers.dev";
 const SERVER_EXPECTED = "1.8.0"; // 1.8.0: /studio, a shop's photo of a piece from your own photos // the worker/worker.js version this app was built with
 
@@ -3440,7 +3440,9 @@ function wxOk(it, d){
   if (b === "hot") return !(["Coats", "Jackets", "Blazers", "Knitwear", "Sweatshirts"].includes(t) || warm || /\bboots?\b|chukka/.test(h) || only(["autumn", "fall", "winter"]));
   if (b === "warm") return !(t === "Coats" || (["Jackets", "Knitwear", "Sweatshirts"].includes(t) && warm) || /\b(puffer|down|shearling)\b/.test(h) || only(["winter"]));
   if (b === "mild") return !((t === "Coats" && d.fmin != null && d.fmin >= 12) || /\b(puffer|down|shearling)\b/.test(h) || (t === "Shorts" && feels(d) < 21));
-  return !(t === "Shorts" || t === "Swimwear" || (light && t !== "Shoes") || /\b(sandals?|slides?|espadrilles?)\b/.test(h) || only(["summer"]));
+  // a tee still works on a cool day, under a knit or a jacket; not on a cold one
+  const under = b === "cool" && (t === "T-shirts" || t === "Polos");
+  return !(t === "Shorts" || t === "Swimwear" || (light && t !== "Shoes" && !under) || /\b(sandals?|slides?|espadrilles?)\b/.test(h) || (only(["summer"]) && !under));
 }
 function layerNeed(d){
   if (!d) return "";

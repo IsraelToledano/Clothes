@@ -100,6 +100,8 @@ async def main():
         await page.evaluate("TODAY = null; S.wx = null; localStorage.removeItem('clothes:wx')"); WX.update({"max": 14, "min": 8, "fmax": 13, "fmin": 6, "code": 3, "rain": 10})
         await page.evaluate("todayCompose(false)"); await page.wait_for_function("!S.todayBusy", timeout=5000)
         L = await page.evaluate("TODAY.looks"); print("   cool day, rules:", [l["ids"] for l in L], "|", L[0]["why"]); assert all(set(l["ids"]) & {"kn", "jk"} for l in L) and all("sh" not in l["ids"] for l in L)
+        ok = await page.evaluate("[wxOk({type:'T-shirts', name:'White tee', seasons:['summer']}, {max:14, min:8, fmax:13, fmin:6, rain:10}), wxOk({type:'T-shirts', name:'White tee', seasons:['summer']}, {max:8, min:2, fmax:6, fmin:0, rain:10})]")
+        print("   a summer tee: cool day", ok[0], "cold day", ok[1]); assert ok == [True, False]
         # 6. where I am (location)
         await page.click('[data-act="place"]'); await page.click('[data-act="place-here"]'); await page.wait_for_function("PLACE && PLACE.by === 'here' && S.wx", timeout=8000); await page.wait_for_timeout(300)
         print("6. here:", await page.evaluate("PLACE"), "|", await page.inner_text(".td-wx")); assert re.match(r"^14° and overcast", await page.inner_text(".td-wx"))
