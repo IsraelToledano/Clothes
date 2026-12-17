@@ -2,12 +2,15 @@
 # the piece at once with its photos, no form; the closet card and its page say it waits; the next piece isn't even
 # sent to the AI; once the allowance is back, the waiting pieces are read by themselves and filled in. Another kind
 # of failure also adds the piece, to be tried again soon. A stuck review can be added now, read later.
+# 1.25.1: the server's long note (Cloudflare's upgrade text, summer time) is never shown, just "used up: back at HH:MM";
+# a review left from 1.24 with that error shows the plain line with "Add it now, read it later" right under it.
 import asyncio, json
 import os, sys; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); IMG = HERE + "/img/"; OUT = HERE + "/out/"; os.makedirs(OUT, exist_ok=True)
 from playwright.async_api import async_playwright
 from fonts import use_fonts
 H = {"Content-Type": "application/json", "Access-Control-Allow-Origin": "*"}
 MODE = {"m": "out"}; CALLS = []
+RAW = "Today's free AI allowance is used up. It resets at 00:00 UTC (03:00 in Israel in summer time). (Cloudflare: 4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage.)"
 def ai(route):
     r = route.request
     if "/closet" in r.url:
@@ -16,7 +19,7 @@ def ai(route):
         if MODE["m"] == "down": return route.fulfill(status=502, headers=H, body=json.dumps({"error": "The AI server had a problem"}))
         return route.fulfill(status=200, headers=H, body=json.dumps({"items": [{"name": "Navy oxford shirt", "type": "Shirts", "kind": "oxford shirt", "colour": "navy", "brand": "Uniqlo", "size": "M"}], "best": 1, "labels": [2], "model": "gemma"}))
     if "/inbox" in r.url: return route.fulfill(status=200, headers=H, body='{"updates":[]}')
-    if "/outfits" in r.url: return route.fulfill(status=429, headers=H, body=json.dumps({"error": "Today's free AI allowance is used up."}))
+    if "/outfits" in r.url: return route.fulfill(status=429, headers=H, body=json.dumps({"error": RAW}))
     if "/backup" in r.url: return route.fulfill(status=200, headers=H, body='{"ok":true}')
     return route.fulfill(status=200, headers=H, body=json.dumps({"ok": True, "version": "1.11.1"}))
 async def add(page, files):
@@ -60,5 +63,21 @@ async def main():
         # 5. a review stuck with an error can be added now, read later
         await add(page, [IMG + "shirt.jpg"]); await page.evaluate("Object.assign(S.cadd, {state:'review', items:[Object.assign(blankPiece(), {src:S.cadd.shots[0], on:true})], extra:[], err:'Something went wrong'}); render()")
         await page.click('[data-act="cadd-later"]'); await page.wait_for_function("!S.cadd && CLOSET.length === 4", timeout=8000); print("5. stuck review added:", await page.evaluate("CLOSET[0].readWait > 0"))
+        # 6. any AI call that hits the used-up answer: one plain line, nothing about Cloudflare or paid plans
+        await page.evaluate("AI_OUT = 0; save('ai-out', 0)")
+        msg = await page.evaluate("aiCall('/outfits', {}).then(() => '', (e) => e.message)"); print("6. used-up message:", msg)
+        assert msg.startswith("Today's free AI is used up: it's back at") and "Cloudflare" not in msg and await page.evaluate("aiOut()")
+        # 7. a review left from 1.24 with Cloudflare's words, restored after the update
+        await page.evaluate("AI_OUT = 0; save('ai-out', 0)")
+        await add(page, [IMG + "prod/navy-shirt.jpg", IMG + "label.jpg"])
+        await page.evaluate("Object.assign(S.cadd, {state:'review', items:[Object.assign(blankPiece(), {src:S.cadd.shots[0], on:true})], extra:S.cadd.shots.slice(1), labelsAt:[], err:\"Couldn't read the photos (\" + " + json.dumps(RAW) + " + \"). Fill in what you know, or try again.\"}); caddKeep()")
+        await page.reload(); await page.wait_for_function("S.cadd && S.cadd.state === 'review'", timeout=5000); await page.wait_for_timeout(300)
+        sheet = await page.inner_text(".sheet"); print("7. restored review:", sheet.split("\n")[1][:120])
+        assert "Cloudflare" not in sheet and "Drape reads it by itself at" in sheet and await page.evaluate("aiOut()") and "Read the photos again" not in sheet
+        y = await page.evaluate("[document.querySelector('.sheet [data-act=\"cadd-later\"]').getBoundingClientRect().top, document.querySelector('.sheet input').getBoundingClientRect().top]")
+        assert y[0] < y[1], y   # the button is above the form, under the line
+        await page.screenshot(path=OUT + "w2-restored.png")
+        n = await page.evaluate("CLOSET.length"); await page.click('.sheet [data-act="cadd-later"]'); await page.wait_for_function(f"!S.cadd && CLOSET.length === {n + 1}", timeout=8000)
+        assert await page.evaluate("CLOSET[0].quick === 0 && CLOSET[0].photos === 2"); print("   added now, read later")
         assert not errs, errs; print("OK"); await b.close()
 asyncio.run(main())

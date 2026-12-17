@@ -935,7 +935,7 @@ textarea::placeholder,input::placeholder{color:#6E685F}
    ideas, FLUX draws the photos, Google Shopping finds real products). It turns
    on once the access code is entered in the taste profile. Without it, ideas
    come from the SAMPLE_IDEAS list below and still adapt to your votes. */
-const APP_VERSION = "1.25.0";
+const APP_VERSION = "1.25.1";
 const DEFAULT_WORKER = "https://clothes.srul7022.workers.dev";
 const SERVER_EXPECTED = "1.8.0"; // 1.8.0: /studio, a shop's photo of a piece from your own photos // the worker/worker.js version this app was built with
 
@@ -1353,7 +1353,7 @@ async function aiCall(path, body, ms){
   catch(e){ clearTimeout(t); throw new Error(ctl.signal.aborted ? "The AI didn't answer within " + Math.round(ms / 1000) + " seconds." : "No connection to the AI server"); }
   let j = null; try{ j = await r.json(); }catch(e){}
   clearTimeout(t);
-  if (!r.ok){ const msg = (j && j.error) || ("AI server error " + r.status); if (r.status === 429 && /allowance|used up|allocation/i.test(msg)) aiOutSet(); throw new Error(msg); }
+  if (!r.ok) throw new Error(aiErrMsg(r.status, (j && j.error) || ("AI server error " + r.status)));
   return j;
 }
 // 1.25: when the day's free AI allowance is used up, that's remembered until it resets (00:00 UTC), so things
@@ -1363,6 +1363,12 @@ const aiOut = () => Date.now() < AI_OUT;
 function aiOutSet(){ const n = new Date(); AI_OUT = Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate() + 1) + 3 * 60000; save("ai-out", AI_OUT); aiBackLater(); }
 function aiBackLater(){ if (!aiOut() || S.aiBackT) return; const ms = Math.min(AI_OUT - Date.now() + 5000, 2147e6); S.aiBackT = setTimeout(() => { S.aiBackT = null; quickQueue(); }, ms); }
 const aiBackAt = () => new Date(AI_OUT).toLocaleTimeString("en-GB", {hour:"2-digit", minute:"2-digit"});
+// 1.25.1: the server's own words (Cloudflare's upgrade note, summer time) aren't shown; one plain line instead
+const AI_GONE = /allowance|allocation|neurons/i;
+function aiErrMsg(status, msg){
+  if (status === 429 && AI_GONE.test(msg)){ aiOutSet(); return "Today's free AI is used up: it's back at " + aiBackAt(); }
+  return msg;
+}
 const uniq = (a) => Array.from(new Set(a));
 function tastePayload(){
   const {pos, neg} = tasteLists();
@@ -2991,7 +2997,7 @@ async function tryonFetch(i, ph, again){
     const ct = r.headers.get("Content-Type") || "";
     if (/json/.test(ct)){
       const j = await r.json();
-      if (!r.ok || !j.image) throw new Error(j.error || "AI server error " + r.status);
+      if (!r.ok || !j.image) throw new Error(aiErrMsg(r.status, j.error || "AI server error " + r.status));
       return await (await fetch("data:" + (j.type || "image/jpeg") + ";base64," + j.image)).blob();
     }
     if (!r.ok) throw new Error("AI server error " + r.status);
@@ -3218,7 +3224,7 @@ async function studioFetch(it, again){
     const ct = r.headers.get("Content-Type") || "";
     if (/json/.test(ct)){
       const j = await r.json();
-      if (!r.ok || !j.image) throw new Error(j.error || "AI server error " + r.status);
+      if (!r.ok || !j.image) throw new Error(aiErrMsg(r.status, j.error || "AI server error " + r.status));
       return await (await fetch("data:" + (j.type || "image/jpeg") + ";base64," + j.image)).blob();
     }
     if (!r.ok) throw new Error("AI server error " + r.status);
@@ -3978,7 +3984,9 @@ async function caddKeep(){
   try{ if (!j || j.mode !== "piece") await IDB.del(CADD_KEY()); else await IDB.put(CADD_KEY(), new Blob([JSON.stringify(Object.assign({}, j, {state:j.state === "reading" ? "collect" : j.state}))], {type:"application/json"})); }catch(e){}
 }
 async function caddRestore(){
-  try{ const b = await IDB.get(CADD_KEY()); if (!b || S.cadd) return; const j = JSON.parse(await b.text()); if (j && j.mode === "piece" && Date.now() - (j.at || 0) < 3 * 864e5 && (j.shots || []).length){ S.cadd = j; render(); } }catch(e){}
+  try{ const b = await IDB.get(CADD_KEY()); if (!b || S.cadd) return; const j = JSON.parse(await b.text()); if (j && j.mode === "piece" && Date.now() - (j.at || 0) < 3 * 864e5 && (j.shots || []).length){
+    const n = new Date(); if (j.err && AI_GONE.test(j.err) && !aiOut() && (j.at || 0) >= Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate())) aiOutSet();
+    S.cadd = j; render(); } }catch(e){}
 }
 async function caddCollect(files){
   const j = S.cadd && S.cadd.mode === "piece" && S.cadd.state === "collect" ? S.cadd : (S.cadd = {mode:"piece", state:"collect", shots:[], items:[blankPiece()], at:Date.now()});
@@ -4640,7 +4648,7 @@ function renderClosetAdd(){
   }
   const body = j.state === "reading"
     ? `<div class="to-img busy" style="aspect-ratio:${j.photo.w}/${j.photo.h};max-height:46vh"><img src="${esc(j.photo.url)}" alt="" style="height:100%;width:100%;object-fit:contain"><span class="to-wait">${ICON.sliders}Reading the photo… about 5–20 seconds</span></div>`
-    : `${j.err ? `<p class="fit-note bad" style="margin:0">${esc(j.err)}</p>` : `<p class="small-note" style="text-align:left;margin:0">${j.note ? esc(j.note) : j.items.length > 1 ? "Found " + j.items.length + " pieces. Untick any you don't want, fix anything wrong, then add them." : "Check it, fix anything wrong, then add it."}</p>`}
+    : `${j.err ? `<p class="fit-note bad" style="margin:0">${esc(AI_GONE.test(j.err) ? "Today's free AI is used up, so the photos weren't read yet. Add it now: Drape reads it by itself " + (aiOut() ? "at " + aiBackAt() : "soon") + "." : j.err)}</p>${j.mode === "piece" && aiOn() && (j.shots || []).length ? `<button type="button" class="outline-btn" data-act="cadd-later">Add it now, read it later</button>` : ""}` : `<p class="small-note" style="text-align:left;margin:0">${j.note ? esc(j.note) : j.items.length > 1 ? "Found " + j.items.length + " pieces. Untick any you don't want, fix anything wrong, then add them." : "Check it, fix anything wrong, then add it."}</p>`}
       <ul class="cadd-list">${j.items.map((x, k) => `<li class="cadd${x.on ? "" : " off"}">
         <div class="cadd-top">${x.src ? `<img src="${esc(x.src)}" alt="" class="cadd-img">` : `<span class="cadd-img c-ph">${ICON.hanger}</span>`}
           <div class="cadd-head"><b>${esc(x.name || "New piece")}</b><small>${esc([x.colour, x.pattern && x.pattern !== "solid" ? x.pattern : "", x.fabric].filter(Boolean).join(" · "))}</small>${x.dupOf && CLOSET.some((c) => c.id === x.dupOf) ? `<small class="cadd-dup">Already in your closet? Looks like your ${esc(CLOSET.find((c) => c.id === x.dupOf).name)}${x.on || j.items.length < 2 ? "" : ": tick to add it anyway"}</small>` : ""}${j.items.length > 1 ? `<label class="cadd-on"><input type="checkbox" data-cf="on" data-k="${k}"${x.on ? " checked" : ""}> Add this</label>` : ""}</div></div>
@@ -4652,7 +4660,7 @@ function renderClosetAdd(){
     ${body}
     <div class="bottom">
       ${j.state === "review" ? `<button type="button" class="cta" data-act="closet-save"${n ? "" : " disabled"}>${n > 1 ? "Add " + n + " pieces" : "Add to my closet"} ${ICON.arrow}</button>` : ""}
-      ${j.state === "review" && j.mode === "piece" && (j.shots || []).length && j.err ? `<button type="button" class="outline-btn" data-act="cadd-later">Add it now, read it later</button><button type="button" class="link-btn" data-act="cadd-read">Read the photos again</button>` : ""}
+      ${j.state === "review" && j.mode === "piece" && (j.shots || []).length && j.err && !aiOut() ? `<button type="button" class="link-btn" data-act="cadd-read">Read the photos again</button>` : ""}
       ${j.state === "review" && j.items.length === 1 ? `<button type="button" class="outline-btn" data-act="cadd-more">${ICON.camera}${j.items[0].src ? "Another photo of it" : "Add a photo of it"}</button>` : ""}
       <button type="button" class="link-btn" data-act="closet-cancel">Cancel</button>
     </div>
