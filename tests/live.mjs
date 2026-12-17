@@ -375,6 +375,8 @@ try {
         const t = Date.now();
         await page.evaluate((m) => { CLOSET_IN.dataset.mode = m; }, mode);
         await page.setInputFiles("#closet-in", file);
+        // 1.24: a piece's photos are collected first; Done reads them
+        if (mode === "piece") { await page.waitForFunction(() => S.cadd && S.cadd.state === "collect" && (S.cadd.shots || []).length && !S.cadd.busy, null, { timeout: 15000 }); await page.click('[data-act="cadd-read"]'); }
         await page.waitForFunction(() => S.cadd && S.cadd.state === "review", null, { timeout: 70000 });
         const res = await page.evaluate(() => ({ model: S.cadd.model, ms: S.cadd.ms, err: S.cadd.err || "", items: S.cadd.items.map((x) => [x.name, x.type, x.kind, x.colour, x.fabric, x.brand, x.formality, x.box ? x.box.join(",") : "-"].join(" | ")) }));
         res.wallMs = Date.now() - t;
