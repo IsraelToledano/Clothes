@@ -69,6 +69,10 @@ On the phone, tap the version badge next to the logo (or **Update app** in the t
 
 AI-drawn photos on the free plan were too generic and too slow, so Drape shows real products: real photos, prices and links.
 
+### Add now, read later (since 1.25)
+
+When today's free AI allowance is used up, adding a piece doesn't stop: **Done** adds it straight away with all its photos, no form to fill, and the closet shows it as *A new piece, read at 02:00* (the time the allowance resets, in your time). The app remembers until when the AI is out, so the next pieces aren't even sent; when it's back, the waiting pieces are read by themselves (when the app is open or next opened) and filled in: name, type, colour, brand, size, the best photo, the labels. Another kind of failure (no connection, a server error) also adds the piece, to be tried again in about half an hour. A review stuck with an error has **Add it now, read it later**. Today's look doesn't ask the AI while it's out (the rules put it together).
+
 ### Adding a piece: its photos first (since 1.24)
 
 1.24.2: photos of any size work: what goes to the AI (the contact sheet, the studio photo's reference) is made to fit what the server takes, by lowering the quality and then the size, so "the photo is too big" never comes back. After an error, **Read the photos again**. And Claude's update can fill in the piece you're adding (`"match": {"or": [{"adding": true}, {"brand": "…", "types": ["…"]}]}`): the form fills itself, you check it and add it, and the rest of the update (model, about it, links) goes on the piece.

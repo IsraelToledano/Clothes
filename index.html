@@ -935,7 +935,7 @@ textarea::placeholder,input::placeholder{color:#6E685F}
    ideas, FLUX draws the photos, Google Shopping finds real products). It turns
    on once the access code is entered in the taste profile. Without it, ideas
    come from the SAMPLE_IDEAS list below and still adapt to your votes. */
-const APP_VERSION = "1.24.2";
+const APP_VERSION = "1.25.0";
 const DEFAULT_WORKER = "https://clothes.srul7022.workers.dev";
 const SERVER_EXPECTED = "1.8.0"; // 1.8.0: /studio, a shop's photo of a piece from your own photos // the worker/worker.js version this app was built with
 
@@ -1353,9 +1353,16 @@ async function aiCall(path, body, ms){
   catch(e){ clearTimeout(t); throw new Error(ctl.signal.aborted ? "The AI didn't answer within " + Math.round(ms / 1000) + " seconds." : "No connection to the AI server"); }
   let j = null; try{ j = await r.json(); }catch(e){}
   clearTimeout(t);
-  if (!r.ok) throw new Error((j && j.error) || ("AI server error " + r.status));
+  if (!r.ok){ const msg = (j && j.error) || ("AI server error " + r.status); if (r.status === 429 && /allowance|used up|allocation/i.test(msg)) aiOutSet(); throw new Error(msg); }
   return j;
 }
+// 1.25: when the day's free AI allowance is used up, that's remembered until it resets (00:00 UTC), so things
+// that can wait (reading a piece's photos) wait instead of failing, and run by themselves once it's back.
+let AI_OUT = +load("ai-out", 0) || 0;
+const aiOut = () => Date.now() < AI_OUT;
+function aiOutSet(){ const n = new Date(); AI_OUT = Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate() + 1) + 3 * 60000; save("ai-out", AI_OUT); aiBackLater(); }
+function aiBackLater(){ if (!aiOut() || S.aiBackT) return; const ms = Math.min(AI_OUT - Date.now() + 5000, 2147e6); S.aiBackT = setTimeout(() => { S.aiBackT = null; quickQueue(); }, ms); }
+const aiBackAt = () => new Date(AI_OUT).toLocaleTimeString("en-GB", {hour:"2-digit", minute:"2-digit"});
 const uniq = (a) => Array.from(new Set(a));
 function tastePayload(){
   const {pos, neg} = tasteLists();
@@ -3157,6 +3164,7 @@ const cover = (it) => cImg(it, coverN(it));
 // What the closet shows, for the report: pack / studio / shop / mine / none.
 const coverKind = (it) => { const c = coverN(it); return c < 0 ? "none" : packN(it).includes(c) ? "pack" : c === it.studio ? "studio" : (it.web || []).includes(c) ? "shop" : "mine"; };
 // A name without the brand in front (the brand sits above it, like in a shop).
+const pieceLabel = (it) => (it.readWait && !it.name && !it.type && !it.kind ? "A new piece" : shortName(it));
 function shortName(it){
   const n = String(it.name || it.kind || it.type || "Piece"), b = String(it.brand || "").trim();
   if (b && n.toLowerCase().startsWith(b.toLowerCase() + " ")) { const r = n.slice(b.length + 1); return r.charAt(0).toUpperCase() + r.slice(1); }
@@ -3495,7 +3503,7 @@ async function todayCompose(more){
     let P = lookPieces().filter((it) => wxOk(it, d));
     if (!readyOf(P)) P = lookPieces();
     let looks = [], src = "rules", model = "";
-    if (aiOn()){
+    if (aiOn() && !aiOut()){
       try{ const r = await composeAI("Any day", {today:true, pieces:P, weather:d ? wxBrief(d) : "", count:3, worn:recent.slice(0, 6).map((w) => w.ids.map(nm).join(" + ")), skip}); if (r.looks.length){ looks = r.looks.slice(0, 3); src = "ai"; model = r.model; } }
       catch(e){ S.todayErr = e.message; }
     }
@@ -3980,11 +3988,13 @@ async function caddCollect(files){
 }
 async function caddRead(){
   const j = S.cadd; if (!j || !j.shots.length) return;
+  if (aiOn() && aiOut()) return caddPending(j, "out");
   if (!aiOn()){ Object.assign(j, {state:"review", items:[Object.assign(blankPiece(), {src:j.shots[0]})], extra:j.shots.slice(1), labelsAt:[], err:"The AI is off, so fill it in yourself (turn it on in the profile to have photos read)."}); render(); return caddKeep(); }
   j.state = "reading"; render();
   let r = null, err = "";
   try{ r = await quickRead(j.shots); }catch(e){ err = e.message; }
   if (S.cadd !== j) return;
+  if (err) return caddPending(j, aiOut() ? "out" : "err");
   const best = r && r.best >= 0 && !r.labels.includes(r.best) ? r.best : j.shots.findIndex((_, k) => !(r && r.labels.includes(k)));
   const main = best >= 0 ? best : 0, order = [main].concat(j.shots.map((_, k) => k).filter((k) => k !== main));
   const piece = Object.assign(blankPiece(), r ? r.piece : {}, {src:j.shots[main], on:true});
@@ -3992,6 +4002,18 @@ async function caddRead(){
     note:r && r.found ? "Read from the photos: " + [piece.brand, piece.size ? "size " + piece.size : "", piece.colour, piece.kind || piece.type].filter(Boolean).join(", ") + ". Fix anything wrong; Claude can look deeper later." : "",
     err:err ? "Couldn't read the photos (" + err + "). Fill in what you know, or try again." : r && !r.found ? "Couldn't tell much from the photos: fill in what you know. Claude can look deeper later." : ""});
   render(); caddKeep();
+}
+// Added now, read later: the photos are kept as they are (the clearest first isn't known yet) and the piece waits.
+async function caddPending(j, why){
+  const it = {id:"c" + Date.now().toString(36) + "w", at:Date.now(), name:"", type:"", kind:"", colour:"", colours:[], pattern:"", fabric:"", brand:"", size:"", fit:"", details:[], seasons:[], formality:3, photos:0, labels:[], readWait:Date.now(),
+    quick:why === "out" ? 0 : -(Date.now() - 5.5 * 3600e3)};   // another kind of failure: tried again in about half an hour
+  for (const u of j.shots){ try{ await IDB.put(cKey(it, it.photos), await dataBlob(u)); it.photos++; }catch(e){} }
+  if (!it.photos) return toast("Couldn't keep the photos: try again");
+  CLOSET = [it].concat(CLOSET); save("closet", CLOSET); cloudDirty();
+  S.cadd = null; S.cgroup = "All"; caddKeep(); closetImgs([it]);
+  toast(why === "out" ? "Added: read at " + aiBackAt() + ", when the AI is back" : "Added: it'll be read soon");
+  if (S.screen !== "closet") openScreen("closet"); else render();
+  aiBackLater();
 }
 // Pieces added before 1.24 with little known about them (no type or name, or no brand and size though there are
 // photos): their own photos are read the same way, once, and only what's empty is filled in.
@@ -4007,7 +4029,7 @@ async function quickFix(it){
   const urls = [];
   for (const n of own){ try{ const b = await IDB.get(cKey(it, n)); if (b) urls.push(await new Promise((ok) => { const fr = new FileReader(); fr.onload = () => ok(fr.result); fr.readAsDataURL(b); })); }catch(e){} }
   if (!urls.length) return closetUpdate(it.id, {quick:Date.now()});
-  const r = await quickRead(urls), p = r.piece, patch = {quick:Date.now()};
+  const r = await quickRead(urls), p = r.piece, patch = {quick:Date.now(), readWait:0};
   for (const k of ["name", "type", "kind", "colour", "brand", "size", "fabric", "pattern"]){ const cur = String(it[k] || "").trim(); if (p[k] && (!cur || (k === "name" && /^new piece$/i.test(cur)))) patch[k] = p[k]; }
   if (!(it.colours || []).length && p.colours.length) patch.colours = p.colours;
   if (!it.type && p.formality) patch.formality = p.formality;
@@ -4021,12 +4043,13 @@ async function quickFix(it){
 }
 async function quickQueue(){
   if (S.quickBusy || !aiOn()) return;
+  if (aiOut()) return aiBackLater();
   S.quickBusy = true; S.quickDone = S.quickDone || 0;
   try{
     for (const it of CLOSET.filter(quickWanted)){
-      if (S.quickDone >= 4) break;
+      if (S.quickDone >= 12) break;
       S.quickDone++;
-      try{ await quickFix(it); }catch(e){ closetUpdate(it.id, {quick:-Date.now()}); }
+      try{ await quickFix(it); }catch(e){ if (aiOut()) break; closetUpdate(it.id, {quick:-Date.now()}); }
     }
   } finally { S.quickBusy = false; }
   closetImgs(CLOSET); if (S.screen === "closet" || S.screen === "hub" || S.citem) render();
@@ -4565,7 +4588,7 @@ function renderCloset(){
       ${S.cdups ? `<ul class="dup-list">${dups.map((it) => `<li>${cover(it) ? `<img src="${esc(cover(it))}" alt="" class="dup-img">` : `<span class="dup-img c-ph">${ICON.hanger}</span>`}<span class="dup-t"><b>${esc(it.name)}</b><small>Same as your ${esc(CLOSET.find((y) => y.id === it.sameAs).name)}</small></span>
         <button type="button" class="outline-btn" data-act="dup-remove" data-v="${esc(it.id)}">Remove</button><button type="button" class="link-btn" data-act="dup-keep" data-v="${esc(it.id)}">Keep</button></li>`).join("")}</ul>` : ""}</section>` : ""}
     ${CLOSET.length ? `<nav class="c-tabs" aria-label="Show">${tab("All", CLOSET.length)}${CLOSET_GROUPS.filter(([g]) => by[g]).map(([g]) => tab(g, by[g])).join("")}${by.Other ? tab("Other", by.Other) : ""}</nav>
-    <ul class="sv-grid">${list.map((it) => `<li><button type="button" class="sv-card" data-act="closet-open" data-v="${esc(it.id)}"><span class="sv-ph">${cover(it) ? `<img src="${esc(cover(it))}" alt="" loading="lazy">` : `<span class="c-ph c-pend"><i>${esc(shortName(it))}</i>${studioOn() && (studioWanted(it) || S.studioNow === it.id) ? `<small>Studio photo on its way</small>` : ""}</span>`}</span><span class="sv-b">${it.brand ? esc(it.brand) : "&nbsp;"}</span><span class="sv-t">${esc(shortName(it))}</span>${it.colour && !String(it.name || "").toLowerCase().includes(String(it.colour).toLowerCase().split(/[ ,]/)[0]) ? `<span class="sv-s">${esc(it.colour)}</span>` : ""}</button></li>`).join("")}</ul>` : ""}
+    <ul class="sv-grid">${list.map((it) => `<li><button type="button" class="sv-card" data-act="closet-open" data-v="${esc(it.id)}"><span class="sv-ph">${cover(it) ? `<img src="${esc(cover(it))}" alt="" loading="lazy">` : `<span class="c-ph c-pend"><i>${esc(pieceLabel(it))}</i>${it.readWait && !(it.quick > 0) ? `<small>${aiOut() ? "Read at " + aiBackAt() : "To be read"}</small>` : studioOn() && (studioWanted(it) || S.studioNow === it.id) ? `<small>Studio photo on its way</small>` : ""}</span>`}</span><span class="sv-b">${it.brand ? esc(it.brand) : "&nbsp;"}</span><span class="sv-t">${esc(pieceLabel(it))}</span>${it.colour && !String(it.name || "").toLowerCase().includes(String(it.colour).toLowerCase().split(/[ ,]/)[0]) ? `<span class="sv-s">${esc(it.colour)}</span>` : ""}</button></li>`).join("")}</ul>` : ""}
     ${STUDIO_RUN ? `<p class="insight-line" style="margin:0" role="status">${ICON.sliders}<span>Making studio photos for the pieces without a shop photo: ${Math.min(STUDIO_RUN.done + 1, STUDIO_RUN.n)} of ${STUDIO_RUN.n}…</span></p>` : ""}
     ${S.inboxNote && Date.now() - S.inboxNote.at < 30 * 60000 ? `<p class="insight-line" style="margin:0">${ICON.check}<span>Claude's update came in: ${esc(S.inboxNote.names.join(", "))}. Open ${S.inboxNote.names.length === 1 ? "it" : "them"} to see.</span></p>` : ""}
     <section class="c-care" aria-label="Claude and backup">
@@ -4606,7 +4629,7 @@ function renderClosetAdd(){
     return `<div class="scrim" data-act="scrim"><section class="sheet tryon" role="dialog" aria-modal="true" aria-labelledby="ca-t">
       <span class="grab" aria-hidden="true"></span>
       <div class="cadd-h"><h2 id="ca-t">A piece of yours</h2>${askBtn()}</div>
-      <p class="small-note" style="text-align:left;margin:0">${j.state === "reading" ? "Reading the photos together: the brand, the size, what it is… about 5–20 seconds." : "Add every photo of this one piece: the front, the back, the label, the size tag. Then tap Done."}</p>
+      <p class="small-note" style="text-align:left;margin:0">${j.state === "reading" ? "Reading the photos together: the brand, the size, what it is… about 5–20 seconds." : "Add every photo of this one piece: the front, the back, the label, the size tag. Then tap Done." + (aiOn() && aiOut() ? " Today's free AI is used up: the piece is added now and read at " + aiBackAt() + "." : "")}</p>
       ${m ? shots(j.state === "reading") : ""}${j.busy ? `<p class="small-note" role="status" style="text-align:left;margin:0">Adding…</p>` : ""}
       <div class="bottom">
         ${j.state === "collect" ? `<button type="button" class="cta" data-act="cadd-read"${m && !j.busy ? "" : " disabled"}>Done${m ? ", read " + (m === 1 ? "it" : "the " + m + " photos") : ""}</button>
@@ -4629,7 +4652,7 @@ function renderClosetAdd(){
     ${body}
     <div class="bottom">
       ${j.state === "review" ? `<button type="button" class="cta" data-act="closet-save"${n ? "" : " disabled"}>${n > 1 ? "Add " + n + " pieces" : "Add to my closet"} ${ICON.arrow}</button>` : ""}
-      ${j.state === "review" && j.mode === "piece" && (j.shots || []).length && j.err ? `<button type="button" class="outline-btn" data-act="cadd-read">Read the photos again</button>` : ""}
+      ${j.state === "review" && j.mode === "piece" && (j.shots || []).length && j.err ? `<button type="button" class="outline-btn" data-act="cadd-later">Add it now, read it later</button><button type="button" class="link-btn" data-act="cadd-read">Read the photos again</button>` : ""}
       ${j.state === "review" && j.items.length === 1 ? `<button type="button" class="outline-btn" data-act="cadd-more">${ICON.camera}${j.items[0].src ? "Another photo of it" : "Add a photo of it"}</button>` : ""}
       <button type="button" class="link-btn" data-act="closet-cancel">Cancel</button>
     </div>
@@ -4649,7 +4672,7 @@ function renderClosetItem(){
   return `<div class="scrim" data-act="scrim"><section class="sheet tryon" role="dialog" aria-modal="true" aria-labelledby="ci-t">
     <span class="grab" aria-hidden="true"></span>
     ${pics.length ? `<div class="pc-gal ci-pics">${pics.map((x) => `<button type="button" class="web-ph" data-act="cphoto-open" data-n="${x.n}" aria-label="Photo ${x.n + 1}${x.n === c ? ", the main one" : ""}"><img src="${esc(x.u)}" alt="">${x.n === c && pics.length > 1 ? `<span class="pc-main">Main photo</span>` : ""}${x.n === it.studio ? `<span class="pc-ai">AI studio photo</span>` : ""}</button>`).join("")}</div>` : ""}
-    <div>${it.brand ? `<p class="pc-brand">${esc(it.brand)}</p>` : ""}<h2 id="ci-t" class="pc-name">${esc(shortName(it))}</h2>${it.model ? `<p class="pc-model">${esc(it.model)}</p>` : ""}${(() => { const w = lastWorn(it); if (!w) return ""; const a = daysAgo(w.d); return `<p class="pc-worn">${a <= 0 ? "Worn today" : a === 1 ? "Worn yesterday" : "Last worn " + new Date(w.d + "T12:00").toLocaleDateString("en-GB", {day:"numeric", month:"long"})}${w.n > 1 ? ", " + w.n + " times in Drape" : ""}</p>`; })()}</div>
+    <div>${it.brand ? `<p class="pc-brand">${esc(it.brand)}</p>` : ""}<h2 id="ci-t" class="pc-name">${esc(pieceLabel(it))}</h2>${it.readWait && !(it.quick > 0) ? `<p class="pc-worn">${aiOut() ? "Waiting to be read: Drape reads its photos at " + aiBackAt() + ", when today's free AI is back." : "Waiting to be read: Drape reads its photos the next time it can."}</p>` : ""}${it.model ? `<p class="pc-model">${esc(it.model)}</p>` : ""}${(() => { const w = lastWorn(it); if (!w) return ""; const a = daysAgo(w.d); return `<p class="pc-worn">${a <= 0 ? "Worn today" : a === 1 ? "Worn yesterday" : "Last worn " + new Date(w.d + "T12:00").toLocaleDateString("en-GB", {day:"numeric", month:"long"})}${w.n > 1 ? ", " + w.n + " times in Drape" : ""}</p>`; })()}</div>
     ${it.info || (it.links || []).length ? `<div class="about-it">${it.info ? `<p>${esc(it.info)}</p>` : ""}${(it.links || []).length ? `<p class="about-links">${it.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.title)} ${ICON.ext}</a>`).join("")}</p>` : ""}</div>` : ""}
     ${(it.details || []).length ? `<ul class="look-items">${it.details.map((d) => `<li>${esc(d)}</li>`).join("")}</ul>` : ""}
     ${webOnly.length ? `<div class="st-sec"><span class="mono-label">More photos from the web: tap one to see it, or make it the main photo</span><div class="pc-web">${webOnly.map((u) => `<button type="button" data-act="pweb-open" data-v="${esc(u)}" aria-label="A photo from the web"><img src="${esc(u)}" alt="" referrerpolicy="no-referrer" loading="lazy"></button>`).join("")}</div>${it.webErr ? `<p class="small-note" style="text-align:left;margin:0">Some couldn't be kept on the phone: ${esc(it.webErr)}.</p>` : ""}</div>` : ""}
@@ -5036,6 +5059,7 @@ const ACTIONS = {
   "closet-manual-photo"(){ CLOSET_IN.dataset.mode = "manual-photo"; CLOSET_IN.multiple = false; CLOSET_IN.click(); },
   "closet-cancel"(){ S.cadd = null; render(); caddKeep(); },
   "cadd-read"(){ caddRead(); },
+  "cadd-later"(){ if (S.cadd) caddPending(S.cadd, aiOut() ? "out" : "err"); },
   "cadd-add"(){ closetPick("piece", true); },
   "cadd-shot-del"(el){ const j = S.cadd; if (j && j.shots){ j.shots.splice(+el.dataset.v, 1); render(); caddKeep(); } },
   "closet-save"(){ closetSave(); },
@@ -5467,7 +5491,8 @@ render();
 afterUpdate();
 checkServer();
 if (S.screen === "hub") setTimeout(todayEnsure, 400);
-document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && S.screen === "hub" && !S.todayBusy && !todayLook()) todayEnsure(); });
+document.addEventListener("visibilitychange", () => { if (document.visibilityState !== "visible") return; if (S.screen === "hub" && !S.todayBusy && !todayLook()) todayEnsure(); if (!aiOut()) quickQueue(); });
+aiBackLater();
 // Back to a search in progress: reload the catalog (cached), then carry on where you were.
 if (S.screen === "explore" && !S.sampleRound && (S.current || S.round.votes.length)) loadCatalog().then((pool) => { S.pool = pool; if (S.queue.length <= LOW_QUEUE) refill(); if (!S.current){ S.current = takeNext(); render(); } else preloadAhead(); }).catch(() => {});
 if ("serviceWorker" in navigator && location.protocol === "https:"){
