@@ -19,7 +19,7 @@ async def main():
         await page.reload(); await page.wait_for_timeout(600)
         assert await page.evaluate("S.screen") == "hub"
         tiles = await page.locator(".idx li").all_inner_texts(); print("1. Home (1.21 index):", [t.replace("\n", " | ") for t in tiles])
-        assert len(tiles) == 6 and tiles[0] == "Closet\n1 piece" and tiles[1] == "Looks" and tiles[2] == "Inspiration" and tiles[4] == "Find something new" and tiles[5] == "Saved\n3"
+        assert len(tiles) == 7 and tiles[0] == "Closet\n1 piece" and tiles[1] == "Looks" and tiles[2] == "Inspiration" and tiles[3] == "Packing" and tiles[5] == "Find something new" and tiles[6] == "Saved\n3"
         hdr = await page.locator("header .icon-btn").count(); print("   header buttons:", hdr)
         await page.screenshot(path=OUT + "h1-home.png")
         # each way in, and back

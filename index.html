@@ -879,6 +879,39 @@ textarea::placeholder,input::placeholder{color:#6E685F}
 .insp-acts .outline-btn{width:auto;padding:0 22px}
 .plate.n2{aspect-ratio:6/5}
 .insp-pair .plate.n2{aspect-ratio:3/4;grid-template-columns:1fr;grid-template-rows:1fr 1fr}
+
+/* ---- 1.23: Packing. The suitcase as a contact sheet of catalogue photos you tick off, the basics as a checklist,
+   then a look for each day as a strip ---- */
+.pk{display:flex;flex-direction:column;gap:14px}
+.pk-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.pk-h h2{margin:0;font-family:var(--display);font-weight:500;font-size:24px;line-height:1.15}
+.pk-h small{font-size:14px;color:var(--muted);white-space:nowrap}
+.pk-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px 8px}
+.pk-it{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:7px;width:100%}
+.pk-it:focus-visible{outline:1.5px solid var(--ink);outline-offset:3px}
+.pk-ph{position:relative;display:grid;place-items:center;aspect-ratio:3/4;background:var(--soft);overflow:hidden}
+.pk-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;filter:brightness(1.05) contrast(1.04)}
+.pk-ph i{font-family:var(--display);font-style:italic;font-size:14px;line-height:1.25;text-align:center;padding:8px}
+.pk-n{font-size:13px;line-height:1.3}
+.pk-it[aria-pressed="true"] .pk-ph{opacity:.3}
+.pk-it[aria-pressed="true"] .pk-n{text-decoration:line-through;color:var(--muted)}
+.pk-list{list-style:none;margin:0;padding:0}
+.pk-list button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:14px;width:100%;min-height:48px;border-bottom:1px solid var(--line);font-size:15.5px}
+.pk-list button:focus-visible{outline:1.5px solid var(--ink);outline-offset:-2px}
+.tick{width:18px;height:18px;border:1px solid var(--ink);flex:none;display:grid;place-items:center}
+.pk-list [aria-pressed="true"]{color:var(--muted);text-decoration:line-through}
+.pk-list [aria-pressed="true"] .tick{background:var(--ink)}
+.pk-list [aria-pressed="true"] .tick::after{content:"";width:5px;height:9px;border:solid var(--bg);border-width:0 1.5px 1.5px 0;transform:translateY(-1px) rotate(45deg)}
+.pk-days{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:24px}
+.pk-day{display:flex;flex-direction:column;gap:8px}
+.pd-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.pd-h b{font-weight:500;font-size:16px}
+.pd-h small{font-size:14px;color:var(--muted);text-align:right}
+.pk-day .plate{display:flex;aspect-ratio:auto;height:148px;margin:0;padding:10px 12px;gap:4px}
+.pk-day .plate > button{flex:1}
+.pd-t{margin:0;font-family:var(--display);font-weight:500;font-size:18px}
+.rows .rowx input[type="date"]{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:16px;color:var(--ink);text-align:right;padding:6px 0}
+.rows .rowx .rv small{color:var(--muted)}
 </style>
 </head>
 <body>
@@ -892,7 +925,7 @@ textarea::placeholder,input::placeholder{color:#6E685F}
    ideas, FLUX draws the photos, Google Shopping finds real products). It turns
    on once the access code is entered in the taste profile. Without it, ideas
    come from the SAMPLE_IDEAS list below and still adapt to your votes. */
-const APP_VERSION = "1.22.0";
+const APP_VERSION = "1.23.0";
 const DEFAULT_WORKER = "https://clothes.srul7022.workers.dev";
 const SERVER_EXPECTED = "1.8.0"; // 1.8.0: /studio, a shop's photo of a piece from your own photos // the worker/worker.js version this app was built with
 
@@ -901,7 +934,7 @@ const LS = "clothes:";
 // People on this phone: each person has their own About you, sizes, budget, taste, votes, saved and liked
 // pieces and last search; the AI connection, the catalog and the app are shared. The first person ("me")
 // keeps the original keys (clothes:taste...); others are clothes:<id>:taste...
-const PER_PERSON = ["query", "taste", "prefs", "saved", "liked", "picks", "session", "photos", "stylist", "looks", "closet", "cloud", "outfits", "worn", "today", "gaps", "inspo"];
+const PER_PERSON = ["query", "taste", "prefs", "saved", "liked", "picks", "session", "photos", "stylist", "looks", "closet", "cloud", "outfits", "worn", "today", "gaps", "inspo", "trips"];
 const PEOPLE_MAX = 8;
 let PEOPLE = (() => { try{ return JSON.parse(localStorage.getItem(LS + "people")) || null; }catch(e){ return null; } })();
 if (!PEOPLE || !Array.isArray(PEOPLE.list) || !PEOPLE.list.length) PEOPLE = {list:[{id:"me", name:"Me"}], active:"me"};
@@ -2067,6 +2100,7 @@ function renderHub(){
       ${row("closet", who ? who + "'s closet" : "Closet", CLOSET.length ? pl(CLOSET.length, "piece") : "Empty")}
       ${row("outfits", "Looks", nLooks ? nLooks + " saved" : "")}
       ${row("inspo", "Inspiration", INSPO.length ? pl(INSPO.length, "look") : "")}
+      ${(() => { const nx = TRIPS.filter((t) => t.to >= dayKey()).sort((a, b) => a.from < b.from ? -1 : 1)[0]; return row("packing", "Packing", nx ? esc(nx.place.name) + ", " + esc(dayLabel(nx.from, {day:"numeric", month:"short"})) : ""); })()}
       ${row("missing", "What's missing", nGaps ? pl(nGaps, "idea") : "")}
       ${row("discover", "Find something new", going ? "Carry on" : "")}
       ${row("saved", "Saved", kept.length ? String(kept.length) : "")}
@@ -3712,6 +3746,172 @@ async function inspoDel(id){
   render();
 }
 
+/* ---------------- Packing (1.23): a trip, packed from your closet for the weather there ---------------- */
+// Where and when (and what for): the weather comes from Open-Meteo's forecast when the trip is within 16 days,
+// else from last year's weather on the same dates (its archive). From it, a small capsule from your closet that
+// makes a look for every day, the day-by-day looks, the basics, and what's missing for this trip.
+let TRIPS = load("trips", []);   // per person, newest first
+const TRIP_FOR = ["City", "Work", "Evening", "Beach"];
+const ARCHIVE_API = "https://archive-api.open-meteo.com/v1/archive";
+const isoDay = (t) => dayKey(t);
+const addDays = (d, n) => { const t = new Date(d + "T12:00"); t.setDate(t.getDate() + n); return isoDay(t); };
+const dayLabel = (d, o) => new Date(d + "T12:00").toLocaleDateString("en-GB", o || {weekday:"short", day:"numeric", month:"short"});
+async function tripWeather(tr){
+  const days = Math.round((new Date(tr.to + "T12:00") - new Date(tr.from + "T12:00")) / 864e5) + 1;
+  const soon = addDays(dayKey(), 15), fc = tr.to <= soon;
+  const q = "?latitude=" + tr.place.lat + "&longitude=" + tr.place.lon + "&timezone=auto&daily=weather_code,temperature_2m_max,temperature_2m_min,apparent_temperature_max,apparent_temperature_min," + (fc ? "precipitation_probability_max" : "precipitation_sum") + ",wind_speed_10m_max";
+  const from = fc ? tr.from : addDays(tr.from, -364), to = fc ? tr.to : addDays(tr.to, -364);   // 364: the same weekday a year before
+  const r = await fetch((fc ? WX_API : ARCHIVE_API) + q + "&start_date=" + from + "&end_date=" + to);
+  if (!r.ok) throw new Error("the weather service answered " + r.status);
+  const D = (await r.json()).daily || {}, n = (a, k) => (Array.isArray(a) && a[k] != null ? +a[k] : null);
+  const out = (D.time || []).slice(0, days).map((_, k) => ({date:addDays(tr.from, k), code:n(D.weather_code, k), max:n(D.temperature_2m_max, k), min:n(D.temperature_2m_min, k), fmax:n(D.apparent_temperature_max, k), fmin:n(D.apparent_temperature_min, k),
+    rain:fc ? n(D.precipitation_probability_max, k) || 0 : (n(D.precipitation_sum, k) || 0) >= 1 ? 70 : 10, wind:n(D.wind_speed_10m_max, k) || 0})).filter((d) => d.max != null);
+  if (!out.length) throw new Error("no weather for those dates");
+  return {days:out, src:fc ? "forecast" : "last year"};
+}
+// The capsule: bottoms that go with the most tops, tops that go with them, shoes that go with most, a layer when a
+// day is cool or wet. Then a look for each day from it, for that day's weather.
+function tripPack(tr){
+  const W = tr.days, P = lookPieces().filter((it) => W.some((d) => wxOk(it, d)));
+  const n = W.length, by = (r) => P.filter((it) => roleOf(it) === r);
+  const fits = (a, b) => { const items = [a, b], loud = uniq(items.map(pieceColour).filter((c) => c && !NEUTRALS.has(c) && c !== "blue")), lv = items.map(dressLevel); return loud.length <= 1 && Math.abs(lv[0] - lv[1]) <= 2; };
+  const dressy = tr.for.includes("Work") || tr.for.includes("Evening"), beach = tr.for.includes("Beach");
+  const want = {bottom:Math.max(1, Math.min(3, Math.ceil(n / 3))), top:Math.max(2, Math.min(7, Math.ceil(n * 0.8))), shoes:Math.min(3, 1 + (dressy ? 1 : 0) + (W.some((d) => d.rain >= 50) || n > 6 ? 1 : 0))};
+  const pick = [], has = (it) => pick.includes(it), score = (it, pool) => pool.filter((x) => fits(it, x)).length;
+  // bottoms: the most versatile first; shorts when it's hot or a beach trip, trousers otherwise (one of each when both)
+  const bots = by("bottom").sort((a, b) => score(b, by("top")) - score(a, by("top")));
+  const hot = W.some((d) => wxBand(d) === "hot" || wxBand(d) === "warm"), cool = W.some((d) => ["mild", "cool", "cold"].includes(wxBand(d)));
+  for (const it of bots){ if (pick.filter((x) => roleOf(x) === "bottom").length >= want.bottom) break; if (it.type === "Shorts" && !(hot || beach)) continue; if (it.type !== "Shorts" && !cool && !dressy && pick.some((x) => x.type !== "Shorts" && roleOf(x) === "bottom")) continue; pick.push(it); }
+  if (!pick.some((x) => roleOf(x) === "bottom") && bots[0]) pick.push(bots[0]);
+  const B = pick.filter((x) => roleOf(x) === "bottom");
+  // tops: each goes with a bottom you're taking; different colours first
+  const tops = by("top").filter((t) => B.some((b) => fits(t, b))).sort((a, b) => score(b, B) - score(a, B) || (knitLike(a) ? 1 : 0) - (knitLike(b) ? 1 : 0));
+  const cols = new Set();
+  for (const pass of [0, 1]) for (const t of tops){
+    if (pick.filter((x) => roleOf(x) === "top").length >= want.top) break;
+    if (has(t) || (knitLike(t) && !cool)) continue;
+    const c = pieceColour(t); if (!pass && cols.has(c)) continue;
+    pick.push(t); cols.add(c);
+  }
+  // a knit on top of that when a day is cool (it goes over a shirt or tee)
+  if (W.some((d) => ["cool", "cold"].includes(wxBand(d)) || layerNeed(d) === "need") && !pick.some(knitLike)){ const k = tops.find(knitLike) || by("top").find(knitLike); if (k) pick.push(k); }
+  // shoes, then a layer for cool or wet days, a coat when a day is cold
+  const T = pick.filter((x) => roleOf(x) === "top");
+  for (const s of by("shoes").sort((a, b) => score(b, T.concat(B)) - score(a, T.concat(B)))){ if (pick.filter((x) => roleOf(x) === "shoes").length >= want.shoes) break; if (dressy && pick.some((x) => roleOf(x) === "shoes") && shoeKind(s) === shoeKind(pick.find((x) => roleOf(x) === "shoes"))) continue; pick.push(s); }
+  if (dressy && by("suit").length && W.length > 2) pick.push(by("suit")[0]);
+  const needLayer = W.some((d) => layerNeed(d) === "need" || layerNeed(d) === "coat" || d.rain >= 50), cold = W.some((d) => layerNeed(d) === "coat");
+  const layers = by("layer").sort((a, b) => score(b, T) - score(a, T));
+  if (cold){ const c = layers.find((l) => l.type === "Coats" || l.type === "Jackets"); if (c) pick.push(c); }
+  if (needLayer && !pick.some((x) => roleOf(x) === "layer") && layers[0]) pick.push(layers[0]);
+  if (dressy && !pick.some((x) => x.type === "Blazers")){ const bl = layers.find((l) => l.type === "Blazers"); if (bl) pick.push(bl); }
+  // a look for each day, from what's packed, for that day's weather; not the same top two days running
+  const days = [], worn = {};
+  let prev = null;
+  for (const [k, d] of W.entries()){
+    const Pk = pick.filter((it) => wxOk(it, d));
+    const occ = tr.for.includes("Evening") && k === W.length - 2 ? "Evening" : tr.for.includes("Work") && k > 0 && k < W.length - 1 ? "Work" : "Any day";
+    const looks = composeLooks(occ, 6, {pieces:readyOf(Pk) ? Pk : pick, layer:layerNeed(d), day:d});
+    const l = looks.sort((a, b) => (a.ids.reduce((s, id) => s + (worn[id] || 0), 0)) - (b.ids.reduce((s, id) => s + (worn[id] || 0), 0)))
+      .find((x) => !prev || !x.ids.some((id) => prev.includes(id) && roleOf(CLOSET.find((y) => y.id === id) || {}) === "top")) || looks[0];
+    if (l){ for (const id of l.ids) worn[id] = (worn[id] || 0) + 1; prev = l.ids; }
+    days.push({date:d.date, ids:l ? l.ids : [], title:l ? l.title : "", occ});
+  }
+  const dayLooks = days;
+  // what isn't in the closet for this trip
+  const miss = [];
+  if (W.some((d) => d.rain >= 50) && !pick.some((x) => roleOf(x) === "layer")) miss.push({k:"light-jacket", why:"Rain is likely on " + W.filter((d) => d.rain >= 50).length + " of the days, and nothing you have keeps it off."});
+  if (cold && !pick.some((x) => x.type === "Coats" || x.type === "Jackets")) miss.push({k:"short-coat", why:"It gets down to " + deg(Math.min(...W.map((d) => d.min))) + ": a coat would help."});
+  if (beach && !CLOSET.some((x) => x.type === "Swimwear")) miss.push({k:"swim", name:"Swim shorts", type:"Swimwear", find:"swim shorts", why:"A beach trip, and no swim shorts in the closet."});
+  if ((hot || beach) && !pick.some((x) => x.type === "Shorts") && !P.some((x) => x.type === "Shorts")) miss.push({k:"chino-shorts", why:"Hot days and no shorts in the closet."});
+  if (dressy && !pick.some((x) => x.type === "Blazers" || x.type === "Suits")) miss.push({k:"navy-blazer", why:"For " + tr.for.filter((f) => f === "Work" || f === "Evening").join(" and ").toLowerCase() + ", and nothing dressier than a shirt."});
+  return {ids:pick.map((x) => x.id), dayLooks, miss};
+}
+function tripBasics(tr){
+  const n = tr.days.length, W = tr.days, l = [];
+  l.push(Math.min(n + 1, 8) + " underwear", Math.min(n + 1, 8) + " pairs of socks", "Something to sleep in", "Toiletries", "Phone charger", "Passport or ID");
+  if (W.some((d) => d.rain >= 50)) l.push("A small umbrella");
+  if (tr.for.includes("Beach") || W.some((d) => wxBand(d) === "hot")) l.push("Swim shorts", "Sunglasses", "Sun cream");
+  if (W.some((d) => wxBand(d) === "cold")) l.push("A scarf");
+  if (tr.for.includes("Work") || tr.for.includes("Evening")) l.push("A belt");
+  return l;
+}
+async function tripMake(f){
+  const tr = {id:"t" + Date.now().toString(36), at:Date.now(), place:f.place, from:f.from, to:f.to, for:f.for || [], ticked:[]};
+  S.trip = {state:"busy"}; render();
+  try{ const w = await tripWeather(tr); tr.days = w.days; tr.wxSrc = w.src; }
+  catch(e){ S.trip = Object.assign(S.trip || {}, {state:"", err:"Couldn't get the weather there: " + e.message}); return render(); }
+  Object.assign(tr, tripPack(tr));
+  TRIPS = [tr].concat(TRIPS).slice(0, 12); save("trips", TRIPS); cloudDirty();
+  S.trip = null; S.tripId = tr.id; S.tripNew = null; render();
+}
+async function tripAgain(id){
+  const tr = TRIPS.find((x) => x.id === id); if (!tr) return;
+  S.trip = {state:"busy"}; render();
+  try{ const w = await tripWeather(tr); tr.days = w.days; tr.wxSrc = w.src; }catch(e){}
+  Object.assign(tr, tripPack(tr)); tr.ticked = (tr.ticked || []).filter((k) => tr.ids.includes(k) || k.startsWith("b:"));
+  save("trips", TRIPS); cloudDirty(); S.trip = null; render();
+}
+function tripSummary(tr){
+  const W = tr.days || [], lo = Math.min(...W.map((d) => d.min)), hi = Math.max(...W.map((d) => d.max)), wet = W.filter((d) => d.rain >= 50).length;
+  return deg(lo) + " to " + deg(hi) + (wet ? ", rain likely on " + wet + " day" + (wet === 1 ? "" : "s") : ", mostly dry") + ".";
+}
+function renderPacking(){
+  closetImgs(CLOSET);
+  const tr = S.tripId && TRIPS.find((x) => x.id === S.tripId), N = S.tripNew, busy = S.trip && S.trip.state === "busy";
+  const head = (t) => `<header class="top"><button type="button" class="icon-btn" data-act="${tr || N ? "trip-back" : "hub"}" aria-label="Back">${ICON.back}</button><span class="meta">Packing</span>${hbtns(true)}</header>`;
+  if (tr){
+    const ticked = new Set(tr.ticked || []), items = tr.ids.map((id) => CLOSET.find((x) => x.id === id)).filter(Boolean), basics = tripBasics(tr);
+    const left = items.filter((x) => !ticked.has(x.id)).length + basics.filter((b) => !ticked.has("b:" + b)).length;
+    const when = dayLabel(tr.from, {day:"numeric", month:"long"}) + " to " + dayLabel(tr.to, {day:"numeric", month:"long"});
+    return `<main class="screen roomy" aria-labelledby="tr-h">${head()}
+      <div><h1 id="tr-h" class="h1">${esc(tr.place.name)}</h1><p class="sub">${esc(when)}, ${tr.days.length} day${tr.days.length === 1 ? "" : "s"}. ${esc(tripSummary(tr))}${tr.wxSrc === "last year" ? " From last year's weather on these dates: the forecast comes 16 days ahead." : ""}</p></div>
+      <section class="pk" aria-labelledby="pk-h"><div class="pk-h"><h2 id="pk-h">In the suitcase</h2><small>${left ? left + " to pack" : "All packed"}</small></div>
+        <ul class="pk-grid">${items.map((it) => `<li><button type="button" class="pk-it" data-act="trip-tick" data-v="${esc(it.id)}" aria-pressed="${ticked.has(it.id)}"><span class="pk-ph">${cover(it) ? `<img src="${esc(cover(it))}" alt="" loading="lazy">` : `<i>${esc(shortName(it))}</i>`}</span><span class="pk-n">${esc(shortName(it))}</span></button></li>`).join("")}</ul>
+        <ul class="pk-list">${basics.map((b) => `<li><button type="button" data-act="trip-tick" data-v="${esc("b:" + b)}" aria-pressed="${ticked.has("b:" + b)}"><span class="tick" aria-hidden="true"></span>${esc(b)}</button></li>`).join("")}</ul></section>
+      <section class="pk" aria-labelledby="pd-h"><div class="pk-h"><h2 id="pd-h">Day by day</h2></div>
+        <ol class="pk-days">${tripDays(tr)}</ol></section>
+      ${(tr.miss || []).length ? `<section class="pk" aria-labelledby="pm-h"><div class="pk-h"><h2 id="pm-h">Missing for this trip</h2></div><ul class="gaps">${tr.miss.map((m) => { const st = STAPLES.find((x) => x.k === m.k) || m; return `<li class="gap"><div class="gp-h"><h2>${esc(st.name)}</h2></div><p>${esc(m.why)}</p><div class="gp-acts"><button type="button" class="outline-btn" data-act="trip-find" data-v="${esc(m.k)}">Find it</button></div></li>`; }).join("")}</ul></section>` : ""}
+      <div class="insp-acts"><button type="button" class="outline-btn" data-act="trip-again" data-v="${esc(tr.id)}"${busy ? " disabled" : ""}>${busy ? "Packing…" : "Pack it again"}</button><button type="button" class="link-btn" data-act="trip-del" data-v="${esc(tr.id)}">Remove the trip</button></div>
+    </main>`;
+  }
+  if (N){
+    const P = N.place, can = P && N.from && N.to && N.to >= N.from && !busy;
+    return `<main class="screen roomy" aria-labelledby="tn-h">${head()}
+      <div><h1 id="tn-h" class="h1">A new trip</h1><p class="sub">Where and when: Drape packs from your closet for the weather there.</p></div>
+      <div class="rows">
+        ${P ? `<div class="rowx"><span>Where</span><span class="rv">${esc(P.name)}${P.where ? `<small> ${esc(P.where)}</small>` : ""}</span><button type="button" class="link-btn" data-act="trip-where">Change</button></div>`
+          : `<form class="pl-form" data-form="trip"><label class="rowx"><span>Where</span><input id="tr-q" type="search" enterkeyhint="search" autocomplete="off" placeholder="A city" value="${esc(N.q || "")}"></label></form>
+             ${N.busy ? `<p class="small-note" role="status">Looking…</p>` : ""}${N.err ? `<p class="small-note" role="status">${esc(N.err)}</p>` : ""}
+             ${(N.res || []).length ? `<ul class="pl-res">${N.res.map((x, k) => `<li><button type="button" data-act="trip-pick" data-v="${k}"><b>${esc(x.name)}</b><small>${esc(x.where)}</small></button></li>`).join("")}</ul>` : ""}`}
+        <label class="rowx"><span>From</span><input type="date" id="tr-from" min="${dayKey()}" value="${esc(N.from || "")}"></label>
+        <label class="rowx"><span>To</span><input type="date" id="tr-to" min="${esc(N.from || dayKey())}" value="${esc(N.to || "")}"></label>
+        <div class="rowx"><span>For</span><span class="inline" role="group" aria-label="What for">${TRIP_FOR.map((f) => `<button type="button" data-act="trip-for" data-v="${f}" aria-pressed="${(N.for || []).includes(f)}">${f}</button>`).join("")}</span></div>
+      </div>
+      ${S.trip && S.trip.err ? `<p class="small-note" role="status" style="text-align:left">${esc(S.trip.err)}</p>` : ""}
+      <button type="button" class="cta" data-act="trip-make"${can ? "" : " disabled"}>${busy ? "Packing…" : "Pack"}</button>
+    </main>`;
+  }
+  return `<main class="screen roomy" aria-labelledby="pkx-h">${head()}
+    <div><h1 id="pkx-h" class="h1">Packing</h1><p class="sub">${looksReady() ? "A trip, packed from your closet for the weather there: what to take, a look for each day, and what's missing." : "Add a top and a pair of trousers to your closet first: trips are packed from it."}</p></div>
+    <button type="button" class="cta" data-act="trip-new"${looksReady() ? "" : " disabled"}>A new trip</button>
+    ${TRIPS.length ? `<nav class="idx" aria-label="Your trips"><ul>${TRIPS.map((t) => `<li><button type="button" data-act="trip-open" data-v="${esc(t.id)}"><b>${esc(t.place.name)}</b><small>${esc(dayLabel(t.from, {day:"numeric", month:"short"}))} to ${esc(dayLabel(t.to, {day:"numeric", month:"short"}))}</small></button></li>`).join("")}</ul></nav>` : ""}
+  </main>`;
+}
+function tripDays(tr){
+  return tr.days.map((w) => { const l = (tr.dayLooks || []).find((x) => x.date === w.date) || {ids:[]};
+    return `<li class="pk-day"><div class="pd-h"><b>${esc(dayLabel(w.date))}</b><small>${esc(deg(w.max) + ", " + (WMO[w.code] || "") + (l.occ && l.occ !== "Any day" ? ". " + l.occ : ""))}</small></div>${l.ids.length ? `${lookPlate(l.ids)}<p class="pd-t">${esc(l.title)}</p>` : `<p class="pd-t">Nothing packed suits this day</p>`}</li>`; }).join("");
+}
+async function tripSearch(q){
+  const N = S.tripNew; q = String(q || "").trim(); if (!N || q.length < 2) return;
+  Object.assign(N, {q, busy:true, err:"", res:[]}); render();
+  try{
+    const r = await fetch(GEO_API + "?count=6&language=en&format=json&name=" + encodeURIComponent(q)); if (!r.ok) throw new Error("the search answered " + r.status);
+    N.res = ((await r.json()).results || []).map((x) => ({name:x.name, where:[x.admin1, x.country].filter(Boolean).join(", "), lat:+(+x.latitude).toFixed(3), lon:+(+x.longitude).toFixed(3)}));
+    if (!N.res.length) N.err = "No place by that name";
+  }catch(e){ N.err = "Couldn't search: " + e.message; }
+  N.busy = false; render();
+}
+
 const dataBlob = async (url) => (await fetch(url)).blob();
 // Cut one piece out of a photo of you wearing an outfit (the AI says where it is); a bit of margin around it.
 async function cropPhoto(url, box){
@@ -3955,6 +4155,7 @@ async function closetImportData(d, quiet){
     if (m.outfits && Array.isArray(m.outfits.saved) && !OUTFITS.saved.length && !OUTFITS.votes.length){ OUTFITS = m.outfits; save("outfits", OUTFITS); }
     if (Array.isArray(m.worn) && !WORN.length){ WORN = m.worn; save("worn", WORN); }
     if (m.gaps && Array.isArray(m.gaps.no) && !(GAPS.no || []).length){ GAPS = m.gaps; save("gaps", GAPS); }
+    if (Array.isArray(m.trips) && !TRIPS.length){ TRIPS = m.trips; save("trips", TRIPS); }
     if (Array.isArray(m.inspo) && !INSPO.length){ INSPO = m.inspo; save("inspo", INSPO); for (const x of INSPO){ const u = (d.photos || {})["inspo-" + x.id + "|0"]; if (u) try{ await IDB.put(inspoKey(x), await dataBlob(u)); }catch(e){} } }
     if (m.prefs && !(PREFS.me && (PREFS.me.height || PREFS.me.build))){ PREFS = Object.assign(PREFS, m.prefs); save("prefs", PREFS); }
     return add.length;
@@ -3980,7 +4181,7 @@ async function backupData(){
   }
   for (const x of INSPO) try{ const b = await IDB.get(inspoKey(x)); if (b) photos["inspo-" + x.id + "|0"] = await new Promise((ok) => { const r = new FileReader(); r.onload = () => ok(r.result); r.readAsDataURL(b); }); }catch(e){}
   return {app:"drape", kind:"closet", version:2, appVersion:APP_VERSION, person:person().name, at:new Date().toISOString(), items:CLOSET, photos,
-    more:{prefs:PREFS, taste:TASTE, saved:SAVED, liked:LIKED, picks:PICKS, myPhotos:PHOTOS, stylist:STYLIST, outfits:OUTFITS, worn:WORN, gaps:GAPS, inspo:INSPO}};
+    more:{prefs:PREFS, taste:TASTE, saved:SAVED, liked:LIKED, picks:PICKS, myPhotos:PHOTOS, stylist:STYLIST, outfits:OUTFITS, worn:WORN, gaps:GAPS, inspo:INSPO, trips:TRIPS}};
 }
 async function cloudBackup(force){
   if (!cloudOn() || S.cloudBusy) return;
@@ -4340,7 +4541,7 @@ function render(){
   const app = document.getElementById("app");
   // Re-drawing keeps the details view where you had scrolled it.
   const dt = document.getElementById("detail"), keepTop = dt && S.detail && dt.dataset.id === S.detail.item.id ? dt.scrollTop : 0;
-  let html = S.screen === "explore" ? renderExplore() : S.screen === "shop" ? renderShop() : S.screen === "profile" ? renderProfile() : S.screen === "saved" ? renderSaved() : S.screen === "closet" ? renderCloset() : S.screen === "outfits" ? renderLooks() : S.screen === "missing" ? renderMissing() : S.screen === "inspo" ? renderInspo() : S.screen === "start" ? renderStart() : renderHub();
+  let html = S.screen === "explore" ? renderExplore() : S.screen === "shop" ? renderShop() : S.screen === "profile" ? renderProfile() : S.screen === "saved" ? renderSaved() : S.screen === "closet" ? renderCloset() : S.screen === "outfits" ? renderLooks() : S.screen === "missing" ? renderMissing() : S.screen === "inspo" ? renderInspo() : S.screen === "packing" ? renderPacking() : S.screen === "start" ? renderStart() : renderHub();
   if (S.sheet && S.current) html += renderSheet();
   if (S.people) html += renderPeopleSheet();
   if (S.place) html += renderPlaceSheet();
@@ -4599,6 +4800,25 @@ const ACTIONS = {
   hub(){ S.sheet = false; S.stack = []; go("hub"); todayEnsure(); },
   missing(){ openScreen("missing"); },
   inspo(){ openScreen("inspo"); },
+  packing(){ S.tripId = null; S.tripNew = null; S.trip = null; openScreen("packing"); },
+  "trip-new"(){ S.tripNew = {for:["City"], res:[]}; S.trip = null; S.tripId = null; render(); S.focus = "#tr-q"; },
+  "trip-back"(){ S.tripId = null; S.tripNew = null; S.trip = null; render(); },
+  "trip-pick"(el){ const N = S.tripNew, x = N && (N.res || [])[+el.dataset.v]; if (x){ N.place = x; N.res = []; render(); } },
+  "trip-where"(){ if (S.tripNew){ S.tripNew.place = null; render(); S.focus = "#tr-q"; } },
+  "trip-for"(el){ const N = S.tripNew; if (!N) return; const v = el.dataset.v; N.for = (N.for || []).includes(v) ? N.for.filter((x) => x !== v) : (N.for || []).concat([v]); render(); },
+  "trip-make"(){
+    const N = S.tripNew; if (!N || !N.place) return;
+    const f = document.getElementById("tr-from"), t = document.getElementById("tr-to");
+    if (f) N.from = f.value; if (t) N.to = t.value;
+    if (!N.from || !N.to || N.to < N.from) return toast("Choose when you leave and when you come back");
+    if (Math.round((new Date(N.to + "T12:00") - new Date(N.from + "T12:00")) / 864e5) > 20) return toast("Up to three weeks a trip");
+    tripMake(N);
+  },
+  "trip-open"(el){ S.tripId = el.dataset.v; render(); window.scrollTo(0, 0); },
+  "trip-tick"(el){ const tr = TRIPS.find((x) => x.id === S.tripId); if (!tr) return; const k = el.dataset.v; tr.ticked = (tr.ticked || []).includes(k) ? tr.ticked.filter((x) => x !== k) : (tr.ticked || []).concat([k]); save("trips", TRIPS); render(); },
+  "trip-again"(el){ tripAgain(el.dataset.v); },
+  "trip-del"(el){ TRIPS = TRIPS.filter((x) => x.id !== el.dataset.v); save("trips", TRIPS); cloudDirty(); S.tripId = null; render(); },
+  "trip-find"(el){ const tr = TRIPS.find((x) => x.id === S.tripId), k = el.dataset.v, st = STAPLES.find((x) => x.k === k) || ((tr && tr.miss) || []).find((x) => x.k === k); if (!st) return; Q.type = st.cat || st.type; Q.text = st.find; save("query", Q); openScreen("start"); },
   "inspo-add"(){ if (!inspoOn()) return toast(aiOn() ? "Reading a look needs the AI server 1.10 or newer" : "Reading a look needs the AI on: turn it on in the profile"); INSPO_IN.click(); },
   "inspo-find"(el){ inspoFind(el.dataset.v, el.dataset.k); },
   "inspo-wear"(el){ inspoWear(el.dataset.v); },
@@ -4712,13 +4932,16 @@ document.addEventListener("click", (e) => {
   if (fn) fn(el, e);
 });
 document.addEventListener("submit", (e) => {
-  const f = e.target; if (!f || !f.dataset || f.dataset.form !== "place") return;
+  const f = e.target; if (!f || !f.dataset) return;
+  if (f.dataset.form === "trip"){ e.preventDefault(); const q = f.querySelector("#tr-q"); if (q){ q.blur(); tripSearch(q.value); } return; }
+  if (f.dataset.form !== "place") return;
   e.preventDefault(); const q = f.querySelector("#pl-q"); if (q){ q.blur(); placeSearch(q.value); }
 });
 document.addEventListener("input", (e) => {
   if (e.target.id === "txt"){ Q.text = e.target.value; save("query", Q); }
 });
 document.addEventListener("change", (e) => {
+  if ((e.target.id === "tr-from" || e.target.id === "tr-to") && S.tripNew){ S.tripNew[e.target.id === "tr-from" ? "from" : "to"] = e.target.value; if (S.tripNew.from && (!S.tripNew.to || S.tripNew.to < S.tripNew.from)) S.tripNew.to = S.tripNew.from; render(); return; }
   if (e.target.classList && e.target.classList.contains("person-name")){ renamePerson(e.target.dataset.id, e.target.value); return; }
   if (e.target.dataset && e.target.dataset.cu != null && S.cupd){ const r = S.cupd.rows[+e.target.dataset.cu]; if (r){ r.on = e.target.checked; render(); } return; }
   if (e.target.dataset && e.target.dataset.cf){

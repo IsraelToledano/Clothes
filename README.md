@@ -69,6 +69,12 @@ On the phone, tap the version badge next to the logo (or **Update app** in the t
 
 AI-drawn photos on the free plan were too generic and too slow, so Drape shows real products: real photos, prices and links.
 
+### Packing (since 1.23)
+
+**Packing** (on Home's index): a city, the dates and what it's for (City, Work, Evening, Beach). The weather there comes from Open-Meteo: the forecast when the trip is within 16 days, otherwise last year's weather on the same dates (its free archive), and the page says which.
+
+From it, a small capsule from your closet: the trousers that go with the most tops, tops that go with them in different colours (a knit when a day is cool), shoes (a dressier pair for work or an evening), a jacket when a day is cool or wet, a coat when it's cold, a blazer for work or an evening. Then **In the suitcase**, the pieces as catalogue photos you tick off as you pack, and the basics (underwear and socks for the nights, an umbrella when it rains, sun things for heat or a beach); **Day by day**, a look for each day from what's packed, for that day's weather, not the same top two days running; and **Missing for this trip** (no jacket for the rain, no coat for the cold, no swim shorts for a beach), with Find it. Home's index shows the next trip. Trips go into the cloud backup.
+
 ### Inspiration (since 1.22)
 
 **Inspiration** (on Home's index): add a look you like, a screenshot from Instagram or Pinterest, a lookbook page, a street photo. The AI reads its pieces (`/closet` with `mode:"inspo"`, server 1.10.0, which also names the look and gives three style words and its palette) and each is matched to your closest piece: **Yours** (same kind, a colour in common), **Closest of yours** (same kind, or the same role in a colour in common), or **Not in your closet**, with **Find it** to look for it. The look and your version sit side by side; **Wear my version today** puts yours on Home.

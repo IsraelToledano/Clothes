@@ -508,6 +508,22 @@ try {
         } else x.skipped = "no portrait";
         log("1.22", x);
       } catch (e) { R.app.v122 = Object.assign(R.app.v122 || {}, { err: String(e).slice(0, 300) }); }
+      // 1.23: Packing: two trips with the real Open-Meteo (the forecast for one soon, last year's archive for one far away)
+      try {
+        const x = (R.app.v123 = {});
+        const ds = (n) => { const t = new Date(); t.setDate(t.getDate() + n); return dayKey(t); };
+        for (const [k, a, b, f] of [["soon", 2, 5, ["City", "Evening"]], ["far", 60, 63, ["Beach"]]]) {
+          const t12 = Date.now();
+          const r = await page.evaluate(async ([a, b, f]) => { await tripMake({ place: { name: "Lisbon", lat: 38.717, lon: -9.133 }, from: a, to: b, for: f });
+            const tr = TRIPS[0]; return tr ? { wxSrc: tr.wxSrc, days: (tr.days || []).map((d) => d.date.slice(5) + " " + Math.round(d.min) + "-" + Math.round(d.max) + " rain " + d.rain), packed: tr.ids.map((id) => (CLOSET.find((y) => y.id === id) || {}).name), looks: (tr.dayLooks || []).map((l) => l.ids.length), miss: (tr.miss || []).map((m) => m.k), err: (S.trip && S.trip.err) || "" } : { err: (S.trip && S.trip.err) || "no trip" }; }, [ds(a), ds(b), f]);
+          x[k] = Object.assign(r, { ms: Date.now() - t12 });
+        }
+        await page.evaluate(() => { S.screen = "packing"; S.stack = ["hub"]; S.tripId = TRIPS[1] && TRIPS[1].id; render(); });
+        await page.waitForTimeout(600);
+        await page.screenshot({ path: path.join(OUT, "v123-trip.png"), fullPage: true });
+        await page.evaluate(() => { S.screen = "hub"; S.stack = []; S.tripId = null; render(); });
+        log("1.23", x);
+      } catch (e) { R.app.v123 = Object.assign(R.app.v123 || {}, { err: String(e).slice(0, 300) }); }
       // 1.13: Claude's update for the shirt (with two store photos, in through /img), a try-on of it, the cloud backup and back
       const w = (R.app.v113 = {});
       w.task = await page.evaluate(async () => { const t = await claudeTask(); const l = t ? JSON.parse(t.split("PIECES: ")[1]) : []; return { pending: claudePending().length, inReport: l.length, withPhoto: l.filter((x) => x.photo).length, morePhotos: l.reduce((n, x) => n + (x.more_photos || []).length, 0), kb: Math.round(t.length / 1024) }; });
@@ -624,6 +640,7 @@ const md = [
   `1.19 studio photos: ${JSON.stringify(a.v119)}`,
   `1.21 today and what's missing: ${JSON.stringify(a.v121)}`,
   `1.22 inspiration: ${JSON.stringify(a.v122)}`,
+  `1.23 packing: ${JSON.stringify(a.v123)}`,
   `1.17 more photos of a piece: ${JSON.stringify(a.v112 && a.v112.more)}`,
   `1.17 then a label photo (drawn): ${JSON.stringify(a.v112 && a.v112.labelRead)}`,
   `1.12 closet: ${JSON.stringify(a.v112 && { closet: a.v112.closet, idbPhotos: a.v112.idbPhotos, sheetPhotos: a.v112.sheetPhotos, linked: a.v112.linked, error: a.v112.error })}`,
