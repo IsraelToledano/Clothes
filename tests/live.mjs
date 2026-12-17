@@ -511,7 +511,7 @@ try {
       // 1.23: Packing: two trips with the real Open-Meteo (the forecast for one soon, last year's archive for one far away)
       try {
         const x = (R.app.v123 = {});
-        const ds = (n) => { const t = new Date(); t.setDate(t.getDate() + n); return dayKey(t); };
+        const ds = (n) => { const t = new Date(); t.setDate(t.getDate() + n); return t.getFullYear() + "-" + String(t.getMonth() + 1).padStart(2, "0") + "-" + String(t.getDate()).padStart(2, "0"); };
         for (const [k, a, b, f] of [["soon", 2, 5, ["City", "Evening"]], ["far", 60, 63, ["Beach"]]]) {
           const t12 = Date.now();
           const r = await page.evaluate(async ([a, b, f]) => { await tripMake({ place: { name: "Lisbon", lat: 38.717, lon: -9.133 }, from: a, to: b, for: f });
