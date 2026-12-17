@@ -37,7 +37,7 @@ Everything you do is saved on the phone (`localStorage`, keys prefixed `clothes:
 | `GET /image` | Draws a product photo for one idea (the garment alone on an invisible mannequin, no person) | First five cards of a search: FLUX.1 schnell (1–2s, about 150 neurons). The rest: FLUX.2 klein 4B at 512×768 (9–14s, about 50 neurons), drawn ahead while you look at the current card. Each is the other's backup. |
 | `POST /tryon` | You wearing a piece: your photo and the store's photo of it (fitted inside 500×500 by Shopify's image server) go in as reference images 0 and 1 | FLUX.2 klein 4B (about 10–30 s) |
 | `POST /stylist` | Reads up to 3 photos of you the way a stylist does (undertone, contrast, proportions) and answers in JSON: best colours, colours to avoid, cuts, words to look for and avoid, patterns, tips | Gemma 4 26B with vision; Gemma 3 12B as backup |
-| `POST /closet` | Your own clothes from a photo: one piece, an outfit you're wearing (each piece, with where it is), or a label (brand, size, composition, care), as JSON fields | Gemma 4 26B with vision; Gemma 3 12B as backup |
+| `POST /closet` | Your own clothes from a photo: one piece, an outfit you're wearing (each piece, with where it is), a label (brand, size, composition, care), or (1.10.0) a look you like for inspiration (its pieces, a title, style words, palette), as JSON fields | Gemma 4 26B with vision; Gemma 3 12B as backup |
 | `POST /find` | One of your pieces in up to 6 stores' own search (the stores the app names), sold-out pieces too | — (the stores' public search) |
 | `PUT /backup`, `GET /backup`, `GET /backups` | Your backup in Workers KV (binding `DRAPE`, created on deploy), per person, under a hash of the access code: put as it came, no parsing | — |
 | `PUT/GET/DELETE /inbox` | Claude's closet updates for the app, per person: put by the `claude-inbox` workflow, picked up and removed by the app | — |
@@ -68,6 +68,12 @@ On the phone, tap the version badge next to the logo (or **Update app** in the t
 ## Real products (since 1.0)
 
 AI-drawn photos on the free plan were too generic and too slow, so Drape shows real products: real photos, prices and links.
+
+### Inspiration (since 1.22)
+
+**Inspiration** (on Home's index): add a look you like, a screenshot from Instagram or Pinterest, a lookbook page, a street photo. The AI reads its pieces (`/closet` with `mode:"inspo"`, server 1.10.0, which also names the look and gives three style words and its palette) and each is matched to your closest piece: **Yours** (same kind, a colour in common), **Closest of yours** (same kind, or the same role in a colour in common), or **Not in your closet**, with **Find it** to look for it. The look and your version sit side by side; **Wear my version today** puts yours on Home.
+
+The looks you keep teach the rest: their missing pieces lead **What's missing** ("In a look you saved"), and the AI stylist hears about them (and their style words) when it puts Today's look and Looks together. They go into the cloud backup with their photos.
 
 ### Home is today; what's missing (since 1.21)
 

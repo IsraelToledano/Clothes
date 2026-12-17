@@ -855,6 +855,30 @@ textarea::placeholder,input::placeholder{color:#6E685F}
 .pl-res{list-style:none;margin:-6px 0 0;padding:0}
 .pl-res button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:2px;width:100%;padding:12px 0;border-bottom:1px solid var(--line)}
 .pl-res b{font-weight:500;font-size:16px}.pl-res small{font-size:13.5px;color:var(--muted)}
+
+/* ---- 1.22: Inspiration. The look you saved and your version of it, side by side; then each piece, yours or missing ---- */
+.insp{display:flex;flex-direction:column;gap:12px}
+.insp + .insp{border-top:1px solid var(--line);padding-top:26px}
+.insp-pair{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 -20px}
+.insp-pair figure{margin:0;display:flex;flex-direction:column;gap:7px;min-width:0}
+.insp-pair figure > img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:var(--soft)}
+.insp-pair .plate{margin:0;aspect-ratio:3/4;padding:12px 10px}
+.plate{min-height:0;overflow:hidden}
+.plate > button > img{position:absolute;inset:0}
+.insp-pair figcaption{font-size:12.5px;letter-spacing:.02em;color:var(--muted);padding:0 20px}
+.insp-pair figure + figure figcaption{padding:0 20px 0 0}
+.insp-t{margin:6px 0 0;font-family:var(--display);font-weight:500;font-size:26px;line-height:1.15}
+.insp-w{margin:-6px 0 0;font-size:15px;color:var(--muted)}
+.insp-ps{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.insp-ps li{display:grid;grid-template-columns:1fr auto;column-gap:14px;row-gap:2px;padding:12px 0;border-bottom:1px solid var(--line)}
+.insp-ps b{font-weight:500;font-size:15.5px;line-height:1.35}
+.insp-ps small{grid-column:1;font-size:14px;line-height:1.4;color:var(--muted)}
+.insp-ps small.miss{font-family:var(--display);font-style:italic;font-size:15px;color:var(--ink)}
+.insp-ps .link-btn{grid-column:2;grid-row:1/3;align-self:center;min-height:36px}
+.insp-acts{display:flex;align-items:center;gap:22px}
+.insp-acts .outline-btn{width:auto;padding:0 22px}
+.plate.n2{aspect-ratio:6/5}
+.insp-pair .plate.n2{aspect-ratio:3/4;grid-template-columns:1fr;grid-template-rows:1fr 1fr}
 </style>
 </head>
 <body>
@@ -868,7 +892,7 @@ textarea::placeholder,input::placeholder{color:#6E685F}
    ideas, FLUX draws the photos, Google Shopping finds real products). It turns
    on once the access code is entered in the taste profile. Without it, ideas
    come from the SAMPLE_IDEAS list below and still adapt to your votes. */
-const APP_VERSION = "1.21.0";
+const APP_VERSION = "1.22.0";
 const DEFAULT_WORKER = "https://clothes.srul7022.workers.dev";
 const SERVER_EXPECTED = "1.8.0"; // 1.8.0: /studio, a shop's photo of a piece from your own photos // the worker/worker.js version this app was built with
 
@@ -877,7 +901,7 @@ const LS = "clothes:";
 // People on this phone: each person has their own About you, sizes, budget, taste, votes, saved and liked
 // pieces and last search; the AI connection, the catalog and the app are shared. The first person ("me")
 // keeps the original keys (clothes:taste...); others are clothes:<id>:taste...
-const PER_PERSON = ["query", "taste", "prefs", "saved", "liked", "picks", "session", "photos", "stylist", "looks", "closet", "cloud", "outfits", "worn", "today", "gaps"];
+const PER_PERSON = ["query", "taste", "prefs", "saved", "liked", "picks", "session", "photos", "stylist", "looks", "closet", "cloud", "outfits", "worn", "today", "gaps", "inspo"];
 const PEOPLE_MAX = 8;
 let PEOPLE = (() => { try{ return JSON.parse(localStorage.getItem(LS + "people")) || null; }catch(e){ return null; } })();
 if (!PEOPLE || !Array.isArray(PEOPLE.list) || !PEOPLE.list.length) PEOPLE = {list:[{id:"me", name:"Me"}], active:"me"};
@@ -2042,6 +2066,7 @@ function renderHub(){
     <nav class="idx" aria-label="More in Drape"><ul>
       ${row("closet", who ? who + "'s closet" : "Closet", CLOSET.length ? pl(CLOSET.length, "piece") : "Empty")}
       ${row("outfits", "Looks", nLooks ? nLooks + " saved" : "")}
+      ${row("inspo", "Inspiration", INSPO.length ? pl(INSPO.length, "look") : "")}
       ${row("missing", "What's missing", nGaps ? pl(nGaps, "idea") : "")}
       ${row("discover", "Find something new", going ? "Carry on" : "")}
       ${row("saved", "Saved", kept.length ? String(kept.length) : "")}
@@ -2807,11 +2832,11 @@ function renderToast(){
 // Photos are made smaller than 512 px on the phone (the image model's limit for reference photos) and kept
 // only here. They go to your Drape AI server when you ask the stylist or try something on, for that answer only.
 const PHOTOS_MAX = 3;
-async function shrinkPhoto(file){
+async function shrinkPhoto(file, max){
   const src = URL.createObjectURL(file);
   try{
     const img = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error("That photo didn't open (try a JPEG or a screenshot of it)")); i.src = src; });
-    const k = Math.min(1, 448 / Math.max(img.naturalWidth, img.naturalHeight));
+    const k = Math.min(1, (max || 448) / Math.max(img.naturalWidth, img.naturalHeight));
     const w = Math.max(16, Math.round(img.naturalWidth * k)), h = Math.max(16, Math.round(img.naturalHeight * k));
     const c = document.createElement("canvas"); c.width = w; c.height = h;
     const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, w, h); g.drawImage(img, 0, 0, w, h);
@@ -3279,7 +3304,7 @@ async function composeAI(occ, opt){
   const P = (opt.pieces || lookPieces()).slice(0, 80), nm = (id) => (CLOSET.find((x) => x.id === id) || {}).name, inP = new Set(P.map((x) => x.id)), skip = opt.skip || new Set();
   const said = (v) => OUTFITS.votes.filter((x) => x.v === v).slice(-8).map((x) => x.ids.map(nm).filter(Boolean).join(" + ")).filter(Boolean);
   const j = await aiCall("/outfits", {occasion:occ, pieces:P.map((p) => ({id:p.id, name:p.name, type:p.type, kind:p.kind, colour:p.colour, pattern:p.pattern, fabric:p.fabric, formality:p.formality, brand:p.brand})),
-    liked:said(1), disliked:said(-1), me:textMeLine(), styles:(Q.styles || []).slice(0, 8), must:opt.today ? "" : S.lkWith || "", weather:opt.weather || "", count:opt.count || 4, worn:opt.worn || []}, 60000);
+    liked:INSPO.slice(0, 3).map((x) => "a look he saved for inspiration: " + x.pieces.map((p) => p.name).slice(0, 5).join(" + ")).concat(said(1).slice(-5)), disliked:said(-1), me:textMeLine(), styles:uniq((Q.styles || []).concat(INSPO.slice(0, 5).flatMap((x) => x.words || []))).slice(0, 8), must:opt.today ? "" : S.lkWith || "", weather:opt.weather || "", count:opt.count || 4, worn:opt.worn || []}, 60000);
   const no = new Set(OUTFITS.votes.filter((v) => v.v < 0).map((v) => v.key)), seen = new Set();
   const looks = (j.looks || []).map((l) => ({ids:lookOrder(uniq((l.ids || []).map(String))).map((x) => x.id), title:String(l.title || "").slice(0, 60), why:String(l.why || "").slice(0, 240)}))
     .filter((l) => lookOk(l.ids) && l.ids.every((id) => inP.has(id)) && (opt.today || !S.lkWith || l.ids.includes(S.lkWith)) && !no.has(outfitKey(l.ids)) && !skip.has(outfitKey(l.ids)) && !seen.has(outfitKey(l.ids)) && seen.add(outfitKey(l.ids)));
@@ -3539,13 +3564,16 @@ function gapsList(all){
   const hasWarm = P.some((it) => knitLike(it) || it.type === "Coats" || (roleOf(it) === "layer" && WARM_W.test(pieceText(it))));
   const hasLight = P.some((it) => it.type === "T-shirts" || it.type === "Polos" || it.type === "Shorts");
   const dressy = P.some((it) => roleOf(it) !== "shoes" && dressLevel(it) >= 4), shoes = P.filter((it) => roleOf(it) === "shoes");
-  const no = new Set(GAPS.no || []), out = [];
-  for (const st of STAPLES){
+  const no = new Set(GAPS.no || []), out = [], extra = inspoGaps();
+  S.gapX = Object.fromEntries(extra.map((e) => [e.k, e]));
+  const list = extra.concat(STAPLES.filter((st) => !extra.some((e) => e.type === st.type && (!e.col || !st.col || st.col.includes(e.col[0])))));
+  for (const st of list){
     if (no.has(st.k) || hasStaple(st, P)) continue;
     const x = {id:"gap:" + st.k, name:st.name, type:st.type, colour:(st.col || ["navy"])[0], formality:st.level};
     const w = looksWith(x, P), r = ROLES[st.type];
     let need = 0, why = "";
-    if (r === "shoes" && !shoes.length){ need = 30; why = "No shoes in the closet yet: every look needs a pair."; }
+    if (st.n){ need = 10 + 3 * st.n; why = st.n > 1 ? "In " + st.n + " of the looks you saved." : "In a look you saved."; }
+    else if (r === "shoes" && !shoes.length){ need = 30; why = "No shoes in the closet yet: every look needs a pair."; }
     else if ((r === "top" && !role("top")) || (r === "bottom" && !role("bottom"))){ need = 30; why = r === "top" ? "Looks need a top to start from." : "Looks need a pair of trousers to stand on."; }
     else if (st.type === "Coats" && coolSoon && !P.some((it) => it.type === "Coats")){ need = hasWarm ? 9 : 13; why = "No coat yet for the cold days" + when; }
     else if (st.warm && !hasWarm && coolSoon){ need = 12; why = "Nothing warm yet for the cool days" + when; }
@@ -3555,9 +3583,14 @@ function gapsList(all){
     else if (st.light && !hasLight && hotSoon){ need = 8; why = "Nothing light yet for the hot days" + when; }
     else if (st.type === "Blazers" && !dressy){ need = 7; why = "Nothing dressier than a shirt yet: a blazer covers dinners and meetings."; }
     if (!w.n && !need) continue;
-    out.push({st, looks:w.n, mates:w.mates, why:[why, w.mates ? "Goes with " + w.mates + " of your pieces." : ""].filter(Boolean).join(" "), s:need + Math.min(w.n, 40) * 0.6 + w.mates * 0.3});
+    out.push({st, looks:w.n, mates:w.mates, reason:why, s:need + Math.min(w.n, 40) * 0.6 + w.mates * 0.3});
   }
   out.sort((a, b) => b.s - a.s);
+  const said = new Set();
+  for (const g of out){
+    const r = g.reason && (g.st.n || !said.has(g.reason)) ? g.reason : ""; if (g.reason) said.add(g.reason);
+    g.why = [r, g.mates ? "Goes with " + g.mates + " of your pieces." : ""].filter(Boolean).join(" ") || (g.st.warm ? "For the cool days." : g.st.light ? "For the hot days." : "");
+  }
   return all ? out : out.slice(0, 6);
 }
 function renderMissing(){
@@ -3571,9 +3604,112 @@ function renderMissing(){
   </main>`;
 }
 function gapFind(k){
-  const st = STAPLES.find((x) => x.k === k); if (!st) return;
+  const st = STAPLES.find((x) => x.k === k) || (S.gapX || {})[k]; if (!st) return;
   Q.type = st.cat || st.type; Q.text = st.find; save("query", Q);
   openScreen("start");
+}
+
+/* ---------------- Inspiration (1.22): a look you like, put together from your closet ---------------- */
+// A screenshot or photo of a look: the AI reads its pieces (/closet, mode "inspo", server 1.10), each is matched to
+// your closest piece, and what has no match is missing (it also shows up in What's missing). The looks you keep
+// teach Today and Looks what you like.
+let INSPO = load("inspo", []);   // per person, newest first: {id, at, title, words, palette, pieces:[{name, type, kind, colour, pattern, fabric, formality, box}]}
+S.iimg = S.iimg || {};
+const inspoKey = (x) => cKey({id:"inspo-" + x.id}, 0);
+async function inspoImgs(){
+  for (const x of INSPO){ const k = inspoKey(x); if (k in S.iimg) continue; S.iimg[k] = ""; try{ const b = await IDB.get(k); if (b){ S.iimg[k] = URL.createObjectURL(b); if (S.screen === "inspo") render(); } }catch(e){} }
+}
+const inspoOn = () => aiOn() && serverAtLeast("1.10.0");
+const INSPO_IN = (() => { const i = document.createElement("input"); i.type = "file"; i.accept = "image/*"; i.id = "inspo-in"; i.hidden = true;
+  i.addEventListener("change", () => { const f = i.files && i.files[0]; i.value = ""; if (f) inspoAdd(f); }); document.body.appendChild(i); return i; })();
+async function inspoAdd(file){
+  if (!inspoOn()) return toast(aiOn() ? "Reading a look needs the AI server 1.10 or newer: it updates itself from GitHub" : "Reading a look needs the AI on: turn it on in the profile");
+  let small, big;
+  try{ small = await shrinkPhoto(file); big = await shrinkPhoto(file, 1000); }catch(e){ return toast(e.message); }
+  const id = "i" + Date.now().toString(36);
+  S.inspoBusy = {id, url:big.url}; render();
+  try{
+    const j = await aiCall("/closet", {photo:small.url, mode:"inspo"}, 60000);
+    const pieces = (j.items || []).filter((x) => x && ROLES[x.type]).slice(0, 8).map((x) => ({name:x.name || cap(x.kind || x.type), type:x.type, kind:x.kind || "", colour:x.colour || "", pattern:x.pattern || "", fabric:x.fabric || "", formality:x.formality || 3, box:x.box || null}));
+    if (!pieces.length) throw new Error("no clothes found in it");
+    await IDB.put(inspoKey({id}), await dataBlob(big.url));
+    const l = j.look || {};
+    INSPO.unshift({id, at:Date.now(), title:l.title || lookTitle(pieces) || "A look you like", words:l.words || [], palette:l.palette || [], pieces});
+    INSPO = INSPO.slice(0, 40); save("inspo", INSPO); cloudDirty();
+    S.iimg[inspoKey({id})] = big.url;
+  }catch(e){ toast("Couldn't read the look: " + e.message); }
+  S.inspoBusy = null; render();
+}
+// Your closest piece for each piece of the look: the same type in a colour in common, else the same type, else the
+// same role (an overshirt for a jacket) in a colour in common. Each of your pieces is used once.
+function inspoMatch(x){
+  const P = lookPieces(), used = new Set(), out = [];
+  const cw = (p) => colourWords((p.colour || "") + " " + (p.name || "") + (p.type === "Jeans" ? " denim" : ""));
+  for (const p of x.pieces){
+    const role = ROLES[p.type], pc = cw(p), words = String(p.kind || "").toLowerCase().split(/\W+/).filter((w) => w.length > 3);
+    let best = null, bs = -1, how = "";
+    for (const it of P){
+      if (used.has(it.id)) continue;
+      const same = it.type === p.type && (p.type !== "Shoes" || shoeKind(it) === shoeKind(p)), sameRole = roleOf(it) === role;
+      if (!same && !sameRole) continue;
+      const ic = cw(it), col = pc.some((c) => ic.includes(c)), quiet = pc.length && ic.length && NEUTRALS.has(pc[0]) && NEUTRALS.has(ic[0]);
+      if (!same && !col) continue;
+      let s = (same ? 4 : 1) + (col ? 3 : quiet ? 1 : 0) - Math.abs(dressLevel(it) - (+p.formality || 3)) * 0.4 + words.filter((w) => pieceText(it).includes(w)).length * 0.6;
+      if (s > bs){ bs = s; best = it; how = same && col ? "same" : "close"; }
+    }
+    if (best) used.add(best.id);
+    out.push({p, it:best, how:best ? how : ""});
+  }
+  return out;
+}
+function inspoYours(m){ return lookOrder(m.filter((r) => r.it && roleOf(r.it)).map((r) => r.it.id)).map((it) => it.id); }
+// What the looks you kept have that your closet doesn't: for What's missing.
+function inspoGaps(){
+  const by = {};
+  for (const x of INSPO) for (const r of inspoMatch(x)){
+    if (r.it || !ROLES[r.p.type]) continue;
+    const c = colourWords(r.p.colour)[0] || "", k = "insp:" + r.p.type + ":" + (c || r.p.kind || "any");
+    (by[k] = by[k] || {k, name:cap(r.p.name), type:r.p.type, cat:r.p.type === "Shoes" ? {boot:"Boots", smart:"Smart shoes", sandal:"Sandals"}[shoeKind(r.p)] || "Sneakers" : r.p.type, shoe:r.p.type === "Shoes" ? shoeKind(r.p) : undefined, col:c ? [c] : null, level:+r.p.formality || 3, find:r.p.name.toLowerCase(), n:0}).n++;
+  }
+  return Object.values(by);
+}
+function renderInspo(){
+  inspoImgs(); closetImgs(CLOSET);
+  const B = S.inspoBusy, img = (x) => S.iimg[inspoKey(x)] || "";
+  const how = (r) => r.it ? `<small>${r.how === "same" ? "Yours" : "Closest of yours"}: ${esc(shortName(r.it))}</small>` : `<small class="miss">Not in your closet</small>`;
+  return `<main class="screen roomy" aria-labelledby="in-h">
+    <header class="top"><button type="button" class="icon-btn" data-act="hub" aria-label="Home">${ICON.back}</button><span class="meta">Inspiration</span>${hbtns(true)}</header>
+    <div><h1 id="in-h" class="h1">Inspiration</h1><p class="sub">A look you like, from a screenshot or a photo. Drape puts it together from your closet and shows what's missing.</p></div>
+    <button type="button" class="cta" data-act="inspo-add"${B ? " disabled" : ""}>${B ? "Reading the look…" : "Add a look"}</button>
+    ${!inspoOn() ? `<p class="small-note" style="text-align:left">${aiOn() ? "Needs the AI server 1.10 or newer (it updates itself from GitHub)." : `Needs the AI on: <button type="button" class="link-btn" data-act="profile">turn it on</button>.`}</p>` : ""}
+    ${B ? `<article class="insp busy" role="status"><div class="insp-pair"><figure><img src="${esc(B.url)}" alt=""></figure><div class="plate quiet"><i>Reading the look…</i></div></div></article>` : ""}
+    ${INSPO.map((x) => { const m = inspoMatch(x), yours = inspoYours(m), ok = lookOk(yours);
+      return `<article class="insp" aria-label="${esc(x.title)}">
+      <div class="insp-pair"><figure>${img(x) ? `<img src="${esc(img(x))}" alt="The look you saved">` : ""}<figcaption>The look</figcaption></figure>
+        <figure>${yours.length ? lookPlate(yours) : `<div class="plate quiet"><i>Nothing like it yet</i></div>`}<figcaption>Yours</figcaption></figure></div>
+      <h2 class="insp-t">${esc(x.title)}</h2>${(x.words || []).length ? `<p class="insp-w">${esc(cap(x.words.join(", ")))}</p>` : ""}
+      <ul class="insp-ps">${m.map((r) => `<li><b>${esc(cap(r.p.name))}</b>${how(r)}${!r.it ? `<button type="button" class="link-btn" data-act="inspo-find" data-v="${esc(x.id)}" data-k="${m.indexOf(r)}">Find it</button>` : ""}</li>`).join("")}</ul>
+      <div class="insp-acts">${ok ? `<button type="button" class="outline-btn" data-act="inspo-wear" data-v="${esc(x.id)}">Wear my version today</button>` : ""}<button type="button" class="link-btn" data-act="inspo-del" data-v="${esc(x.id)}">Remove</button></div>
+    </article>`; }).join("")}
+    ${!INSPO.length && !B ? `<div class="plate quiet"><i>Screenshots from Instagram, Pinterest or a lookbook work well</i></div>` : ""}
+  </main>`;
+}
+function inspoWear(id){
+  const x = INSPO.find((y) => y.id === id); if (!x) return;
+  const ids = inspoYours(inspoMatch(x)); if (!lookOk(ids)) return;
+  WORN = WORN.filter((w) => w.d !== dayKey()); save("worn", WORN);
+  TODAY = {d:dayKey(), looks:[{ids, title:x.title, why:"Your version of a look you saved."}].concat(TODAY && TODAY.d === dayKey() ? TODAY.looks : []), k:0, src:"inspo"};
+  save("today", TODAY); S.stack = []; go("hub");
+}
+function inspoFind(id, k){
+  const x = INSPO.find((y) => y.id === id), p = x && x.pieces[+k]; if (!p) return;
+  Q.type = p.type === "Shoes" ? {boot:"Boots", smart:"Smart shoes", sandal:"Sandals"}[shoeKind(p)] || "Sneakers" : p.type; Q.text = p.name.toLowerCase(); save("query", Q);
+  openScreen("start");
+}
+async function inspoDel(id){
+  INSPO = INSPO.filter((y) => y.id !== id); save("inspo", INSPO); cloudDirty();
+  try{ await IDB.del(inspoKey({id})); }catch(e){}
+  render();
 }
 
 const dataBlob = async (url) => (await fetch(url)).blob();
@@ -3783,6 +3919,7 @@ async function closetExport(){
   for (const it of CLOSET) for (let n = 0; n < (it.photos || 0); n++){
     try{ const b = await IDB.get(cKey(it, n)); if (b) photos[it.id + "|" + n] = await new Promise((ok) => { const r = new FileReader(); r.onload = () => ok(r.result); r.readAsDataURL(b); }); }catch(e){}
   }
+  for (const x of INSPO) try{ const b = await IDB.get(inspoKey(x)); if (b) photos["inspo-" + x.id + "|0"] = await new Promise((ok) => { const r = new FileReader(); r.onload = () => ok(r.result); r.readAsDataURL(b); }); }catch(e){}
   const data = {app:"drape", kind:"closet", version:1, person:person().name, at:new Date().toISOString(), items:CLOSET, photos};
   const blob = new Blob([JSON.stringify(data)], {type:"application/json"}), a = document.createElement("a");
   a.href = URL.createObjectURL(blob); a.download = "drape-closet-" + person().name.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-" + new Date().toISOString().slice(0, 10) + ".json";
@@ -3818,6 +3955,7 @@ async function closetImportData(d, quiet){
     if (m.outfits && Array.isArray(m.outfits.saved) && !OUTFITS.saved.length && !OUTFITS.votes.length){ OUTFITS = m.outfits; save("outfits", OUTFITS); }
     if (Array.isArray(m.worn) && !WORN.length){ WORN = m.worn; save("worn", WORN); }
     if (m.gaps && Array.isArray(m.gaps.no) && !(GAPS.no || []).length){ GAPS = m.gaps; save("gaps", GAPS); }
+    if (Array.isArray(m.inspo) && !INSPO.length){ INSPO = m.inspo; save("inspo", INSPO); for (const x of INSPO){ const u = (d.photos || {})["inspo-" + x.id + "|0"]; if (u) try{ await IDB.put(inspoKey(x), await dataBlob(u)); }catch(e){} } }
     if (m.prefs && !(PREFS.me && (PREFS.me.height || PREFS.me.build))){ PREFS = Object.assign(PREFS, m.prefs); save("prefs", PREFS); }
     return add.length;
   }
@@ -3840,8 +3978,9 @@ async function backupData(){
   for (const it of CLOSET) for (let n = 0; n < (it.photos || 0); n++){
     try{ const b = await IDB.get(cKey(it, n)); if (b) photos[it.id + "|" + n] = await new Promise((ok) => { const r = new FileReader(); r.onload = () => ok(r.result); r.readAsDataURL(b); }); }catch(e){}
   }
+  for (const x of INSPO) try{ const b = await IDB.get(inspoKey(x)); if (b) photos["inspo-" + x.id + "|0"] = await new Promise((ok) => { const r = new FileReader(); r.onload = () => ok(r.result); r.readAsDataURL(b); }); }catch(e){}
   return {app:"drape", kind:"closet", version:2, appVersion:APP_VERSION, person:person().name, at:new Date().toISOString(), items:CLOSET, photos,
-    more:{prefs:PREFS, taste:TASTE, saved:SAVED, liked:LIKED, picks:PICKS, myPhotos:PHOTOS, stylist:STYLIST, outfits:OUTFITS, worn:WORN, gaps:GAPS}};
+    more:{prefs:PREFS, taste:TASTE, saved:SAVED, liked:LIKED, picks:PICKS, myPhotos:PHOTOS, stylist:STYLIST, outfits:OUTFITS, worn:WORN, gaps:GAPS, inspo:INSPO}};
 }
 async function cloudBackup(force){
   if (!cloudOn() || S.cloudBusy) return;
@@ -4201,7 +4340,7 @@ function render(){
   const app = document.getElementById("app");
   // Re-drawing keeps the details view where you had scrolled it.
   const dt = document.getElementById("detail"), keepTop = dt && S.detail && dt.dataset.id === S.detail.item.id ? dt.scrollTop : 0;
-  let html = S.screen === "explore" ? renderExplore() : S.screen === "shop" ? renderShop() : S.screen === "profile" ? renderProfile() : S.screen === "saved" ? renderSaved() : S.screen === "closet" ? renderCloset() : S.screen === "outfits" ? renderLooks() : S.screen === "missing" ? renderMissing() : S.screen === "start" ? renderStart() : renderHub();
+  let html = S.screen === "explore" ? renderExplore() : S.screen === "shop" ? renderShop() : S.screen === "profile" ? renderProfile() : S.screen === "saved" ? renderSaved() : S.screen === "closet" ? renderCloset() : S.screen === "outfits" ? renderLooks() : S.screen === "missing" ? renderMissing() : S.screen === "inspo" ? renderInspo() : S.screen === "start" ? renderStart() : renderHub();
   if (S.sheet && S.current) html += renderSheet();
   if (S.people) html += renderPeopleSheet();
   if (S.place) html += renderPlaceSheet();
@@ -4459,6 +4598,11 @@ const ACTIONS = {
   closet(){ openScreen("closet"); checkInbox(); studioQueue(); },
   hub(){ S.sheet = false; S.stack = []; go("hub"); todayEnsure(); },
   missing(){ openScreen("missing"); },
+  inspo(){ openScreen("inspo"); },
+  "inspo-add"(){ if (!inspoOn()) return toast(aiOn() ? "Reading a look needs the AI server 1.10 or newer" : "Reading a look needs the AI on: turn it on in the profile"); INSPO_IN.click(); },
+  "inspo-find"(el){ inspoFind(el.dataset.v, el.dataset.k); },
+  "inspo-wear"(el){ inspoWear(el.dataset.v); },
+  "inspo-del"(el){ inspoDel(el.dataset.v); },
   "td-wear"(){ todayWear(); },
   "td-undo"(){ todayUndo(); },
   "td-next"(){ todayNext(); },

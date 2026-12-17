@@ -52,7 +52,9 @@ looks from that closet, and a swipe search through real products from real store
 4. Commit with the usual footer, `git push origin main`.
 5. Wait for the check runs `deploy` (Pages) and `Workers Builds: clothes` to complete:
    `gh api repos/IsraelToledano/Clothes/commits/$(git rev-parse HEAD)/check-runs --jq '.check_runs[] | [.name, .status, .conclusion] | @tsv'`
-6. `gh workflow run live-test.yml -R IsraelToledano/Clothes`, wait (`gh run list -R IsraelToledano/Clothes --workflow live-test.yml -L 1`),
+6. Start the live test (GraphQL isn't available here, so `gh workflow run` fails: use the REST API):
+   `gh api -X POST repos/IsraelToledano/Clothes/actions/workflows/live-test.yml/dispatches -f ref=main`, wait
+   (`gh api "repos/IsraelToledano/Clothes/actions/workflows/live-test.yml/runs?per_page=1" --jq '.workflow_runs[0] | [.status, .conclusion] | @tsv'`),
    then `git fetch origin live-results && git show origin/live-results:live-results/summary.md`
    (screenshots are in the same folder). Check the deployed version shown there is the new one.
 7. Then tell the owner, in Hebrew.
@@ -76,8 +78,9 @@ show the piece alone, so one can be the main photo):
 ```
 
 ```sh
-gh workflow run claude-inbox.yml -R IsraelToledano/Clothes -f person=Me -f update="$(gzip -c update.json | base64 -w0)"
-# take one back before the app picks it up:  -f drop=<key>   (the run's log prints "Waiting: <key> (n pieces)")
+gh api -X POST repos/IsraelToledano/Clothes/actions/workflows/claude-inbox.yml/dispatches -f ref=main \
+  -f "inputs[person]=Me" -f "inputs[update]=$(gzip -c update.json | base64 -w0)"
+# take one back before the app picks it up:  -f "inputs[drop]=<key>"   (the run's log prints "Waiting: <key> (n pieces)")
 ```
 
 The app picks it up the next time it opens. Work on report files outside the repo and never commit them.

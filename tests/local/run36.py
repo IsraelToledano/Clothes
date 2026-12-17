@@ -63,7 +63,7 @@ async def main():
         assert o["count"] == 3 and o["weather"] == "" and len(o["pieces"]) == 8 and o["must"] == ""
         assert "Add the weather" in await page.inner_text(".td-head"); assert await page.inner_text(".td-t") == "Navy and stone"
         imgs = await page.evaluate("[...document.querySelectorAll('.plate img')].map((i) => i.src.startsWith('blob:'))"); assert len(imgs) == 4 and all(imgs), imgs
-        idx = await page.locator(".idx b").all_inner_texts(); print("   index:", idx); assert idx == ["Closet", "Looks", "What's missing", "Find something new", "Saved"]
+        idx = await page.locator(".idx b").all_inner_texts(); print("   index:", idx); assert idx == ["Closet", "Looks", "Inspiration", "What's missing", "Find something new", "Saved"]
         await page.screenshot(path=OUT + "t1-home.png", full_page=True)
         # 2. Wear this: it's today's, on the piece's page, in the backup; Undo
         await page.click('[data-act="td-wear"]'); await page.wait_for_timeout(200)

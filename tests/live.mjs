@@ -489,6 +489,25 @@ try {
         await page.click('[data-act="hub"]'); await page.waitForTimeout(300);
         log("1.21", x);
       } catch (e) { R.app.v121 = Object.assign(R.app.v121 || {}, { err: String(e).slice(0, 300) }); }
+      // 1.22: Inspiration: the portrait read as a look you like (the real /closet, mode "inspo"), matched to the closet
+      try {
+        const x = (R.app.v122 = {});
+        if (fs.existsSync(path.join(OUT, "portrait.jpg"))) {
+          await page.evaluate(() => { S.citem = null; S.screen = "inspo"; S.stack = ["hub"]; render(); });
+          const t11 = Date.now();
+          await page.setInputFiles("#inspo-in", path.join(OUT, "portrait.jpg"));
+          await page.waitForTimeout(300);
+          await page.waitForFunction(() => !S.inspoBusy, null, { timeout: 75000 }).catch(() => {});
+          x.ms = Date.now() - t11;
+          x.read = await page.evaluate(() => INSPO[0] ? { title: INSPO[0].title, words: INSPO[0].words, palette: INSPO[0].palette, match: inspoMatch(INSPO[0]).map((r) => r.p.name + " | " + r.p.type + " -> " + (r.it ? r.how + ": " + r.it.name : "missing")) } : null);
+          x.toast = await page.evaluate(() => (S.toast && S.toast.text) || "");
+          await page.waitForTimeout(700);
+          await page.screenshot({ path: path.join(OUT, "v122-inspo.png"), fullPage: true });
+          x.missingTop = await page.evaluate(() => gapsList().slice(0, 3).map((g) => g.st.name + ": " + g.why));
+          await page.evaluate(() => { S.screen = "hub"; S.stack = []; render(); });
+        } else x.skipped = "no portrait";
+        log("1.22", x);
+      } catch (e) { R.app.v122 = Object.assign(R.app.v122 || {}, { err: String(e).slice(0, 300) }); }
       // 1.13: Claude's update for the shirt (with two store photos, in through /img), a try-on of it, the cloud backup and back
       const w = (R.app.v113 = {});
       w.task = await page.evaluate(async () => { const t = await claudeTask(); const l = t ? JSON.parse(t.split("PIECES: ")[1]) : []; return { pending: claudePending().length, inReport: l.length, withPhoto: l.filter((x) => x.photo).length, morePhotos: l.reduce((n, x) => n + (x.more_photos || []).length, 0), kb: Math.round(t.length / 1024) }; });
@@ -604,6 +623,7 @@ const md = [
   `1.18 Looks: ${JSON.stringify(a.v118)}`,
   `1.19 studio photos: ${JSON.stringify(a.v119)}`,
   `1.21 today and what's missing: ${JSON.stringify(a.v121)}`,
+  `1.22 inspiration: ${JSON.stringify(a.v122)}`,
   `1.17 more photos of a piece: ${JSON.stringify(a.v112 && a.v112.more)}`,
   `1.17 then a label photo (drawn): ${JSON.stringify(a.v112 && a.v112.labelRead)}`,
   `1.12 closet: ${JSON.stringify(a.v112 && { closet: a.v112.closet, idbPhotos: a.v112.idbPhotos, sheetPhotos: a.v112.sheetPhotos, linked: a.v112.linked, error: a.v112.error })}`,
