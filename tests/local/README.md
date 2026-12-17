@@ -27,3 +27,4 @@ Screenshots and logs go to `tests/local/out/` (not in git). Look at the screensh
 | run33 | The other screens: cards, details, Saved, About you, people, adding a piece, the lightbox (screenshots) |
 | run34 | Looks: AI looks (bad ids dropped), the fallback, love / not for me, occasions, looks with one piece |
 | run35 | Studio photos: made by themselves one at a time, a shop photo wins, errors wait, off means none |
+| run41 | Today's look: Love it (saved, again to undo), Not for me (another look), Edit (swap pieces, a top is needed, kept after a reload and once worn) |

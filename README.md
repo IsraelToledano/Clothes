@@ -69,6 +69,10 @@ On the phone, tap the version badge next to the logo (or **Update app** in the t
 
 AI-drawn photos on the free plan were too generic and too slow, so Drape shows real products: real photos, prices and links.
 
+### Your say on today's look (since 1.26)
+
+Under today's look on Home: **Love it** saves it to your looks and teaches the looks that come next (tap again to take it back); **Not for me** notes it (it isn't suggested again, and the AI hears it) and shows another look; **Edit** opens the look's pieces by kind (jacket, top, trousers, suit, shoes): tap a piece to put it in or take it out, a knit can go over a shirt or tee, and **Done** keeps the look as you made it, also once you're wearing it. A look needs a top and trousers, or a suit.
+
 ### Add now, read later (since 1.25)
 
 When today's free AI allowance is used up, adding a piece doesn't stop: **Done** adds it straight away with all its photos, no form to fill, and the closet shows it as *A new piece, read at 02:00* (the time the allowance resets, in your time). The app remembers until when the AI is out, so the next pieces aren't even sent; when it's back, the waiting pieces are read by themselves (when the app is open or next opened) and filled in: name, type, colour, brand, size, the best photo, the labels. Another kind of failure (no connection, a server error) also adds the piece, to be tried again in about half an hour. A review stuck with an error has **Add it now, read it later**. Today's look doesn't ask the AI while it's out (the rules put it together).

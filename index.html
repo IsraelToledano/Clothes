@@ -831,6 +831,27 @@ textarea::placeholder,input::placeholder{color:#6E685F}
 .td-acts .cta{width:auto;flex:none;padding:0 30px}
 .td-acts .outline-btn{width:auto;padding:0 24px}
 .td-worn{font-family:var(--display);font-style:italic;font-size:19px}
+/* 1.26: what you think of the day's look, and editing it */
+.td-say{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:2px}
+.td-say button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:7px;min-height:40px;font-size:14.5px;color:var(--muted);letter-spacing:.01em}
+.td-say button svg{width:15px;height:15px}
+.td-say button:first-child svg{fill:none}
+.td-say button[aria-pressed="true"]{color:var(--ink)}
+.td-say button[data-act="td-love"][aria-pressed="true"] svg{fill:currentColor}
+.td-say button:focus-visible{outline:1.5px solid var(--ink);outline-offset:3px}
+.td-edit .plate{flex:none;margin:0 -20px;aspect-ratio:auto;height:260px;padding:16px 22px}
+.td-edit .te-g{flex:none}
+.te-g h3{margin:0 0 8px;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.te-row{display:flex;gap:8px;overflow-x:auto;margin:0 -20px;padding:0 20px 4px;scrollbar-width:none}
+.te-pc{all:unset;cursor:pointer;flex:none;width:84px;display:flex;flex-direction:column;gap:5px}
+.te-pc img,.te-pc i{width:84px;height:100px;object-fit:contain;background:var(--soft);mix-blend-mode:multiply;border:1px solid transparent;box-sizing:border-box;display:grid;place-items:center}
+.te-pc i{font-family:var(--display);font-size:13px;text-align:center;padding:6px;mix-blend-mode:normal}
+.te-pc small{font-size:12px;line-height:1.3;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.te-pc[aria-pressed="true"] img,.te-pc[aria-pressed="true"] i{border-color:var(--ink)}
+.te-pc[aria-pressed="true"] small{color:var(--ink)}
+.te-pc:focus-visible{outline:1.5px solid var(--ink);outline-offset:2px}
+.te-acts{display:flex;align-items:center;gap:24px}
+.te-acts .cta{width:auto;flex:none;padding:0 34px}
 .idx ul{list-style:none;margin:10px 0 0;padding:0;border-top:1px solid var(--line)}
 .idx li{border-bottom:1px solid var(--line)}
 .idx button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:baseline;justify-content:space-between;gap:12px;width:100%;min-height:58px;padding:16px 0}
@@ -935,7 +956,7 @@ textarea::placeholder,input::placeholder{color:#6E685F}
    ideas, FLUX draws the photos, Google Shopping finds real products). It turns
    on once the access code is entered in the taste profile. Without it, ideas
    come from the SAMPLE_IDEAS list below and still adapt to your votes. */
-const APP_VERSION = "1.25.2";
+const APP_VERSION = "1.26.0";
 const DEFAULT_WORKER = "https://clothes.srul7022.workers.dev";
 const SERVER_EXPECTED = "1.8.0"; // 1.8.0: /studio, a shop's photo of a piece from your own photos // the worker/worker.js version this app was built with
 
@@ -2110,7 +2131,8 @@ function renderHub(){
   else if (!l) hero = `<div class="plate quiet" role="status"><i>${busy ? "Choosing what to wear…" : S.todayErr ? "No look just now" : "…"}</i></div>${!busy ? `<div class="td-acts"><button type="button" class="outline-btn" data-act="td-next">Suggest a look</button></div>` : ""}`;
   else hero = `${lookPlate(l.ids)}<h2 class="td-t">${esc(l.title)}</h2>${l.why ? `<p class="td-why">${esc(l.why)}</p>` : ""}
       <div class="td-acts">${worn ? `<span class="td-worn">Wearing it today</span><button type="button" class="link-btn" data-act="td-undo">Undo</button>`
-        : `<button type="button" class="cta" data-act="td-wear">Wear this</button><button type="button" class="link-btn" data-act="td-next"${busy ? " disabled" : ""}>${busy ? "Choosing…" : "Another look"}</button>`}</div>`;
+        : `<button type="button" class="cta" data-act="td-wear">Wear this</button><button type="button" class="link-btn" data-act="td-next"${busy ? " disabled" : ""}>${busy ? "Choosing…" : "Another look"}</button>`}</div>
+      ${(() => { const v = lookVoteOf(l.ids); return `<div class="td-say" role="group" aria-label="This look"><button type="button" data-act="td-love" aria-pressed="${v > 0}">${ICON.heart}${v > 0 ? "Loved" : "Love it"}</button><button type="button" data-act="td-no" aria-pressed="${v < 0}">${v < 0 ? "Not for me: noted" : "Not for me"}</button><button type="button" data-act="td-edit">${ICON.pen}Edit</button></div>`; })()}`;
   const row = (act, name, note) => `<li><button type="button" data-act="${act}"><b>${name}</b>${note ? `<small>${note}</small>` : ""}</button></li>`;
   const pl = (n, w) => n + " " + w + (n === 1 ? "" : "s");
   return `<main class="screen roomy hub" aria-labelledby="hub-h">
@@ -3531,6 +3553,60 @@ function todayWear(){
   WORN = [{d:dayKey(), ids:l.ids.slice(), title:l.title, at:Date.now()}].concat(WORN.filter((w) => w.d !== dayKey())).slice(0, 500);
   save("worn", WORN); cloudDirty(); render();
 }
+// 1.26: say what you think of the day's look (Love it saves it to your looks; Not for me teaches and shows another), and edit it.
+const lookVoteOf = (ids) => { const k = outfitKey(ids), v = OUTFITS.votes.find((x) => x.key === k); return v ? v.v : 0; };
+function hubLook(){ const w = wornToday(); return w ? {ids:w.ids, title:w.title, why:""} : todayLook(); }
+function todayLove(){
+  const l = hubLook(); if (!l) return;
+  if (lookVoteOf(l.ids) > 0){ const k = outfitKey(l.ids); OUTFITS.votes = OUTFITS.votes.filter((x) => x.key !== k); OUTFITS.saved = OUTFITS.saved.filter((x) => outfitKey(x.ids) !== k); save("outfits", OUTFITS); cloudDirty(); }
+  else { lookVote(Object.assign({}, l, {why:l.why || ""}), 1); toast("Loved: saved to your looks"); }
+  render();
+}
+function todayNo(){
+  const l = hubLook(); if (!l) return;
+  if (lookVoteOf(l.ids) < 0){ const k = outfitKey(l.ids); OUTFITS.votes = OUTFITS.votes.filter((x) => x.key !== k); save("outfits", OUTFITS); cloudDirty(); return render(); }
+  lookVote(l, -1); toast("Noted: fewer like that");
+  if (wornToday()) return render();
+  todayNext();
+}
+const EDIT_ROLES = [["layer", "Jacket or layer"], ["top", "Top"], ["bottom", "Trousers and shorts"], ["suit", "Suit"], ["shoes", "Shoes"]];
+function todayEditOpen(){ const l = hubLook(); if (!l) return; closetImgs(CLOSET); S.tdEdit = {ids:l.ids.slice(), from:l.ids.slice()}; render(); }
+function todayEditPick(id){
+  const E = S.tdEdit, it = CLOSET.find((x) => x.id === id); if (!E || !it) return;
+  const r = roleOf(it), of = (x) => roleOf(CLOSET.find((y) => y.id === x) || {});
+  if (E.ids.includes(id)) E.ids = E.ids.filter((x) => x !== id);
+  else {
+    // one of each, except a knit can go over a shirt or tee; a suit takes the place of trousers
+    if (r === "top"){ const tops = E.ids.filter((x) => of(x) === "top").map((x) => CLOSET.find((y) => y.id === x)); const keep = tops.filter((t) => knitLike(t) !== knitLike(it)).slice(0, 1).map((t) => t.id); E.ids = E.ids.filter((x) => of(x) !== "top" || keep.includes(x)); }
+    else E.ids = E.ids.filter((x) => of(x) !== r);
+    if (r === "suit") E.ids = E.ids.filter((x) => of(x) !== "bottom");
+    if (r === "bottom") E.ids = E.ids.filter((x) => of(x) !== "suit");
+    E.ids.push(id);
+  }
+  render();
+}
+function todayEditSave(){
+  const E = S.tdEdit; if (!E || !lookOk(E.ids)) return;
+  S.tdEdit = null;
+  const ids = lookOrder(E.ids).map((x) => x.id);
+  if (outfitKey(ids) === outfitKey(E.from)) return render();
+  const items = lookOrder(ids), look = {ids, title:lookTitle(items), why:"", edited:true}, w = wornToday();
+  if (w){ Object.assign(w, {ids, title:look.title}); save("worn", WORN); cloudDirty(); }
+  else if (TODAY && TODAY.d === dayKey()){ TODAY.looks.splice(TODAY.k, 1, look); save("today", TODAY); }
+  else { TODAY = {d:dayKey(), looks:[look], k:0, src:"edit", model:""}; save("today", TODAY); }
+  toast("Look changed"); render();
+}
+function renderTodayEdit(){
+  const E = S.tdEdit, P = lookPieces(), ok = lookOk(E.ids);
+  const groups = EDIT_ROLES.map(([r, name]) => [name, P.filter((it) => roleOf(it) === r)]).filter(([, l]) => l.length);
+  return `<div class="scrim" data-act="scrim"><section class="sheet td-edit" role="dialog" aria-modal="true" aria-labelledby="te-h">
+    <h2 id="te-h">Edit the look</h2>
+    ${lookPlate(E.ids.length ? E.ids : [])}
+    ${groups.map(([name, l]) => `<div class="te-g"><h3>${esc(name)}</h3><div class="te-row">${l.map((it) => { const on = E.ids.includes(it.id); return `<button type="button" class="te-pc" data-act="te-pick" data-v="${esc(it.id)}" aria-pressed="${on}" aria-label="${esc(it.name)}">${cover(it) ? `<img src="${esc(cover(it))}" alt="" loading="lazy">` : `<i>${esc(shortName(it))}</i>`}<small>${esc(shortName(it))}</small></button>`; }).join("")}</div></div>`).join("")}
+    ${ok ? "" : `<p class="small-note" role="status">A look needs a top and trousers, or a suit.</p>`}
+    <div class="te-acts"><button type="button" class="cta" data-act="te-save"${ok ? "" : " disabled"}>Done</button><button type="button" class="link-btn" data-act="te-close">Cancel</button></div>
+  </section></div>`;
+}
 function todayUndo(){ WORN = WORN.filter((w) => w.d !== dayKey()); save("worn", WORN); cloudDirty(); render(); }
 async function placeHere(){
   if (!navigator.geolocation) return toast("This phone can't share its location: type a city instead");
@@ -4772,6 +4848,7 @@ function render(){
   if (S.sheet && S.current) html += renderSheet();
   if (S.people) html += renderPeopleSheet();
   if (S.place) html += renderPlaceSheet();
+  if (S.tdEdit && S.screen === "hub") html += renderTodayEdit();
   if (S.tryon) html += renderTryon();
   if (S.lightbox) html += `<div class="lightbox" data-act="lightbox-close" role="dialog" aria-label="Photo"><img src="${esc(S.lightbox)}" alt="" referrerpolicy="no-referrer"><span class="lb-x">${ICON.close}</span>${S.lbOwn ? `<div class="lb-acts">${S.lbOwn.n !== coverN(CLOSET.find((x) => x.id === S.lbOwn.id) || {}) ? `<button type="button" data-act="cphoto-main">Make it the main photo</button>` : `<span>The main photo</span>`}<button type="button" data-act="cphoto-del">Remove this photo</button></div>` : S.lbWeb ? `<div class="lb-acts"><button type="button" data-act="web-main">Make it the main photo</button></div>` : ""}</div>`;
   if (S.moods && S.screen === "start") html += renderMoods();
@@ -4784,7 +4861,7 @@ function render(){
   if (S.modal) html += renderModal();
   if (S.toast && !S.toast.undo) html += renderToast();
   app.innerHTML = html;
-  document.body.classList.toggle("lock", !!(S.sheet || S.people || S.place || S.tryon || S.cadd || S.citem || S.cupd || S.cpaste || S.modal || S.detail || Z.open || (S.moods && S.screen === "start") || (S.cways && S.screen === "closet")));
+  document.body.classList.toggle("lock", !!(S.sheet || S.people || S.place || (S.tdEdit && S.screen === "hub") || S.tryon || S.cadd || S.citem || S.cupd || S.cpaste || S.modal || S.detail || Z.open || (S.moods && S.screen === "start") || (S.cways && S.screen === "closet")));
   if (S.detail){ const d2 = document.getElementById("detail"); if (d2) d2.scrollTop = keepTop; bindDetail(); }
   if (S.screen === "explore"){ tryAhead(); bindSwipe(); if (S.current){ preloadUrl(photoAt(S.current, curPh() + 1, 900)); loadCardMore(S.current); } }
   const f = S.focus && document.querySelector(S.focus);
@@ -5021,7 +5098,7 @@ const ACTIONS = {
     if (S.sheet) setTimeout(() => { S.sheet = false; render(); }, 300);
   },
   broaden(){ Q.type = "Surprise me"; save("query", Q); S.current = nextIdea(); render(); },
-  scrim(el, e){ if (e.target !== el) return; if (S.modal){ S.modal = null; } else if (S.place){ S.place = null; } else if (S.cupd){ if (S.cupd.state !== "applying") S.cupd = null; } else if (S.cpaste){ S.cpaste = false; } else if (S.cadd){ if (S.cadd.state !== "reading") S.cadd = null; } else if (S.citem){ S.citem = null; S.cfound = null; } else if (S.tryon){ if (S.tryon.state !== "busy") S.tryon = null; } else if (S.people){ S.people = false; } else if (S.moods && S.screen === "start"){ S.moods = false; } else if (S.cways && S.screen === "closet"){ S.cways = false; } else S.sheet = false; render(); },
+  scrim(el, e){ if (e.target !== el) return; if (S.modal){ S.modal = null; } else if (S.place){ S.place = null; } else if (S.tdEdit){ S.tdEdit = null; } else if (S.cupd){ if (S.cupd.state !== "applying") S.cupd = null; } else if (S.cpaste){ S.cpaste = false; } else if (S.cadd){ if (S.cadd.state !== "reading") S.cadd = null; } else if (S.citem){ S.citem = null; S.cfound = null; } else if (S.tryon){ if (S.tryon.state !== "busy") S.tryon = null; } else if (S.people){ S.people = false; } else if (S.moods && S.screen === "start"){ S.moods = false; } else if (S.cways && S.screen === "closet"){ S.cways = false; } else S.sheet = false; render(); },
   "photo-add"(){ FILE_IN.click(); },
   closet(){ openScreen("closet"); checkInbox(); quickQueue().then(() => studioQueue()); },
   hub(){ S.sheet = false; S.stack = []; go("hub"); todayEnsure(); },
@@ -5053,6 +5130,12 @@ const ACTIONS = {
   "td-wear"(){ todayWear(); },
   "td-undo"(){ todayUndo(); },
   "td-next"(){ todayNext(); },
+  "td-love"(){ todayLove(); },
+  "td-no"(){ todayNo(); },
+  "td-edit"(){ todayEditOpen(); },
+  "te-pick"(el){ todayEditPick(el.dataset.v); },
+  "te-save"(){ todayEditSave(); },
+  "te-close"(){ S.tdEdit = null; render(); },
   place(){ S.place = {q:"", res:[]}; render(); S.focus = null; },
   "place-here"(){ placeHere(); },
   "place-pick"(el){ const x = ((S.place || {}).res || [])[+el.dataset.v]; if (x) placeSet({name:x.name, lat:x.lat, lon:x.lon, by:"city"}); },
