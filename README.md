@@ -73,7 +73,7 @@ AI-drawn photos on the free plan were too generic and too slow, so Drape shows r
 
 When today's free AI allowance is used up, adding a piece doesn't stop: **Done** adds it straight away with all its photos, no form to fill, and the closet shows it as *A new piece, read at 02:00* (the time the allowance resets, in your time). The app remembers until when the AI is out, so the next pieces aren't even sent; when it's back, the waiting pieces are read by themselves (when the app is open or next opened) and filled in: name, type, colour, brand, size, the best photo, the labels. Another kind of failure (no connection, a server error) also adds the piece, to be tried again in about half an hour. A review stuck with an error has **Add it now, read it later**. Today's look doesn't ask the AI while it's out (the rules put it together).
 
-1.25.1: the server's long note about the used-up AI (Cloudflare's upgrade text, "summer time") is never shown: every place says just *Today's free AI is used up: it's back at 02:03*. A review left from 1.24 with that error shows the same plain line with **Add it now, read it later** right under it.
+1.25.1–1.25.2: the server's long note about the used-up AI (Cloudflare's upgrade text, "summer time") is never shown: every place says just *Today's free AI is used up: it's back at 02:03*. A review left from 1.24 with that error shows the same plain line with **Add it now, read it later** right under it. Studio photos wait for the AI the same way: none is tried while it's out, and the ones that failed because it was out are made once it's back.
 
 ### Adding a piece: its photos first (since 1.24)
 

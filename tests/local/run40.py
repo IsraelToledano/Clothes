@@ -51,6 +51,10 @@ async def main():
         print("2. second piece, AI calls:", len(CALLS) - n); assert len(CALLS) == n
         # 3. after a reload it's still out; then the allowance is back: both are read by themselves
         await page.reload(); await page.wait_for_timeout(5000); assert len(CALLS) == n and await page.evaluate("aiOut()")
+        sw = await page.evaluate("""() => { const it = Object.assign({}, CLOSET[0], {photos:1}); localStorage.setItem('clothes:studio-auto', '"on"');
+          const r = [studioWanted(Object.assign({}, it, {studioErr:"Today's free AI is used up: it's back at 02:03", studioAt:Date.now()})), studioWanted(Object.assign({}, it, {studioErr:'The AI server had a problem', studioAt:Date.now()}))];
+          return studioQueue().then(() => { localStorage.setItem('clothes:studio-auto', '"off"'); return r.concat([STUDIO_RUN === null]); }); }""")
+        print("   studio photos while out:", sw, "AI calls:", len(CALLS) - n); assert sw == [True, False, True] and len(CALLS) == n
         MODE["m"] = "ok"; await page.evaluate("AI_OUT = Date.now() - 1; save('ai-out', AI_OUT); quickQueue()")
         await page.wait_for_function("CLOSET.every((x) => x.quick > 0)", timeout=10000); await page.wait_for_timeout(300)
         L = await page.evaluate("CLOSET.map((x) => [x.name, x.brand, x.size, x.readWait, x.labels])"); print("3. read once back:", L)
