@@ -524,6 +524,20 @@ try {
         await page.evaluate(() => { S.screen = "hub"; S.stack = []; S.tripId = null; render(); });
         log("1.23", x);
       } catch (e) { R.app.v123 = Object.assign(R.app.v123 || {}, { err: String(e).slice(0, 300) }); }
+      // 1.24: a piece's photos read together as one contact sheet (the real /closet, mode "quick"): its photos and a drawn size label
+      try {
+        const x = (R.app.v124 = {});
+        x.r = await page.evaluate(async () => {
+          const it = CLOSET.find((y) => (y.photos || 0) >= 1 && !(y.web || []).includes(0)) || CLOSET[0]; const urls = [];
+          for (let n = 0; n < Math.min(2, it.photos || 0); n++) { const b = await IDB.get(cKey(it, n)); if (b) urls.push(await new Promise((ok) => { const fr = new FileReader(); fr.onload = () => ok(fr.result); fr.readAsDataURL(b); })); }
+          const c = document.createElement("canvas"); c.width = 600; c.height = 420; const g = c.getContext("2d"); g.fillStyle = "#151515"; g.fillRect(0, 0, 600, 420); g.fillStyle = "#fff";
+          g.font = "bold 96px sans-serif"; g.fillText("NIKE", 170, 150); g.font = "44px sans-serif"; g.fillText("S     P     CH", 160, 250); g.font = "26px sans-serif"; g.fillText("MADE IN VIETNAM", 180, 330);
+          urls.push(c.toDataURL("image/jpeg", 0.92));
+          const t0 = Date.now(); const r = await quickRead(urls);
+          return { piece: it.name, photos: urls.length, ms: Date.now() - t0, read: r.piece, best: r.best, labels: r.labels, model: r.model };
+        });
+        log("1.24", x);
+      } catch (e) { R.app.v124 = Object.assign(R.app.v124 || {}, { err: String(e).slice(0, 300) }); }
       // 1.13: Claude's update for the shirt (with two store photos, in through /img), a try-on of it, the cloud backup and back
       const w = (R.app.v113 = {});
       w.task = await page.evaluate(async () => { const t = await claudeTask(); const l = t ? JSON.parse(t.split("PIECES: ")[1]) : []; return { pending: claudePending().length, inReport: l.length, withPhoto: l.filter((x) => x.photo).length, morePhotos: l.reduce((n, x) => n + (x.more_photos || []).length, 0), kb: Math.round(t.length / 1024) }; });
@@ -641,6 +655,7 @@ const md = [
   `1.21 today and what's missing: ${JSON.stringify(a.v121)}`,
   `1.22 inspiration: ${JSON.stringify(a.v122)}`,
   `1.23 packing: ${JSON.stringify(a.v123)}`,
+  `1.24 a piece's photos read together: ${JSON.stringify(a.v124)}`,
   `1.17 more photos of a piece: ${JSON.stringify(a.v112 && a.v112.more)}`,
   `1.17 then a label photo (drawn): ${JSON.stringify(a.v112 && a.v112.labelRead)}`,
   `1.12 closet: ${JSON.stringify(a.v112 && { closet: a.v112.closet, idbPhotos: a.v112.idbPhotos, sheetPhotos: a.v112.sheetPhotos, linked: a.v112.linked, error: a.v112.error })}`,

@@ -45,6 +45,7 @@ async def main():
         # 2. A piece from a photo: read, reviewed, a field fixed, added
         async with page.expect_file_chooser() as fc: await page.click('[data-act="closet-add"][data-v="piece"]')
         await (await fc.value).set_files(IMG + "shirt.jpg")
+        await page.wait_for_function("S.cadd && S.cadd.state === 'collect' && S.cadd.shots.length === 1 && !S.cadd.busy", timeout=5000); await page.click('[data-act="cadd-read"]')  # 1.24: photos first, then Done
         await page.wait_for_selector('[data-act="closet-save"]', timeout=8000); await page.wait_for_timeout(200)
         name = await page.input_value('[data-cf="name"][data-k="0"]'); typ = await page.input_value('select[data-cf="type"][data-k="0"]'); print("2. read as:", name, "|", typ); assert name == "Navy oxford shirt" and typ == "Shirts"
         await page.fill('[data-cf="size"][data-k="0"]', "M"); await page.press('[data-cf="size"][data-k="0"]', "Tab")

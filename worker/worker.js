@@ -30,7 +30,7 @@
 // On the free plan Cloudflare blocks requests past that instead of charging.
 
 // Bump with the app version so a report shows whether the server was redeployed.
-const SERVER_VERSION = "1.10.0";
+const SERVER_VERSION = "1.11.0";
 const APP_ORIGIN = "https://israeltoledano.github.io";
 // Gemma 4 26B (4B active) is fast and costs about a sixth of Llama 3.3 70B per idea in the free allowance.
 const TEXT_MODEL = "@cf/google/gemma-4-26b-a4b-it";
@@ -1082,6 +1082,7 @@ The photo is one of:
 - "piece": one piece of clothing (laid flat, on a hanger, folded, or worn), maybe with its label showing. Describe that one piece.
 - "worn": him wearing an outfit. List every piece of clothing and accessory you can see (each layer, trousers, shoes, belt, watch, hat, bag...), one entry each.
 - "inspo": a photo he saved for its style (a lookbook page, a street-style photo, a screenshot), usually someone else wearing an outfit. List every piece of clothing and the shoes like "worn" (skip jewellery and bags), and read the look as a whole.
+- "quick": a contact sheet of numbered photos (1, 2, 3…), all of ONE piece of his: views from different angles and close-ups of its labels or tags. Read just the basics: what it is, its main colour, the brand (from a label, tag or logo you can actually read), the size (from a size label, e.g. S, M, 32/30, EU 43; on a label printed in several languages, like "S P CH", give it once). Describe that one piece with only name, type, kind, colour, brand and size. Also give "best": the number of the photo that shows the whole piece best, and "labels": the numbers of the photos that are labels or tags.
 - "label": a photo that should show a label or tag (brand, size, composition, care). Read only text you can actually see on a label or tag. If there is no label or tag with readable text (the back of a garment, a detail, a product photo), answer "seen": false and leave everything else empty: never name a brand from the look of the clothes.
 Each piece: {"name": "how a store would name it, e.g. 'Navy wool flannel double-breasted blazer'",
  "type": one of ${JSON.stringify(CLOSET_TYPES)},
@@ -1095,10 +1096,10 @@ Each piece: {"name": "how a store would name it, e.g. 'Navy wool flannel double-
  "formality": 1 to 5 (1 beach or gym, 3 smart casual, 5 black tie),
  "seasons": ["spring", "summer", "autumn", "winter" that it suits],
  "box": [left, top, right, bottom] as fractions 0-1 of the photo, where the piece is}
-Answer JSON only: {"items": [...]} for "piece" and "worn"; {"items": [...], "look": {"title": "3 to 5 plain words", "words": ["three style words, e.g. relaxed, preppy, tonal"], "palette": ["up to 4 colours"]}} for "inspo"; {"label": {"seen": true or false, "brand": "", "size": "", "fabric": "composition as written", "made_in": "", "care": ""}} for "label".`;
+Answer JSON only: {"items": [...]} for "piece" and "worn"; {"items": [one piece], "best": 1, "labels": [2]} for "quick"; {"items": [...], "look": {"title": "3 to 5 plain words", "words": ["three style words, e.g. relaxed, preppy, tonal"], "palette": ["up to 4 colours"]}} for "inspo"; {"label": {"seen": true or false, "brand": "", "size": "", "fabric": "composition as written", "made_in": "", "care": ""}} for "label".`;
 async function closetRead(env, b) {
   const photo = photoUrl(b.photo, "The photo");
-  const mode = ["piece", "worn", "label", "inspo"].includes(b.mode) ? b.mode : "piece";
+  const mode = ["piece", "worn", "label", "inspo", "quick"].includes(b.mode) ? b.mode : "piece";
   const hint = clip(b.hint, 200);
   const messages = [{ role: "system", content: CLOSET_SYSTEM }, { role: "user", content: [{ type: "text", text: `Mode: ${mode}.${hint ? " He says: " + hint + "." : ""}${mode === "worn" || mode === "inspo" ? " Give every piece its box, so it can be cut out of the photo." : ""} JSON only.` }, { type: "image_url", image_url: { url: photo } }] }];
   const tries = [
@@ -1128,8 +1129,9 @@ async function closetRead(env, b) {
     const box = Array.isArray(x.box) && x.box.length === 4 && x.box.every((v) => typeof v === "number" && v >= 0 && v <= 1.001) && x.box[2] > x.box[0] && x.box[3] > x.box[1] ? x.box.map((v) => Math.round(v * 1000) / 1000) : null;
     return { name: str(x.name, 90), type: CLOSET_TYPES.includes(x.type) ? x.type : "", kind: str(x.kind, 40).toLowerCase(), colour: str(x.colour, 30).toLowerCase(), colours: list(x.colours, 3, 20),
       pattern: str(x.pattern, 20).toLowerCase(), fabric: str(x.fabric, 60).toLowerCase(), brand: str(x.brand, 40), fit: str(x.fit, 12).toLowerCase(), details: list(x.details, 6, 50),
-      formality: Math.max(1, Math.min(5, Math.round(+x.formality || 3))), seasons: list(x.seasons, 4, 10).filter((v) => ["spring", "summer", "autumn", "winter"].includes(v)), box };
-  }).filter((x) => x.name || x.kind);
+      formality: Math.max(1, Math.min(5, Math.round(+x.formality || 3))), seasons: list(x.seasons, 4, 10).filter((v) => ["spring", "summer", "autumn", "winter"].includes(v)), box, size: str(x.size, 20) };
+  }).filter((x) => x.name || x.kind || (mode === "quick" && (x.brand || x.size)));
+  if (mode === "quick") { const n = (v) => Math.round(+v); res.items = res.items.slice(0, 1); res.best = Number.isFinite(n(out.best)) ? n(out.best) : 0; res.labels = (Array.isArray(out.labels) ? out.labels : []).map(n).filter((v) => Number.isFinite(v) && v >= 1 && v <= 12).slice(0, 8); }
   if (mode === "inspo") { const l = out.look && typeof out.look === "object" ? out.look : {}; res.look = { title: str(l.title, 60), words: list(l.words, 3, 24), palette: list(l.palette, 4, 20) }; }
   return res;
 }

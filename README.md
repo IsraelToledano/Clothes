@@ -69,6 +69,14 @@ On the phone, tap the version badge next to the logo (or **Update app** in the t
 
 AI-drawn photos on the free plan were too generic and too slow, so Drape shows real products: real photos, prices and links.
 
+### Adding a piece: its photos first (since 1.24)
+
+**A piece** now asks for all its photos before anything is read: add the front, the back, the label, the size tag (in one go or a few at a time, removing any with ×), then tap **Done**. The photos go to the AI together as one numbered contact sheet (`/closet` with `mode:"quick"`, server 1.11.0), which reads just the basics: what it is, the colour, the brand, the size, which photo shows the piece best (it becomes the main one) and which are labels (marked as labels, so they're never the main photo or drawn from for the studio photo). The deep reading is left for later: Claude, the studio photo. A label alone is no longer "no clothes found". The piece being added is kept on the phone until it's added or cancelled, so an app update or a closed app doesn't lose it.
+
+- The sheet has the button that sends the screen to Claude; a report sent from it carries the photos of the piece being added.
+- Pieces added before with little known (no name or type, or no brand and size though there are photos) are read once the same way from their own photos, and only what's empty is filled in.
+- Claude's update can name a piece by what it is instead of its id (`"match": {"brand": "nike", "types": ["Jackets"], "words": ["windrunner"]}`): it waits on the phone (up to 30 days) until a piece fits, the newest if several do.
+
 ### Packing (since 1.23)
 
 1.23.1: a T-shirt or polo marked for summer still counts on a cool day (under a knit or a jacket), for Today's look and for packing; not on a cold one.

@@ -33,10 +33,10 @@ async def main():
         assert await page.evaluate("__pick") == [["piece", True]]
         # a new piece from three photos: front, back, label
         calls.clear()
-        await page.evaluate(f"(async () => {{ const mk = {MK}; await closetFromPhotos([await mk('front', '#223'), await mk('back', '#334'), await mk('LABEL', '#eee')], 'piece'); }})()"); await page.wait_for_timeout(400)
+        await page.evaluate(f"(async () => {{ const mk = {MK}; await caddCollect([await mk('front', '#223'), await mk('back', '#334'), await mk('LABEL', '#eee')]); await caddRead(); }})()"); await page.wait_for_timeout(400)
         it = await page.evaluate("({n:S.cadd.items.length, extra:S.cadd.extra.length, brand:S.cadd.items[0].brand, size:S.cadd.items[0].size, fabric:S.cadd.items[0].fabric, notes:S.cadd.items[0].notes})"); print("   review:", it, "calls:", calls)
         assert it["n"] == 1 and it["extra"] == 2 and it["brand"] == "" and calls == ["piece"]
-        assert "+ 2 more photos of it: kept with it, and Claude reads them" in await page.inner_text(".sheet")
+        assert "+ 2 more photos of it, kept with it" in await page.inner_text(".sheet")
         await page.screenshot(path=OUT + "m1-review.png")
         await page.click('button[data-act="closet-save"]'); await page.wait_for_timeout(500)
         new = await page.evaluate("CLOSET[0]"); print("   saved:", new["name"], "photos", new["photos"]); assert new["photos"] == 3 and new["name"] == "Navy linen trousers"

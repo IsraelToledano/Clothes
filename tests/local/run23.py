@@ -41,7 +41,8 @@ async def main():
         line = await page.inner_text('[aria-label="Backup"] p'); print("1. backup line:", line)
         # a shoe from a photo
         async with page.expect_file_chooser() as fc: await page.click('[data-act="closet-ways"]'); await page.click('[data-act="closet-add"][data-v="piece"]')
-        await (await fc.value).set_files(IMG + "loafer.jpg"); await page.wait_for_selector('[data-act="closet-save"]', timeout=8000)
+        await (await fc.value).set_files(IMG + "loafer.jpg"); await page.wait_for_function("S.cadd && S.cadd.shots.length === 1 && !S.cadd.busy", timeout=5000); await page.click('[data-act="cadd-read"]')
+        await page.wait_for_selector('[data-act="closet-save"]', timeout=8000)
         await page.fill('[data-cf="size"][data-k="0"]', "44"); await page.press('[data-cf="size"][data-k="0"]', "Tab")
         await page.click('[data-act="closet-save"]'); await page.wait_for_timeout(800)
         assert await page.evaluate("CLOUD.dirty") is True

@@ -84,6 +84,9 @@ gh api -X POST repos/IsraelToledano/Clothes/actions/workflows/claude-inbox.yml/d
 ```
 
 The app picks it up the next time it opens. Work on report files outside the repo and never commit them.
+When you don't have a piece's id (e.g. it's still being added), put `"match": {"brand": "…", "types": ["…"], "words": ["…"]}`
+in the item instead of `"id"`: the update waits on the phone until a piece fits (since 1.24). A report sent while a piece
+is being added carries its photos in `META.adding`.
 
 ## Working here
 
