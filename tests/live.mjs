@@ -542,6 +542,7 @@ try {
       } catch (e) { R.app.v124 = Object.assign(R.app.v124 || {}, { err: String(e).slice(0, 300) }); }
       // 1.13: Claude's update for the shirt (with two store photos, in through /img), a try-on of it, the cloud backup and back
       const w = (R.app.v113 = {});
+      w.screenStart = await page.evaluate(() => S.screen + (S.citem ? " + piece" : ""));
       w.task = await page.evaluate(async () => { const t = await claudeTask(); const l = t ? JSON.parse(t.split("PIECES: ")[1]) : []; return { pending: claudePending().length, inReport: l.length, withPhoto: l.filter((x) => x.photo).length, morePhotos: l.reduce((n, x) => n + (x.more_photos || []).length, 0), kb: Math.round(t.length / 1024) }; });
       // photos as Claude finds them on the web: a sneaker retailer's image server (as in the first real update) and a store's
       const urls = ["https://images.laced.com/products/11c39876-db31-4d2e-92b1-b26381496225.jpg?fm=jpg&fit=max&w=1200&q=80", "https://images.laced.com/products/f0ce63e8-54f2-4cdf-a67f-4e8bd3b6427b.jpg?fm=jpg&fit=max&w=1200&q=80", "https://images.laced.com/products/8a48b31c-5b68-4eaf-a36a-9784c3085500.jpg?width=1200"].concat(await page.evaluate(() => CAT.lists.Shirts.filter((p) => p.images && p.images.length > 1).slice(3, 4).flatMap((p) => p.images.slice(0, 1))));
@@ -561,6 +562,9 @@ try {
       w.inbox.err = await page.evaluate(() => S.inboxErr || "");
       const left = await fetch(WORKER + "/inbox?person=" + encodeURIComponent(pname), { headers: { "X-Drape-Code": tok } });
       w.inbox.leftAfter = (await left.json()).updates.length;
+      // the steps before (1.21–1.24) may have left it on another screen: open the closet as he would
+      w.screenBefore = await page.evaluate(() => S.screen + (S.citem ? " + piece" : ""));
+      await page.evaluate(() => { if (S.citem) ACTIONS["closet-close"](); if (S.screen !== "closet") openScreen("closet"); }); await page.waitForTimeout(400);
       await page.click(`[data-act="closet-open"][data-v="${sid}"]`); await page.waitForSelector("#ci-t"); await page.waitForTimeout(3000);
       w.sheetPhotos = await page.locator(".ci-pics:not(.web) img").count();
       w.webShownLoaded = await page.evaluate(() => [...document.querySelectorAll(".pc-gal img, .pc-web img")].map((i) => i.naturalWidth));
@@ -663,7 +667,7 @@ const md = [
   `1.12 closet: ${JSON.stringify(a.v112 && { closet: a.v112.closet, idbPhotos: a.v112.idbPhotos, sheetPhotos: a.v112.sheetPhotos, linked: a.v112.linked, error: a.v112.error })}`,
   `1.12 find it online: ${JSON.stringify(a.v112 && a.v112.find)}`,
   `1.13 Claude's task (by itself): ${JSON.stringify(a.v113 && a.v113.task)}   update: ${JSON.stringify(a.v113 && a.v113.update)}   sheet photos ${a.v113 && a.v113.sheetPhotos}   photos shown (width each): ${JSON.stringify(a.v113 && a.v113.webShownLoaded)}   main photo: ${JSON.stringify(a.v113 && a.v113.mainPhoto)}   About it above the fields: ${a.v113 && a.v113.aboutAboveFields}`,
-  `1.14 Claude's inbox: ${JSON.stringify(a.v113 && a.v113.inbox)}`,
+  `1.14 Claude's inbox: ${JSON.stringify(a.v113 && a.v113.inbox)}   screen at 1.13: ${a.v113 && a.v113.screenStart}, before the piece: ${a.v113 && a.v113.screenBefore}`,
   `1.13 try on a closet piece: ${JSON.stringify(a.v113 && a.v113.tryon)}`,
   `1.13 cloud backup: ${JSON.stringify(a.v113 && a.v113.backup)}   list: ${JSON.stringify(a.v113 && a.v113.list)}   restored: ${JSON.stringify(a.v113 && a.v113.restored)}`,
   `Deployed app: ${JSON.stringify(a.deployed || null)}`,
