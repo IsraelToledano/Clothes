@@ -75,6 +75,8 @@ When today's free AI allowance is used up, adding a piece doesn't stop: **Done**
 
 1.25.1–1.25.2: the server's long note about the used-up AI (Cloudflare's upgrade text, "summer time") is never shown: every place says just *Today's free AI is used up: it's back at 02:03*. A review left from 1.24 with that error shows the same plain line with **Add it now, read it later** right under it. Studio photos wait for the AI the same way: none is tried while it's out, and the ones that failed because it was out are made once it's back.
 
+Server 1.11.2: a quick read also sends back the words it can read on the labels, and when the model gives no size the server takes it from those words ("S P CH" is S, "M M M" is M, "W32 L30" is 32/30, "EUR 40" is EU 40).
+
 ### Adding a piece: its photos first (since 1.24)
 
 1.24.2: photos of any size work: what goes to the AI (the contact sheet, the studio photo's reference) is made to fit what the server takes, by lowering the quality and then the size, so "the photo is too big" never comes back. After an error, **Read the photos again**. And Claude's update can fill in the piece you're adding (`"match": {"or": [{"adding": true}, {"brand": "…", "types": ["…"]}]}`): the form fills itself, you check it and add it, and the rest of the update (model, about it, links) goes on the piece.

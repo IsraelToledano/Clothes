@@ -30,7 +30,7 @@
 // On the free plan Cloudflare blocks requests past that instead of charging.
 
 // Bump with the app version so a report shows whether the server was redeployed.
-const SERVER_VERSION = "1.11.1";
+const SERVER_VERSION = "1.11.2";
 const APP_ORIGIN = "https://israeltoledano.github.io";
 // Gemma 4 26B (4B active) is fast and costs about a sixth of Llama 3.3 70B per idea in the free allowance.
 const TEXT_MODEL = "@cf/google/gemma-4-26b-a4b-it";
@@ -1096,7 +1096,19 @@ Each piece: {"name": "how a store would name it, e.g. 'Navy wool flannel double-
  "formality": 1 to 5 (1 beach or gym, 3 smart casual, 5 black tie),
  "seasons": ["spring", "summer", "autumn", "winter" that it suits],
  "box": [left, top, right, bottom] as fractions 0-1 of the photo, where the piece is}
-Answer JSON only: {"items": [...]} for "piece" and "worn"; {"items": [one piece], "best": 1, "labels": [2]} for "quick"; {"items": [...], "look": {"title": "3 to 5 plain words", "words": ["three style words, e.g. relaxed, preppy, tonal"], "palette": ["up to 4 colours"]}} for "inspo"; {"label": {"seen": true or false, "brand": "", "size": "", "fabric": "composition as written", "made_in": "", "care": ""}} for "label".`;
+Answer JSON only: {"items": [...]} for "piece" and "worn"; {"items": [one piece], "best": 1, "labels": [2], "text": "every word you can read on its labels and tags, exactly as written"} for "quick"; {"items": [...], "look": {"title": "3 to 5 plain words", "words": ["three style words, e.g. relaxed, preppy, tonal"], "palette": ["up to 4 colours"]}} for "inspo"; {"label": {"seen": true or false, "brand": "", "size": "", "fabric": "composition as written", "made_in": "", "care": ""}} for "label".`;
+// A size from a label's words: "S P CH" or "S / P / CH" is S, "M M M" is M, "XL TG EG" is XL; else "32/30", "W32 L30", "EU 43".
+const SIZE_LETTERS = ["XXS", "XS", "S", "M", "L", "XL", "XXL", "XXXL", "2XL", "3XL", "4XL"];
+function sizeFrom(text) {
+  const t = String(text || "").toUpperCase();
+  const words = t.split(/[\s\/|,;:()]+/).map((w) => w.replace(/^[.\-]+|[.\-]+$/g, "")).filter(Boolean);
+  const letter = words.find((w) => SIZE_LETTERS.includes(w));
+  if (letter) return letter;
+  let m = t.match(/\bW\s?(\d{2})\s?L\s?(\d{2})\b/); if (m) return m[1] + "/" + m[2];
+  m = t.match(/\b(\d{2})\s?\/\s?(\d{2})\b/); if (m && +m[1] >= 24 && +m[1] <= 48 && +m[2] >= 26 && +m[2] <= 38) return m[1] + "/" + m[2];
+  m = t.match(/\b(EUR?|US|UK|IT|FR)\s?(\d{1,2}(?:[.,]5)?)\b/); if (m) return (m[1] === "EUR" ? "EU" : m[1]) + " " + m[2].replace(",", ".");
+  return "";
+}
 async function closetRead(env, b) {
   const photo = photoUrl(b.photo, "The photo");
   const mode = ["piece", "worn", "label", "inspo", "quick"].includes(b.mode) ? b.mode : "piece";
@@ -1131,6 +1143,13 @@ async function closetRead(env, b) {
       pattern: str(x.pattern, 20).toLowerCase(), fabric: str(x.fabric, 60).toLowerCase(), brand: str(x.brand, 40), fit: str(x.fit, 12).toLowerCase(), details: list(x.details, 6, 50),
       formality: Math.max(1, Math.min(5, Math.round(+x.formality || 3))), seasons: list(x.seasons, 4, 10).filter((v) => ["spring", "summer", "autumn", "winter"].includes(v)), box, size: str(x.size, 20) };
   }).filter((x) => x.name || x.kind || (mode === "quick" && (x.brand || x.size)));
+  if (mode === "quick") {
+    // 1.11.2: the model copies a label's words more reliably than it reads a size out of them ("S P CH" came back as no size),
+    // so the words come back too, and the size is taken from them when the model gave none.
+    res.text = str(out.text, 300);
+    if (res.text && res.items[0] && !res.items[0].size) res.items[0].size = sizeFrom(res.text);
+    if (res.text && !res.items.length) { const sz = sizeFrom(res.text); if (sz) res.items = [{ name: "", type: "", kind: "", colour: "", colours: [], pattern: "", fabric: "", brand: "", fit: "", details: [], formality: 3, seasons: [], box: null, size: sz }]; }
+  }
   if (mode === "quick") { const n = (v) => Math.round(+v); res.items = res.items.slice(0, 1); res.best = Number.isFinite(n(out.best)) ? n(out.best) : 0; res.labels = (Array.isArray(out.labels) ? out.labels : []).map(n).filter((v) => Number.isFinite(v) && v >= 1 && v <= 12).slice(0, 8); }
   if (mode === "inspo") { const l = out.look && typeof out.look === "object" ? out.look : {}; res.look = { title: str(l.title, 60), words: list(l.words, 3, 24), palette: list(l.palette, 4, 20) }; }
   return res;
