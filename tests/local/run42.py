@@ -77,5 +77,12 @@ async def main():
         await page.evaluate("S.citem = 'nw'; render()"); await page.wait_for_timeout(200)
         assert "Claude looks for the shop's own photo first" in await page.inner_text(".sheet")
         await page.screenshot(path=OUT + "s2-new.png")
+        # 7. (1.27.1) a tap is never silent: the AI out for today says so on the page, without asking the server; a toast shows above the sheet
+        await page.evaluate("AI_OUT = Date.now() + 3600e3; S.citem = 'sh'; render()"); n0 = STUDIO["n"]
+        await page.click('[data-act="closet-studio"]'); await page.wait_for_timeout(200)
+        t = await page.inner_text(".pc-studio"); print("7. out:", t); assert "free AI is used up" in t and STUDIO["n"] == n0
+        await page.evaluate("AI_OUT = 0; toast('Studio photo made: it is the main photo now')"); await page.wait_for_timeout(100)
+        z = await page.evaluate("[+getComputedStyle(document.querySelector('.toast')).zIndex, +getComputedStyle(document.querySelector('.scrim')).zIndex]"); print("   toast over the sheet:", z); assert z[0] > z[1]
+        await page.screenshot(path=OUT + "s3-out.png")
         assert not errs, errs; print("OK"); await b.close()
 asyncio.run(main())
