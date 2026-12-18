@@ -447,20 +447,23 @@ try {
       // 1.19: studio photos for the pieces with no shop photo, from the "what I'm wearing" crops (the real image model)
       try {
         const x = (R.app.v119 = { made: [] });
+        // 1.27: a studio photo only once Claude has looked for the shop's photo (here: as if it found none); the 9B model
+        // is about 1,500 of the day's 10,000 free neurons, so one drawing here (plus its check), the queue none
+        await page.evaluate(() => { for (const it of CLOSET) if (!it.claude) closetUpdate(it.id, { claude: "done" }); });
         const worn = await page.evaluate(() => CLOSET.filter((it) => it.type !== "Shirts" && studioWanted(it)).map((it) => it.id));
         x.wanted = worn.length;
-        for (const id of worn.slice(0, 2)) {
+        for (const id of worn.slice(0, 1)) {
           const t9 = Date.now();
-          const r = await page.evaluate(async (id) => { const it = CLOSET.find((y) => y.id === id); try { await studioMake(it); } catch (e) { return { err: e.message }; }
+          const r = await page.evaluate(async (id) => { const it = CLOSET.find((y) => y.id === id); try { await studioMake(Object.assign(it, { studioManual: true })); } catch (e) { return { err: e.message, check: S.studioCheck }; }
             const cur = CLOSET.find((y) => y.id === id), b = await IDB.get(cKey(cur, cur.studio));
             const url = await new Promise((ok) => { const f = new FileReader(); f.onload = () => ok(f.result); f.readAsDataURL(b); });
             const img = new Image(); img.src = url; await img.decode();
-            return { name: cur.name, studio: cur.studio, cover: coverN(cur), bytes: b.size, w: img.naturalWidth, h: img.naturalHeight, url }; }, id);
+            return { name: cur.name, studio: cur.studio, cover: coverN(cur), check: S.studioCheck, bytes: b.size, w: img.naturalWidth, h: img.naturalHeight, url }; }, id);
           if (r.url) { fs.writeFileSync(path.join(OUT, "v119-studio-" + x.made.length + ".jpg"), Buffer.from(r.url.split(",")[1], "base64")); delete r.url; }
           x.made.push(Object.assign(r, { wallMs: Date.now() - t9 }));
         }
         // the rest by themselves, as the app does when the closet opens
-        await page.evaluate(() => { localStorage.setItem("clothes:studio-auto", JSON.stringify("on")); studioQueue(); });
+        await page.evaluate(() => { save("studio-day", { d: dayKey(), n: STUDIO_DAY }); localStorage.setItem("clothes:studio-auto", JSON.stringify("on")); studioQueue(); });
         await page.waitForTimeout(500);
         await page.waitForFunction(() => !STUDIO_RUN, null, { timeout: 120000 }).catch(() => {});
         x.after = await page.evaluate(() => CLOSET.map((it) => ({ name: it.name, studio: it.studio == null ? null : it.studio, cover: coverN(it), err: it.studioErr || "" })));

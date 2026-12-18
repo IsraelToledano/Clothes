@@ -69,6 +69,10 @@ On the phone, tap the version badge next to the logo (or **Update app** in the t
 
 AI-drawn photos on the free plan were too generic and too slow, so Drape shows real products: real photos, prices and links.
 
+### Studio photos you can trust (since 1.27; server 1.12)
+
+A real photo first: a piece gets an AI studio photo only once Claude has looked for the shop's own photo of it alone and found none (the piece's page says so, and **Ask Claude again** sends it back with the next Drape report). The studio photos are drawn by FLUX.2 klein **9B** (sharper and truer than 4B, about 1,500 of the 10,000 free neurons, so at most 4 drawings a day by themselves; the rest wait for the next days). Each one is checked by Gemma 4 (vision, `POST /studio-check`) next to your own photo of the piece before it's kept: one piece (one pair of shoes), whole, no person, the same piece, nothing garbled. A bad one is drawn once more; if that one is bad too, none is kept and the page says why (*three shoes*). The studio photos made before 1.27 are checked once and a bad one is taken out (and drawn again, checked). When the free AI is used up, the page says it's made by itself once it's back.
+
 ### Your say on today's look (since 1.26)
 
 Under today's look on Home: **Love it** saves it to your looks and teaches the looks that come next (tap again to take it back); **Not for me** notes it (it isn't suggested again, and the AI hears it) and shows another look; **Edit** opens the look's pieces by kind (jacket, top, trousers, suit, shoes): tap a piece to put it in or take it out, a knit can go over a shirt or tee, and **Done** keeps the look as you made it, also once you're wearing it. A look needs a top and trousers, or a suit.

@@ -6,10 +6,14 @@ import os, sys; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.inse
 from playwright.async_api import async_playwright
 from fonts import use_fonts
 H = {"Content-Type": "application/json", "Access-Control-Allow-Origin": "*"}
-STUDIO = {"n": 0, "files": [], "fail": False, "ver": "1.8.0"}
+STUDIO = {"n": 0, "files": [], "fail": False, "ver": "1.12.0"}
+CHECK = {"ok": True}; CHECKS = []
 STUDIO_IMG = base64.b64encode(open(IMG + "prod/navy-linen.jpg", "rb").read()).decode()
 def ai(route):
     r = route.request
+    if "/studio-check" in r.url:
+        CHECKS.append(json.loads(r.post_data or "{}"))
+        return route.fulfill(status=200, headers=H, body=json.dumps({"ok": CHECK["ok"], "problems": [] if CHECK["ok"] else ["three shoes"], "model": "gemma-4-26b-a4b-it"}))
     if "/studio" in r.url:
         STUDIO["n"] += 1
         body = r.post_data_buffer or b""; STUDIO["files"].append(body.count(b'name="photo_files"'))
@@ -26,13 +30,13 @@ async def main():
         errs = []; page.on("pageerror", lambda e: errs.append(str(e)))
         await use_fonts(page); await page.route("http://drape-ai.test/**", ai)
         await page.goto("http://localhost:8000/"); await page.wait_for_timeout(200)
-        closet = [{"id": "ln", "name": "Navy linen trousers", "type": "Trousers", "colour": "navy", "photos": 2, "labels": [1]},
-                  {"id": "ut", "name": "Navy crew neck t-shirt", "type": "T-shirts", "colour": "navy", "brand": "UNIQLO", "photos": 1},
+        closet = [{"id": "ln", "name": "Navy linen trousers", "type": "Trousers", "colour": "navy", "photos": 2, "labels": [1], "claude": "done"},
+                  {"id": "ut", "name": "Navy crew neck t-shirt", "type": "T-shirts", "colour": "navy", "brand": "UNIQLO", "photos": 1, "claude": "done"},
                   {"id": "nb", "name": "New Balance 530", "type": "Shoes", "colour": "white", "photos": 2, "web": [1], "webSrc": ["https://x/nb.jpg"], "pack": [1]},
-                  {"id": "dd", "name": "Double", "type": "T-shirts", "photos": 1, "sameAs": "ut"},
-                  {"id": "er", "name": "Erred lately", "type": "Shirts", "photos": 1, "studioErr": "busy", "studioAt": 9999999999999},
-                  {"id": "no", "name": "No photo", "type": "Shirts", "photos": 0}]
-        await page.evaluate("""(c) => { localStorage.clear(); localStorage.setItem('clothes:ai', JSON.stringify({url:'http://drape-ai.test', code:'x', on:true, health:{version:'1.8.0'}})); localStorage.setItem('clothes:studio-auto', '"off"'); localStorage.setItem('clothes:closet', JSON.stringify(c)); }""", closet)
+                  {"id": "dd", "name": "Double", "type": "T-shirts", "photos": 1, "sameAs": "ut", "claude": "done"},
+                  {"id": "er", "name": "Erred lately", "type": "Shirts", "photos": 1, "studioErr": "busy", "studioAt": 9999999999999, "claude": "done"},
+                  {"id": "no", "name": "No photo", "type": "Shirts", "photos": 0, "claude": "done"}]
+        await page.evaluate("""(c) => { localStorage.clear(); localStorage.setItem('clothes:ai', JSON.stringify({url:'http://drape-ai.test', code:'x', on:true, health:{version:'1.12.0'}})); localStorage.setItem('clothes:studio-auto', '"off"'); localStorage.setItem('clothes:closet', JSON.stringify(c)); }""", closet)
         await page.reload(); await page.wait_for_timeout(300)
         for id_, files in [("ln", [IMG + "worn-navy-linen.jpg", IMG + "worn-grey-tee.jpg"]), ("ut", [IMG + "worn-navy-tee.jpg"]), ("nb", [IMG + "prod/nb530.jpg", IMG + "prod/nb530.jpg"]), ("dd", [IMG + "worn-navy-tee.jpg"]), ("er", [IMG + "worn-navy-shirt.jpg"])]:
             for k, f in enumerate(files): await page.evaluate("async ([id, k, u]) => { const b = await (await fetch(u)).blob(); await IDB.put(cKey({id}, k), b); }", [id_, k, b64(f)])

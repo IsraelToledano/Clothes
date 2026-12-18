@@ -9,7 +9,9 @@
 //   GET  /diag    → a tiny test call to each AI model, with Cloudflare's exact answer (for the Drape report)
 //   GET  /image   → an AI product photo for one idea (FLUX.1 schnell, FLUX.2 klein 4B as backup)
 //   POST /tryon   → you wearing a piece: your photo and the store's photo of it, drawn by FLUX.2 klein 4B
-//   POST /studio  → a shop's photo of a piece from your closet, from your own photos of it (FLUX.2 klein 4B)
+//   POST /studio  → a shop's photo of a piece from your closet, from your own photos of it (FLUX.2 klein 9B since 1.12)
+//   POST /studio-check → Gemma 4 (vision) looks at a studio photo next to your photo of the piece: one piece, whole,
+//                   no person, the same piece? (a bad one is never shown: the app tries again or leaves it to Claude)
 //   POST /stylist → what suits you, read from your photos by Gemma 4 (vision) the way a stylist would
 //   POST /closet  → your own clothes, from a photo (one piece, an outfit you're wearing, or a label), read by
 //                   Gemma 4 (vision) into the fields of your closet: name, type, colour, fabric, brand...
@@ -30,7 +32,7 @@
 // On the free plan Cloudflare blocks requests past that instead of charging.
 
 // Bump with the app version so a report shows whether the server was redeployed.
-const SERVER_VERSION = "1.11.2";
+const SERVER_VERSION = "1.12.0";
 const APP_ORIGIN = "https://israeltoledano.github.io";
 // Gemma 4 26B (4B active) is fast and costs about a sixth of Llama 3.3 70B per idea in the free allowance.
 const TEXT_MODEL = "@cf/google/gemma-4-26b-a4b-it";
@@ -121,6 +123,13 @@ async function handle(req, env) {
         try { body = JSON.parse(await req.text()); } catch (e) { throw new HttpError(400, "Request isn't valid JSON"); }
         await checkCode(env, body && body.code);
         return json(url.pathname === "/products" ? await products(env, body) : await more(env, body), 200, origin);
+      }
+
+      if (req.method === "POST" && url.pathname === "/studio-check") {
+        let body;
+        try { body = JSON.parse(await req.text()); } catch (e) { throw new HttpError(400, "Request isn't valid JSON"); }
+        await checkCode(env, body && body.code);
+        return json(await studioCheck(env, body), 200, origin);
       }
 
       if (req.method === "POST" && (url.pathname === "/closet" || url.pathname === "/find")) {
@@ -973,13 +982,14 @@ async function tryon(env, b, origin) {
   return imageOut(out, Date.now() - t0, origin);
 }
 // The picture back as the model gave it: base64 in JSON (the phone turns it into an image), or the bytes as they are.
-function imageOut(out, ms, origin) {
-  const head = { "Cache-Control": "no-store", "X-Drape-Image-Model": "flux-2-klein-4b", "X-Drape-Ms": String(ms), "Access-Control-Expose-Headers": "X-Drape-Image-Model, X-Drape-Ms", ...cors(origin) };
+function imageOut(out, ms, origin, model) {
+  model = model || "flux-2-klein-4b";
+  const head = { "Cache-Control": "no-store", "X-Drape-Image-Model": model, "X-Drape-Ms": String(ms), "Access-Control-Expose-Headers": "X-Drape-Image-Model, X-Drape-Ms", ...cors(origin) };
   let b64 = out && (out.image || out.result);
   if (b64 && typeof b64 === "object" && b64.image) b64 = b64.image;
   if (typeof b64 === "string" && b64.length > 100) {
     b64 = b64.replace(/^data:image\/\w+;base64,/, "");
-    return new Response(JSON.stringify({ image: b64, type: b64.startsWith("iVBOR") ? "image/png" : "image/jpeg", model: "flux-2-klein-4b", ms }), { headers: { "Content-Type": "application/json", ...head } });
+    return new Response(JSON.stringify({ image: b64, type: b64.startsWith("iVBOR") ? "image/png" : "image/jpeg", model, ms }), { headers: { "Content-Type": "application/json", ...head } });
   }
   // Bytes already (a stream or a buffer): pass them on as they are.
   if (out instanceof ReadableStream || out instanceof ArrayBuffer || ArrayBuffer.isView(out)) return new Response(out, { headers: { "Content-Type": "image/jpeg", ...head } });
@@ -1009,11 +1019,50 @@ async function studio(env, b, origin) {
   const form = new FormData();
   form.append("prompt", prompt);
   files.forEach((f, k) => form.append("input_image_" + k, f, "piece" + k + ".jpg"));
-  form.append("width", "768"); form.append("height", "1024");
+  // 1.12: the 9B model (sharper, truer to the piece; about 1,500 of the 10,000 free neurons a day, so a few a day).
+  // Billed for the first megapixel whatever the size, so it's drawn at just under one.
+  form.append("width", "864"); form.append("height", "1152");
   const r = new Response(form);
   const t0 = Date.now();
-  const out = await timeLimit(runAI(env, IMAGE_BACKUP, { multipart: { body: r.body, contentType: r.headers.get("content-type") } }), +env.STUDIO_LIMIT_MS || 50000, "FLUX.2 klein");
-  return imageOut(out, Date.now() - t0, origin);
+  const out = await timeLimit(runAI(env, STUDIO_MODEL, { multipart: { body: r.body, contentType: r.headers.get("content-type") } }), +env.STUDIO_LIMIT_MS || 55000, "FLUX.2 klein 9B");
+  return imageOut(out, Date.now() - t0, origin, "flux-2-klein-9b");
+}
+const STUDIO_MODEL = "@cf/black-forest-labs/flux-2-klein-9b";
+
+// 1.12: a studio photo is checked before the app shows it. Image 0 is the made photo, image 1 the owner's own photo of the piece.
+const CHECK_SYSTEM = `You check AI-made e-commerce photos of one piece of men's clothing before a shop shows them. Be strict: a customer must see exactly one piece, whole and true to the real one.
+Image 0 is the AI-made studio photo. Image 1 is a real photo of the piece (it may be worn, folded or badly lit: judge the piece, not the photo).
+The photo FAILS if any of these is true:
+- more than one piece, or a duplicated piece (for shoes: anything other than exactly one pair, two shoes; three shoes or one shoe fails);
+- the piece is cut off by the edge of the frame (a sleeve, a leg, a hem, a toe or a heel missing);
+- a person, face, skin, hand, leg or a mannequin is visible;
+- it is a different kind of piece, or clearly a different colour, pattern or material from image 1;
+- deformed or garbled parts: melted shapes, extra or missing sleeves, legs, laces, soles, broken logos or text, impossible seams;
+- text, watermark, props or a busy background.
+Answer in JSON only: {"ok": true|false, "problems": ["short phrases, empty when ok"]}`;
+async function studioCheck(env, b) {
+  const made = photoUrl(b.made, "The studio photo"), real = photoUrl(b.photo, "The photo of the piece");
+  const what = clip([b.colour, b.kind, b.title, b.type].filter(Boolean).join(" · "), 200);
+  const messages = [{ role: "system", content: CHECK_SYSTEM }, { role: "user", content: [{ type: "text", text: `The piece: ${what || "one piece of clothing"}. JSON only.` }, { type: "image_url", image_url: { url: made } }, { type: "image_url", image_url: { url: real } }] }];
+  const tries = [
+    [TEXT_MODEL, { messages, max_completion_tokens: 300, temperature: 0, response_format: { type: "json_object" }, chat_template_kwargs: { enable_thinking: false } }],
+    [TEXT_MODEL, { messages, max_completion_tokens: 300, temperature: 0 }],
+    [VISION_BACKUP, { messages, max_tokens: 300, temperature: 0 }],
+  ];
+  let last = null;
+  const t0 = Date.now();
+  for (const [model, input] of tries) {
+    const left = 45000 - (Date.now() - t0);
+    if (left < 6000) break;
+    try {
+      const out = parseJSON(textOf(await timeLimit(runAI(env, model, input), Math.min(left, 25000), model.split("/").pop())));
+      if (out && (typeof out.ok === "boolean" || out.ok === "true" || out.ok === "false")) {
+        const problems = (Array.isArray(out.problems) ? out.problems : []).map((x) => clip(String(x), 80)).filter(Boolean).slice(0, 5);
+        return { ok: out.ok === true || out.ok === "true", problems, model: model.split("/").pop(), ms: Date.now() - t0 };
+      }
+    } catch (e) { if (e instanceof HttpError && e.status === 429) throw e; last = e; }
+  }
+  throw last || new HttpError(502, "The model couldn't check the photo");
 }
 
 const VISION_BACKUP = "@cf/google/gemma-3-12b-it";

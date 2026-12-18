@@ -956,7 +956,7 @@ textarea::placeholder,input::placeholder{color:#6E685F}
    ideas, FLUX draws the photos, Google Shopping finds real products). It turns
    on once the access code is entered in the taste profile. Without it, ideas
    come from the SAMPLE_IDEAS list below and still adapt to your votes. */
-const APP_VERSION = "1.26.0";
+const APP_VERSION = "1.27.0";
 const DEFAULT_WORKER = "https://clothes.srul7022.workers.dev";
 const SERVER_EXPECTED = "1.8.0"; // 1.8.0: /studio, a shop's photo of a piece from your own photos // the worker/worker.js version this app was built with
 
@@ -3232,8 +3232,28 @@ function ownPhotos(it){
   return Array.from({length:it.photos || 0}, (_, n) => n).filter((n) => !not.has(n));
 }
 function studioWanted(it){
-  // not when you removed one: then only the button on its page makes another
-  return !it.sameAs && !it.studioOff && !packN(it).length && !Number.isInteger(it.studio) && ownPhotos(it).length > 0 && !(it.studioErr && !/used up|allowance/i.test(it.studioErr) && Date.now() - (it.studioAt || 0) < 6 * 3600e3);
+  // not when you removed one: then only the button on its page makes another.
+  // 1.27: only once Claude has looked for the shop's own photos and found none (a real photo first, the AI's only after),
+  // and not after two made in a row didn't pass the check (Claude can be asked to look again on its page).
+  return !it.sameAs && !it.studioOff && it.claude === "done" && (it.studioBad || 0) < 2 && !packN(it).length && !Number.isInteger(it.studio) && ownPhotos(it).length > 0 && !(it.studioErr && !/used up|allowance/i.test(it.studioErr) && Date.now() - (it.studioAt || 0) < 6 * 3600e3);
+}
+// 1.27: a studio photo made before 1.27 (FLUX.2 klein 4B, unchecked) is checked once; one that fails is taken out.
+const studioOld = (it) => Number.isInteger(it.studio) && !it.studioV && !packN(it).length && ownPhotos(it).length > 0;
+const STUDIO_DAY = 4;   // drawn by themselves a day: the 9B model takes about 1,500 of the 10,000 free neurons a drawing
+const studioToday = () => { const d = load("studio-day", {}); return d.d === dayKey() ? d.n : 0; };
+function studioCount(){ save("studio-day", {d:dayKey(), n:studioToday() + 1}); }
+async function smallDataUrl(b, px){
+  const u = URL.createObjectURL(b), img = new Image(); img.src = u; await img.decode(); URL.revokeObjectURL(u);
+  const k = Math.min(1, px / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement("canvas");
+  c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+  const g = c.getContext("2d"); g.imageSmoothingQuality = "high"; g.drawImage(img, 0, 0, c.width, c.height);
+  return fitDataUrl(c, 160000);
+}
+// The made photo next to your own photo of the piece: one piece, whole, no person, the same piece?
+async function studioCheck(it, blob){
+  const n = ownPhotos(it)[0], ref = Number.isInteger(n) ? await IDB.get(cKey(it, n)) : null;
+  if (!ref) return {ok:true, problems:[]};
+  return aiCall("/studio-check", {made:await smallDataUrl(blob, 640), photo:await smallDataUrl(ref, 640), type:it.type || "", kind:it.kind || "", title:it.name || "", colour:it.colour || ""}, 50000);
 }
 async function studioFetch(it, again){
   const fd = new FormData();
@@ -3278,18 +3298,29 @@ async function studioJpeg(blob){
   c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
   return await new Promise((ok) => c.toBlob(ok, "image/jpeg", 0.86));
 }
+class StudioBad extends Error {}
 async function studioMake(it){
   S.studioNow = it.id; render();
   try{
-    const blob = await studioJpeg(await studioFetch(it));
+    // 1.27: checked before it's kept; a bad one is drawn once more, and never shown
+    let blob = null, why = [];
+    for (let k = 0; k < 2 && !blob; k++){
+      if (k && !it.studioManual && studioToday() >= STUDIO_DAY) break;   // each drawing counts toward the day's few
+      const b = await studioJpeg(await studioFetch(it));
+      if (!it.studioManual) studioCount();
+      const c = S.studioCheck = await studioCheck(it, b);
+      if (c.ok) blob = b; else why = c.problems || [];
+    }
+    if (!blob) throw new StudioBad("The studio photo didn't look right" + (why.length ? " (" + why.slice(0, 2).join(", ") + ")" : "") + ", so it wasn't kept");
     const cur = CLOSET.find((x) => x.id === it.id); if (!cur) return;
     const n = Number.isInteger(cur.studio) && cur.studio < (cur.photos || 0) ? cur.studio : (cur.photos || 0);
     const k = cKey(cur, n); if (S.cimg[k]){ URL.revokeObjectURL(S.cimg[k]); delete S.cimg[k]; }
     await IDB.put(k, blob);
-    closetUpdate(cur.id, {studio:n, photos:Math.max(cur.photos || 0, n + 1), studioAt:Date.now(), studioErr:"", studioOff:false});
+    closetUpdate(cur.id, {studio:n, photos:Math.max(cur.photos || 0, n + 1), studioAt:Date.now(), studioErr:"", studioOff:false, studioV:2, studioBad:0});
     closetImgs([cur]);
   }catch(e){
-    closetUpdate(it.id, {studioAt:Date.now(), studioErr:e.message});
+    const cur = CLOSET.find((x) => x.id === it.id) || it;
+    closetUpdate(it.id, {studioAt:Date.now(), studioErr:e.message, studioBad:e instanceof StudioBad ? (cur.studioBad || 0) + 1 : cur.studioBad || 0});
     throw e;
   }finally{ S.studioNow = null; render(); }
 }
@@ -3297,16 +3328,34 @@ async function studioMake(it){
 let STUDIO_RUN = null;
 async function studioQueue(){
   if (STUDIO_RUN || !studioOn() || aiOut() || load("studio-auto", "on") === "off") return;
-  const list = CLOSET.filter(studioWanted).slice(0, STUDIO_AUTO);
+  if (serverAtLeast("1.12.0")) await studioRecheck();
+  if (aiOut() || !serverAtLeast("1.12.0")) return;   // 1.27: only the checked 9B photos from now on
+  const list = CLOSET.filter(studioWanted).slice(0, Math.min(STUDIO_AUTO, STUDIO_DAY - studioToday()));
   if (!list.length) return;
   STUDIO_RUN = {n:list.length, done:0, failed:0}; render();
   for (const it of list){
-    if (!CLOSET.includes(it) || !studioWanted(it)){ STUDIO_RUN.done++; continue; }
+    if (!CLOSET.includes(it) || !studioWanted(it) || studioToday() >= STUDIO_DAY){ STUDIO_RUN.done++; continue; }
     try{ await studioMake(it); }catch(e){ STUDIO_RUN.failed++; STUDIO_RUN.err = e.message; }
     STUDIO_RUN.done++; render();
   }
   const r = STUDIO_RUN; STUDIO_RUN = null;
   if (r.done - r.failed > 0) toast((r.done - r.failed) + " studio photo" + (r.done - r.failed === 1 ? "" : "s") + " made" + (r.failed ? "; " + r.failed + " didn't work: " + r.err : ""));
+  render();
+}
+
+// The studio photos made before 1.27: each is checked once (a few seconds of the free AI); a bad one is taken out
+// (and a new, checked one is made in its place, once Claude has found no shop photo).
+async function studioRecheck(){
+  for (const it of CLOSET.filter(studioOld)){
+    if (aiOut()) return;
+    const n = it.studio, b = await IDB.get(cKey(it, n)).catch(() => null);
+    if (!b){ closetUpdate(it.id, {studioV:1}); continue; }
+    try{
+      const c = await studioCheck(it, b), cur = CLOSET.find((x) => x.id === it.id); if (!cur || cur.studio !== n) continue;
+      if (c.ok) closetUpdate(cur.id, {studioV:1});
+      else { await photoDrop(cur, n, {studioOff:false, studioErr:"The old studio photo didn't look right (" + (c.problems || []).slice(0, 2).join(", ") + "): taken out", studioAt:0, studioV:0}); closetImgs([CLOSET.find((x) => x.id === it.id)].filter(Boolean)); }
+    }catch(e){ if (aiOut()) return; }
+  }
   render();
 }
 
@@ -4762,9 +4811,9 @@ function renderClosetItem(){
     ${webOnly.length ? `<div class="st-sec"><span class="mono-label">More photos from the web: tap one to see it, or make it the main photo</span><div class="pc-web">${webOnly.map((u) => `<button type="button" data-act="pweb-open" data-v="${esc(u)}" aria-label="A photo from the web"><img src="${esc(u)}" alt="" referrerpolicy="no-referrer" loading="lazy"></button>`).join("")}</div>${it.webErr ? `<p class="small-note" style="text-align:left;margin:0">Some couldn't be kept on the phone: ${esc(it.webErr)}.</p>` : ""}</div>` : ""}
     ${it.match ? `<p class="insight-line" style="margin:0">${ICON.check}<span>Linked: <a href="${esc(it.match.url)}" target="_blank" rel="noopener">${esc(it.match.title)} · ${esc(it.match.store)}</a> · <button type="button" class="link-btn" data-act="closet-unlink">unlink</button></span></p>` : ""}
     ${S.cbusy ? `<p class="insight-line" style="margin:0">${ICON.sliders}<span>${esc(S.cbusy)}</span></p>` : ""}
-    ${S.studioNow === it.id ? `<p class="insight-line" style="margin:0">${ICON.sliders}<span>Making a studio photo of it… 10–30 seconds</span></p>` : it.studioErr && !Number.isInteger(it.studio) ? `<p class="small-note" style="text-align:left;margin:0">The studio photo didn't work: ${esc(it.studioErr)}</p>` : ""}
+    ${S.studioNow === it.id ? `<p class="insight-line" style="margin:0">${ICON.sliders}<span>Making a studio photo of it… 10–30 seconds</span></p>` : it.studioErr && !Number.isInteger(it.studio) ? `<p class="small-note" style="text-align:left;margin:0">${/used up|allowance/i.test(it.studioErr) ? "Studio photo: today's free AI is used up. It's made by itself once it's back" + (aiOut() ? ", at " + aiBackAt() : "") + "." : /didn't look right/i.test(it.studioErr) ? esc(it.studioErr) + "." : "The studio photo didn't work: " + esc(it.studioErr)}</p>` : studioOn() && !Number.isInteger(it.studio) && !packN(it).length && it.claude !== "done" && ownPhotos(it).length ? `<p class="small-note" style="text-align:left;margin:0">Claude looks for the shop's own photo first. The AI makes a studio photo only if there's none.</p>` : ""}
     <div class="pc-acts">${studioOn() && ownPhotos(it).length ? `<button type="button" data-act="closet-studio"${S.studioNow ? " disabled" : ""}>${ICON.spark}${Number.isInteger(it.studio) ? "New studio photo" : "Studio photo"}</button>` : ""}<button type="button" data-act="closet-more">${ICON.camera}Add photos</button><button type="button" data-act="closet-label">${ICON.image}Photo of its label</button><button type="button" data-act="closet-find">${ICON.sliders}${f && f.state === "busy" ? "Looking…" : "Find it online"}</button>${tryOk ? `<button type="button" data-act="closet-tryon">${ICON.person}See it on ${youName() === "you" ? "you" : esc(youName())}</button>` : `<button type="button" data-act="outfits-with">${ICON.spark}Looks with it</button>`}</div>
-    <p class="pc-claude"><span>${it.claude === "done" ? "Claude has improved it" : it.claude === "asked" ? "Claude does it again next" : "Claude improves it next"}</span>${it.claude === "done" ? `<button type="button" class="link-btn" data-act="closet-claude">Improve again</button>` : ""}</p>
+    <p class="pc-claude"><span>${it.claude === "done" ? (packN(it).length ? "Claude has improved it" : "Claude found no shop photo of it alone") : it.claude === "asked" ? "Claude looks for its shop photos with your next Drape report" : "Claude looks for its shop photos with your next Drape report"}</span>${it.claude === "done" ? `<button type="button" class="link-btn" data-act="closet-claude">Ask Claude again</button>` : ""}</p>
     ${f ? `<div class="st-sec"><span class="mono-label">${f.state === "busy" && !f.cat.length ? "Looking in the catalog and the stores…" : "Is it one of these?"}</span>
       ${f.cat.length || f.web.length ? `<ul class="cm-list">${f.cat.map((p, k) => prod(p, k, "cat")).join("")}${f.web.map((p, k) => prod(p, k, "web")).join("")}</ul>` : f.state === "done" ? `<p class="small-note" style="text-align:left;margin:0">Nothing close${f.searched ? " in the catalog or at " + esc(f.searched.join(", ")) : " in the catalog"}. Add the brand (or a photo of the label) and look again.</p>` : ""}
       ${f.err ? `<p class="small-note" style="text-align:left;margin:0">The stores' search didn't answer: ${esc(f.err)}</p>` : ""}</div>` : ""}
@@ -5171,7 +5220,7 @@ const ACTIONS = {
   "cloud-now"(){ cloudBackup(true); },
   "cloud-list"(){ if (S.cloudList) { S.cloudList = null; render(); } else cloudList(); },
   "cloud-restore"(el){ cloudRestore(el.dataset.v); },
-  "closet-claude"(){ const it = CLOSET.find((x) => x.id === S.citem); if (!it || it.claude !== "done") return; closetUpdate(it.id, {claude:"asked"}); toast("It goes to Claude again with the next report"); claudeTask().then((t) => { S.claudeTask = t; }); render(); },
+  "closet-claude"(){ const it = CLOSET.find((x) => x.id === S.citem); if (!it || it.claude !== "done") return; closetUpdate(it.id, {claude:"asked"}); toast("Claude looks for it again with your next Drape report"); claudeTask().then((t) => { S.claudeTask = t; }); render(); },
   async "claude-paste"(){ let t = ""; try{ t = await navigator.clipboard.readText(); }catch(e){} if (t && t.includes("drape-closet-update")) claudePaste(t); else { S.cpaste = true; render(); } },
   "claude-paste-go"(){ const t = document.getElementById("cp-text"); S.cpaste = false; claudePaste(t && t.value); },
   "claude-paste-close"(){ S.cpaste = false; render(); },
@@ -5180,7 +5229,7 @@ const ACTIONS = {
   "dup-remove"(el){ closetRemove(el.dataset.v); },
   "dups-toggle"(){ S.cdups = !S.cdups; render(); },
   "closet-ways"(){ S.cways = true; render(); },
-  async "closet-studio"(){ const it = CLOSET.find((x) => x.id === S.citem); if (!it || S.studioNow) return; try{ await studioMake(it); const cur = CLOSET.find((x) => x.id === it.id); if (cur && (cur.web || []).length && !Number.isInteger(cur.cover)) closetUpdate(cur.id, {cover:cur.studio}); toast("Studio photo made: it's the main photo now"); }catch(e){ toast("The studio photo didn't work: " + e.message); } },
+  async "closet-studio"(){ const it = CLOSET.find((x) => x.id === S.citem); if (!it || S.studioNow) return; try{ await studioMake(Object.assign(it, {studioManual:true})).finally(() => { delete it.studioManual; }); const cur = CLOSET.find((x) => x.id === it.id); if (cur && (cur.web || []).length && !Number.isInteger(cur.cover)) closetUpdate(cur.id, {cover:cur.studio}); toast("Studio photo made: it's the main photo now"); }catch(e){ toast("The studio photo didn't work: " + e.message); } },
   "closet-ways-close"(){ S.cways = false; render(); },
   "cadd-more"(){ CLOSET_IN.dataset.mode = "extra"; CLOSET_IN.multiple = true; CLOSET_IN.click(); },
   "pweb-open"(el){ const it = CLOSET.find((x) => x.id === S.citem); if (!it) return; S.lbOwn = null; S.lbWeb = {id:it.id, url:el.dataset.v}; S.lightbox = el.dataset.v; render(); },

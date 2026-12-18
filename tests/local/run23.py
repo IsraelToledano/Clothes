@@ -53,7 +53,7 @@ async def main():
         # 3. Mark it for Claude: the report carries the task with a small photo
         iid = await page.evaluate("CLOSET[0].id")
         await page.click(f'[data-act="closet-open"][data-v="{iid}"]'); await page.wait_for_selector("#ci-t")
-        assert await page.locator('[data-act="closet-claude"]').count() == 0 and "Claude improves it next" in await page.inner_text(".pc-claude"), "nothing to mark: it goes to Claude by itself"
+        assert await page.locator('[data-act="closet-claude"]').count() == 0 and "Claude looks for its shop photos" in await page.inner_text(".pc-claude"), "nothing to mark: it goes to Claude by itself"
         await page.wait_for_function("S.claudeTask && S.claudeTask.includes('PIECES')", timeout=5000)
         snap = await page.evaluate("askSnapshot()"); task = [l for l in snap.split("\n") if l.startswith("PIECES:")][0]
         pieces = json.loads(task[len("PIECES: "):]); print("3. report task:", pieces[0]["name"], pieces[0]["brand"], pieces[0]["size"], "| photo", len(pieces[0]["photo"]), "chars")
