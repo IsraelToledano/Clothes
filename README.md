@@ -73,6 +73,8 @@ AI-drawn photos on the free plan were too generic and too slow, so Drape shows r
 
 A real photo first: a piece gets an AI studio photo only once Claude has looked for the shop's own photo of it alone and found none (the piece's page says so, and **Ask Claude again** sends it back with the next Drape report). The studio photos are drawn by FLUX.2 klein **9B** (sharper and truer than 4B, about 1,500 of the 10,000 free neurons, so at most 4 drawings a day by themselves; the rest wait for the next days). Each one is checked by Gemma 4 (vision, `POST /studio-check`) next to your own photo of the piece before it's kept: one piece (one pair of shoes), whole, no person, the same piece, nothing garbled. A bad one is drawn once more; if that one is bad too, none is kept and the page says why (*three shoes*). The studio photos made before 1.27 are checked once and a bad one is taken out (and drawn again, checked). When the free AI is used up, the page says it's made by itself once it's back.
 
+1.27.2: **Send to Claude** on top of a piece's page sends the Drape report right there, with that piece first in Claude's task. The report has an *AI USE* section: every call to the AI server that runs a model, by kind and hour, today and yesterday, and when the day's free AI was used up (to see what spends it).
+
 1.27.1: a tap on **New studio photo** always answers on the piece's page: *Making a studio photo of it, then checking it… up to a minute*, or that today's free AI is used up and when it's back (the server isn't even asked), or that another piece's photo is being made. Toasts now show above an open sheet (they were hidden behind it).
 
 ### Your say on today's look (since 1.26)

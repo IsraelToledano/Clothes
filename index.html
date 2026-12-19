@@ -728,6 +728,8 @@ textarea::placeholder,input::placeholder{color:#7E7973}
 .pc-acts button{display:flex;align-items:center;gap:10px;min-height:54px;padding:0 14px;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff;color:#000;font-size:14px;text-align:left}
 .pc-acts svg{width:18px;height:18px;flex:none}
 .pc-claude{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13.5px;color:var(--muted)}
+div.pc-claude{flex-direction:column;align-items:stretch;gap:10px;font-size:14px;line-height:1.45}
+.pc-acts .pc-send{grid-column:1/-1}
 .pc-claude .link-btn{min-height:32px;padding:0;font-size:13.5px}
 details.pc-edit{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 details.pc-edit summary{min-height:52px;font-size:14.5px;color:#000;list-style:none;display:flex;justify-content:space-between;align-items:center}
@@ -960,7 +962,7 @@ textarea::placeholder,input::placeholder{color:#6E685F}
    ideas, FLUX draws the photos, Google Shopping finds real products). It turns
    on once the access code is entered in the taste profile. Without it, ideas
    come from the SAMPLE_IDEAS list below and still adapt to your votes. */
-const APP_VERSION = "1.27.1";
+const APP_VERSION = "1.27.2";
 const DEFAULT_WORKER = "https://clothes.srul7022.workers.dev";
 const SERVER_EXPECTED = "1.8.0"; // 1.8.0: /studio, a shop's photo of a piece from your own photos // the worker/worker.js version this app was built with
 
@@ -1367,6 +1369,30 @@ function tasteLists(){
    Between batches the local taste model re-orders what's waiting, so a vote
    changes what comes next straight away. */
 const workerBase = () => String(AI.url || DEFAULT_WORKER).trim().replace(/\/+$/, "");
+// 1.27.2: what used the day's free AI, for the Drape report: every call to the AI server that runs a model, by the
+// hour (Israel time on the phone), and when it first answered "used up". Today and yesterday, on this phone.
+const AI_FREE = /^\/(health|inbox|backup|backups|img|products|find|portrait)\b/;
+let AILOG = load("ai-log", {});
+function aiLog(path, status){ try{ aiLogAdd(path, status); }catch(e){} }
+function aiLogAdd(path, status){
+  path = "/" + String(path || "").replace(/^\/+/, "").split(/[?#]/)[0];
+  if (AI_FREE.test(path)) return;
+  const d = dayKey(), h = new Date().toTimeString().slice(0, 2), day = AILOG[d] || (AILOG[d] = {n:{}, out:""});
+  const k = path + " " + h + "h"; day.n[k] = (day.n[k] || 0) + 1;
+  if (status === 429 && !day.out) day.out = new Date().toTimeString().slice(0, 5);
+  for (const x of Object.keys(AILOG)) if (x < dayKey(new Date(Date.now() - 2 * 864e5))) delete AILOG[x];
+  save("ai-log", AILOG);
+}
+{ const f0 = window.fetch.bind(window);
+  window.fetch = async (u, o) => { const url = typeof u === "string" ? u : (u && u.url) || "", base = workerBase();
+    if (!url.startsWith(base)) return f0(u, o);
+    try{ const r = await f0(u, o); aiLog(url.slice(base.length), r.status); return r; }catch(e){ aiLog(url.slice(base.length), 0); throw e; } };
+  try{ new PerformanceObserver((l) => { for (const e of l.getEntries()) if (e.initiatorType === "img" && e.name.startsWith(workerBase() + "/image")) aiLog("/image", e.responseStatus || 200); }).observe({type:"resource", buffered:false}); }catch(e){}
+}
+function aiLogLines(){
+  return Object.keys(AILOG).sort().map((d) => { const x = AILOG[d], by = {}; for (const [k, n] of Object.entries(x.n)){ const p = k.split(" ")[0]; by[p] = (by[p] || 0) + n; }
+    return `  ${d}: ${Object.entries(by).sort((a, b) => b[1] - a[1]).map(([p, n]) => p + " " + n).join(", ") || "none"}${x.out ? "   used up at " + x.out : ""}\n    by hour: ${Object.entries(x.n).sort().map(([k, n]) => k + " " + n).join(", ")}`; }).join("\n");
+}
 // Never wait forever: the server gives each model a time limit and falls back, and the app gives up
 // after AI_TIMEOUT so a stuck request shows an error with "Try again" instead of an endless spinner.
 const AI_TIMEOUT = 75000;
@@ -4574,7 +4600,7 @@ const CLAUDE_MORE = 3, CLAUDE_MORE_PX = 768, CLAUDE_MORE_BUDGET = 1500000;
 // Every piece goes to Claude once, by itself (the ones it hasn't done yet), ten at a time; a piece it has done
 // goes again only when you ask ("Improve again with Claude"), first in line.
 const CLAUDE_BATCH = 10;
-const claudePending = () => CLOSET.filter((x) => x.claude === "asked").concat(CLOSET.filter((x) => !x.claude));
+const claudePending = () => { const l = CLOSET.filter((x) => x.claude === "asked").concat(CLOSET.filter((x) => !x.claude)), f = l.find((x) => x.id === S.claudeFirst); return f ? [f].concat(l.filter((x) => x !== f)) : l; };
 async function claudeTask(){
   const all = claudePending(), want = all.slice(0, CLAUDE_BATCH);
   if (!want.length) return "";
@@ -4816,8 +4842,8 @@ function renderClosetItem(){
     ${it.match ? `<p class="insight-line" style="margin:0">${ICON.check}<span>Linked: <a href="${esc(it.match.url)}" target="_blank" rel="noopener">${esc(it.match.title)} · ${esc(it.match.store)}</a> · <button type="button" class="link-btn" data-act="closet-unlink">unlink</button></span></p>` : ""}
     ${S.cbusy ? `<p class="insight-line" style="margin:0">${ICON.sliders}<span>${esc(S.cbusy)}</span></p>` : ""}
     ${S.studioNow === it.id ? `<p class="insight-line pc-studio" role="status" style="margin:0">${ICON.sliders}<span>Making a studio photo of it, then checking it… up to a minute</span></p>` : S.studioNow && S.studioNow !== it.id ? `<p class="small-note pc-studio" role="status" style="text-align:left;margin:0">Another piece's studio photo is being made: this one can be made in a minute.</p>` : aiOut() && studioOn() && ownPhotos(it).length && S.studioTap === it.id ? `<p class="small-note pc-studio" role="status" style="text-align:left;margin:0">Today's free AI is used up: a studio photo can be made again at ${aiBackAt()}${studioWanted(it) ? ". It's made by itself then" : ""}.</p>` : it.studioErr ? `<p class="small-note pc-studio" role="status" style="text-align:left;margin:0">${/used up|allowance/i.test(it.studioErr) ? "Studio photo: today's free AI is used up. It's made by itself once it's back" + (aiOut() ? ", at " + aiBackAt() : "") + "." : /didn't look right/i.test(it.studioErr) ? esc(it.studioErr) + "." : "The studio photo didn't work: " + esc(it.studioErr)}</p>` : studioOn() && !Number.isInteger(it.studio) && !packN(it).length && it.claude !== "done" && ownPhotos(it).length ? `<p class="small-note" style="text-align:left;margin:0">Claude looks for the shop's own photo first. The AI makes a studio photo only if there's none.</p>` : ""}
-    <div class="pc-acts">${studioOn() && ownPhotos(it).length ? `<button type="button" data-act="closet-studio"${S.studioNow === it.id ? " aria-busy=\"true\"" : ""}>${ICON.spark}${S.studioNow === it.id ? "Making it…" : Number.isInteger(it.studio) ? "New studio photo" : "Studio photo"}</button>` : ""}<button type="button" data-act="closet-more">${ICON.camera}Add photos</button><button type="button" data-act="closet-label">${ICON.image}Photo of its label</button><button type="button" data-act="closet-find">${ICON.sliders}${f && f.state === "busy" ? "Looking…" : "Find it online"}</button>${tryOk ? `<button type="button" data-act="closet-tryon">${ICON.person}See it on ${youName() === "you" ? "you" : esc(youName())}</button>` : `<button type="button" data-act="outfits-with">${ICON.spark}Looks with it</button>`}</div>
-    <p class="pc-claude"><span>${it.claude === "done" ? (packN(it).length ? "Claude has improved it" : "Claude found no shop photo of it alone") : it.claude === "asked" ? "Claude looks for its shop photos with your next Drape report" : "Claude looks for its shop photos with your next Drape report"}</span>${it.claude === "done" ? `<button type="button" class="link-btn" data-act="closet-claude">Ask Claude again</button>` : ""}</p>
+    <div class="pc-acts"><button type="button" class="pc-send" data-act="closet-claude-send">${ICON.share}<span>${askState === "working" ? "Preparing the report…" : askState === "ready" ? "Tap again to send" : it.claude === "done" ? "Send to Claude again" : "Send to Claude"}</span></button>${studioOn() && ownPhotos(it).length ? `<button type="button" data-act="closet-studio"${S.studioNow === it.id ? " aria-busy=\"true\"" : ""}>${ICON.spark}${S.studioNow === it.id ? "Making it…" : Number.isInteger(it.studio) ? "New studio photo" : "Studio photo"}</button>` : ""}<button type="button" data-act="closet-more">${ICON.camera}Add photos</button><button type="button" data-act="closet-label">${ICON.image}Photo of its label</button><button type="button" data-act="closet-find">${ICON.sliders}${f && f.state === "busy" ? "Looking…" : "Find it online"}</button>${tryOk ? `<button type="button" data-act="closet-tryon">${ICON.person}See it on ${youName() === "you" ? "you" : esc(youName())}</button>` : `<button type="button" data-act="outfits-with">${ICON.spark}Looks with it</button>`}</div>
+    <div class="pc-claude"><span>${it.claude === "done" ? (packN(it).length ? "Claude has improved it." : "Claude found no shop photo of it alone.") : "Claude finds its exact model and shop photos when you send the report."}</span></div>
     ${f ? `<div class="st-sec"><span class="mono-label">${f.state === "busy" && !f.cat.length ? "Looking in the catalog and the stores…" : "Is it one of these?"}</span>
       ${f.cat.length || f.web.length ? `<ul class="cm-list">${f.cat.map((p, k) => prod(p, k, "cat")).join("")}${f.web.map((p, k) => prod(p, k, "web")).join("")}</ul>` : f.state === "done" ? `<p class="small-note" style="text-align:left;margin:0">Nothing close${f.searched ? " in the catalog or at " + esc(f.searched.join(", ")) : " in the catalog"}. Add the brand (or a photo of the label) and look again.</p>` : ""}
       ${f.err ? `<p class="small-note" style="text-align:left;margin:0">The stores' search didn't answer: ${esc(f.err)}</p>` : ""}</div>` : ""}
@@ -5284,6 +5310,8 @@ const ACTIONS = {
   "more-like"(){ moreLike(); },
   ask(){ askClaude(); },
   "ask-report"(){ askTap(); },
+  // 1.27.2: the piece's page sends the report itself, with this piece first in Claude's task
+  "closet-claude-send"(){ const it = CLOSET.find((x) => x.id === S.citem); if (!it) return; if (it.claude === "done") closetUpdate(it.id, {claude:"asked"}); S.claudeFirst = it.id; askTap(); },
   refresh(){ appRefresh(); },
   reset(){ S.modal = {title:"Reset your taste?", body:"This clears every vote and pick on this phone. Your saved pieces stay, and still count toward your taste.", ok:"Reset", run(){ TASTE = {w:{}, votes:[]}; PICKS = []; SAVED.forEach((x) => { for (const a of attrsOf(x)){ const k = akey(a); TASTE.w[k] = (TASTE.w[k] || 0) + SAVE_VAL; } }); save("taste", TASTE); save("picks", PICKS); S.round = {votes:[]}; toast("Taste reset"); }}; S.focus = ".modal .btn"; render(); },
   "ai-connect"(){ connectAI(); },
@@ -5410,6 +5438,7 @@ function hbtns(withProfile){
 }
 function askSetState(st){
   askState = st;
+  document.querySelectorAll(".pc-send span").forEach((b) => { b.textContent = st === "working" ? "Preparing the report…" : st === "ready" ? "Tap again to send" : "Send to Claude"; });
   document.querySelectorAll(".ask-btn").forEach((b) => {
     b.classList.toggle("ready", st === "ready");
     b.innerHTML = st === "working" ? "…" : st === "ready" ? "Send" : ASK_ICON;
@@ -5482,6 +5511,7 @@ function askSnapshot(){
   L.push(`CLOSET: ${CLOSET.length} pieces ${JSON.stringify(closetSummary())}, linked ${CLOSET.filter((x) => x.match).length}${S.cadd ? "   ADDING: " + S.cadd.mode + " " + S.cadd.state + " " + (S.cadd.items || []).length + " found" + (S.cadd.err ? " — " + S.cadd.err : "") + (S.cadd.ms ? " in " + S.cadd.ms + "ms" : "") : ""}${S.cfound ? "   FIND: " + S.cfound.state + " catalog " + S.cfound.cat.length + ", stores " + S.cfound.web.length + (S.cfound.err ? " — " + S.cfound.err : "") : ""}`);
   for (const x of CLOSET.slice(0, 40)) L.push(`  ${[x.name, x.type, x.colour, x.brand, x.size && "size " + x.size].filter(Boolean).join(" / ")} | id ${x.id} | added ${x.src || "-"} | claude ${x.claude || "-"}${x.model ? " | model " + x.model : ""}${x.info ? " | info yes" : ""} | photos ${x.photos || 0} (web kept ${(x.web || []).length}, alone ${packN(x).length}, web shown ${(x.webPhotos || []).length}) | main ${coverKind(x)} | studio ${Number.isInteger(x.studio) ? "yes" : x.studioErr ? "failed: " + x.studioErr : studioWanted(x) ? "waiting" : "-"}${x.webErr ? " | photo error: " + x.webErr : ""}${(x.webSrc || []).length ? " | shop photos: " + x.webSrc.join(" ") : ""}`);
   if (S.lastUpdate) L.push(`  LAST UPDATE: ${JSON.stringify(S.lastUpdate)}`);
+  L.push(`AI USE (calls that run a model, phone time):\n${aiLogLines() || "  none yet"}`);
   L.push(`CLOUD: ${cloudLine()}   INBOX: ${S.inboxAt ? "looked " + ago(S.inboxAt) + (S.inboxErr ? ", error: " + S.inboxErr : ", ok") : "not yet"}${S.inboxNote ? ", last came in: " + S.inboxNote.names.join(", ") : ""}`);
   if (S.claudeTask) L.push(S.claudeTask);
   L.push(`PHOTOS: ${PHOTOS.length ? PHOTOS.map((x) => x.w + "x" + x.h + " " + Math.round(x.url.length * 0.75 / 1024) + "KB").join(", ") : "none"}   LOOKS saved: ${LOOKS.length}${S.tryon ? "   TRY-ON: " + (S.tryon.need ? "needs a photo" : S.tryon.state + (S.tryon.ms ? " " + S.tryon.ms + "ms" : "") + (S.tryon.err ? " " + S.tryon.err : "")) + " — " + S.tryon.item.title : ""}`);

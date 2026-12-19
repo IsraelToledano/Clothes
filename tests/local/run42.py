@@ -67,9 +67,11 @@ async def main():
         await page.evaluate("S.citem = 'sh'; render()"); await page.wait_for_timeout(200)
         t = await page.inner_text(".sheet"); print("5. page:", [l for l in t.split("\n") if "look right" in l or "Claude" in l])
         assert "didn't look right (three shoes, cut off at the toe)" in t and "Claude found no shop photo of it alone" in t
-        await page.screenshot(path=OUT + "s1-piece.png")
-        await page.click('[data-act="closet-claude"]'); await page.wait_for_timeout(200)
-        assert await page.evaluate("CLOSET.find((x) => x.id === 'sh').claude") == "asked" and "next Drape report" in await page.inner_text(".pc-claude")
+        await page.evaluate("document.querySelector('.pc-acts').scrollIntoView({block:'center'})"); await page.screenshot(path=OUT + "s1-piece.png")
+        assert "Send to Claude again" in await page.inner_text(".pc-acts")
+        await page.click('[data-act="closet-claude-send"]'); await page.wait_for_timeout(1500)
+        assert await page.evaluate("CLOSET.find((x) => x.id === 'sh').claude") == "asked" and await page.evaluate("claudePending()[0].id") == "sh"
+        await page.evaluate("askSetState('idle'); render()")
         CHECK["ok"] = [True]; await page.click('[data-act="closet-studio"]'); await page.wait_for_function("!S.studioNow", timeout=10000); await page.wait_for_timeout(300)
         x = await page.evaluate("CLOSET.find((y) => y.id === 'sh')"); print("   button:", x.get("studio"), x.get("studioBad"), "today", await page.evaluate("studioToday()"))
         assert x["studio"] == 1 and x["studioBad"] == 0 and await page.evaluate("studioToday()") == 4
@@ -84,5 +86,9 @@ async def main():
         await page.evaluate("AI_OUT = 0; toast('Studio photo made: it is the main photo now')"); await page.wait_for_timeout(100)
         z = await page.evaluate("[+getComputedStyle(document.querySelector('.toast')).zIndex, +getComputedStyle(document.querySelector('.scrim')).zIndex]"); print("   toast over the sheet:", z); assert z[0] > z[1]
         await page.screenshot(path=OUT + "s3-out.png")
+        # 8. (1.27.2) the report says what used the day's AI: calls by kind and hour, and when it was used up
+        await page.evaluate("fetch(workerBase() + '/studio-check', {method:'POST', body:'{}'})"); await page.wait_for_timeout(200)
+        rep = await page.evaluate("askSnapshot()"); line = rep[rep.index("AI USE"):rep.index("CLOUD:")]; print("8.", line)
+        assert "/studio-check" in line and "/studio " in line and "by hour" in line and "/inbox" not in line and "/backup" not in line
         assert not errs, errs; print("OK"); await b.close()
 asyncio.run(main())
