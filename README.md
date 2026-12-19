@@ -26,6 +26,8 @@ Everything you do is saved on the phone (`localStorage`, keys prefixed `clothes:
 
 ## AI server (Cloudflare Worker, free)
 
+- **Server 1.13.0**: `POST /food` for Gym Buddy (the owner's workout app, same origin): a meal from up to 3 photos or from words, read by Gemma 4 into foods with grams and per-100 g kcal/protein/carbs/fat; `mode:"fix"` changes an earlier estimate, `mode:"meals"` suggests meals for what's left of the day. Photos are used for that answer only, never stored. Same access code and free allowance as Drape.
+
 `worker/worker.js` runs on Cloudflare Workers AI. `wrangler.toml` is at the repo root so Cloudflare's GitHub integration deploys it, the same way as Gym Bro's push worker.
 
 | Route | What it does | Model |

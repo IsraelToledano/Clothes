@@ -69,6 +69,12 @@ try {
     return { status: r.status, body: await r.json() };
   });
   log("keywords (API)", R.keywordsApi);
+  // 1.13 (server): Gym Buddy's food log, from words (the photo path is the same vision call as /stylist)
+  R.foodApi = await timed(async () => {
+    const r = await fetch(WORKER + "/food", { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ code: tok, mode: "text", note: "2 eggs fried in a teaspoon of olive oil, Israeli salad, a whole-wheat pita" }) });
+    return { status: r.status, body: await r.json() };
+  });
+  log("food (API)", R.foodApi);
   save();
 
   /* ---------- 2. the real app, as on the phone ---------- */
@@ -635,6 +641,7 @@ const md = [
   `Catalog: ${JSON.stringify(R.catalog)}`,
   `Catalog photos: ${(R.photosApi || []).map((i) => i.store + " w" + i.width + " " + i.status + " " + i.ms + "ms " + i.bytes + "B").join(" | ")}`,
   `API keywords: ${JSON.stringify(R.keywordsApi)}`,
+  `API food: ${JSON.stringify(R.foodApi)}`,
   `Home: ${JSON.stringify(a.home)}`,
   `App first card: ${a.firstCardMs == null ? "NOT SHOWN" : a.firstCardMs + "ms"}`,
   `App searches: ${ideas.map((r) => r.kind + " " + (r.status || "fail") + " " + r.ms + "ms " + (r.count != null ? r.count + " items " : "") + (r.model || r.failed || r.error || "")).join(" | ")}`,

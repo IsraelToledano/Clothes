@@ -15,6 +15,7 @@
 //   POST /stylist → what suits you, read from your photos by Gemma 4 (vision) the way a stylist would
 //   POST /closet  → your own clothes, from a photo (one piece, an outfit you're wearing, or a label), read by
 //                   Gemma 4 (vision) into the fields of your closet: name, type, colour, fabric, brand...
+//   POST /food    → Gym Buddy's food log: a meal from photos or words (Gemma 4 vision), fixes, meal ideas; photos never stored
 //   POST /find    → a piece of yours in stores' own search (the stores the app names), sold-out pieces too
 //   PUT  /backup  → your backup (closet with photos, taste, saved...) kept in Cloudflare KV, per person;
 //   GET  /backup  → it back (?at=latest or a day); GET /backups → which ones there are
@@ -32,7 +33,7 @@
 // On the free plan Cloudflare blocks requests past that instead of charging.
 
 // Bump with the app version so a report shows whether the server was redeployed.
-const SERVER_VERSION = "1.12.0";
+const SERVER_VERSION = "1.13.0";
 const APP_ORIGIN = "https://israeltoledano.github.io";
 // Gemma 4 26B (4B active) is fast and costs about a sixth of Llama 3.3 70B per idea in the free allowance.
 const TEXT_MODEL = "@cf/google/gemma-4-26b-a4b-it";
@@ -130,6 +131,13 @@ async function handle(req, env) {
         try { body = JSON.parse(await req.text()); } catch (e) { throw new HttpError(400, "Request isn't valid JSON"); }
         await checkCode(env, body && body.code);
         return json(await studioCheck(env, body), 200, origin);
+      }
+
+      if (req.method === "POST" && url.pathname === "/food") {
+        let body;
+        try { body = JSON.parse(await req.text()); } catch (e) { throw new HttpError(400, "Request isn't valid JSON"); }
+        await checkCode(env, body && body.code);
+        return json(await foodRead(env, body), 200, origin);
       }
 
       if (req.method === "POST" && (url.pathname === "/closet" || url.pathname === "/find")) {
@@ -1124,6 +1132,65 @@ async function stylist(env, b) {
   };
 }
 
+/* ---------------- /food: Gym Buddy's food log (photos never stored) ---------------- */
+const FOOD_SYSTEM = `You are a careful nutrition estimator for a 40-year-old man in Israel who weighs much of his food.
+Foods are what people eat in Israel: hummus, tahini, pita, laffa, shakshuka, schnitzel, Israeli salad, cottage cheese 5%, labneh, Tnuva/Strauss yogurts, bamba, bourekas, sabich, falafel, jachnun, rice with lentils (mujadara), chicken breast, tuna, eggs, whole-wheat bread, fruit and vegetables.
+Split the meal into its parts (each food on its own line). For each part give its weight in grams (from his note when he gives one, else your best estimate from the photo: plate about 26 cm, fork about 19 cm, pita about 16 cm) and its nutrition per 100 g as eaten (cooked, with its oil).
+"veg" and "fruit": the share of that part's weight that is vegetables or fruit (0 to 1; e.g. Israeli salad 0.9 veg, hummus 0, banana 1 fruit).
+Hidden oil and tahini matter: count them as their own part when you can see or guess them.
+Answer JSON only: {"title":"2 to 5 words for the meal","items":[{"name":"plain English food name","g":120,"kcal":165,"p":31,"c":0,"f":3.6,"veg":0,"fruit":0}],"note":"one short sentence on what was hard to tell, or ''"}
+kcal, p (protein g), c (carbs g), f (fat g) are per 100 g.`;
+const MEALS_SYSTEM = `You suggest meals for a 40-year-old man in Israel trying to lose weight slowly while keeping protein high (100-120 g a day).
+Use foods easy to buy in any Israeli supermarket (Shufersal, Rami Levy) or quick to make at home. English names only.
+Each meal must fit what's left today; never push his day much below 1,500 kcal: if very little is left, suggest a light high-protein option and say so.
+Answer JSON only: {"meals":[{"title":"short name","when":"breakfast|lunch|dinner|snack","kcal":400,"p":35,"c":30,"f":12,"items":[{"name":"food","g":150}],"why":"one sentence: why it fits what's left"}]}`;
+async function foodRead(env, b) {
+  const mode = ["photo", "text", "fix", "meals"].includes(b.mode) ? b.mode : "photo";
+  const num = (v, lo, hi) => { const x = +v; return Number.isFinite(x) ? Math.max(lo, Math.min(hi, x)) : 0; };
+  const s = (x, n) => clip(typeof x === "string" ? x : x == null ? "" : String(x), n || 80);
+  const note = s(b.note, 400), calib = s(b.calib, 1500);
+  let messages;
+  if (mode === "meals") {
+    const l = b.left || {};
+    const user = `Left today: about ${Math.round(num(l.kcal, -3000, 4000))} kcal and ${Math.round(num(l.p, -300, 400))} g protein (target ${Math.round(num(l.target, 0, 5000))} kcal). Time now: ${s(b.time, 10) || "unknown"}. Eaten so far: ${s(b.eaten, 600) || "nothing yet"}. Worked out today: ${s(b.burn, 200) || "no"}.${note ? " He wants: " + note + "." : ""} Give ${Math.round(num(b.count, 1, 5)) || 3} different suggestions. JSON only.`;
+    messages = [{ role: "system", content: MEALS_SYSTEM }, { role: "user", content: user }];
+  } else {
+    const photos = mode === "photo" ? (Array.isArray(b.photos) ? b.photos : []).slice(0, 3).map((x, k) => photoUrl(x, "Photo " + (k + 1))) : [];
+    if (mode === "photo" && !photos.length) throw new HttpError(400, "Add a photo first");
+    if (mode !== "photo" && !note) throw new HttpError(400, "Say what you ate");
+    const prev = Array.isArray(b.items) ? b.items.slice(0, 20).map((i) => ({ name: s(i && i.name, 60), g: num(i && i.g, 0, 3000), kcal: num(i && i.kcal, 0, 950), p: num(i && i.p, 0, 100), c: num(i && i.c, 0, 100), f: num(i && i.f, 0, 100), veg: num(i && i.veg, 0, 1), fruit: num(i && i.fruit, 0, 1) })) : [];
+    let text = mode === "photo" ? `${photos.length} photo${photos.length > 1 ? "s" : ""} of one meal follow (different angles of the same food, don't count it twice).` : "";
+    if (mode === "fix") text = `Your earlier estimate: ${JSON.stringify(prev)}. Change it as he says, keep the rest.`;
+    if (note) text += ` He says: ${note}.`;
+    if (calib) text += `\nHis past corrections (your estimate → what he weighed), learn from them:\n${calib}`;
+    text += " JSON only.";
+    messages = [{ role: "system", content: FOOD_SYSTEM }, { role: "user", content: [{ type: "text", text }].concat(photos.map((u) => ({ type: "image_url", image_url: { url: u } }))) }];
+    if (!photos.length) messages[1].content = text;
+  }
+  const tries = [
+    [TEXT_MODEL, { messages, max_completion_tokens: 1400, temperature: 0.2, response_format: { type: "json_object" }, chat_template_kwargs: { enable_thinking: false } }],
+    [TEXT_MODEL, { messages, max_completion_tokens: 1400, temperature: 0.2 }],
+    [mode === "photo" ? VISION_BACKUP : TEXT_BACKUP, { messages, max_tokens: 1400, temperature: 0.2 }],
+  ];
+  let out = null, used = "", last = null;
+  const t0 = Date.now();
+  for (const [model, input] of tries) {
+    const left = 50000 - (Date.now() - t0);
+    if (left < 8000) break;
+    try { out = parseJSON(textOf(await timeLimit(runAI(env, model, input), Math.min(left, 35000), model.split("/").pop()))); if (out && (Array.isArray(out.items) || Array.isArray(out.meals))) { used = model; break; } }
+    catch (e) { if (e instanceof HttpError && e.status === 429) throw e; last = e; }
+  }
+  if (!used) throw last || new HttpError(502, "The model couldn't read the meal");
+  const res = { model: used.split("/").pop(), ms: Date.now() - t0, mode };
+  if (mode === "meals") {
+    res.meals = out.meals.filter((m) => m && typeof m === "object").slice(0, 5).map((m) => ({ title: s(m.title, 60), when: s(m.when, 12).toLowerCase(), kcal: Math.round(num(m.kcal, 0, 2500)), p: Math.round(num(m.p, 0, 200)), c: Math.round(num(m.c, 0, 400)), f: Math.round(num(m.f, 0, 200)),
+      items: (Array.isArray(m.items) ? m.items : []).slice(0, 8).map((i) => ({ name: s(i && i.name, 50), g: Math.round(num(i && i.g, 0, 2000)) })).filter((i) => i.name), why: s(m.why, 200) })).filter((m) => m.title);
+    return res;
+  }
+  res.title = s(out.title, 50); res.note = s(out.note, 200);
+  res.items = out.items.filter((i) => i && typeof i === "object").slice(0, 20).map((i) => ({ name: s(i.name, 60), g: Math.round(num(i.g, 0, 3000)), kcal: Math.round(num(i.kcal, 0, 950)), p: Math.round(num(i.p, 0, 100) * 10) / 10, c: Math.round(num(i.c, 0, 100) * 10) / 10, f: Math.round(num(i.f, 0, 100) * 10) / 10, veg: num(i.veg, 0, 1), fruit: num(i.fruit, 0, 1) })).filter((i) => i.name);
+  return res;
+}
 /* ---------------- /closet and /find: your own clothes ---------------- */
 const CLOSET_TYPES = ["Shirts", "T-shirts", "Polos", "Knitwear", "Sweatshirts", "Overshirts", "Jackets", "Coats", "Blazers", "Suits", "Trousers", "Jeans", "Shorts", "Swimwear", "Shoes", "Accessories"];
 const CLOSET_SYSTEM = `You catalogue a man's own clothes from his photo, for his wardrobe app. Describe only what you can see; never guess a brand you can't read.
