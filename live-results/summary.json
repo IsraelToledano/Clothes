@@ -1,0 +1,804 @@
+{
+  "started": "2026-12-19T07:28:29.262Z",
+  "worker": "https://clothes.srul7022.workers.dev",
+  "log": [
+    "server version 1.12.0 (as expected)",
+    "health {\"ok\":true,\"ms\":100,\"status\":200,\"body\":{\"ok\":true,\"ideas\":true,\"images\":true,\"version\":\"1.12.0\",\"textModel\":\"gemma-4-26b-a4b-it\",\"imageModel\":\"schnell for the first cards, klein after\"}}",
+    "keywords (API) {\"ok\":true,\"ms\":66,\"status\":429,\"body\":{\"error\":\"Today's free AI allowance is used up. It resets at 00:00 UTC (03:00 in Israel in summer time). (Cloudflare: 4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage.)\"}}",
+    "first card 407ms",
+    "card 1 Carlo Bassetti Italian Linen Stripe Shirt | photo 10ms | swipe later",
+    "card 2 Cotton-Cashmere Sport Shirt | photo 7ms | swipe like",
+    "card 3 Mill Shirt in Cotton Poplin | photo 5ms | swipe later",
+    "card 4 Italian Featherweight Flannel Long Point Collar Dress Shirt | photo 5ms | swipe later",
+    "card 5 Navy Herringbone One Piece Collar Standard Fit Brushed Cotton Shirt | photo 6ms | swipe later",
+    "card 6 Cotton Flannel Highland Shirt | photo 7ms | swipe like",
+    "card 7 Stone Wash Denim Club Collar Work Shirt | photo 7ms | swipe later",
+    "card 8 Contemporary Shirt – Rose Cotton Flannel Twill | photo 6ms | swipe later",
+    "gallery & details {\"card\":{\"title\":\"Crosby Flannel B.D. Long Sleeve Shirt\",\"store\":\"Saturdays NYC\",\"photos\":6,\"onPhoto\":0,\"layout\":{\"photoBottom\":722,\"titleBottom\":816,\"screen\":844}},\"flipMs\":6,\"tapVoted\":false,\"cardZoom\":{\"opened\":true,\"photo\":2,\"opensAt\":{\"scale\":1.8,\"fill\":1.8,\"shown\":\"1\"},\"sharpMs\":344,\"closed\":true},\"zoomScale\":2.2,\"moreMs\":1,\"details\":{\"thumbs\":6,\"desc\":\"\",\"sizes\":[\"S\",\"M\",\"L\",\"XL (sold out)\"],\"specs\":[\"COLOUR: Navy\",\"FABRIC: Flannel\"]},\"back\":{\"was\":\"Crosby Flannel B.D. Long Sleeve Shirt\",\"nowShowing\":\"Contemporary Shirt – Rose Cotton Flannel Twill\",\"expected\":\"Contemporary Shirt – Rose Cotton Flannel Twill\",\"ok\":true,\"thenNext\":\"Crosby Flannel B.D. Long Sleeve Shirt\"},\"saved\":{\"screen\":\"saved\",\"cards\":1,\"photos\":1},\"liked\":{\"cards\":[\"Cotton Flannel Highland Shirt\",\"Cotton-Cashmere Sport Shirt\"],\"hearted\":[\"Cotton-Cashmere Sport Shirt\",\"Cotton Flannel Highland Shirt\"]}}",
+    "shoes {\"cards\":[\"Drake's | Running sneakers | New Balance ‘Luxury Leather’ Chocolate Plum and Caramel Made in UK 991v1 Trainers\",\"Anglo-Italian | Boots | Alpine Boot Crepe Sole Black Suede\",\"Huntsman | Mules & clogs | Blue Devon Four Point Star Cashmere Slippers\",\"Turnbull & Asser | Derbies | White Weekend Fit Linen Finch Shirt With Derby Collar And Chest Pocket\",\"Drake's | Chukkas & desert boots | Clifford Desert Boot Black Suede\",\"Anglo-Italian | Loafers | Crockett & Jones Napier Loafer Brown Suede City Sole\",\"New & Lingwood | Mules & clogs | Moss Green Suede All Day Slipper\",\"Todd Snyder | Court & canvas sneakers | Porto Low Court Sneaker\",\"Drake's | Chukkas & desert boots | Crosby Moc-Toe Chukka Boot Black Suede\",\"Velasca | Loafers | Scrivàn\",\"Turnbull & Asser | Derbies | Navy & Blue Stripe Weekend Fit Shirt with Derby Collar and Single Button Cuffs\",\"Todd Snyder | Running sneakers | New Balance 204V Sneaker\",\"Drake's | Espadrilles | Sabah Terro Suede Shoes\",\"New & Lingwood | Loafers | Tobacco Calf Suede Tassel Loafers\",\"Velasca | Suede | Dolz\",\"Todd Snyder | Running sneakers | Asics Skyhand™ OG Sneaker\",\"Beckett Simonon | Sneakers | Morgen Trainers - Suede - Men's\",\"New & Lingwood | Mules & clogs | Navy Skull & Crossbones Velvet Slippers\",\"Velasca | Boat shoes | Bilanzér\",\"Todd Snyder | Loafers | Sabah Aksam Suede Loafer\"],\"sameModel\":[],\"kinds\":11,\"topMaker\":[\"New & Lingwood\",3]}",
+    "categories {\"Suits\":{\"pool\":458,\"first\":[\"New & Lingwood | Navy Chalk Stripe Flannel Double Breasted Suit Jacket | Preppy: stripe\",\"J.Press | Made-in-Canada Charcoal Chalkstripe Wool Flannel 1902 Model Suit | Preppy: stripe\",\"Todd Snyder | Italian Seersucker Sutton Suit | Preppy: seersucker\",\"Castaway Nantucket | Sandbar Swim Suit Blue Stripe with Flamingo | Preppy: stripe\",\"Haspel | Vieux Carre Navy/Black Seersucker Stretch Tuxedo | Preppy: seersucker\"]},\"Swimwear\":{\"pool\":1276,\"first\":[\"Percival | Rowan Seersucker Swim Shorts | Cotton | Navy Stripe | Preppy: seersucker, stripe\",\"Orlebar Brown | Bulldog Drawcord | Preppy: seersucker, stripe\",\"Haspel | Sherwood Green Seersucker Stretch Swimsuit | Preppy: seersucker\",\"Todd Snyder | 5\\\" Seersucker Montauk Swim Trunk | Preppy: seersucker\",\"Southern Tide | Colorblock Seersucker Stripe Maritime Swim Trunk | Preppy: seersucker, stripe\"]},\"Coats\":{\"pool\":884,\"first\":[\"New & Lingwood | Navy Stripe Lined Rain Mac | Preppy: stripe\",\"Kith | CDG Homme Wool Sage Stripe Full Parka - Navy / White | Preppy: stripe\",\"Grayers | Bogie Wool Herringbone Car Coat - Charcoal | Charcoal suits fair skin\",\"Oliver Brown | Lennox Quilted Jacket - Navy Italian Wool | Navy suits fair skin\",\"Cordings | Grey Calder Herringbone Covert Coat | Grey suits fair skin\"]},\"Sneakers\":{\"pool\":942,\"first\":[\"Kith | Nike Air Bakin High SP - Varsity Royal / Black / Metallic Silver / White | Preppy: varsity\",\"Todd Snyder | Sperry x Todd Snyder x Mister Rogers’ Neighborhood CVO Sneaker | Court & canvas sneakers\",\"Johnnie-O | Boutique Sneaker | Sneakers\",\"Drake's | New Balance ‘Iconic Influences’ Caramel Café Made in UK 991v2 Trainers | Running sneakers\",\"Kith | Jordan Air Jordan 11 Retro - Multi Color / White / Black / Varsity Royal | Preppy: varsity\"]},\"Hats\":{\"pool\":2563,\"first\":[\"Drake's | Purple and Brown Stripe Geelongora Ribbed Knit Cap | Preppy: stripe\",\"Todd Snyder | Chino Dad Cap | Preppy: chino\",\"Universal Works | cableami® Navy Chino Cotton Loose Light Pork Pie Hat | Preppy: chino\",\"Noah | Multi Stripe Beanie | Preppy: stripe\",\"Drake's | Chamula for Drake's Brown Rombos Stripe Merino Knit Cap | Preppy: stripe\"]}}",
+    "about you {\"notSet\":{\"long\":0,\"suitYou\":0,\"first\":[\"Oliver Brown | Eaton Jacket - Navy Flannel Wool | Flannel\",\"Reigning Champ | Element Down Jacket | Quilted & down\",\"Saturdays NYC | Chester Down Vest | Vest\",\"Todd Snyder | Denim Dylan Jacket | Denim & trucker\",\"De Bonne Facture | Writer's jacket | Flannel\",\"Universal Works | Navy Cotton Suede Ives Jacket | Suede & leather\"]},\"shortSlim\":{\"long\":0,\"suitYou\":19,\"first\":[\"Todd Snyder | Denim Dylan Jacket | Cropped, good for your height\",\"Private White V.C. | The Permanent Style Linen Harrington - Navy | Cropped, good for your height\",\"Taylor Stitch | The Aviator Jacket in Midnight Suede | Cropped, good for your height\",\"Percival | Marcel Cord Jacket | Cotton | Burgundy | Cropped, good for your height\",\"Reigning Champ | Corduroy Piston Trucker Jacket | Cropped, good for your height\",\"Peter Manning | Bomber Jacket - Navy | Cropped, good for your height\"]}}",
+    "1.8 {\"again\":{\"answered\":8,\"waiting\":36,\"shownAgain\":[]},\"words\":{\"read\":\"184 cm (over 182) · 95 kg (broad build) · fair skin · for a wedding\",\"styles\":[\"Tailored\",\"Wedding\"],\"first\":[\"Huntsman | Ecru Barathea Shawl Lapel Dinner Jacket | Wedding: tuxedo, dinner | \",\"Richard James | Chapman Jacket – Grey Summer Sharkskin | Tailored: tailored, suit | Grey suits fair skin\",\"Todd Snyder | Italian Flannel Houndstooth Sutton Suit | Tailored: wool, flannel | \",\"Anglo-Italian | Suit Double Breasted Charcoal Wool Cavalry Twill | Tailored: wool, suit | Charcoal suits fair skin\",\"Huntsman | Grey Wool Three-Piece Single Breasted Suit | Tailored: wool, suit | Grey suits fair skin\",\"Oliver Brown | Carlyle Dinner Jacket - White | Tailored: wool, tuxedo | \"]},\"style\":{\"pool\":458,\"soldInPool\":16,\"cards\":36,\"soldOut\":1,\"notShipping\":4},\"shop\":{\"pool\":458,\"soldInPool\":16,\"cards\":36,\"soldOut\":0,\"notShipping\":0},\"brief\":{\"saved\":true,\"text\":\"Like this: Belmont Capsule Blazer (Peregrine)\\nPhotos: https://peregrineclothing.co.uk/products/belmont-capsule-blazer\\n\\nPiece: Cotton · Blazers\\nCloth: Navy · cotton\\nDetails: soft and unstructured\\nCut for me: jacket length just covering the seat, a slightly higher button stance and moderate lapels, so the line stays long; close through the chest and waist without pulling; a little structure in the shoulder\\n\\nFrom the store: The ultimate smart-comfort piece. Crafted entirely from 100% cotton, this deconstructed casual blazer balances sophistication with modern needs. The mid-weight smart layer ensures breathability and comfort, seamlessly transitioning from casual to semi-formal. Please Note: Du\"}}",
+    "people {\"before\":{\"votes\":9,\"saved\":2},\"dan\":{\"name\":\"Dan\",\"screen\":\"profile\",\"votes\":0,\"saved\":0,\"about\":\"About Dan\",\"header\":\"DAN · SUITS · 0 VOTES\",\"first\":\"Todd Snyder | Italian Wool-Cashmere Wythe Suit | A relaxed cut for your build\"},\"back\":{\"name\":\"Me\",\"votes\":9,\"saved\":2,\"people\":[\"Me\",\"Dan\"]},\"same\":true}",
+    "1.11 {\"portrait\":{\"ok\":true,\"ms\":184,\"status\":429,\"bytes\":275,\"error\":\"{\\\"error\\\":\\\"Today's free AI allowance is used up. It resets at 00:00 UTC (03:00 in Israel in summer time). (Cloudflare: 4006: you have used up your daily free allocation of 10,000 neurons, please upgrad\"}}",
+    "deployed {\"version\":\"1.27.2\",\"home\":\"hub\",\"firstCardMs\":322,\"base\":\"https://raw.githubusercontent.com/IsraelToledano/Clothes/catalog-data/catalog/\",\"pool\":458,\"catalogFiles\":[{\"file\":\"stores.json\",\"status\":200,\"bytes\":94608},{\"file\":\"suits.json\",\"status\":200,\"bytes\":245154},{\"file\":\"details/091.json\",\"status\":200,\"bytes\":327299},{\"file\":\"details/058.json\",\"status\":200,\"bytes\":291749}],\"first\":\"Todd Snyder | Italian Flannel Sutton Suit\"}"
+  ],
+  "expectedServer": "1.12.0",
+  "deployed": "1.12.0",
+  "health": {
+    "ok": true,
+    "ms": 100,
+    "status": 200,
+    "body": {
+      "ok": true,
+      "ideas": true,
+      "images": true,
+      "version": "1.12.0",
+      "textModel": "gemma-4-26b-a4b-it",
+      "imageModel": "schnell for the first cards, klein after"
+    }
+  },
+  "catalog": {
+    "updated": "2026-12-18T08:17:47.190Z",
+    "counts": {
+      "Shoes": 3822,
+      "Accessories": 11101,
+      "Coats": 884,
+      "Overshirts": 1007,
+      "Trousers": 5120,
+      "Suits": 458,
+      "Knitwear": 5606,
+      "Polos": 4574,
+      "Jackets": 4866,
+      "T-shirts": 5671,
+      "Sweatshirts": 2717,
+      "Shirts": 9083,
+      "Shorts": 1825,
+      "Blazers": 818,
+      "Jeans": 1483,
+      "Swimwear": 1276
+    },
+    "failedStores": [
+      "bonobos.com: gave up after retries"
+    ],
+    "format": 2,
+    "photosPerShirt": {
+      "median": 3,
+      "min": 1,
+      "max": 3,
+      "oneOnly": 535,
+      "of": 9083
+    },
+    "details": {
+      "files": 128,
+      "pieces": 60311,
+      "withDescription": 57635,
+      "withSoldOutSizes": 35680,
+      "onSale": "2673 shirts"
+    }
+  },
+  "photosApi": [
+    {
+      "title": "Men's Long Sleeve Riviera Midweight T‑shirt in Slate Blue",
+      "store": "Sunspel",
+      "width": 900,
+      "ok": true,
+      "ms": 245,
+      "status": 200,
+      "bytes": 42905
+    },
+    {
+      "title": "Men's Long Sleeve Riviera Midweight T‑shirt in Slate Blue",
+      "store": "Sunspel",
+      "width": 2000,
+      "ok": true,
+      "ms": 228,
+      "status": 200,
+      "bytes": 208673
+    },
+    {
+      "title": "Patch Shirt - Black Mini Grid Check",
+      "store": "Folk",
+      "width": 900,
+      "ok": true,
+      "ms": 191,
+      "status": 200,
+      "bytes": 203336
+    },
+    {
+      "title": "Patch Shirt - Black Mini Grid Check",
+      "store": "Folk",
+      "width": 2000,
+      "ok": true,
+      "ms": 237,
+      "status": 200,
+      "bytes": 401192
+    },
+    {
+      "title": "Men's AeroZero Poplin Sport Shirt - Pink (MPS)",
+      "store": "Ministry of Supply",
+      "width": 900,
+      "ok": true,
+      "ms": 288,
+      "status": 200,
+      "bytes": 37660
+    },
+    {
+      "title": "Men's AeroZero Poplin Sport Shirt - Pink (MPS)",
+      "store": "Ministry of Supply",
+      "width": 2000,
+      "ok": true,
+      "ms": 212,
+      "status": 200,
+      "bytes": 130583
+    },
+    {
+      "title": "Italian Cotton-Linen Long Point Collar Dress Shirt",
+      "store": "Todd Snyder",
+      "width": 900,
+      "ok": true,
+      "ms": 170,
+      "status": 200,
+      "bytes": 103575
+    },
+    {
+      "title": "Italian Cotton-Linen Long Point Collar Dress Shirt",
+      "store": "Todd Snyder",
+      "width": 2000,
+      "ok": true,
+      "ms": 204,
+      "status": 200,
+      "bytes": 159745
+    },
+    {
+      "title": "Relaxed Basketweave Camp Collar Shirt",
+      "store": "Todd Snyder",
+      "width": 900,
+      "ok": true,
+      "ms": 179,
+      "status": 200,
+      "bytes": 43428
+    },
+    {
+      "title": "Relaxed Basketweave Camp Collar Shirt",
+      "store": "Todd Snyder",
+      "width": 2000,
+      "ok": true,
+      "ms": 205,
+      "status": 200,
+      "bytes": 155030
+    },
+    {
+      "title": "Sky Blue Double Stripe Mayfair Shirt",
+      "store": "Turnbull & Asser",
+      "width": 900,
+      "ok": true,
+      "ms": 142,
+      "status": 200,
+      "bytes": 105699
+    },
+    {
+      "title": "Sky Blue Double Stripe Mayfair Shirt",
+      "store": "Turnbull & Asser",
+      "width": 2000,
+      "ok": true,
+      "ms": 334,
+      "status": 200,
+      "bytes": 657076
+    }
+  ],
+  "keywordsApi": {
+    "ok": true,
+    "ms": 66,
+    "status": 429,
+    "body": {
+      "error": "Today's free AI allowance is used up. It resets at 00:00 UTC (03:00 in Israel in summer time). (Cloudflare: 4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage.)"
+    }
+  },
+  "app": {
+    "requests": [
+      {
+        "kind": "/health",
+        "status": 200,
+        "ms": 105,
+        "at": 1797665313402
+      },
+      {
+        "kind": "/keywords",
+        "status": 429,
+        "ms": 85,
+        "at": 1797665314958
+      },
+      {
+        "kind": "/inbox",
+        "status": 200,
+        "ms": 303,
+        "at": 1797665316094
+      },
+      {
+        "kind": "/keywords",
+        "status": 429,
+        "ms": 112,
+        "at": 1797665319197
+      },
+      {
+        "kind": "/keywords",
+        "status": 429,
+        "ms": 51,
+        "at": 1797665327945
+      },
+      {
+        "kind": "/keywords",
+        "status": 429,
+        "ms": 53,
+        "at": 1797665343040
+      },
+      {
+        "kind": "/keywords",
+        "status": 429,
+        "ms": 41,
+        "at": 1797665343994
+      },
+      {
+        "kind": "/keywords",
+        "status": 429,
+        "ms": 92,
+        "at": 1797665344939
+      },
+      {
+        "kind": "/keywords",
+        "status": 429,
+        "ms": 55,
+        "at": 1797665346036
+      },
+      {
+        "kind": "/keywords",
+        "status": 429,
+        "ms": 104,
+        "at": 1797665346863
+      },
+      {
+        "kind": "/keywords",
+        "status": 429,
+        "ms": 31,
+        "at": 1797665347730
+      },
+      {
+        "kind": "/keywords",
+        "status": 429,
+        "ms": 48,
+        "at": 1797665348835
+      },
+      {
+        "kind": "/keywords",
+        "status": 429,
+        "ms": 38,
+        "at": 1797665349696
+      },
+      {
+        "kind": "/keywords",
+        "status": 429,
+        "ms": 55,
+        "at": 1797665350843
+      },
+      {
+        "kind": "/keywords",
+        "status": 429,
+        "ms": 29,
+        "at": 1797665351664
+      },
+      {
+        "kind": "/keywords",
+        "status": 429,
+        "ms": 24,
+        "at": 1797665352607
+      },
+      {
+        "kind": "/keywords",
+        "status": 429,
+        "ms": 23,
+        "at": 1797665353251
+      },
+      {
+        "kind": "/keywords",
+        "status": 429,
+        "ms": 51,
+        "at": 1797665353934
+      },
+      {
+        "kind": "/health",
+        "status": 200,
+        "ms": 35,
+        "at": 1797665357337
+      },
+      {
+        "kind": "/keywords",
+        "status": 429,
+        "ms": 44,
+        "at": 1797665358807
+      },
+      {
+        "kind": "/inbox",
+        "status": 200,
+        "ms": 251,
+        "at": 1797665360054
+      },
+      {
+        "kind": "/health",
+        "status": 200,
+        "ms": 13,
+        "at": 1797665360785
+      },
+      {
+        "kind": "/inbox",
+        "status": 200,
+        "ms": 111,
+        "at": 1797665361952
+      },
+      {
+        "kind": "/inbox",
+        "status": 200,
+        "ms": 25,
+        "at": 1797665363297
+      },
+      {
+        "kind": "/backup",
+        "status": 200,
+        "ms": 561,
+        "at": 1797665369340
+      }
+    ],
+    "errors": [
+      "console: Failed to load resource: the server responded with a status of 429 ()",
+      "console: Failed to load resource: the server responded with a status of 429 ()",
+      "console: Failed to load resource: the server responded with a status of 429 ()",
+      "console: Failed to load resource: the server responded with a status of 429 ()",
+      "console: Failed to load resource: the server responded with a status of 429 ()",
+      "console: Failed to load resource: the server responded with a status of 429 ()",
+      "console: Failed to load resource: the server responded with a status of 429 ()",
+      "console: Failed to load resource: the server responded with a status of 429 ()",
+      "console: Failed to load resource: the server responded with a status of 429 ()",
+      "console: Failed to load resource: the server responded with a status of 429 ()",
+      "console: Failed to load resource: the server responded with a status of 429 ()",
+      "console: Failed to load resource: the server responded with a status of 429 ()",
+      "console: Failed to load resource: the server responded with a status of 429 ()",
+      "console: Failed to load resource: the server responded with a status of 429 ()",
+      "console: Failed to load resource: the server responded with a status of 429 ()",
+      "console: Failed to load resource: the server responded with a status of 429 ()",
+      "console: Failed to load resource: the server responded with a status of 429 ()"
+    ],
+    "cards": [
+      {
+        "n": 1,
+        "id": "p-clubmonaco-6935720788040",
+        "title": "Carlo Bassetti Italian Linen Stripe Shirt",
+        "why": "Like Ralph Lauren: stripe, linen",
+        "colour": "",
+        "fabric": "Linen",
+        "store": "Club Monaco",
+        "brand": "Club Monaco",
+        "price": 148,
+        "currency": "USD",
+        "url": "https://clubmonaco.com/products/carlo-bassetti-italian-linen-stripe-shirt-795100364-982",
+        "boost": 0,
+        "waitedMs": 407,
+        "photoMs": 10,
+        "swipe": "later"
+      },
+      {
+        "n": 2,
+        "id": "p-toddsnyder-7240036778055",
+        "title": "Cotton-Cashmere Sport Shirt",
+        "why": "Smart-casual: cashmere, flannel",
+        "colour": "Navy",
+        "fabric": "Flannel",
+        "store": "Todd Snyder",
+        "brand": "Todd Snyder",
+        "price": 198,
+        "currency": "USD",
+        "url": "https://toddsnyder.com/products/cotton-cashmere-windowpane-sport-shirtnavy",
+        "boost": 0,
+        "waitedMs": 510,
+        "photoMs": 7,
+        "swipe": "like"
+      },
+      {
+        "n": 3,
+        "id": "p-alexmill-7966274650171",
+        "title": "Mill Shirt in Cotton Poplin",
+        "why": "Like Club Monaco: poplin, navy",
+        "colour": "Dark Navy",
+        "fabric": "Poplin",
+        "store": "Alex Mill",
+        "brand": "Alex Mill",
+        "price": 145,
+        "currency": "USD",
+        "url": "https://alexmill.com/products/mill-shirt-in-cotton-poplin-in-dark-navy",
+        "boost": 0,
+        "waitedMs": 528,
+        "photoMs": 5,
+        "swipe": "later"
+      },
+      {
+        "n": 4,
+        "id": "p-toddsnyder-7560866103367",
+        "title": "Italian Featherweight Flannel Long Point Collar Dress Shirt",
+        "why": "More like: Cotton-Cashmere Sport Shirt",
+        "colour": "Navy",
+        "fabric": "Flannel",
+        "store": "Todd Snyder",
+        "brand": "Todd Snyder",
+        "price": 179,
+        "currency": "USD",
+        "url": "https://toddsnyder.com/products/glenplaid-brushed-wool-long-point-collar-dress-shirtnavy",
+        "boost": 10,
+        "waitedMs": 513,
+        "photoMs": 5,
+        "swipe": "later"
+      },
+      {
+        "n": 5,
+        "id": "p-newandlingwood-8356057219222",
+        "title": "Navy Herringbone One Piece Collar Standard Fit Brushed Cotton Shirt",
+        "why": "More like: Cotton-Cashmere Sport Shirt",
+        "colour": "Navy",
+        "fabric": "Flannel",
+        "store": "New & Lingwood",
+        "brand": "New & Lingwood",
+        "price": 175,
+        "currency": "GBP",
+        "url": "https://newandlingwood.com/products/herringbone-flannel-one-piece-collar-standard-shirt-navy",
+        "boost": 10,
+        "waitedMs": 503,
+        "photoMs": 6,
+        "swipe": "later"
+      },
+      {
+        "n": 6,
+        "id": "p-reigningchamp-8815543943350",
+        "title": "Cotton Flannel Highland Shirt",
+        "why": "More like: Cotton-Cashmere Sport Shirt",
+        "colour": "Navy",
+        "fabric": "Flannel",
+        "store": "Reigning Champ",
+        "brand": "Reigning Champ",
+        "price": 138,
+        "currency": "USD",
+        "url": "https://reigningchamp.com/products/cotton-flannel-highland-shirt-navy",
+        "boost": 10,
+        "waitedMs": 506,
+        "photoMs": 7,
+        "swipe": "like"
+      },
+      {
+        "n": 7,
+        "id": "p-drakes-9236869972181",
+        "title": "Stone Wash Denim Club Collar Work Shirt",
+        "why": "Like Ralph Lauren: chambray, stone",
+        "colour": "Blue",
+        "fabric": "Chambray",
+        "store": "Drake's",
+        "brand": "Drake's",
+        "price": 245,
+        "currency": "GBP",
+        "url": "https://drakes.com/products/stone-wash-denim-club-collar-work-shirt",
+        "boost": 0,
+        "waitedMs": 527,
+        "photoMs": 7,
+        "swipe": "later"
+      },
+      {
+        "n": 8,
+        "id": "p-richard-james-7812822073405",
+        "title": "Contemporary Shirt – Rose Cotton Flannel Twill",
+        "why": "More like: Cotton Flannel Highland Shirt",
+        "colour": "Pink",
+        "fabric": "Flannel",
+        "store": "Richard James",
+        "brand": "Richard James",
+        "price": 145,
+        "currency": "GBP",
+        "url": "https://richard-james.com/products/contemporary-shirt-rose-cotton-flannel-twill",
+        "boost": 10,
+        "waitedMs": 506,
+        "photoMs": 6,
+        "swipe": "later"
+      }
+    ],
+    "home": {
+      "screen": "hub",
+      "tiles": [
+        "Closet",
+        "Looks",
+        "Inspiration",
+        "Packing",
+        "What's missing",
+        "Find something new",
+        "Saved"
+      ]
+    },
+    "firstCardMs": 407,
+    "samePiece": [],
+    "gallery": {
+      "card": {
+        "title": "Crosby Flannel B.D. Long Sleeve Shirt",
+        "store": "Saturdays NYC",
+        "photos": 6,
+        "onPhoto": 0,
+        "layout": {
+          "photoBottom": 722,
+          "titleBottom": 816,
+          "screen": 844
+        }
+      },
+      "flipMs": 6,
+      "tapVoted": false,
+      "cardZoom": {
+        "opened": true,
+        "photo": 2,
+        "opensAt": {
+          "scale": 1.8,
+          "fill": 1.8,
+          "shown": "1"
+        },
+        "sharpMs": 344,
+        "closed": true
+      },
+      "zoomScale": 2.2,
+      "moreMs": 1,
+      "details": {
+        "thumbs": 6,
+        "desc": "",
+        "sizes": [
+          "S",
+          "M",
+          "L",
+          "XL (sold out)"
+        ],
+        "specs": [
+          "COLOUR: Navy",
+          "FABRIC: Flannel"
+        ]
+      },
+      "back": {
+        "was": "Crosby Flannel B.D. Long Sleeve Shirt",
+        "nowShowing": "Contemporary Shirt – Rose Cotton Flannel Twill",
+        "expected": "Contemporary Shirt – Rose Cotton Flannel Twill",
+        "ok": true,
+        "thenNext": "Crosby Flannel B.D. Long Sleeve Shirt"
+      },
+      "saved": {
+        "screen": "saved",
+        "cards": 1,
+        "photos": 1
+      },
+      "liked": {
+        "cards": [
+          "Cotton Flannel Highland Shirt",
+          "Cotton-Cashmere Sport Shirt"
+        ],
+        "hearted": [
+          "Cotton-Cashmere Sport Shirt",
+          "Cotton Flannel Highland Shirt"
+        ]
+      }
+    },
+    "shoes": {
+      "cards": [
+        "Drake's | Running sneakers | New Balance ‘Luxury Leather’ Chocolate Plum and Caramel Made in UK 991v1 Trainers",
+        "Anglo-Italian | Boots | Alpine Boot Crepe Sole Black Suede",
+        "Huntsman | Mules & clogs | Blue Devon Four Point Star Cashmere Slippers",
+        "Turnbull & Asser | Derbies | White Weekend Fit Linen Finch Shirt With Derby Collar And Chest Pocket",
+        "Drake's | Chukkas & desert boots | Clifford Desert Boot Black Suede",
+        "Anglo-Italian | Loafers | Crockett & Jones Napier Loafer Brown Suede City Sole",
+        "New & Lingwood | Mules & clogs | Moss Green Suede All Day Slipper",
+        "Todd Snyder | Court & canvas sneakers | Porto Low Court Sneaker",
+        "Drake's | Chukkas & desert boots | Crosby Moc-Toe Chukka Boot Black Suede",
+        "Velasca | Loafers | Scrivàn",
+        "Turnbull & Asser | Derbies | Navy & Blue Stripe Weekend Fit Shirt with Derby Collar and Single Button Cuffs",
+        "Todd Snyder | Running sneakers | New Balance 204V Sneaker",
+        "Drake's | Espadrilles | Sabah Terro Suede Shoes",
+        "New & Lingwood | Loafers | Tobacco Calf Suede Tassel Loafers",
+        "Velasca | Suede | Dolz",
+        "Todd Snyder | Running sneakers | Asics Skyhand™ OG Sneaker",
+        "Beckett Simonon | Sneakers | Morgen Trainers - Suede - Men's",
+        "New & Lingwood | Mules & clogs | Navy Skull & Crossbones Velvet Slippers",
+        "Velasca | Boat shoes | Bilanzér",
+        "Todd Snyder | Loafers | Sabah Aksam Suede Loafer"
+      ],
+      "sameModel": [],
+      "kinds": 11,
+      "topMaker": [
+        "New & Lingwood",
+        3
+      ]
+    },
+    "categories": {
+      "Suits": {
+        "pool": 458,
+        "first": [
+          "New & Lingwood | Navy Chalk Stripe Flannel Double Breasted Suit Jacket | Preppy: stripe",
+          "J.Press | Made-in-Canada Charcoal Chalkstripe Wool Flannel 1902 Model Suit | Preppy: stripe",
+          "Todd Snyder | Italian Seersucker Sutton Suit | Preppy: seersucker",
+          "Castaway Nantucket | Sandbar Swim Suit Blue Stripe with Flamingo | Preppy: stripe",
+          "Haspel | Vieux Carre Navy/Black Seersucker Stretch Tuxedo | Preppy: seersucker"
+        ]
+      },
+      "Swimwear": {
+        "pool": 1276,
+        "first": [
+          "Percival | Rowan Seersucker Swim Shorts | Cotton | Navy Stripe | Preppy: seersucker, stripe",
+          "Orlebar Brown | Bulldog Drawcord | Preppy: seersucker, stripe",
+          "Haspel | Sherwood Green Seersucker Stretch Swimsuit | Preppy: seersucker",
+          "Todd Snyder | 5\" Seersucker Montauk Swim Trunk | Preppy: seersucker",
+          "Southern Tide | Colorblock Seersucker Stripe Maritime Swim Trunk | Preppy: seersucker, stripe"
+        ]
+      },
+      "Coats": {
+        "pool": 884,
+        "first": [
+          "New & Lingwood | Navy Stripe Lined Rain Mac | Preppy: stripe",
+          "Kith | CDG Homme Wool Sage Stripe Full Parka - Navy / White | Preppy: stripe",
+          "Grayers | Bogie Wool Herringbone Car Coat - Charcoal | Charcoal suits fair skin",
+          "Oliver Brown | Lennox Quilted Jacket - Navy Italian Wool | Navy suits fair skin",
+          "Cordings | Grey Calder Herringbone Covert Coat | Grey suits fair skin"
+        ]
+      },
+      "Sneakers": {
+        "pool": 942,
+        "first": [
+          "Kith | Nike Air Bakin High SP - Varsity Royal / Black / Metallic Silver / White | Preppy: varsity",
+          "Todd Snyder | Sperry x Todd Snyder x Mister Rogers’ Neighborhood CVO Sneaker | Court & canvas sneakers",
+          "Johnnie-O | Boutique Sneaker | Sneakers",
+          "Drake's | New Balance ‘Iconic Influences’ Caramel Café Made in UK 991v2 Trainers | Running sneakers",
+          "Kith | Jordan Air Jordan 11 Retro - Multi Color / White / Black / Varsity Royal | Preppy: varsity"
+        ]
+      },
+      "Hats": {
+        "pool": 2563,
+        "first": [
+          "Drake's | Purple and Brown Stripe Geelongora Ribbed Knit Cap | Preppy: stripe",
+          "Todd Snyder | Chino Dad Cap | Preppy: chino",
+          "Universal Works | cableami® Navy Chino Cotton Loose Light Pork Pie Hat | Preppy: chino",
+          "Noah | Multi Stripe Beanie | Preppy: stripe",
+          "Drake's | Chamula for Drake's Brown Rombos Stripe Merino Knit Cap | Preppy: stripe"
+        ]
+      }
+    },
+    "aboutYou": {
+      "notSet": {
+        "long": 0,
+        "suitYou": 0,
+        "first": [
+          "Oliver Brown | Eaton Jacket - Navy Flannel Wool | Flannel",
+          "Reigning Champ | Element Down Jacket | Quilted & down",
+          "Saturdays NYC | Chester Down Vest | Vest",
+          "Todd Snyder | Denim Dylan Jacket | Denim & trucker",
+          "De Bonne Facture | Writer's jacket | Flannel",
+          "Universal Works | Navy Cotton Suede Ives Jacket | Suede & leather"
+        ]
+      },
+      "shortSlim": {
+        "long": 0,
+        "suitYou": 19,
+        "first": [
+          "Todd Snyder | Denim Dylan Jacket | Cropped, good for your height",
+          "Private White V.C. | The Permanent Style Linen Harrington - Navy | Cropped, good for your height",
+          "Taylor Stitch | The Aviator Jacket in Midnight Suede | Cropped, good for your height",
+          "Percival | Marcel Cord Jacket | Cotton | Burgundy | Cropped, good for your height",
+          "Reigning Champ | Corduroy Piston Trucker Jacket | Cropped, good for your height",
+          "Peter Manning | Bomber Jacket - Navy | Cropped, good for your height"
+        ]
+      }
+    },
+    "v18": {
+      "again": {
+        "answered": 8,
+        "waiting": 36,
+        "shownAgain": []
+      },
+      "words": {
+        "read": "184 cm (over 182) · 95 kg (broad build) · fair skin · for a wedding",
+        "styles": [
+          "Tailored",
+          "Wedding"
+        ],
+        "first": [
+          "Huntsman | Ecru Barathea Shawl Lapel Dinner Jacket | Wedding: tuxedo, dinner | ",
+          "Richard James | Chapman Jacket – Grey Summer Sharkskin | Tailored: tailored, suit | Grey suits fair skin",
+          "Todd Snyder | Italian Flannel Houndstooth Sutton Suit | Tailored: wool, flannel | ",
+          "Anglo-Italian | Suit Double Breasted Charcoal Wool Cavalry Twill | Tailored: wool, suit | Charcoal suits fair skin",
+          "Huntsman | Grey Wool Three-Piece Single Breasted Suit | Tailored: wool, suit | Grey suits fair skin",
+          "Oliver Brown | Carlyle Dinner Jacket - White | Tailored: wool, tuxedo | "
+        ]
+      },
+      "style": {
+        "pool": 458,
+        "soldInPool": 16,
+        "cards": 36,
+        "soldOut": 1,
+        "notShipping": 4
+      },
+      "shop": {
+        "pool": 458,
+        "soldInPool": 16,
+        "cards": 36,
+        "soldOut": 0,
+        "notShipping": 0
+      },
+      "brief": {
+        "saved": true,
+        "text": "Like this: Belmont Capsule Blazer (Peregrine)\nPhotos: https://peregrineclothing.co.uk/products/belmont-capsule-blazer\n\nPiece: Cotton · Blazers\nCloth: Navy · cotton\nDetails: soft and unstructured\nCut for me: jacket length just covering the seat, a slightly higher button stance and moderate lapels, so the line stays long; close through the chest and waist without pulling; a little structure in the shoulder\n\nFrom the store: The ultimate smart-comfort piece. Crafted entirely from 100% cotton, this deconstructed casual blazer balances sophistication with modern needs. The mid-weight smart layer ensures breathability and comfort, seamlessly transitioning from casual to semi-formal. Please Note: Du"
+      }
+    },
+    "people": {
+      "before": {
+        "votes": 9,
+        "saved": 2
+      },
+      "dan": {
+        "name": "Dan",
+        "screen": "profile",
+        "votes": 0,
+        "saved": 0,
+        "about": "About Dan",
+        "header": "DAN · SUITS · 0 VOTES",
+        "first": "Todd Snyder | Italian Wool-Cashmere Wythe Suit | A relaxed cut for your build"
+      },
+      "back": {
+        "name": "Me",
+        "votes": 9,
+        "saved": 2,
+        "people": [
+          "Me",
+          "Dan"
+        ]
+      },
+      "same": true
+    },
+    "v111": {
+      "portrait": {
+        "ok": true,
+        "ms": 184,
+        "status": 429,
+        "bytes": 275,
+        "error": "{\"error\":\"Today's free AI allowance is used up. It resets at 00:00 UTC (03:00 in Israel in summer time). (Cloudflare: 4006: you have used up your daily free allocation of 10,000 neurons, please upgrad"
+      }
+    },
+    "v112": {
+      "pieceSource": "Sunspel | Men's Oxford Shirt in Light Blue/White",
+      "error": "page.waitForFunction: Timeout 70000ms exceeded."
+    },
+    "deployed": {
+      "version": "1.27.2",
+      "home": "hub",
+      "firstCardMs": 322,
+      "base": "https://raw.githubusercontent.com/IsraelToledano/Clothes/catalog-data/catalog/",
+      "pool": 458,
+      "catalogFiles": [
+        {
+          "file": "stores.json",
+          "status": 200,
+          "bytes": 94608
+        },
+        {
+          "file": "suits.json",
+          "status": 200,
+          "bytes": 245154
+        },
+        {
+          "file": "details/091.json",
+          "status": 200,
+          "bytes": 327299
+        },
+        {
+          "file": "details/058.json",
+          "status": 200,
+          "bytes": 291749
+        }
+      ],
+      "first": "Todd Snyder | Italian Flannel Sutton Suit"
+    },
+    "report": "app: 1.27.2   when: 2026-12-19T07:30:34.118Z   person: Me (2 on this phone: Me, Dan)\nscreen: closet\nua: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/130.0.6723.31 Safari/537.36\nai: on   server: https://clothes.srul7022.workers.dev   health: {\"ideas\":true,\"images\":true,\"version\":\"1.12.0\",\"textModel\":\"gemma-4-26b-a4b-it\",\"imageModel\":\"schnell for the first cards, klein after\"}\nai request: idle   last error: none   waiting ideas: 0\nserver version: 1.12.0   (app expects 1.8.0 or newer)\nidea model: - (last reply)   server says: gemma-4-26b-a4b-it\ncatalog: 104 stores, updated 2026-12-18T08:17:47.190Z, {\"Shoes\":3822,\"Accessories\":11101,\"Coats\":884,\"Overshirts\":1007,\"Trousers\":5120,\"Suits\":458,\"Knitwear\":5606,\"Polos\":4574,\"Jackets\":4866,\"T-shirts\":5671,\"Sweatshirts\":2717,\"Shirts\":9083,\"Shorts\":1825,\"Blazers\":818,\"Jeans\":1483,\"Swimwear\":1276}   pool for this search: 0   AI words: -\nlast photo error: none\n\nSEARCH: mode=find a style  type=Blazers (Blazers & sport coats)  styles=-  text=\"\"\nANSWERED BEFORE: 9 answers; 0 of this search's pieces not shown again\nYOUR WORDS READ AS: brands -; styles -; look for -; avoid -; store styles +- --; stores -\nLIKED: Belmont Capsule Blazer; Cotton Flannel Highland Shirt; Cotton-Cashmere Sport Shirt\nPREFS: {\"budget\":\"any\",\"size\":\"M\",\"shoe\":\"43\",\"shipIL\":true,\"me\":{\"height\":\"short\",\"build\":\"slim\",\"fit\":\"\",\"skin\":\"fair\"}}\nON ME: off   drawn 0, drawing 0, failed 0   stylist: -\nCLOSET: 1 pieces {\"Other\":1}, linked 0\n   | id cmxu3jixaw | added - | claude - | photos 1 (web kept 0, alone 0, web shown 0) | main none | studio -\nAI USE (calls that run a model, phone time):\n  2026-12-19: /keywords 17   used up at 09:28\n    by hour: /keywords 09h 17\nCLOUD: In the cloud: backed up 1m ago (1 pieces, 48 KB)   INBOX: looked 1m, ok\nPHOTOS: none   LOOKS saved: 0\nFOR YOU: +4 Navy suits fair skin   cut: C\n\nON SCREEN: Belmont Capsule Blazer — Peregrine at Peregrine, £110 (was £312) [Navy, Cotton, Cotton] https://peregrineclothing.co.uk/products/belmont-capsule-blazer\n  why: \"Cropped, good for your height\"   search: \"Belmont Capsule Blazer\"   photo 1 of 2\n\nTHIS ROUND (1 votes, oldest first):\n  LOVE  Belmont Capsule Blazer\n\nTASTE: more of: Navy   less of: -\nPICKS: Belmont Capsule Blazer\nSAVED: Crosby Flannel B.D. Long Sleeve Shirt; Belmont Capsule Blazer"
+  }
+}
