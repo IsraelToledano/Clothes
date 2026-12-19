@@ -69,6 +69,14 @@ On the phone, tap the version badge next to the logo (or **Update app** in the t
 
 AI-drawn photos on the free plan were too generic and too slow, so Drape shows real products: real photos, prices and links.
 
+### Clothes only, never a model (since 1.28)
+
+Every photo of a garment in Drape shows the garment alone: no model, no person, no face, hands, legs or feet.
+
+- **Find something new (the catalog)**: each day, after the stores are read, every store photo is looked at by two free models on GitHub's machines (`scripts/people-check.py`; no key, none of the AI allowance): a person detector (YOLO11s) for a model seen whole, and CLIP (ViT-B-16, DFN-2B) for close-ups (a chest, a hand, legs and feet in the shoes). A photo either one sees a person in is left out; a piece with no photo of itself alone is left out of the catalog. On 288 store photos checked by eye, every one with a person was caught (about 1 in 10 photos of the clothes alone is left out too). What was seen is kept in the Actions cache, so each day only the new photos are looked at; `stores.json` says how many were kept (`people`).
+- **The closet**: a shop photo that isn't known to show the piece alone (from before 1.20, or sent without `"packshots":true`) is never shown: not as the main photo, not on the piece's page, not under *More photos from the web*. Such a piece gets a studio photo instead, or shows its name until it has one.
+- **Find it online** on a piece's page: the catalog's results keep their (checked) photo; the stores' own search results come without one.
+
 ### Studio photos you can trust (since 1.27; server 1.12)
 
 A real photo first: a piece gets an AI studio photo only once Claude has looked for the shop's own photo of it alone and found none (the piece's page says so, and **Ask Claude again** sends it back with the next Drape report). The studio photos are drawn by FLUX.2 klein **9B** (sharper and truer than 4B, about 1,500 of the 10,000 free neurons, so at most 4 drawings a day by themselves; the rest wait for the next days). Each one is checked by Gemma 4 (vision, `POST /studio-check`) next to your own photo of the piece before it's kept: one piece (one pair of shoes), whole, no person, the same piece, nothing garbled. A bad one is drawn once more; if that one is bad too, none is kept and the page says why (*three shoes*). The studio photos made before 1.27 are checked once and a bad one is taken out (and drawn again, checked). When the free AI is used up, the page says it's made by itself once it's back.

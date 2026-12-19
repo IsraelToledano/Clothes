@@ -62,7 +62,7 @@ async def main():
         assert await page.locator('[aria-label="Claude"]').count() == 1
         await page.screenshot(path=OUT + "d1-closet.png")
         # 4. Claude's answer, pasted
-        upd = {"kind": "drape-closet-update", "person": "Me", "items": [{"id": iid, "set": {"name": "New Balance 990v6 Grey", "brand": "New Balance", "model": "990v6 (M990GL6)", "colour": "grey", "fabric": "pigskin suede and mesh", "details": ["ENCAP midsole", "made in USA"]}, "info": "The sixth 990, released in 2022; made in the USA.", "links": [{"title": "New Balance", "url": "https://www.newbalance.com/pd/made-in-usa-990v6/M990V6-40366.html"}], "photos": ["https://nb.example/990v6-side.jpg", "https://nb.example/990v6-top.jpg", "https://nb.example/blocked-1.jpg"]}]}
+        upd = {"kind": "drape-closet-update", "packshots": True, "person": "Me", "items": [{"id": iid, "set": {"name": "New Balance 990v6 Grey", "brand": "New Balance", "model": "990v6 (M990GL6)", "colour": "grey", "fabric": "pigskin suede and mesh", "details": ["ENCAP midsole", "made in USA"]}, "info": "The sixth 990, released in 2022; made in the USA.", "links": [{"title": "New Balance", "url": "https://www.newbalance.com/pd/made-in-usa-990v6/M990V6-40366.html"}], "photos": ["https://nb.example/990v6-side.jpg", "https://nb.example/990v6-top.jpg", "https://nb.example/blocked-1.jpg"]}]}
         await page.evaluate("(t) => navigator.clipboard.writeText(t)", "Here you go:\n```json\n" + json.dumps(upd) + "\n```")
         await page.click('[data-act="claude-paste"]'); await page.wait_for_selector('[data-act="claude-apply"]', timeout=4000); await page.wait_for_timeout(300)
         diff = await page.locator(".cu-diff li").all_inner_texts(); print("4. update shows:", [x.replace("\n", " ") for x in diff])
@@ -72,7 +72,7 @@ async def main():
         assert it["model"].startswith("990v6") and it["photos"] == 3 and it["web"] == [1, 2] and it["size"] == "44" and it["claude"] == "done"
         assert len(it["webPhotos"]) == 3 and "403" in it["webErr"]
         # the grid: Claude's mark and the model
-        brand = await page.inner_text(".sv-grid .sv-b"); cov = await page.evaluate(f"coverN(CLOSET.find(x => x.id === '{iid}'))"); print("   grid:", brand, "| main photo", cov, "(the first shop photo kept)"); assert cov == 1
+        brand = await page.inner_text(".sv-grid .sv-b"); cov = await page.evaluate(f"coverN(CLOSET.find(x => x.id === '{iid}'))"); print("   grid:", brand, "| main photo", cov, "(the first packshot kept)"); assert cov == 1
         await page.click(f'[data-act="closet-open"][data-v="{iid}"]'); await page.wait_for_selector("#ci-t"); await page.wait_for_timeout(500)
         assert await page.locator(".pc-gal img").count() == 3 and await page.locator(".pc-web img").count() == 1; await page.screenshot(path=OUT + "d3-item.png")
         ab = await page.locator(".about-it").bounding_box(); fld = await page.locator('details.pc-edit').bounding_box(); print("   About it at", round(ab["y"]), "above the fields at", round(fld["y"])); assert ab["y"] < fld["y"]

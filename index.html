@@ -962,7 +962,7 @@ textarea::placeholder,input::placeholder{color:#6E685F}
    ideas, FLUX draws the photos, Google Shopping finds real products). It turns
    on once the access code is entered in the taste profile. Without it, ideas
    come from the SAMPLE_IDEAS list below and still adapt to your votes. */
-const APP_VERSION = "1.27.2";
+const APP_VERSION = "1.28.0";
 const DEFAULT_WORKER = "https://clothes.srul7022.workers.dev";
 const SERVER_EXPECTED = "1.8.0"; // 1.8.0: /studio, a shop's photo of a piece from your own photos // the worker/worker.js version this app was built with
 
@@ -1618,7 +1618,8 @@ function fromCat(x, type){
 }
 async function loadStores(){
   const get = (base) => fetch(base + "stores.json", {cache:"no-cache"}).then((r) => { if (!r.ok) throw new Error("The product catalog didn't load (" + r.status + ")"); return r.json(); });
-  if (!CAT.stores) CAT.stores = await get(CAT_BASE).catch((e) => { if (CAT_BASE === "catalog/") throw e; CAT_BASE = "catalog/"; return get(CAT_BASE); });
+  // The copy next to the app is used only once its photos were checked for people (1.28: clothes only, never a model).
+  if (!CAT.stores) CAT.stores = await get(CAT_BASE).catch((e) => { if (CAT_BASE === "catalog/") throw e; CAT_BASE = "catalog/"; return get(CAT_BASE).then((j) => { if (!j.people) throw e; return j; }); });
   return CAT.stores;
 }
 // The longer details of a piece (the store's description, sold-out sizes, colours): in small files the
@@ -3205,17 +3206,19 @@ const cImg = (it, n) => S.cimg[cKey(it, n || 0)] || "";
 /* ---------------- the closet's best photos ---------------- */
 // The photo the closet shows for a piece (since 1.20): always the piece on its own, the way a catalogue shows it,
 // never you and never a model. In order: a photo you made the main one (a shop or studio photo, or one of your
-// own picked since 1.20); a shop photo Claude sent as the piece alone (`pack`); the studio photo; a shop photo
-// from before 1.20 (it may show a model, so the studio photo goes first). Else -1: the closet shows a quiet card
-// with the piece's name while its studio photo is made. Your own photos stay in the piece's page.
+// own picked since 1.20); a shop photo Claude sent as the piece alone (`pack`); the studio photo. Else -1: the
+// closet shows a quiet card with the piece's name while its studio photo is made. Since 1.28 a shop photo that
+// isn't known to show the piece alone (from before 1.20: it may show a model) is never shown, anywhere.
+// Your own photos stay in the piece's page.
 const photoOk = (it, n) => Number.isInteger(n) && n >= 0 && n < (it.photos || 0);
 const packN = (it) => (it.pack || []).filter((n) => photoOk(it, n) && (it.web || []).includes(n));
+// Shop photos kept on the phone that aren't known to show the piece alone (1.28: never shown, unless you picked one).
+const webModel = (it) => { const p = packN(it); return (it.web || []).filter((n) => !p.includes(n)); };
 function coverN(it){
-  const web = (it.web || []).filter((n) => photoOk(it, n)), pack = packN(it);
-  if (photoOk(it, it.cover) && (it.coverMine || web.includes(it.cover) || it.cover === it.studio)) return it.cover;
+  const pack = packN(it);
+  if (photoOk(it, it.cover) && (it.coverMine || pack.includes(it.cover) || it.cover === it.studio)) return it.cover;
   if (pack.length) return pack[0];
   if (photoOk(it, it.studio)) return it.studio;
-  if (web.length) return web[0];
   return -1;
 }
 const cover = (it) => cImg(it, coverN(it));
@@ -3245,7 +3248,8 @@ async function closetWebMain(id, url){
     catch(e){ S.cbusy = ""; render(); return toast("Couldn't keep that photo: " + e.message); }
     S.cbusy = "";
   }
-  closetUpdate(id, {cover:n, photos:it.photos, web:it.web, webSrc:it.webSrc}); closetImgs([it]);
+  const pack = (it.webAlone || []).includes(url) ? uniq((it.pack || []).concat([n])) : it.pack;
+  closetUpdate(id, {cover:n, photos:it.photos, web:it.web, webSrc:it.webSrc, pack}); closetImgs([it]);
   toast("That's the main photo now"); render();
 }
 
@@ -4691,6 +4695,7 @@ async function claudeApply(){
     // and its photos can be the main one. Shop photos from before stay, behind the studio photo.
     const alone = d0.packshots === true || x.packshots === true;
     it.webPhotos = uniq((alone ? urls : []).concat(it.webPhotos || [], alone ? [] : urls)).slice(0, 12);
+    if (alone) it.webAlone = uniq(urls.concat(it.webAlone || [])).slice(0, 12);
     it.webSrc = it.webSrc || []; it.webErr = "";
     for (const url of urls){
       const had = it.webSrc.indexOf(url);
@@ -4825,12 +4830,14 @@ function renderClosetItem(){
   const it = CLOSET.find((x) => x.id === S.citem);
   if (!it){ S.citem = null; return ""; }
   const f = S.cfound && S.cfound.id === it.id ? S.cfound : null;
-  const prod = (p, k, from) => `<li class="cm"><img src="${esc(sized(p.image || (p.images && p.images[0]) || "", 300))}" alt="" loading="lazy"><div><b>${esc(p.title)}</b><small>${esc(p.store)}${p.price ? " · " + esc(money(p.price, p.currency)) : ""}${p.sold || p.available === false ? " · sold out" : ""}</small>
+  // A store's own search can't tell a photo with a model from one without (the catalog's photos are checked): its results come without a photo.
+  const prod = (p, k, from) => `<li class="cm">${from === "cat" ? `<img src="${esc(sized(p.image || (p.images && p.images[0]) || "", 300))}" alt="" loading="lazy">` : ""}<div><b>${esc(p.title)}</b><small>${esc(p.store)}${p.price ? " · " + esc(money(p.price, p.currency)) : ""}${p.sold || p.available === false ? " · sold out" : ""}</small>
       <span class="cm-act"><button type="button" class="link-btn" data-act="closet-link" data-from="${from}" data-v="${k}">This is it</button><a class="link-btn" href="${esc(p.url)}" target="_blank" rel="noopener">See it ${ICON.ext}</a></span></div></li>`;
   const c = coverN(it);
-  const order = uniq([c, ...packN(it), it.studio, ...(it.web || []), ...Array.from({length:it.photos || 0}, (_, n) => n)]).filter((n) => photoOk(it, n));
+  const hide = new Set(webModel(it).filter((n) => n !== c));
+  const order = uniq([c, ...packN(it), it.studio, ...Array.from({length:it.photos || 0}, (_, n) => n)]).filter((n) => photoOk(it, n) && !hide.has(n));
   const pics = order.map((n) => ({u:cImg(it, n), n})).filter((x) => x.u);
-  const webOnly = (it.webPhotos || []).filter((u) => !(it.webSrc || []).includes(u));
+  const webOnly = (it.webPhotos || []).filter((u) => !(it.webSrc || []).includes(u) && (it.webAlone || []).includes(u));
   const tryOk = PHOTOS.length && aiOn() && (it.photos || 0);
   return `<div class="scrim" data-act="scrim"><section class="sheet tryon" role="dialog" aria-modal="true" aria-labelledby="ci-t">
     <span class="grab" aria-hidden="true"></span>

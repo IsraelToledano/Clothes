@@ -21,8 +21,13 @@ looks from that closet, and a swipe search through real products from real store
   give the outcome, not a recap of steps.
 - **Design**: the "Maison" look (1.18, warmed in 1.20) — a warm ivory page (`#F7F2E9`), near-black ink, warm
   greys, Libre Bodoni (names, headings) + Jost (text), square edges, a lot of air. Clean, prestigious, minimal (Dior, Chanel, Vogue), never utilitarian or crowded. Text must
-  be easy to read. A piece's main photo in the closet is the garment alone (a shop photo or a drawn studio
-  photo), never him or another model; photos of him are fine elsewhere (see README, 1.20).
+  be easy to read.
+- **Clothes only in photos, never a model.** Every photo of a garment the app shows (the closet, its pieces'
+  pages, looks, the swipe search's store products, search results) shows the garment alone: no model, no person,
+  no face, hands, legs or feet. Best: the official shop's packshot (flat lay, ghost mannequin, plain background);
+  else an AI-drawn studio photo of the garment alone; else no photo (the name) rather than one with a model. The
+  catalog build drops store photos with a person in them (`scripts/people-check.py`, since 1.28). Only his own
+  photos (try-on, inspiration, his photos of a piece on its page) may show a person.
 
 ## Map
 
