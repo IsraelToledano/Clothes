@@ -33,7 +33,7 @@
 // On the free plan Cloudflare blocks requests past that instead of charging.
 
 // Bump with the app version so a report shows whether the server was redeployed.
-const SERVER_VERSION = "1.13.0";
+const SERVER_VERSION = "1.13.1";
 const APP_ORIGIN = "https://israeltoledano.github.io";
 // Gemma 4 26B (4B active) is fast and costs about a sixth of Llama 3.3 70B per idea in the free allowance.
 const TEXT_MODEL = "@cf/google/gemma-4-26b-a4b-it";
@@ -1138,7 +1138,7 @@ Foods are what people eat in Israel: hummus, tahini, pita, laffa, shakshuka, sch
 Split the meal into its parts (each food on its own line). For each part give its weight in grams (from his note when he gives one, else your best estimate from the photo: plate about 26 cm, fork about 19 cm, pita about 16 cm) and its nutrition per 100 g as eaten (cooked, with its oil).
 "veg" and "fruit": the share of that part's weight that is vegetables or fruit (0 to 1; e.g. Israeli salad 0.9 veg, hummus 0, banana 1 fruit).
 Hidden oil and tahini matter: count them as their own part when you can see or guess them.
-Answer JSON only: {"title":"2 to 5 words for the meal","items":[{"name":"plain English food name","g":120,"kcal":165,"p":31,"c":0,"f":3.6,"veg":0,"fruit":0}],"note":"one short sentence on what was hard to tell, or ''"}
+Answer JSON only: {"title":"2 to 5 words for the meal","items":[{"name":"plain English food name","key":"","g":120,"kcal":165,"p":31,"c":0,"f":3.6,"veg":0,"fruit":0}],"note":"one short sentence on what was hard to tell, or ''"}
 kcal, p (protein g), c (carbs g), f (fat g) are per 100 g.`;
 const MEALS_SYSTEM = `You suggest meals for a 40-year-old man in Israel trying to lose weight slowly while keeping protein high (100-120 g a day).
 Use foods easy to buy in any Israeli supermarket (Shufersal, Rami Levy) or quick to make at home. English names only.
@@ -1163,6 +1163,8 @@ async function foodRead(env, b) {
     if (mode === "fix") text = `Your earlier estimate: ${JSON.stringify(prev)}. Change it as he says, keep the rest.`;
     if (note) text += ` He says: ${note}.`;
     if (calib) text += `\nHis past corrections (your estimate → what he weighed), learn from them:\n${calib}`;
+    const foods = (Array.isArray(b.foods) ? b.foods : []).slice(0, 500).map((x) => s(x, 40)).filter(Boolean);
+    if (foods.length) text += `\nHis food list (nutrition per 100 g is known for these): ${foods.join("; ")}.\nFor each part, put the closest name from this list in "key", copied exactly, when one is really the same food; else "key": "". Still give your own kcal/p/c/f.`;
     text += " JSON only.";
     messages = [{ role: "system", content: FOOD_SYSTEM }, { role: "user", content: [{ type: "text", text }].concat(photos.map((u) => ({ type: "image_url", image_url: { url: u } }))) }];
     if (!photos.length) messages[1].content = text;
@@ -1188,7 +1190,7 @@ async function foodRead(env, b) {
     return res;
   }
   res.title = s(out.title, 50); res.note = s(out.note, 200);
-  res.items = out.items.filter((i) => i && typeof i === "object").slice(0, 20).map((i) => ({ name: s(i.name, 60), g: Math.round(num(i.g, 0, 3000)), kcal: Math.round(num(i.kcal, 0, 950)), p: Math.round(num(i.p, 0, 100) * 10) / 10, c: Math.round(num(i.c, 0, 100) * 10) / 10, f: Math.round(num(i.f, 0, 100) * 10) / 10, veg: num(i.veg, 0, 1), fruit: num(i.fruit, 0, 1) })).filter((i) => i.name);
+  res.items = out.items.filter((i) => i && typeof i === "object").slice(0, 20).map((i) => ({ name: s(i.name, 60), key: s(i.key, 40), g: Math.round(num(i.g, 0, 3000)), kcal: Math.round(num(i.kcal, 0, 950)), p: Math.round(num(i.p, 0, 100) * 10) / 10, c: Math.round(num(i.c, 0, 100) * 10) / 10, f: Math.round(num(i.f, 0, 100) * 10) / 10, veg: num(i.veg, 0, 1), fruit: num(i.fruit, 0, 1) })).filter((i) => i.name);
   return res;
 }
 /* ---------------- /closet and /find: your own clothes ---------------- */
