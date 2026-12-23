@@ -5,6 +5,11 @@
 name: live test
 on:
   workflow_dispatch:
+    inputs:
+      only:
+        description: "Empty: everything. cutout: only the cut-outs (uses none of the free AI)"
+        required: false
+        default: ""
   push:
     branches: [live-test]
 permissions:
@@ -34,7 +39,7 @@ jobs:
           git fetch -q origin catalog-data && rm -rf catalog && git archive origin/catalog-data catalog | tar x
           curl -sS -o /dev/null -D - --compressed https://raw.githubusercontent.com/IsraelToledano/Clothes/catalog-data/catalog/shirts.json | grep -iE "^(HTTP|content-length|access-control-allow-origin|cache-control)" || true
       - name: Run the live test
-        run: node tests/live.mjs
+        run: node ${{ inputs.only == 'cutout' && 'tests/live-cut.mjs' || 'tests/live.mjs' }}
         env:
           WORKER: https://clothes.srul7022.workers.dev
           SITE: https://israeltoledano.github.io/Clothes/

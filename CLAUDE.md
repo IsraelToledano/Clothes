@@ -63,6 +63,7 @@ looks from that closet, and a swipe search through real products from real store
    (`gh api "repos/IsraelToledano/Clothes/actions/workflows/live-test.yml/runs?per_page=1" --jq '.workflow_runs[0] | [.status, .conclusion] | @tsv'`),
    then `git fetch origin live-results && git show origin/live-results:live-results/summary.md`
    (screenshots are in the same folder). Check the deployed version shown there is the new one.
+   With the day's free AI used up, `-f "inputs[only]=cutout"` tests the cut-outs alone (no AI allowance).
 7. Then tell the owner, in Hebrew.
 
 ## "Drape report"
