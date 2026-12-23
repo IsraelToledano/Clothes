@@ -36,7 +36,7 @@ async def main():
         for (id_, name, type_, colour, brand, own, shop, cl) in PIECES:
             n = (1 if own else 0) + (1 if shop else 0)
             it = {"id": id_, "name": name, "type": type_, "colour": colour, "brand": brand, "photos": n, "claude": cl}
-            if shop: it["web"] = [n - 1]; it["webSrc"] = ["https://example.com/" + id_ + ".jpg"]
+            if shop: it["web"] = it["pack"] = [n - 1]; it["webSrc"] = ["https://example.com/" + id_ + ".jpg"]
             if id_ == "hm": it.update({"model": "Regular Fit Textured shirt · product 1256616 · navy", "info": "H's Regular Fit Textured shirt, read from your care tag: a shirt in a textured weave that you wear open as an overshirt. 90% cotton, 10% polyester.", "details": ["Turn-down collar, classic button front", "Yoke at the back", "Long sleeves, buttoned cuffs"], "links": [{"title": "H&M", "url": "https://www2.hm.com"}]})
             closet.append(it)
         await page.evaluate("""(c) => { localStorage.clear(); localStorage.setItem('clothes:ai', JSON.stringify({url:'http://drape-ai.test', code:'x', on:true, health:{version:'1.7.0'}}));

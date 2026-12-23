@@ -434,6 +434,8 @@ try {
       try {
         const x = (R.app.v118 = {});
         await page.evaluate(() => { S.citem = null; S.cfound = null; S.screen = "hub"; S.stack = []; render(); });
+        // 1.30: only pieces with a photo go in a look; the test's pieces get theirs later, so here (and in 1.21-1.23) they count as having one
+        x.withoutPhotos = await page.evaluate(() => { const n = lookPieces().length; window.realHasPic = hasPic; window.hasPic = () => true; return n + " of " + lookPieces().length + " could be worn without counting photos"; });
         x.home = await page.evaluate(() => [...document.querySelectorAll(".idx li")].map((li) => li.innerText.replace("\n", ": ")) || [...document.querySelectorAll(".idx b")].map((b) => b.innerText));
         const t8 = Date.now();
         await page.click('.idx [data-act="outfits"]');
@@ -456,7 +458,7 @@ try {
         // 1.27: a studio photo only once Claude has looked for the shop's photo (here: as if it found none); the 9B model
         // is about 1,500 of the day's 10,000 free neurons, so one drawing here (plus its check), the queue none
         await page.evaluate(() => { for (const it of CLOSET) if (!it.claude) closetUpdate(it.id, { claude: "done" }); });
-        const worn = await page.evaluate(() => CLOSET.filter((it) => it.type !== "Shirts" && studioWanted(it)).map((it) => it.id));
+        const worn = await page.evaluate(() => CLOSET.filter((it) => it.type !== "Shirts" && studioWanted(it)).sort((a, b) => (b.type === "Shoes") - (a.type === "Shoes")).map((it) => it.id));   // shoes: one shoe, from the side (1.30)
         x.wanted = worn.length;
         for (const id of worn.slice(0, 1)) {
           const t9 = Date.now();
@@ -478,6 +480,31 @@ try {
         await page.screenshot({ path: path.join(OUT, "v119-closet.png"), fullPage: true });
         log("1.19", x);
       } catch (e) { R.app.v119 = Object.assign(R.app.v119 || {}, { err: String(e).slice(0, 300) }); }
+      // 1.30: cut-outs, the real Cloudflare Images: the store's photo of a piece comes out whole; the made-up man's photo is refused (a person)
+      try {
+        const x = (R.app.v130 = {});
+        for (const [name, file] of [["piece", "closet-piece.jpg"], ["person", "portrait.jpg"]]) {
+          if (!fs.existsSync(path.join(OUT, file))) { x[name] = "no photo"; continue; }
+          const src = "data:image/jpeg;base64," + fs.readFileSync(path.join(OUT, file)).toString("base64");
+          const r = await page.evaluate(async (src) => {
+            const it = { id: "livecut", photos: 1, name: "a piece", type: "Coats", kind: "", colour: "" };
+            try {
+              const b = await (await fetch(src)).blob(); await IDB.put(cKey(it, 0), b);
+              const t = Date.now(), c = await cutFetch(b), ms = Date.now() - t, tidy = await cutTidy(c);
+              const im = await createImageBitmap(c), cv = document.createElement("canvas"); cv.width = im.width; cv.height = im.height; const g = cv.getContext("2d"); g.drawImage(im, 0, 0);
+              const d = g.getImageData(0, 0, im.width, im.height).data; let clear = 0; for (let i = 3; i < d.length; i += 4) if (d[i] < 20) clear++;
+              const check = tidy ? await studioCheck(it, tidy, 0) : null;
+              const url = tidy ? await new Promise((ok) => { const f = new FileReader(); f.onload = () => ok(f.result); f.readAsDataURL(tidy); }) : "";
+              return { ms, type: c.type, size: im.width + "x" + im.height, clear: +(clear / (d.length / 4)).toFixed(2), whole: !!tidy, check, url };
+            } catch (e) { return { err: e.message }; } finally { await IDB.del(cKey(it, 0)); }
+          }, src);
+          if (r.url) fs.writeFileSync(path.join(OUT, "v130-cut-" + name + ".jpg"), Buffer.from(r.url.split(",")[1], "base64"));
+          delete r.url; x[name] = r;
+        }
+        x.closet = await page.evaluate(() => CLOSET.map((it) => it.name + ": " + coverKind(it) + (realHasPic(it) ? "" : " (not offered)")));
+        x.err = await page.evaluate(() => S.cutErr || "");
+        log("1.30", x);
+      } catch (e) { R.app.v130 = Object.assign(R.app.v130 || {}, { err: String(e).slice(0, 300) }); }
       // 1.21: Home is today: a look for the day's weather (Open-Meteo, Tel Aviv) from the real /outfits, Wear this, What's missing
       try {
         const x = (R.app.v121 = {});
@@ -668,6 +695,7 @@ const md = [
   `1.12 closet, what I'm wearing: ${JSON.stringify(a.v112 && a.v112.worn)}`,
   `1.18 Looks: ${JSON.stringify(a.v118)}`,
   `1.19 studio photos: ${JSON.stringify(a.v119)}`,
+  `1.30 cut-outs: ${JSON.stringify(a.v130)}`,
   `1.21 today and what's missing: ${JSON.stringify(a.v121)}`,
   `1.22 inspiration: ${JSON.stringify(a.v122)}`,
   `1.23 packing: ${JSON.stringify(a.v123)}`,

@@ -43,7 +43,7 @@ async def main():
           for (let k = 0; k < 9; k++){ const it = {id:'n' + k, name:'Noise ' + k, type:'Shirts', photos:3}; CLOSET.push(it); for (let n = 0; n < 3; n++) await IDB.put(cKey(it, n), await noise(k * 3 + n)); }
         }""")
         t2 = await page.evaluate("claudeTask()"); L2 = json.loads(t2.split("PIECES: ")[1])
-        extra = sum(len(u) for x in L2 for u in x["more_photos"]); print("2. ten pieces: extras", [len(x["more_photos"]) for x in L2], "extra KB", extra // 1024, "| all first photos", all(x["photo"] for x in L2), "| report KB", len(t2) // 1024)
-        assert len(L2) == 10 and extra <= 1500000 and all(x["photo"] for x in L2) and sum(len(x["more_photos"]) for x in L2) < 19
+        extra = sum(len(u) for x in L2 for u in x["more_photos"]); print("2. all the pieces: extras", [len(x["more_photos"]) for x in L2], "extra KB", extra // 1024, "| all first photos", all(x["photo"] for x in L2), "| report KB", len(t2) // 1024)
+        assert len(L2) == 11 and extra <= 2500000 and all(x["photo"] for x in L2) and sum(len(x["more_photos"]) for x in L2) < 19
         assert not errs, errs; print("OK"); await b.close()
 asyncio.run(main())

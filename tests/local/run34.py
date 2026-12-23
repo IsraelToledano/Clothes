@@ -29,6 +29,7 @@ CLOSET = [{"id": "hm", "name": "H&M Regular Fit Textured Shirt, Navy", "type": "
           {"id": "ln", "name": "Navy linen trousers", "type": "Trousers", "colour": "navy"},
           {"id": "sc", "name": "Stone chinos", "type": "Trousers", "colour": "stone"},
           {"id": "bl", "name": "Belt", "type": "Accessories", "colour": "brown"}]
+for x in CLOSET: x.update({"photos": 1, "studio": 0, "studioV": 3})   # 1.30: only pieces with a photo go in a look
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(); page = await b.new_page(viewport={"width": 390, "height": 844}); errs = []; page.on("pageerror", lambda e: errs.append(str(e)))

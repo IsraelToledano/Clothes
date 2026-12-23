@@ -6,7 +6,7 @@ import os, sys; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.inse
 from playwright.async_api import async_playwright
 from fonts import use_fonts
 H = {"Content-Type": "application/json", "Access-Control-Allow-Origin": "*"}
-STUDIO = {"n": 0, "files": [], "fail": False, "ver": "1.12.0"}
+STUDIO = {"n": 0, "files": [], "fail": False, "ver": "1.14.0"}
 CHECK = {"ok": True}; CHECKS = []
 STUDIO_IMG = base64.b64encode(open(IMG + "prod/navy-linen.jpg", "rb").read()).decode()
 def ai(route):
@@ -36,7 +36,7 @@ async def main():
                   {"id": "dd", "name": "Double", "type": "T-shirts", "photos": 1, "sameAs": "ut", "claude": "done"},
                   {"id": "er", "name": "Erred lately", "type": "Shirts", "photos": 1, "studioErr": "busy", "studioAt": 9999999999999, "claude": "done"},
                   {"id": "no", "name": "No photo", "type": "Shirts", "photos": 0, "claude": "done"}]
-        await page.evaluate("""(c) => { localStorage.clear(); localStorage.setItem('clothes:ai', JSON.stringify({url:'http://drape-ai.test', code:'x', on:true, health:{version:'1.12.0'}})); localStorage.setItem('clothes:studio-auto', '"off"'); localStorage.setItem('clothes:closet', JSON.stringify(c)); }""", closet)
+        await page.evaluate("""(c) => { localStorage.clear(); localStorage.setItem('clothes:ai', JSON.stringify({url:'http://drape-ai.test', code:'x', on:true, health:{version:'1.14.0'}})); localStorage.setItem('clothes:studio-auto', '"off"'); localStorage.setItem('clothes:closet', JSON.stringify(c)); }""", closet)
         await page.reload(); await page.wait_for_timeout(300)
         for id_, files in [("ln", [IMG + "worn-navy-linen.jpg", IMG + "worn-grey-tee.jpg"]), ("ut", [IMG + "worn-navy-tee.jpg"]), ("nb", [IMG + "prod/nb530.jpg", IMG + "prod/nb530.jpg"]), ("dd", [IMG + "worn-navy-tee.jpg"]), ("er", [IMG + "worn-navy-shirt.jpg"])]:
             for k, f in enumerate(files): await page.evaluate("async ([id, k, u]) => { const b = await (await fetch(u)).blob(); await IDB.put(cKey({id}, k), b); }", [id_, k, b64(f)])

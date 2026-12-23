@@ -33,6 +33,7 @@ Everything you do is saved on the phone (`localStorage`, keys prefixed `clothes:
 | Route | What it does | Model |
 |---|---|---|
 | `POST /studio` | A shop-style photo of a piece from your closet, from your own photos of it | FLUX.2 klein 4B |
+| `POST /cutout` | A piece cut out of your own photo of it, on nothing | Cloudflare Images (`segment`), no neurons |
 | `POST /outfits` | Looks from your closet: 4 outfits using only your pieces' ids (anything else is dropped), for an occasion and (since 1.9.0) the day's weather, learning from the looks you loved or turned down and not repeating what you wore this week | Gemma 4 26B; Llama 3.3 70B as backup |
 | `POST /ideas` | Writes new ideas from the brief, today's swipes and long-term taste | Gemma 4 26B (`@cf/google/gemma-4-26b-a4b-it`); Llama 3.3 70B as backup |
 | `GET /diag` | One tiny test call per model with Cloudflare's exact answer ("Run a quick AI check" in the app; the result goes into the Drape report) | all three |
@@ -70,6 +71,14 @@ On the phone, tap the version badge next to the logo (or **Update app** in the t
 ## Real products (since 1.0)
 
 AI-drawn photos on the free plan were too generic and too slow, so Drape shows real products: real photos, prices and links.
+
+### A photo for every piece, and whole ones only (since 1.30; server 1.14)
+
+- **Cut-outs**: a piece with no shop photo and no studio photo yet shows itself, cut out of your own photo of it (`POST /cutout`: Cloudflare Images takes the background away, 5,000 a month free, none of the AI allowance, never charged). The phone keeps the piece only when it's whole; Gemma 4 then checks it's the piece alone (no person, no furniture, not a label close-up). A shop photo or a studio photo takes its place when there is one. The cut-out isn't in the backup: it's made again.
+- **Nothing to wear without a photo**: today's look, Looks, trips, the look editor and *your version* of an inspiration use only pieces that have a photo. *What's missing* still counts every piece.
+- **Never cropped**: looks, the Home tiles and the closet show the whole photo (jeans were cut in the middle to fill their box).
+- **A stricter check of studio photos**: the phone measures whether the piece runs into the edge of the photo, and the server goes by the model's own count (three shoes) and "cut off", whatever its verdict. Shoes are drawn as one shoe from the side, as shops do. Every studio photo made before 1.30 is checked again once.
+- **The report carries every piece waiting for Claude** (was ten). An update can say `"redo_studio":true` for a piece whose studio photo is bad, and `"match":{"id":"…"}`.
 
 ### Photos up close (since 1.29)
 

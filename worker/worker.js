@@ -10,6 +10,7 @@
 //   GET  /image   → an AI product photo for one idea (FLUX.1 schnell, FLUX.2 klein 4B as backup)
 //   POST /tryon   → you wearing a piece: your photo and the store's photo of it, drawn by FLUX.2 klein 4B
 //   POST /studio  → a shop's photo of a piece from your closet, from your own photos of it (FLUX.2 klein 9B since 1.12)
+//   POST /cutout  → a piece cut out of the owner's photo of it: the background taken away (Cloudflare Images, no neurons)
 //   POST /studio-check → Gemma 4 (vision) looks at a studio photo next to your photo of the piece: one piece, whole,
 //                   no person, the same piece? (a bad one is never shown: the app tries again or leaves it to Claude)
 //   POST /stylist → what suits you, read from your photos by Gemma 4 (vision) the way a stylist would
@@ -33,7 +34,7 @@
 // On the free plan Cloudflare blocks requests past that instead of charging.
 
 // Bump with the app version so a report shows whether the server was redeployed.
-const SERVER_VERSION = "1.13.1";
+const SERVER_VERSION = "1.14.0";
 const APP_ORIGIN = "https://israeltoledano.github.io";
 // Gemma 4 26B (4B active) is fast and costs about a sixth of Llama 3.3 70B per idea in the free allowance.
 const TEXT_MODEL = "@cf/google/gemma-4-26b-a4b-it";
@@ -131,6 +132,12 @@ async function handle(req, env) {
         try { body = JSON.parse(await req.text()); } catch (e) { throw new HttpError(400, "Request isn't valid JSON"); }
         await checkCode(env, body && body.code);
         return json(await studioCheck(env, body), 200, origin);
+      }
+
+      if (req.method === "POST" && url.pathname === "/cutout") {
+        const fd = await req.formData().catch(() => { throw new HttpError(400, "Request isn't a valid form"); });
+        await checkCode(env, fd.get("code"));
+        return await cutout(env, fd.get("photo"), origin);
       }
 
       if (req.method === "POST" && url.pathname === "/food") {
@@ -1010,7 +1017,8 @@ const STUDIO_SHAPE = { Shirts: "top", "T-shirts": "top", Polos: "top", Knitwear:
 const STUDIO_POSE = {
   top: "shown on an invisible ghost mannequin (no person, no mannequin visible), front view, collar and sleeves in their natural shape, buttoned the way the photos show",
   bottom: "laid perfectly flat, front view, full length, the legs straight and side by side",
-  shoes: "the pair side by side at a three-quarter angle, the right shoe slightly in front",
+  // 1.30 / 1.14: one shoe from the side, the way shops show it: a pair often came out as three shoes
+  shoes: "exactly one single shoe of the pair (not two, not three), in full side profile, the toe pointing left, standing level",
   flat: "laid flat, front view",
 };
 async function studio(env, b, origin) {
@@ -1021,7 +1029,7 @@ async function studio(env, b, origin) {
   const more = clip([b.fabric, b.pattern && b.pattern !== "solid" ? b.pattern : "", b.details].filter(Boolean).join("; "), 260);
   const prompt = `${files.length > 1 ? "Images 0 and 1 are photos" : "Image 0 is a photo"} of one piece of men's clothing (${(type || "a piece").toLowerCase()}${what ? ": " + what : ""}${more ? "; " + more : ""}). ` +
     `In the photos it may be worn by a person, hung, folded, wrinkled, badly lit or partly cut off. ` +
-    `Make a professional e-commerce studio photo of this exact piece alone, ${STUDIO_POSE[shape]}, the whole piece in frame and centred, with room around it. ` +
+    `Make a professional e-commerce studio photo of ${shape === "shoes" ? "one shoe of this exact pair" : "this exact piece"} alone, ${STUDIO_POSE[shape]}, the whole piece in frame and centred, small enough to leave a wide empty margin on all four sides${shape === "bottom" ? ", from the waistband down to both hems" : ""}. ` +
     `Keep it exactly as in the photos: the same colour and shade, the same fabric and texture, pattern, collar, buttons, pockets, seams, logo and proportions. Complete any hidden or cut-off part naturally and add nothing that isn't there. ` +
     `Soft even studio light, a seamless very light warm-grey background (almost white, the same flat tone edge to edge), a soft natural shadow, crisp and sharp. No person, no face, no skin, no hands, no mannequin or neck form, no hanger, no props, no text, no watermark.`;
   const form = new FormData();
@@ -1037,21 +1045,55 @@ async function studio(env, b, origin) {
 }
 const STUDIO_MODEL = "@cf/black-forest-labs/flux-2-klein-9b";
 
+// 1.14: the piece itself, cut out of the owner's photo (nothing drawn): a transparent WebP, at most 900 px. Not stored.
+async function cutout(env, f, origin) {
+  if (!env.IMAGES) throw new HttpError(503, "Cut-outs need the worker's Images binding; it isn't set up yet");
+  if (!f || typeof f !== "object" || !(f.size > 500)) throw new HttpError(400, "Missing a photo of the piece");
+  if (f.size > 2e6) throw new HttpError(413, "That photo is too big");
+  const t0 = Date.now();
+  let r;
+  try {
+    r = (await timeLimit(env.IMAGES.input(f.stream()).transform({ width: 900, height: 900, fit: "scale-down", segment: "foreground" }).output({ format: "image/webp", quality: 88 }), 35000, "Cloudflare Images")).response();
+  } catch (e) {
+    if (e instanceof HttpError) throw e;
+    const m = String((e && e.message) || e).slice(0, 160);
+    throw new HttpError(/9422|limit|quota/i.test(m) ? 503 : 502, "The photo couldn't be cut out (Cloudflare Images: " + m + ")");
+  }
+  return new Response(r.body, { headers: { "Content-Type": "image/webp", "Cache-Control": "no-store", "X-Drape-Ms": String(Date.now() - t0), ...cors(origin) } });
+}
+
 // 1.12: a studio photo is checked before the app shows it. Image 0 is the made photo, image 1 the owner's own photo of the piece.
 const CHECK_SYSTEM = `You check AI-made e-commerce photos of one piece of men's clothing before a shop shows them. Be strict: a customer must see exactly one piece, whole and true to the real one.
 Image 0 is the AI-made studio photo. Image 1 is a real photo of the piece (it may be worn, folded or badly lit: judge the piece, not the photo).
 The photo FAILS if any of these is true:
-- more than one piece, or a duplicated piece (for shoes: anything other than exactly one pair, two shoes; three shoes or one shoe fails);
+- more than one piece, or a duplicated piece (for shoes: one single shoe or one pair is right; three or more shoes fails);
 - the piece is cut off by the edge of the frame (a sleeve, a leg, a hem, a toe or a heel missing);
 - a person, face, skin, hand, leg or a mannequin is visible;
 - it is a different kind of piece, or clearly a different colour, pattern or material from image 1;
 - deformed or garbled parts: melted shapes, extra or missing sleeves, legs, laces, soles, broken logos or text, impossible seams;
 - text, watermark, props or a busy background.
-Answer in JSON only: {"ok": true|false, "problems": ["short phrases, empty when ok"]}`;
+First count and look: how many separate pieces or shoes are in image 0, one by one from left to right, and whether every end of the piece (both hems, both cuffs, toe and heel) is inside the frame.
+Answer in JSON only: {"count": how many separate garments (for shoes: single shoes) are in image 0, "cut_off": true|false, "ok": true|false, "problems": ["short phrases, empty when ok"]}`;
+// 1.14: a cut-out of the owner's own photo: it's the real piece, so only what's in the picture matters.
+const CUT_SYSTEM = `Image 0 is one piece of men's clothing cut out of a real photo (image 1), on white. It will stand for the piece in a closet app. Wrinkles, folds, a tilt and uneven light are all fine.
+It FAILS if any of these is true:
+- a person, face, skin, hand, arm, leg or foot is visible, or the piece is being worn;
+- it doesn't show the whole piece from the front or back: a close-up of a label, a collar or the fabric, or a large part (a sleeve, a leg, half the body) missing;
+- something that isn't the piece is clearly visible: furniture, a chair, a hanger, bedding, another garment;
+- it can't be recognised as the piece described.
+Answer in JSON only: {"count": how many separate garments (for shoes: single shoes) are in image 0, "cut_off": true if a large part of the piece is missing, "ok": true|false, "problems": ["short phrases, empty when ok"]}`;
+// The model's own count and "cut off" decide too, whatever it says in "ok" (it passed a photo of three shoes).
+function checkFails(out, type) {
+  const n = +out.count, no = [];
+  if (n && type === "Shoes" && n > 2) no.push(n + " shoes instead of a pair");
+  if (n && type !== "Shoes" && type !== "Suits" && n > 1) no.push("more than one piece");
+  if (out.cut_off === true || out.cut_off === "true") no.push("the piece is cut off");
+  return no;
+}
 async function studioCheck(env, b) {
   const made = photoUrl(b.made, "The studio photo"), real = photoUrl(b.photo, "The photo of the piece");
   const what = clip([b.colour, b.kind, b.title, b.type].filter(Boolean).join(" · "), 200);
-  const messages = [{ role: "system", content: CHECK_SYSTEM }, { role: "user", content: [{ type: "text", text: `The piece: ${what || "one piece of clothing"}. JSON only.` }, { type: "image_url", image_url: { url: made } }, { type: "image_url", image_url: { url: real } }] }];
+  const messages = [{ role: "system", content: b.cut ? CUT_SYSTEM : CHECK_SYSTEM }, { role: "user", content: [{ type: "text", text: `The piece: ${what || "one piece of clothing"}. JSON only.` }, { type: "image_url", image_url: { url: made } }, { type: "image_url", image_url: { url: real } }] }];
   const tries = [
     [TEXT_MODEL, { messages, max_completion_tokens: 300, temperature: 0, response_format: { type: "json_object" }, chat_template_kwargs: { enable_thinking: false } }],
     [TEXT_MODEL, { messages, max_completion_tokens: 300, temperature: 0 }],
@@ -1065,8 +1107,9 @@ async function studioCheck(env, b) {
     try {
       const out = parseJSON(textOf(await timeLimit(runAI(env, model, input), Math.min(left, 25000), model.split("/").pop())));
       if (out && (typeof out.ok === "boolean" || out.ok === "true" || out.ok === "false")) {
-        const problems = (Array.isArray(out.problems) ? out.problems : []).map((x) => clip(String(x), 80)).filter(Boolean).slice(0, 5);
-        return { ok: out.ok === true || out.ok === "true", problems, model: model.split("/").pop(), ms: Date.now() - t0 };
+        const no = checkFails(out, clip(b.type, 30));
+        const problems = no.concat(Array.isArray(out.problems) ? out.problems : []).map((x) => clip(String(x), 80)).filter(Boolean).slice(0, 5);
+        return { ok: (out.ok === true || out.ok === "true") && !no.length, count: +out.count || null, problems, model: model.split("/").pop(), ms: Date.now() - t0 };
       }
     } catch (e) { if (e instanceof HttpError && e.status === 429) throw e; last = e; }
   }

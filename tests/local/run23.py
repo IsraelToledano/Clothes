@@ -82,9 +82,9 @@ async def main():
         print("   pending", await page.evaluate("claudePending().map((x) => x.id)"), "send buttons", await page.locator('.c-care [data-act="ask-report"]').count()); assert await page.evaluate("claudePending().length") == 0 and await page.locator('.c-care [data-act="ask-report"]').count() == 0
         await page.click('[data-act="closet-claude-send"]'); await page.wait_for_timeout(1500)
         assert await page.evaluate("claudePending().map(x => x.id)") == [iid]; print("   done, then 'Improve again' puts it back in line")
-        # thirteen pieces: ten in a report, the rest next time
+        # thirteen pieces: all in one report (1.30)
         task = await page.evaluate("async () => { for (let k = 0; k < 12; k++) CLOSET.push({id:'z' + k, name:'Piece ' + k, type:'Shirts', photos:0}); const t = await claudeTask(); CLOSET = CLOSET.filter(x => !x.id.startsWith('z')); return t; }")
-        n = len(json.loads(task.split("PIECES: ")[1].strip())); print("   13 waiting:", n, "in this report;", "3 more come" in task); assert n == 10 and "3 more come in the next report" in task
+        n = len(json.loads(task.split("PIECES: ")[1].strip())); print("   13 waiting:", n, "in this report"); assert n == 13 and "more come in the next report" not in task
         await page.click('[data-act="closet-close"]'); await page.wait_for_timeout(200)
         await page.click(f'[data-act="closet-open"][data-v="{iid}"]'); await page.wait_for_selector("#ci-t")
         # 5. Try it on: needs a photo of you; the store's photos of it go to the try-on

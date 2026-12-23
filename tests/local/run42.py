@@ -19,7 +19,7 @@ def ai(route):
         return route.fulfill(status=200, headers=H, body=json.dumps({"image": STUDIO_IMG, "type": "image/jpeg", "model": "flux-2-klein-9b", "ms": 900}))
     if "/inbox" in r.url: return route.fulfill(status=200, headers=H, body='{"updates":[]}')
     if "/backup" in r.url: return route.fulfill(status=200, headers=H, body='{"ok":true,"bytes":10,"items":1}')
-    return route.fulfill(status=200, headers=H, body=json.dumps({"ok": True, "version": "1.12.0"}))
+    return route.fulfill(status=200, headers=H, body=json.dumps({"ok": True, "version": "1.14.0"}))
 def b64(p): return "data:image/jpeg;base64," + base64.b64encode(open(p, "rb").read()).decode()
 async def main():
     async with async_playwright() as p:
@@ -33,7 +33,7 @@ async def main():
                   {"id": "tr", "name": "Navy linen trousers", "type": "Trousers", "colour": "navy", "photos": 1, "claude": "done"},
                   {"id": "od", "name": "Light wash jeans", "type": "Jeans", "colour": "light blue", "photos": 2, "studio": 1, "cover": 1, "claude": "done"},
                   {"id": "og", "name": "Beige crew neck", "type": "Knitwear", "colour": "beige", "photos": 2, "studio": 1, "cover": 1, "claude": "done"}]
-        await page.evaluate("""(c) => { localStorage.clear(); localStorage.setItem('clothes:ai', JSON.stringify({url:'http://drape-ai.test', code:'x', on:true, health:{version:'1.12.0'}})); localStorage.setItem('clothes:studio-auto', '"off"'); localStorage.setItem('clothes:closet', JSON.stringify(c)); }""", closet)
+        await page.evaluate("""(c) => { localStorage.clear(); localStorage.setItem('clothes:ai', JSON.stringify({url:'http://drape-ai.test', code:'x', on:true, health:{version:'1.14.0'}})); localStorage.setItem('clothes:studio-auto', '"off"'); localStorage.setItem('clothes:closet', JSON.stringify(c)); }""", closet)
         await page.reload(); await page.wait_for_timeout(300)
         for id_, n in [("nw", 1), ("as", 1), ("sh", 1), ("tr", 1), ("od", 2), ("og", 2)]:
             for k in range(n): await page.evaluate("async ([id, k, u]) => { const b = await (await fetch(u)).blob(); await IDB.put(cKey({id}, k), b); }", [id_, k, b64(IMG + ("worn-navy-linen.jpg" if k == 0 else "prod/navy-linen.jpg"))])
@@ -47,10 +47,10 @@ async def main():
         c = await page.evaluate("Object.fromEntries(CLOSET.map((x) => [x.id, {photos:x.photos, studio:x.studio, v:x.studioV, bad:x.studioBad, err:x.studioErr}]))")
         for k in ["od", "og", "sh", "tr"]: print("2.", k, c[k])
         print("   made:", STUDIO["n"], "checks:", len(CHECKS), "today:", await page.evaluate("studioToday()"))
-        assert c["od"]["studio"] == 1 and c["od"]["v"] == 2, "the bad old one taken out and a checked one made"
-        assert c["og"]["studio"] == 1 and c["og"]["v"] == 1
+        assert c["od"]["studio"] == 1 and c["od"]["v"] == 3, "the bad old one taken out and a checked one made"
+        assert c["og"]["studio"] == 1 and c["og"]["v"] == 3
         assert c["sh"].get("studio") is None and c["sh"]["bad"] == 1 and "three shoes" in c["sh"]["err"]
-        assert c["tr"]["studio"] == 1 and c["tr"]["v"] == 2 and c["tr"]["photos"] == 2
+        assert c["tr"]["studio"] == 1 and c["tr"]["v"] == 3 and c["tr"]["photos"] == 2
         assert STUDIO["n"] == 4 and len(CHECKS) == 6 and await page.evaluate("studioToday()") == 4
         assert CHECKS[0]["made"].startswith("data:image/jpeg") and CHECKS[0]["photo"].startswith("data:image/jpeg") and len(CHECKS[0]["made"]) < 170000
         # 3. four drawings a day by themselves: none more today; the next day sh is drawn again and fails again
