@@ -706,6 +706,9 @@ textarea::placeholder,input::placeholder{color:#7E7973}
 .c-care{display:flex;flex-direction:column;border-top:1px solid var(--line);margin-top:10px}
 .c-care-row{display:flex;flex-direction:column;gap:8px;padding:18px 0;border-bottom:1px solid var(--line)}
 .c-care-row h2{margin:0;font-family:var(--display);font-weight:400;font-size:20px}
+.fill details{border-top:1px solid var(--line)}.fill details summary{min-height:44px;font-size:15px;color:var(--ink)}
+.fill-l{list-style:none;margin:0;padding:0 0 8px}.fill-l li{padding:9px 0}.fill-l li button{all:unset;cursor:pointer;display:block;width:100%}
+.fill-l li button:focus-visible{outline:1.5px solid var(--ink)}.fill-l b{display:block;font-size:15.5px;font-weight:500}.fill-l small{display:block;margin-top:2px;font-size:14px;line-height:1.45;color:var(--muted)}
 .c-care-row p{margin:0;font-size:13.5px;line-height:1.45;color:var(--muted)}
 .c-care-row .acts2{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
 .c-care-row .acts2 .link-btn{min-height:36px;padding:0;font-size:14px}
@@ -986,7 +989,7 @@ textarea::placeholder,input::placeholder{color:#6E685F}
    ideas, FLUX draws the photos, Google Shopping finds real products). It turns
    on once the access code is entered in the taste profile. Without it, ideas
    come from the SAMPLE_IDEAS list below and still adapt to your votes. */
-const APP_VERSION = "1.30.0";
+const APP_VERSION = "1.31.0";
 const DEFAULT_WORKER = "https://clothes.srul7022.workers.dev";
 const SERVER_EXPECTED = "1.8.0"; // 1.8.0: /studio, a shop's photo of a piece from your own photos // the worker/worker.js version this app was built with
 
@@ -995,7 +998,7 @@ const LS = "clothes:";
 // People on this phone: each person has their own About you, sizes, budget, taste, votes, saved and liked
 // pieces and last search; the AI connection, the catalog and the app are shared. The first person ("me")
 // keeps the original keys (clothes:taste...); others are clothes:<id>:taste...
-const PER_PERSON = ["query", "taste", "prefs", "saved", "liked", "picks", "session", "photos", "stylist", "looks", "closet", "cloud", "outfits", "worn", "today", "gaps", "inspo", "trips", "cwait"];
+const PER_PERSON = ["query", "taste", "prefs", "saved", "liked", "picks", "session", "photos", "stylist", "looks", "closet", "cloud", "outfits", "worn", "today", "gaps", "inspo", "trips", "cwait", "fill"];
 const PEOPLE_MAX = 8;
 let PEOPLE = (() => { try{ return JSON.parse(localStorage.getItem(LS + "people")) || null; }catch(e){ return null; } })();
 if (!PEOPLE || !Array.isArray(PEOPLE.list) || !PEOPLE.list.length) PEOPLE = {list:[{id:"me", name:"Me"}], active:"me"};
@@ -3279,6 +3282,41 @@ async function closetWebMain(id, url){
   toast("That's the main photo now"); render();
 }
 
+/* ---------------- 1.31: what's still to fill in, carried from day to day ---------------- */
+// The list isn't kept apart: it's read from the pieces themselves, so nothing drops off it until it's really done.
+// The log keeps, per day, what was filled in and what was left over when the day's free AI (or its few drawings) ran out.
+let FILL = load("fill", []);
+function fillToday(){ const d = dayKey(); if (!FILL[0] || FILL[0].d !== d) FILL = [{d, done:[], left:0, out:false}].concat(FILL).slice(0, 14); return FILL[0]; }
+function fillNote(it, what){ const f = fillToday(); f.done = f.done.filter((x) => !(x.id === it.id && x.what === what)).concat([{id:it.id, name:it.name || "A piece", what}]).slice(-60); fillLeft(); }
+function fillLeft(){ const f = fillToday(); f.left = fillList().length; f.out = aiOut() || studioToday() >= STUDIO_DAY; save("fill", FILL); }
+// What a piece still misses, in words, or "".
+function fillWhy(it){
+  if (it.sameAs) return "";
+  const back = aiOut() ? "at " + aiBackAt() + ", when the free AI is back" : "";
+  if (it.readWait && !(it.quick > 0)) return "Its photos are read " + (back || "the next time the app opens");
+  const l = [], bare = coverN(it) < 0;
+  if (it.claude !== "done") l.push("Exact model and shop photos: waiting for Claude");
+  if (bare){
+    const own = ownPhotos(it).length > 0, stuck = own && !it.cut && (it.studioBad || 0) >= 2;
+    if (!own) l.push("No photo: add one");
+    else if (stuck) l.push("No good photo came out: a clear one of the whole piece, laid flat, helps");
+    else if (it.studioOff) { if (!it.cut) l.push("No photo: make a studio photo on its page"); }
+    else if (it.claude === "done") l.push("Studio photo: " + (back || (studioToday() >= STUDIO_DAY ? "tomorrow (" + STUDIO_DAY + " a day)" : "next in line")));
+    else if (!it.cut) l.push("Photo: " + (back || (cutWanted(it) ? "being made" : "after Claude's look")));
+  }
+  return l.join(". ");
+}
+const fillList = () => CLOSET.map((it) => ({it, why:fillWhy(it)})).filter((x) => x.why);
+function renderFill(){
+  const l = fillList(), days = FILL.filter((f) => f.done.length || f.left), day = (d) => d === dayKey() ? "Today" : new Date(d + "T12:00").toLocaleDateString("en-GB", {weekday:"long", day:"numeric", month:"long"});
+  const groups = (f) => { const m = {}; for (const x of f.done) (m[x.what] = m[x.what] || []).push(x.name); return Object.entries(m).map(([w, n]) => w + ": " + n.join(", ")).join(". "); };
+  if (!l.length && !days.length) return "";
+  return `<div class="c-care-row fill" aria-label="Still to fill in"><h2>${l.length ? "Still to fill in" : "All filled in"}</h2>
+    <p>${l.length ? l.length + " of " + CLOSET.length + " pieces miss something. Photos continue by themselves each time you open the app, from where they stopped." : "Every piece has its details and its photo."}</p>
+    ${l.length ? `<details${S.fillOpen ? " open" : ""}><summary data-act="fill-open">What's missing</summary><ul class="fill-l">${l.map(({it, why}) => `<li><button type="button" data-act="closet-open" data-v="${esc(it.id)}"><b>${esc(pieceLabel(it))}</b><small>${esc(why)}</small></button></li>`).join("")}</ul></details>` : ""}
+    ${days.length ? `<details${S.fillLog ? " open" : ""}><summary data-act="fill-log">Day by day</summary><ul class="fill-l">${days.map((f) => `<li><b>${esc(day(f.d))}</b><small>${esc((groups(f) || "Nothing filled in") + ". " + (f.left ? f.left + " left" + (f.out ? " when the day's share of the free AI was used up" : "") : "Nothing left"))}</small></li>`).join("")}</ul></details>` : ""}</div>`;
+}
+
 /* ---------------- studio photos: every piece shown the way a shop shows it ---------------- */
 // A piece without a shop photo of it alone (Claude didn't find one, hasn't looked yet, or found one from before
 // 1.20, which may show a model) gets one made: the AI draws the piece alone, from your own photos of it, on the
@@ -3295,7 +3333,7 @@ function studioWanted(it){
   // not when you removed one: then only the button on its page makes another.
   // 1.27: only once Claude has looked for the shop's own photos and found none (a real photo first, the AI's only after),
   // and not after two made in a row didn't pass the check (Claude can be asked to look again on its page).
-  return !it.sameAs && !it.studioOff && it.claude === "done" && (it.studioBad || 0) < 2 && !packN(it).length && !Number.isInteger(it.studio) && ownPhotos(it).length > 0 && !(it.studioErr && !/used up|allowance/i.test(it.studioErr) && Date.now() - (it.studioAt || 0) < 6 * 3600e3);
+  return !it.sameAs && !it.studioOff && it.claude === "done" && ((it.studioBad || 0) < 2 || Date.now() - (it.studioAt || 0) > 7 * 864e5) && !packN(it).length && !Number.isInteger(it.studio) && ownPhotos(it).length > 0 && !(it.studioErr && !/used up|allowance/i.test(it.studioErr) && Date.now() - (it.studioAt || 0) < 6 * 3600e3);
 }
 // A studio photo made before 1.30 is checked once more, by the stricter check (measured edges, shoes counted); one that fails is taken out.
 const studioOld = (it) => Number.isInteger(it.studio) && (it.studioV || 0) < 3 && !packN(it).length && ownPhotos(it).length > 0;
@@ -3394,7 +3432,7 @@ async function cutQueue(){
       }
       const cur = CLOSET.find((x) => x.id === it.id); if (!cur) continue;
       if (got){ const k = cKey(cur, "cut"); if (S.cimg[k]) URL.revokeObjectURL(S.cimg[k]); await IDB.put(k, got); S.cimg[k] = URL.createObjectURL(got); }
-      closetUpdate(cur.id, {cut:got ? Date.now() : 0, cutTry:sig}); if (got) render();
+      closetUpdate(cur.id, {cut:got ? Date.now() : 0, cutTry:sig}); if (got){ fillNote(cur, "Cut-out photo"); render(); }
     }
   }catch(e){ S.cutErr = e.message; }   // no connection, or the free AI used up: the rest are tried the next time
   finally{ CUT_RUN = false; }
@@ -3461,7 +3499,7 @@ async function studioMake(it){
     const k = cKey(cur, n); if (S.cimg[k]){ URL.revokeObjectURL(S.cimg[k]); delete S.cimg[k]; }
     await IDB.put(k, blob);
     closetUpdate(cur.id, {studio:n, photos:Math.max(cur.photos || 0, n + 1), studioAt:Date.now(), studioErr:"", studioOff:false, studioV:3, studioBad:0});
-    closetImgs([cur]);
+    closetImgs([cur]); fillNote(cur, "Studio photo");
   }catch(e){
     const cur = CLOSET.find((x) => x.id === it.id) || it;
     closetUpdate(it.id, {studioAt:Date.now(), studioErr:e.message, studioBad:e instanceof StudioBad ? (cur.studioBad || 0) + 1 : cur.studioBad || 0});
@@ -3474,17 +3512,19 @@ async function studioQueue(){
   if (STUDIO_RUN || !studioOn() || aiOut() || load("studio-auto", "on") === "off") return;
   if (serverAtLeast("1.14.0")) await studioRecheck();   // with the stricter check
   await cutQueue();
+  if (CLOSET.length) fillLeft();
   if (aiOut() || !serverAtLeast("1.14.0")) return;   // only the checked photos (1.30: one shoe, everything whole)
   // the pieces with no photo at all first, then the ones with a cut-out
   const list = CLOSET.filter(studioWanted).sort((a, b) => (a.cut ? 1 : 0) - (b.cut ? 1 : 0)).slice(0, Math.min(STUDIO_AUTO, STUDIO_DAY - studioToday()));
   if (!list.length) return;
   STUDIO_RUN = {n:list.length, done:0, failed:0}; render();
   for (const it of list){
+    if (aiOut()) break;   // the rest carry over to when it's back
     if (!CLOSET.includes(it) || !studioWanted(it) || studioToday() >= STUDIO_DAY){ STUDIO_RUN.done++; continue; }
     try{ await studioMake(it); }catch(e){ STUDIO_RUN.failed++; STUDIO_RUN.err = e.message; }
     STUDIO_RUN.done++; render();
   }
-  const r = STUDIO_RUN; STUDIO_RUN = null;
+  const r = STUDIO_RUN; STUDIO_RUN = null; fillLeft();
   if (r.done - r.failed > 0) toast((r.done - r.failed) + " studio photo" + (r.done - r.failed === 1 ? "" : "s") + " made" + (r.failed ? "; " + r.failed + " didn't work: " + r.err : ""));
   render();
 }
@@ -4907,7 +4947,7 @@ async function claudeApply(){
       if (alone ? packN(it).length >= 4 : (it.web || []).length >= 4) break;
       try{ await addWebPhoto(it, url); it.webSrc.push(url); ph++; if (alone) it.pack = uniq((it.pack || []).concat([it.photos - 1])); }catch(e){ bad++; it.webErr = e.message; }
     }
-    it.claude = "done"; it.improvedAt = Date.now(); n++;
+    it.claude = "done"; it.improvedAt = Date.now(); n++; if (x.redo_studio !== true) fillNote(it, "Claude's update");
     // 1.30: "redo_studio":true takes a bad studio photo out; a new, checked one is made in its place
     if (x.redo_studio === true && Number.isInteger(it.studio)){ await photoDrop(it, it.studio, {studioOff:false, studioErr:"", studioAt:0, studioBad:0, studioV:0}); redo = true; }
   }
@@ -4966,6 +5006,7 @@ function renderCloset(){
     ${STUDIO_RUN ? `<p class="insight-line" style="margin:0" role="status">${ICON.sliders}<span>Making studio photos for the pieces without a shop photo: ${Math.min(STUDIO_RUN.done + 1, STUDIO_RUN.n)} of ${STUDIO_RUN.n}…</span></p>` : ""}
     ${S.inboxNote && Date.now() - S.inboxNote.at < 30 * 60000 ? `<p class="insight-line" style="margin:0">${ICON.check}<span>Claude's update came in: ${esc(S.inboxNote.names.join(", "))}. Open ${S.inboxNote.names.length === 1 ? "it" : "them"} to see.</span></p>` : ""}
     <section class="c-care" aria-label="Claude and backup">
+      ${renderFill()}
       <div class="c-care-row" aria-label="Claude"><h2>Claude</h2><p>${pend ? pend + " piece" + (pend === 1 ? "" : "s") + " to improve: the exact model, more about it, shop photos. Send the report; the answer comes into the app by itself." + (pend > CLAUDE_BATCH ? " " + CLAUDE_BATCH + " go in each report." : "") : "Every piece has been through Claude. New pieces and new photos go to Claude by themselves."}</p>
         <div class="acts2">${pend ? `<button type="button" class="outline-btn" style="width:auto;padding:0 22px" data-act="ask-report">Send to Claude</button>` : ""}<button type="button" class="link-btn" data-act="claude-paste">Paste a block</button></div></div>
       <div class="c-care-row" aria-label="Backup"><h2>Backup</h2><p class="${CLOUD.err ? "bad-text" : ""}">${esc(cloudLine())}</p>
@@ -5458,6 +5499,8 @@ const ACTIONS = {
   "cphoto-open"(el){ const it = CLOSET.find((x) => x.id === S.citem); if (!it) return; S.lbOwn = {id:it.id, n:+el.dataset.n}; S.lightbox = cImg(it, +el.dataset.n); render(); },
   "cphoto-main"(){ if (S.lbOwn) closetPhotoMain(S.lbOwn.id, S.lbOwn.n); },
   "cphoto-del"(){ if (S.lbOwn) closetPhotoDel(S.lbOwn.id, S.lbOwn.n); },
+  "fill-open"(){ S.fillOpen = !S.fillOpen; render(); },
+  "fill-log"(){ S.fillLog = !S.fillLog; render(); },
   "closet-export"(){ closetExport(); },
   lightbox(el){ S.lightbox = el.dataset.v; S.lbOwn = null; S.lbWeb = null; render(); },
   "lightbox-close"(){ S.lightbox = null; S.lbOwn = null; S.lbWeb = null; render(); },
@@ -5727,6 +5770,7 @@ function askSnapshot(){
   for (const x of CLOSET.slice(0, 40)) L.push(`  ${[x.name, x.type, x.colour, x.brand, x.size && "size " + x.size].filter(Boolean).join(" / ")} | id ${x.id} | added ${x.src || "-"} | claude ${x.claude || "-"}${x.model ? " | model " + x.model : ""}${x.info ? " | info yes" : ""} | photos ${x.photos || 0} (web kept ${(x.web || []).length}, alone ${packN(x).length}, web shown ${(x.webPhotos || []).length}) | main ${coverKind(x)} | studio ${Number.isInteger(x.studio) ? "yes" : x.studioErr ? "failed: " + x.studioErr : studioWanted(x) ? "waiting" : "-"}${x.cut ? " | cut-out yes" : x.cutTry ? " | cut-out: no photo good enough" : ""}${x.webErr ? " | photo error: " + x.webErr : ""}${(x.webSrc || []).length ? " | shop photos: " + x.webSrc.join(" ") : ""}`);
   if (S.lastUpdate) L.push(`  LAST UPDATE: ${JSON.stringify(S.lastUpdate)}`);
   L.push(`AI USE (calls that run a model, phone time):\n${aiLogLines() || "  none yet"}`);
+  { const l = fillList(); L.push(`STILL TO FILL IN: ${l.length}${l.map(({it, why}) => "\n  " + it.name + " | id " + it.id + " | " + why).join("")}\nFILLED IN, BY DAY: ${JSON.stringify(FILL.slice(0, 7))}`); }
   if (S.cutErr) L.push("CUT-OUTS stopped: " + S.cutErr);
   L.push(`CLOUD: ${cloudLine()}   INBOX: ${S.inboxAt ? "looked " + ago(S.inboxAt) + (S.inboxErr ? ", error: " + S.inboxErr : ", ok") : "not yet"}${S.inboxNote ? ", last came in: " + S.inboxNote.names.join(", ") : ""}`);
   if (S.claudeTask) L.push(S.claudeTask);
