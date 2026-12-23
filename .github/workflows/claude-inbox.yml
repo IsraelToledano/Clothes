@@ -19,6 +19,10 @@ on:
         description: "Keys of waiting updates to take back (comma-separated), e.g. one sent by mistake"
         required: false
         default: ""
+      list_key:
+        description: "To get what's still to fill in the closet: a public key (scripts/closet-todo.mjs keys); the list comes encrypted to it"
+        required: false
+        default: ""
 
 permissions:
   id-token: write
@@ -51,3 +55,20 @@ jobs:
           fi
           # What's still waiting for the app (keys and sizes only)
           curl -sS "$API" -H "X-Drape-Code: $TOKEN" | jq -r '"Waiting: " + ([.updates[] | .key + " (" + (.body.items | length | tostring) + " pieces)"] | join(", "))'
+      # What's still to fill in the closet, from its cloud backup, encrypted to the key of the chat that asked
+      - uses: actions/checkout@v4
+        if: ${{ inputs.list_key != '' }}
+      - name: What's still to do, encrypted
+        if: ${{ inputs.list_key != '' }}
+        run: |
+          set -eu
+          TOKEN=$(curl -sS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=drape-claude-inbox" | jq -r .value)
+          echo "::add-mask::$TOKEN"
+          PERSON=$(jq -r '.inputs.person' "$GITHUB_EVENT_PATH") LIST_KEY=$(jq -r '.inputs.list_key' "$GITHUB_EVENT_PATH") \
+            TOKEN=$TOKEN API=https://clothes.srul7022.workers.dev node scripts/closet-todo.mjs
+      - uses: actions/upload-artifact@v4
+        if: ${{ inputs.list_key != '' }}
+        with:
+          name: closet-todo
+          path: closet-todo.bin
+          retention-days: 1
