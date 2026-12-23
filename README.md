@@ -71,6 +71,11 @@ On the phone, tap the version badge next to the logo (or **Update app** in the t
 
 AI-drawn photos on the free plan were too generic and too slow, so Drape shows real products: real photos, prices and links.
 
+### Photos up close (since 1.29)
+
+- **Hold a photo to see it big**: in *Edit the look*, and on a look's own plate (Home, your looks), a long press on a piece pops its photo up large with its name, and it stays until you tap. A plain tap still picks or opens the piece, and scrolling never counts as a hold. A one-line hint shows until the first time you use it.
+- **Bigger shoes**: a shop's photo of shoes is mostly empty background, so in a look they're cut to the shoes themselves (on the phone, only for showing; the kept photo doesn't change), they get more of the plate, and a wider tile in the edit screen. A photo without a plain background stays as it is.
+
 ### Clothes only, never a model (since 1.28)
 
 Every photo of a garment in Drape shows the garment alone: no model, no person, no face, hands, legs or feet.
