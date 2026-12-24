@@ -39,8 +39,8 @@ async def main():
         await page.click('[data-act="cadd-read"]'); await page.wait_for_function("!S.cadd && CLOSET.length === 1", timeout=8000); await page.wait_for_timeout(300)
         it = await page.evaluate("CLOSET[0]"); out = await page.evaluate("[aiOut(), new Date(AI_OUT).toISOString()]"); toast = await page.evaluate("S.toast && S.toast.text")
         print("1. added while out:", {k: it.get(k) for k in ("name", "photos", "readWait", "quick")}, "| out until", out, "|", toast)
-        assert it["photos"] == 3 and it["readWait"] > 0 and it["quick"] == 0 and out[0] and out[1].endswith("T00:03:00.000Z") and toast.startswith("Added: read at")
-        card = await page.inner_text(".sv-grid li:first-child"); print("   card:", card.replace("\n", " | ")); assert "A new piece" in card and "read at" in card.lower()
+        assert it["photos"] == 3 and it["readWait"] > 0 and it["quick"] == 0 and out[0] and await page.evaluate("AI_OUT - Date.now()") <= 3600e3 and toast.startswith("Added: it's read when the free AI is back")
+        card = await page.inner_text(".sv-grid li:first-child"); print("   card:", card.replace("\n", " | ")); assert "A new piece" in card and "to be read" in card.lower()
         await page.screenshot(path=OUT + "w1-waiting.png")
         await page.click('.sv-grid [data-act="closet-open"]'); await page.wait_for_timeout(300)
         assert "Waiting to be read" in await page.inner_text(".pc-worn"); await page.click('[data-act="closet-close"]')
@@ -70,14 +70,14 @@ async def main():
         # 6. any AI call that hits the used-up answer: one plain line, nothing about Cloudflare or paid plans
         await page.evaluate("AI_OUT = 0; save('ai-out', 0)")
         msg = await page.evaluate("aiCall('/outfits', {}).then(() => '', (e) => e.message)"); print("6. used-up message:", msg)
-        assert msg.startswith("Today's free AI is used up: it's back at") and "Cloudflare" not in msg and await page.evaluate("aiOut()")
+        assert msg.startswith("Today's free AI is used up: Drape tries again at") and "Cloudflare" not in msg and await page.evaluate("aiOut()")
         # 7. a review left from 1.24 with Cloudflare's words, restored after the update
         await page.evaluate("AI_OUT = 0; save('ai-out', 0)")
         await add(page, [IMG + "prod/navy-shirt.jpg", IMG + "label.jpg"])
         await page.evaluate("Object.assign(S.cadd, {state:'review', items:[Object.assign(blankPiece(), {src:S.cadd.shots[0], on:true})], extra:S.cadd.shots.slice(1), labelsAt:[], err:\"Couldn't read the photos (\" + " + json.dumps(RAW) + " + \"). Fill in what you know, or try again.\"}); caddKeep()")
         await page.reload(); await page.wait_for_function("S.cadd && S.cadd.state === 'review'", timeout=5000); await page.wait_for_timeout(300)
         sheet = await page.inner_text(".sheet"); print("7. restored review:", sheet.split("\n")[1][:120])
-        assert "Cloudflare" not in sheet and "Drape reads it by itself at" in sheet and await page.evaluate("aiOut()") and "Read the photos again" not in sheet
+        assert "Cloudflare" not in sheet and "Drape reads it by itself when the free AI is back" in sheet and await page.evaluate("aiOut()") and "Read the photos again" not in sheet
         y = await page.evaluate("[document.querySelector('.sheet [data-act=\"cadd-later\"]').getBoundingClientRect().top, document.querySelector('.sheet input').getBoundingClientRect().top]")
         assert y[0] < y[1], y   # the button is above the form, under the line
         await page.screenshot(path=OUT + "w2-restored.png")

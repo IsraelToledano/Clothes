@@ -76,6 +76,8 @@ AI-drawn photos on the free plan were too generic and too slow, so Drape shows r
 
 The bottom of the closet lists every piece that still misses something and why (waiting for Claude, for the free AI to be back, for tomorrow's drawings, or for a clearer photo), and a day-by-day log of what was filled in and how many were left when the day's free AI ran out. The list is read from the pieces themselves, so nothing drops off until it's done; the work goes on from there each time the app opens. A piece whose studio photos failed twice is tried again after a week. The Drape report carries the list and the log.
 
+1.31.1: Cloudflare's allowance doesn't always come back at 00:00 UTC: it can stay blocked for hours, by reports up to a day after the last use. One refusal just after midnight used to make the app wait for the *next* midnight, so a whole day was lost. Now it tries again every hour and goes on as soon as it's back.
+
 ### A photo for every piece, and whole ones only (since 1.30; server 1.14)
 
 - **Cut-outs**: a piece with no shop photo and no studio photo yet shows itself, cut out of your own photo of it (`POST /cutout`: Cloudflare Images takes the background away, 5,000 a month free, none of the AI allowance, never charged). The phone keeps the piece only when it's whole; Gemma 4 then checks it's the piece alone (no person, no furniture, not a label close-up). A shop photo or a studio photo takes its place when there is one. The cut-out isn't in the backup: it's made again.
