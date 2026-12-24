@@ -483,11 +483,11 @@ try {
       // 1.30: cut-outs, the real Cloudflare Images: the store's photo of a piece comes out whole; the made-up man's photo is refused (a person)
       try {
         const x = (R.app.v130 = {});
-        for (const [name, file] of [["piece", "closet-piece.jpg"], ["person", "portrait.jpg"]]) {
+        for (const [name, file, type] of [["piece", "closet-piece.jpg", "Shirts"], ["person", "portrait.jpg", "Coats"]]) {   // the piece is a shirt: called a coat, it was refused for that
           if (!fs.existsSync(path.join(OUT, file))) { x[name] = "no photo"; continue; }
           const src = "data:image/jpeg;base64," + fs.readFileSync(path.join(OUT, file)).toString("base64");
-          const r = await page.evaluate(async (src) => {
-            const it = { id: "livecut", photos: 1, name: "a piece", type: "Coats", kind: "", colour: "" };
+          const r = await page.evaluate(async ({ src, type }) => {
+            const it = { id: "livecut", photos: 1, name: "a piece", type, kind: "", colour: "" };
             try {
               const b = await (await fetch(src)).blob(); await IDB.put(cKey(it, 0), b);
               const t = Date.now(), c = await cutFetch(b), ms = Date.now() - t, tidy = await cutTidy(c);
@@ -497,7 +497,7 @@ try {
               const url = tidy ? await new Promise((ok) => { const f = new FileReader(); f.onload = () => ok(f.result); f.readAsDataURL(tidy); }) : "";
               return { ms, type: c.type, size: im.width + "x" + im.height, clear: +(clear / (d.length / 4)).toFixed(2), whole: !!tidy, check, url };
             } catch (e) { return { err: e.message }; } finally { await IDB.del(cKey(it, 0)); }
-          }, src);
+          }, { src, type });
           if (r.url) fs.writeFileSync(path.join(OUT, "v130-cut-" + name + ".jpg"), Buffer.from(r.url.split(",")[1], "base64"));
           delete r.url; x[name] = r;
         }
