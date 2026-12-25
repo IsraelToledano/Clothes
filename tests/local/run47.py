@@ -8,14 +8,17 @@ from PIL import Image, ImageDraw; import io
 def whole():
     m = Image.new("RGBA", (300, 400), (0, 0, 0, 0)); ImageDraw.Draw(m).rectangle((80, 80, 220, 320), fill=(150, 80, 90, 255)); b = io.BytesIO(); m.save(b, "PNG"); return b.getvalue()
 WHOLE = whole()
+def tiny():
+    m = Image.new("RGBA", (300, 400), (0, 0, 0, 0)); ImageDraw.Draw(m).rectangle((100, 100, 110, 110), fill=(9, 9, 9, 255)); b = io.BytesIO(); m.save(b, "PNG"); return b.getvalue()
+TINY = tiny()
 H = {"Content-Type": "application/json", "Access-Control-Allow-Origin": "*"}
-N = {"cut": 0, "now": 0, "most": 0, "studio": 0, "put": 0}; FAIL = {"cut": set(), "put": 0}; STORE = {}
+N = {"cut": 0, "now": 0, "most": 0, "studio": 0, "put": 0}; FAIL = {"cut": set(), "put": 0}; STORE = {}; SCRAP = []
 async def ai(route):
     r = route.request
     if "/cutout" in r.url:
         N["cut"] += 1; k = N["cut"]; N["now"] += 1; N["most"] = max(N["most"], N["now"]); await asyncio.sleep(.15); N["now"] -= 1
         if k in FAIL["cut"]: return await route.fulfill(status=502, headers=H, body='{"error":"The photo couldn\'t be cut out"}')
-        return await route.fulfill(status=200, headers={**H, "Content-Type": "image/png"}, body=WHOLE)
+        return await route.fulfill(status=200, headers={**H, "Content-Type": "image/png"}, body=TINY if SCRAP and SCRAP.pop() else WHOLE)
     if "/studio-check" in r.url: return await route.fulfill(status=200, headers=H, body='{"ok":true,"problems":[]}')
     if "/studio" in r.url: N["studio"] += 1; return await route.fulfill(status=502, headers=H, body='{"error":"no"}')
     if "/inbox" in r.url: return await route.fulfill(status=200, headers=H, body='{"updates":[]}')
@@ -43,6 +46,11 @@ async def main():
         snap = await page.evaluate("askSnapshot()"); assert "CUT-OUTS: 2 to make" in snap and snap.count("cut-out not made yet") == 2
         # 2. the next time only those two
         await page.evaluate("cutQueue()"); assert N["cut"] == 10 and await page.evaluate("CLOSET.every((x) => x.cut) && S.cutErr === ''")
+        # 2b. closed halfway: a photo already found not good enough isn't sent again
+        await page.evaluate("async () => { const f = await IDB.get(cKey(CLOSET[7], 0)); await IDB.put(cKey(CLOSET[7], 1), f); closetUpdate('p7', {photos:2, cut:0, cutTry:'', cutNo:{sig:'1:0,1', n:[0]}}); }")
+        n = N["cut"]; await page.evaluate("cutQueue()"); assert N["cut"] == n + 1 and await page.evaluate("!!CLOSET[7].cut && !CLOSET[7].cutNo && CLOSET[7].cutTry === '1:0,1'")
+        SCRAP.append(1); n = N["cut"]; await page.evaluate("closetUpdate('p7', {cut:0, cutTry:''}); window.keepU = closetUpdate; window.seen = []; closetUpdate = (id, x) => { seen.push(x); keepU(id, x); }; 0"); await page.evaluate("cutQueue()"); await page.evaluate("closetUpdate = keepU")
+        assert N["cut"] == n + 2 and await page.evaluate("JSON.stringify(seen[0])") == '{"cutNo":{"sig":"1:0,1","n":[0]}}'
         # 3. two starts at once are one run: each piece drawn once
         await page.evaluate("""async () => { for (const x of CLOSET.slice(0, 2)) closetUpdate(x.id, {claude:"done"}); localStorage.setItem('clothes:studio-auto', '"on"'); await Promise.all([studioQueue(), studioQueue()]); }"""); print("3. drawn", N["studio"]); assert N["studio"] == 2
         # 4. a dropped upload goes again by itself, packed; it opens again; so does an unpacked one from before

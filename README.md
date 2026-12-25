@@ -80,6 +80,8 @@ The bottom of the closet lists every piece that still misses something and why (
 
 1.31.2: cut-outs are made three at a time, and a piece that fails no longer holds up the ones after it (they waited for the next visit, and then again). Opening the app and then the closet no longer starts two runs side by side. The cloud backup goes up packed (gzip; older backups still open), a dropped upload is tried again by itself, and a big one isn't started as you leave the app, when the phone cuts it off.
 
+1.31.3: a photo already found not good enough for a cut-out is remembered at once, so closing the app halfway through a piece doesn't make it start over.
+
 ### A photo for every piece, and whole ones only (since 1.30; server 1.14)
 
 - **Cut-outs**: a piece with no shop photo and no studio photo yet shows itself, cut out of your own photo of it (`POST /cutout`: Cloudflare Images takes the background away, 5,000 a month free, none of the AI allowance, never charged). The phone keeps the piece only when it's whole; Gemma 4 then checks it's the piece alone (no person, no furniture, not a label close-up). A shop photo or a studio photo takes its place when there is one. The cut-out isn't in the backup: it's made again.

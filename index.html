@@ -989,7 +989,7 @@ textarea::placeholder,input::placeholder{color:#6E685F}
    ideas, FLUX draws the photos, Google Shopping finds real products). It turns
    on once the access code is entered in the taste profile. Without it, ideas
    come from the SAMPLE_IDEAS list below and still adapt to your votes. */
-const APP_VERSION = "1.31.2";
+const APP_VERSION = "1.31.3";
 const DEFAULT_WORKER = "https://clothes.srul7022.workers.dev";
 const SERVER_EXPECTED = "1.8.0"; // 1.8.0: /studio, a shop's photo of a piece from your own photos // the worker/worker.js version this app was built with
 
@@ -3439,17 +3439,21 @@ async function cutAll(){
 }
 async function cutOne(it){
   let got = null; const sig = cutSig(it);
-  for (const n of ownPhotos(it).slice(0, 3)){
+  // 1.31.3: a photo already found not good enough isn't tried again when the app was closed halfway through the piece
+  const no = it.cutNo && it.cutNo.sig === sig ? it.cutNo.n.slice() : [];
+  const skip = (n) => { no.push(n); closetUpdate(it.id, {cutNo:{sig, n:no.slice()}}); };
+  for (const n of ownPhotos(it).slice(0, 3).filter((n) => !no.includes(n))){
     const b = await IDB.get(cKey(it, n)); if (!b) continue;
     // the phone drops a request when you leave the app for a moment: once more, then the next visit
     const cut = await cutFetch(b).catch(async (e) => { if (!(e instanceof TypeError) && e.name !== "AbortError") throw e; await new Promise((ok) => setTimeout(ok, 1500)); return cutFetch(b); })
       .catch((e) => { throw e instanceof TypeError ? new Error("No connection to the AI server") : e.name === "AbortError" ? new Error("The cut-out took too long") : e; });
-    const t = await cutTidy(cut); if (!t) continue;
+    const t = await cutTidy(cut); if (!t){ skip(n); continue; }
     const c = await studioCheck(it, t, n); if (c.ok){ got = t; break; }
+    skip(n);
   }
   const cur = CLOSET.find((x) => x.id === it.id); if (!cur) return;
   if (got){ const k = cKey(cur, "cut"); if (S.cimg[k]) URL.revokeObjectURL(S.cimg[k]); await IDB.put(k, got); S.cimg[k] = URL.createObjectURL(got); }
-  closetUpdate(cur.id, {cut:got ? Date.now() : 0, cutTry:sig}); if (got){ fillNote(cur, "Cut-out photo"); render(); }
+  closetUpdate(cur.id, {cut:got ? Date.now() : 0, cutTry:sig, cutNo:null}); if (got){ fillNote(cur, "Cut-out photo"); render(); }
 }
 async function studioFetch(it, again){
   const fd = new FormData();
