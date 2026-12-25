@@ -34,7 +34,7 @@
 // On the free plan Cloudflare blocks requests past that instead of charging.
 
 // Bump with the app version so a report shows whether the server was redeployed.
-const SERVER_VERSION = "1.14.0";
+const SERVER_VERSION = "1.14.1";
 const APP_ORIGIN = "https://israeltoledano.github.io";
 // Gemma 4 26B (4B active) is fast and costs about a sixth of Llama 3.3 70B per idea in the free allowance.
 const TEXT_MODEL = "@cf/google/gemma-4-26b-a4b-it";
@@ -1090,6 +1090,13 @@ function checkFails(out, type) {
   if (out.cut_off === true || out.cut_off === "true") no.push("the piece is cut off");
   return no;
 }
+// 1.14.1: a pair of shoes is a right photo, but the model calls two shoes "more than one piece": that alone doesn't refuse them.
+function checkVerdict(out, type) {
+  const no = checkFails(out, type), said = (Array.isArray(out.problems) ? out.problems : []).map((x) => clip(String(x), 80)).filter(Boolean), n = +out.count;
+  const pair = type === "Shoes" && (n === 1 || n === 2), left = pair ? said.filter((x) => !/^\W*(more than one (piece|shoe|item|garment)|two (separate )?(shoes|pieces)|(a )?duplicated? (piece|shoe))\W*$/i.test(x)) : said;
+  const ok = out.ok === true || out.ok === "true" || (pair && said.length > 0 && !left.length);
+  return { ok: ok && !no.length, problems: no.concat(left).slice(0, 5) };
+}
 async function studioCheck(env, b) {
   const made = photoUrl(b.made, "The studio photo"), real = photoUrl(b.photo, "The photo of the piece");
   const what = clip([b.colour, b.kind, b.title, b.type].filter(Boolean).join(" · "), 200);
@@ -1107,9 +1114,8 @@ async function studioCheck(env, b) {
     try {
       const out = parseJSON(textOf(await timeLimit(runAI(env, model, input), Math.min(left, 25000), model.split("/").pop())));
       if (out && (typeof out.ok === "boolean" || out.ok === "true" || out.ok === "false")) {
-        const no = checkFails(out, clip(b.type, 30));
-        const problems = no.concat(Array.isArray(out.problems) ? out.problems : []).map((x) => clip(String(x), 80)).filter(Boolean).slice(0, 5);
-        return { ok: (out.ok === true || out.ok === "true") && !no.length, count: +out.count || null, problems, model: model.split("/").pop(), ms: Date.now() - t0 };
+        const { ok, problems } = checkVerdict(out, clip(b.type, 30));
+        return { ok, count: +out.count || null, problems, model: model.split("/").pop(), ms: Date.now() - t0 };
       }
     } catch (e) { if (e instanceof HttpError && e.status === 429) throw e; last = e; }
   }
