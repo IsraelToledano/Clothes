@@ -52,7 +52,7 @@ async def main():
         # 2. the queue: jeans' photo out (then cut out and drawn again), fine kept; cut-outs for the rest
         CUT[:] = [WHOLE, CUTOFF, WHOLE, SCRAPS, WHOLE, WHOLE]; REFUSE[:] = [False, False, False, True]   # checks: fine, tee, two, arm
         await page.evaluate("localStorage.setItem('clothes:studio-auto', '\"on\"')")
-        await page.evaluate("studioQueue()"); await page.wait_for_timeout(500)
+        await page.evaluate("CUT_LANES = 1; studioQueue()"); await page.wait_for_timeout(500)   # one at a time, for the order of the answers
         c = await page.evaluate("Object.fromEntries(CLOSET.map((x) => [x.id, {cut:!!x.cut, v:x.studioV, studio:x.studio, kind:coverKind(x), err:x.studioErr || ''}]))")
         for k in ["tee", "two", "bad", "arm", "jeans", "fine"]: print("2.", k, c[k])
         assert c["tee"]["kind"] == "cut" and c["two"]["kind"] == "cut", "a cut-off photo is passed over for the next one"

@@ -989,7 +989,7 @@ textarea::placeholder,input::placeholder{color:#6E685F}
    ideas, FLUX draws the photos, Google Shopping finds real products). It turns
    on once the access code is entered in the taste profile. Without it, ideas
    come from the SAMPLE_IDEAS list below and still adapt to your votes. */
-const APP_VERSION = "1.31.1";
+const APP_VERSION = "1.31.2";
 const DEFAULT_WORKER = "https://clothes.srul7022.workers.dev";
 const SERVER_EXPECTED = "1.8.0"; // 1.8.0: /studio, a shop's photo of a piece from your own photos // the worker/worker.js version this app was built with
 
@@ -3299,7 +3299,8 @@ function fillWhy(it){
   if (it.readWait && !(it.quick > 0)) return "Its photos are read " + (back || "the next time the app opens");
   const l = [], bare = coverN(it) < 0;
   if (it.claude !== "done") l.push("Exact model and shop photos: waiting for Claude");
-  if (bare){
+  if (bare && !back && aiOn() && cutWanted(it)) l.push("Photo: being made, keep the app open for a few minutes");
+  else if (bare){
     const own = ownPhotos(it).length > 0, stuck = own && !it.cut && (it.studioBad || 0) >= 2;
     if (!own) l.push("No photo: add one");
     else if (stuck) l.push("No good photo came out: a clear one of the whole piece, laid flat, helps");
@@ -3420,25 +3421,35 @@ async function cutFetch(b){
     return await r.blob();
   }finally{ clearTimeout(t); }
 }
-let CUT_RUN = false;
-async function cutQueue(){
-  if (CUT_RUN || !aiOn() || !serverAtLeast("1.14.0") || aiOut()) return;
-  CUT_RUN = true; S.cutErr = "";
-  try{
-    for (const it of CLOSET.filter(cutWanted)){
-      if (aiOut()) break;
-      let got = null; const sig = cutSig(it);
-      for (const n of ownPhotos(it).slice(0, 3)){
-        const b = await IDB.get(cKey(it, n)); if (!b) continue;
-        const t = await cutTidy(await cutFetch(b)); if (!t) continue;
-        const c = await studioCheck(it, t, n); if (c.ok){ got = t; break; }
-      }
-      const cur = CLOSET.find((x) => x.id === it.id); if (!cur) continue;
-      if (got){ const k = cKey(cur, "cut"); if (S.cimg[k]) URL.revokeObjectURL(S.cimg[k]); await IDB.put(k, got); S.cimg[k] = URL.createObjectURL(got); }
-      closetUpdate(cur.id, {cut:got ? Date.now() : 0, cutTry:sig}); if (got){ fillNote(cur, "Cut-out photo"); render(); }
+// 1.31.2: three pieces at a time, and one that fails no longer holds up the rest: it's left for the next visit.
+let CUT_RUN = null, CUT_LANES = 3;
+function cutQueue(){ return CUT_RUN || (CUT_RUN = cutAll().finally(() => { CUT_RUN = null; })); }
+async function cutAll(){
+  if (!aiOn() || !serverAtLeast("1.14.0") || aiOut()) return;
+  const todo = CLOSET.filter(cutWanted); let stop = false;
+  if (todo.length) S.cutErr = "";
+  const lane = async () => {
+    while (todo.length && !stop && !aiOut()){
+      const it = todo.shift();
+      try{ await cutOne(it); }
+      catch(e){ S.cutErr = (it.name || "A piece") + ": " + e.message; if (/quota|limit|isn't set up/i.test(e.message)) stop = true; }
     }
-  }catch(e){ S.cutErr = e.message; }   // no connection, or the free AI used up: the rest are tried the next time
-  finally{ CUT_RUN = false; }
+  };
+  await Promise.all(Array.from({length:CUT_LANES}, lane));
+}
+async function cutOne(it){
+  let got = null; const sig = cutSig(it);
+  for (const n of ownPhotos(it).slice(0, 3)){
+    const b = await IDB.get(cKey(it, n)); if (!b) continue;
+    // the phone drops a request when you leave the app for a moment: once more, then the next visit
+    const cut = await cutFetch(b).catch(async (e) => { if (!(e instanceof TypeError) && e.name !== "AbortError") throw e; await new Promise((ok) => setTimeout(ok, 1500)); return cutFetch(b); })
+      .catch((e) => { throw e instanceof TypeError ? new Error("No connection to the AI server") : e.name === "AbortError" ? new Error("The cut-out took too long") : e; });
+    const t = await cutTidy(cut); if (!t) continue;
+    const c = await studioCheck(it, t, n); if (c.ok){ got = t; break; }
+  }
+  const cur = CLOSET.find((x) => x.id === it.id); if (!cur) return;
+  if (got){ const k = cKey(cur, "cut"); if (S.cimg[k]) URL.revokeObjectURL(S.cimg[k]); await IDB.put(k, got); S.cimg[k] = URL.createObjectURL(got); }
+  closetUpdate(cur.id, {cut:got ? Date.now() : 0, cutTry:sig}); if (got){ fillNote(cur, "Cut-out photo"); render(); }
 }
 async function studioFetch(it, again){
   const fd = new FormData();
@@ -3510,8 +3521,10 @@ async function studioMake(it){
   }finally{ S.studioNow = null; render(); }
 }
 // By themselves, one at a time, when the closet opens (and a little after the app does).
-let STUDIO_RUN = null;
-async function studioQueue(){
+let STUDIO_RUN = null, STUDIO_Q = null;
+// One run at a time: opening the app and then the closet used to start two side by side.
+function studioQueue(){ return STUDIO_Q || (STUDIO_Q = studioAll().finally(() => { STUDIO_Q = null; })); }
+async function studioAll(){
   if (STUDIO_RUN || !studioOn() || aiOut() || load("studio-auto", "on") === "off") return;
   if (serverAtLeast("1.14.0")) await studioRecheck();   // with the stricter check
   await cutQueue();
@@ -4794,18 +4807,29 @@ async function backupData(){
   return {app:"drape", kind:"closet", version:2, appVersion:APP_VERSION, person:person().name, at:new Date().toISOString(), items:CLOSET, photos,
     more:{prefs:PREFS, taste:TASTE, saved:SAVED, liked:LIKED, picks:PICKS, myPhotos:PHOTOS, stylist:STYLIST, outfits:OUTFITS, worn:WORN, gaps:GAPS, inspo:INSPO, trips:TRIPS}};
 }
+// 1.31.2: packed (about a quarter smaller: a photo written as text), so it goes up faster and stays under the 24 MB limit.
+const canPack = typeof CompressionStream === "function" && typeof DecompressionStream === "function";
+const cloudPack = (text) => canPack ? new Response(new Blob([text]).stream().pipeThrough(new CompressionStream("gzip"))).blob() : text;
+async function cloudUnpack(buf){
+  const b = new Uint8Array(buf); if (b[0] !== 0x1f || b[1] !== 0x8b) return JSON.parse(new TextDecoder().decode(b));   // from before 1.31.2
+  return await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("gzip"))).json();
+}
 async function cloudBackup(force){
   if (!cloudOn() || S.cloudBusy) return;
   if (!force && (!CLOUD.dirty || Date.now() - CLOUD.at < 3 * 60000)) return;
   S.cloudBusy = true; if (S.screen === "closet") render();
   try{
-    const body = JSON.stringify(await backupData()), day = new Date().toISOString().slice(0, 10);
+    const body = await cloudPack(JSON.stringify(await backupData())), day = new Date().toISOString().slice(0, 10);
     const q = "?person=" + encodeURIComponent(person().name) + "&items=" + CLOSET.length + "&app=" + APP_VERSION + (CLOUD.day !== day ? "&daily=1" : "");
     const r = await fetch(workerBase() + "/backup" + q, {method:"PUT", headers:{"Content-Type":"application/json", "X-Drape-Code":AI.code}, body});
     const j = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error(j.error || "AI server error " + r.status);
-    Object.assign(CLOUD, {at:Date.now(), dirty:false, day, err:"", bytes:j.bytes || body.length, items:CLOSET.length});
-  }catch(e){ CLOUD.err = e instanceof TypeError ? "No connection to the AI server" : e.message; }
+    Object.assign(CLOUD, {at:Date.now(), dirty:false, day, err:"", bytes:j.bytes || body.size || body.length, items:CLOSET.length}); S.cloudTries = 0;
+  }catch(e){
+    CLOUD.err = e instanceof TypeError ? "No connection to the AI server" : e.message; CLOUD.dirty = true;
+    // a dropped upload (the phone stops it when you leave the app) goes again by itself, three times a visit
+    if (e instanceof TypeError && (S.cloudTries = (S.cloudTries || 0) + 1) <= 3){ clearTimeout(S.cloudT); S.cloudT = setTimeout(() => { if (document.visibilityState === "visible") cloudBackup(true); }, 30000 * S.cloudTries); }
+  }
   save("cloud", CLOUD); S.cloudBusy = false;
   if (S.screen === "closet") render();
 }
@@ -4823,7 +4847,7 @@ async function cloudRestore(at){
     S.cloudList = Object.assign(S.cloudList || {}, {state:"busy"}); render();
     const r = await fetch(workerBase() + "/backup?person=" + encodeURIComponent(person().name) + "&at=" + encodeURIComponent(at), {headers:{"X-Drape-Code":AI.code}});
     if (!r.ok){ const j = await r.json().catch(() => ({})); throw new Error(j.error || "AI server error " + r.status); }
-    const n = await closetImportData(await r.json(), true);
+    const n = await closetImportData(await cloudUnpack(await r.arrayBuffer()), true);
     S.cloudList = null; toast(n ? n + " pieces back from the cloud" : "Your closet already has everything in that backup");
   }catch(e){ S.cloudList = Object.assign(S.cloudList || {}, {state:"done", err:e.message}); }
   render();
@@ -4831,7 +4855,7 @@ async function cloudRestore(at){
 function cloudLine(){
   if (!aiOn()) return "Turn the AI on in the profile to keep your closet in the cloud as well.";
   if (S.cloudBusy) return "Backing up to the cloud…";
-  if (CLOUD.err) return "The last backup didn't go up: " + CLOUD.err;
+  if (CLOUD.err) return "The last backup didn't go up: " + CLOUD.err + (CLOUD.err === "No connection to the AI server" ? ". It's tried again by itself" : "");
   if (CLOUD.at) return "In the cloud: backed up " + (ago(CLOUD.at) === "now" ? "just now" : ago(CLOUD.at) + " ago") + " (" + CLOUD.items + " pieces, " + (CLOUD.bytes > 1e6 ? (CLOUD.bytes / 1e6).toFixed(1) + " MB" : Math.round(CLOUD.bytes / 1024) + " KB") + ")" + (CLOUD.dirty ? "; changes since go up in a few minutes" : "");
   return "Not in the cloud yet: it goes up by itself a little after a change.";
 }
@@ -5770,11 +5794,11 @@ function askSnapshot(){
   L.push(`PREFS: ${JSON.stringify(PREFS)}`);
   { const tr = [...TRY.values()], ok = tr.filter((r) => r.state === "ok"); L.push(`ON ME: ${Q.onMe ? (onMe() ? "on" : "chosen, but " + (!PHOTOS.length ? "no photo" : "AI off")) : "off"}   drawn ${ok.length}, drawing ${tr.filter((r) => r.state === "busy").length}, failed ${tr.filter((r) => r.state === "err").length}${ok.length ? ", median " + ok.map((r) => r.ms).sort((a, b) => a - b)[Math.floor(ok.length / 2)] + "ms" : ""}${tr.some((r) => r.err) ? "   last error: " + tr.filter((r) => r.err).pop().err : ""}${S.tryOff ? "   stopped: " + S.tryOff : ""}   stylist: ${S.stylistBusy ? "reading" : S.stylistErr ? "failed: " + S.stylistErr : STYLIST ? "read " + new Date(STYLIST.at).toISOString() : "-"}`); }
   L.push(`CLOSET: ${CLOSET.length} pieces ${JSON.stringify(closetSummary())}, linked ${CLOSET.filter((x) => x.match).length}${S.cadd ? "   ADDING: " + S.cadd.mode + " " + S.cadd.state + " " + (S.cadd.items || []).length + " found" + (S.cadd.err ? " — " + S.cadd.err : "") + (S.cadd.ms ? " in " + S.cadd.ms + "ms" : "") : ""}${S.cfound ? "   FIND: " + S.cfound.state + " catalog " + S.cfound.cat.length + ", stores " + S.cfound.web.length + (S.cfound.err ? " — " + S.cfound.err : "") : ""}`);
-  for (const x of CLOSET.slice(0, 40)) L.push(`  ${[x.name, x.type, x.colour, x.brand, x.size && "size " + x.size].filter(Boolean).join(" / ")} | id ${x.id} | added ${x.src || "-"} | claude ${x.claude || "-"}${x.model ? " | model " + x.model : ""}${x.info ? " | info yes" : ""} | photos ${x.photos || 0} (web kept ${(x.web || []).length}, alone ${packN(x).length}, web shown ${(x.webPhotos || []).length}) | main ${coverKind(x)} | studio ${Number.isInteger(x.studio) ? "yes" : x.studioErr ? "failed: " + x.studioErr : studioWanted(x) ? "waiting" : "-"}${x.cut ? " | cut-out yes" : x.cutTry ? " | cut-out: no photo good enough" : ""}${x.webErr ? " | photo error: " + x.webErr : ""}${(x.webSrc || []).length ? " | shop photos: " + x.webSrc.join(" ") : ""}`);
+  for (const x of CLOSET.slice(0, 40)) L.push(`  ${[x.name, x.type, x.colour, x.brand, x.size && "size " + x.size].filter(Boolean).join(" / ")} | id ${x.id} | added ${x.src || "-"} | claude ${x.claude || "-"}${x.model ? " | model " + x.model : ""}${x.info ? " | info yes" : ""} | photos ${x.photos || 0} (web kept ${(x.web || []).length}, alone ${packN(x).length}, web shown ${(x.webPhotos || []).length}) | main ${coverKind(x)} | studio ${Number.isInteger(x.studio) ? "yes" : x.studioErr ? "failed: " + x.studioErr : studioWanted(x) ? "waiting" : "-"}${x.cut ? " | cut-out yes" : x.cutTry ? " | cut-out: no photo good enough" : cutWanted(x) ? " | cut-out not made yet" : ""}${x.webErr ? " | photo error: " + x.webErr : ""}${(x.webSrc || []).length ? " | shop photos: " + x.webSrc.join(" ") : ""}`);
   if (S.lastUpdate) L.push(`  LAST UPDATE: ${JSON.stringify(S.lastUpdate)}`);
   L.push(`AI USE (calls that run a model, phone time):\n${aiLogLines() || "  none yet"}`);
   { const l = fillList(); L.push(`STILL TO FILL IN: ${l.length}${l.map(({it, why}) => "\n  " + it.name + " | id " + it.id + " | " + why).join("")}\nFILLED IN, BY DAY: ${JSON.stringify(FILL.slice(0, 7))}`); }
-  if (S.cutErr) L.push("CUT-OUTS stopped: " + S.cutErr);
+  L.push(`CUT-OUTS: ${CLOSET.filter(cutWanted).length} to make${CUT_RUN ? ", running now" : ""}${S.cutErr ? "   last error: " + S.cutErr : ""}`);
   L.push(`CLOUD: ${cloudLine()}   INBOX: ${S.inboxAt ? "looked " + ago(S.inboxAt) + (S.inboxErr ? ", error: " + S.inboxErr : ", ok") : "not yet"}${S.inboxNote ? ", last came in: " + S.inboxNote.names.join(", ") : ""}`);
   if (S.claudeTask) L.push(S.claudeTask);
   L.push(`PHOTOS: ${PHOTOS.length ? PHOTOS.map((x) => x.w + "x" + x.h + " " + Math.round(x.url.length * 0.75 / 1024) + "KB").join(", ") : "none"}   LOOKS saved: ${LOOKS.length}${S.tryon ? "   TRY-ON: " + (S.tryon.need ? "needs a photo" : S.tryon.state + (S.tryon.ms ? " " + S.tryon.ms + "ms" : "") + (S.tryon.err ? " " + S.tryon.err : "")) + " — " + S.tryon.item.title : ""}`);
@@ -5913,7 +5937,8 @@ if (!LIKED){
   save("liked", LIKED);
 }
 restoreSession();
-document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden" && CLOUD.dirty) cloudBackup(true); if (document.visibilityState === "visible") checkInbox(); });
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden" && CLOUD.dirty && !(CLOUD.bytes > 2e6)) cloudBackup(true);   // a big one can't finish once you've left: it goes when you're back
+  if (document.visibilityState === "visible"){ checkInbox(); if (CLOUD.dirty){ S.cloudTries = 0; clearTimeout(S.cloudT); S.cloudT = setTimeout(() => cloudBackup(!!CLOUD.err), 5000); } } });
 setTimeout(() => checkInbox(true), 2500);
 setTimeout(() => studioQueue(), 6000);
 setTimeout(() => { caddRestore().then(claudeWaitRetry); }, 500);

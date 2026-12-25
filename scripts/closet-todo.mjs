@@ -4,6 +4,7 @@
 //   node scripts/closet-todo.mjs            (in the workflow: API, TOKEN, PERSON, LIST_KEY = the public key, base64 PEM)
 //   node scripts/closet-todo.mjs keys DIR   (in the chat: a new key pair)
 //   node scripts/closet-todo.mjs open FILE DIR   (in the chat: DIR/key.pem opens FILE into DIR/todo.json and DIR/*.jpg)
+import zlib from "zlib";
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
@@ -57,7 +58,8 @@ if (process.argv[1] && path.basename(process.argv[1]) === "closet-todo.mjs") {
     const { API, TOKEN, PERSON, LIST_KEY } = process.env, H = { "X-Drape-Code": TOKEN }, q = "?person=" + encodeURIComponent(PERSON || "Me");
     const r = await fetch(API + "/backup" + q, { headers: H });
     if (!r.ok) { console.log("The backup didn't come: " + r.status); process.exit(1); }
-    const backup = await r.json(), box = await (await fetch(API + "/inbox" + q, { headers: H })).json();
+    let raw = Buffer.from(await r.arrayBuffer()); if (raw[0] === 0x1f && raw[1] === 0x8b) raw = zlib.gunzipSync(raw);   // packed since 1.31.2
+    const backup = JSON.parse(raw.toString("utf8")), box = await (await fetch(API + "/inbox" + q, { headers: H })).json();
     const t = todo(backup, box.updates);
     fs.writeFileSync("closet-todo.bin", seal(JSON.stringify(t), Buffer.from(LIST_KEY, "base64").toString()));
     console.log(t.pieces.length + " pieces with something to do, " + t.pieces.filter((p) => p.why.includes("lookup") && !p.updateWaiting).length + " to look up");

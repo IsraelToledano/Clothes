@@ -1,4 +1,4 @@
-import asyncio, json, base64
+import asyncio, json, base64, gzip
 import os, sys; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); IMG = HERE + "/img/"; OUT = HERE + "/out/"; os.makedirs(OUT, exist_ok=True)
 from playwright.async_api import async_playwright
 AI = "localStorage.setItem('clothes:ai', JSON.stringify({url:'http://drape-ai.test', code:'x', on:true, health:{ideas:true,images:true,version:'1.5.0'}}));"
@@ -47,7 +47,7 @@ async def main():
         await page.click('[data-act="closet-save"]'); await page.wait_for_timeout(800)
         assert await page.evaluate("CLOUD.dirty") is True
         await page.click('[data-act="cloud-now"]'); await page.wait_for_function("CLOUD.at > 0 && !S.cloudBusy", timeout=8000); await page.wait_for_timeout(200)
-        put = [c for c in calls if c[0] == "PUT"][-1]; d = json.loads(store["latest"]); print("2. backed up:", put[2], "| code header:", put[3], "| items", len(d["items"]), "photos", len(d["photos"]), "| more:", sorted(d["more"].keys()))
+        put = [c for c in calls if c[0] == "PUT"][-1]; d = json.loads(gzip.decompress(store["latest"])); print("2. backed up:", put[2], "| code header:", put[3], "| items", len(d["items"]), "photos", len(d["photos"]), "| more:", sorted(d["more"].keys()))
         assert put[3] == "x" and "person=Me" in put[2] and "daily=1" in put[2] and len(d["items"]) == 1 and len(d["photos"]) == 1
         line = await page.inner_text('[aria-label="Backup"] p'); print("   line:", line); assert "backed up just now" in line
         # 3. Mark it for Claude: the report carries the task with a small photo
