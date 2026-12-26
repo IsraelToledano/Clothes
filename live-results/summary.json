@@ -1,0 +1,1876 @@
+{
+  "started": "2026-12-26T18:01:24.924Z",
+  "worker": "https://clothes.srul7022.workers.dev",
+  "log": [
+    "server version 1.14.1 (as expected)",
+    "health {\"ok\":true,\"ms\":167,\"status\":200,\"body\":{\"ok\":true,\"ideas\":true,\"images\":true,\"version\":\"1.14.1\",\"textModel\":\"gemma-4-26b-a4b-it\",\"imageModel\":\"schnell for the first cards, klein after\"}}",
+    "keywords (API) {\"ok\":true,\"ms\":2724,\"status\":200,\"body\":{\"keywords\":[\"oxford\",\"button down\",\"madras\",\"gingham\",\"chambray\",\"rugby\",\"stripe\",\"navy\",\"poplin\",\"linen\"],\"avoid\":[\"streetwear\",\"oversized\",\"technical\",\"minimalist\"],\"stores\":[\"Todd Snyder\",\"Rowing Blazers\",\"Drake's\",\"Alex Mill\",\"Percival\"],\"why\":\"preppy american heritage aesthetic\",\"model\":\"gemma\"}}",
+    "food (API) {\"ok\":true,\"ms\":4070,\"status\":200,\"body\":{\"model\":\"gemma-4-26b-a4b-it\",\"ms\":4027,\"mode\":\"text\",\"title\":\"Fried eggs with salad and pita\",\"note\":\"\",\"items\":[{\"name\":\"fried eggs\",\"key\":\"\",\"g\":110,\"kcal\":155,\"p\":13,\"c\":1.1,\"f\":11,\"veg\":0,\"fruit\":0},{\"name\":\"olive oil\",\"key\":\"\",\"g\":5,\"kcal\":884,\"p\":0,\"c\":0,\"f\":100,\"veg\":0,\"fruit\":0},{\"name\":\"Israeli salad\",\"key\":\"\",\"g\":150,\"kcal\":20,\"p\":0.8,\"c\":3.5,\"f\":0.2,\"veg\":1,\"fruit\":0},{\"name\":\"whole-wheat pita\",\"key\":\"\",\"g\":80,\"kcal\":220,\"p\":9,\"c\":42,\"f\":1.5,\"veg\":0,\"fruit\":0}]}}",
+    "first card 436ms",
+    "card 1 Tonal Plaid Lightweight Flannel Shirt | photo 190ms | swipe later",
+    "card 2 Cotton Poplin Button-Down Collar Dress Shirt | photo 9ms | swipe like",
+    "card 3 Easy Striped Shirt | photo 7ms | swipe later",
+    "card 4 Poplin Long Point Collar Dress Shirt | photo 166ms | swipe later",
+    "card 5 Button Down Cotton Poplin Shirt White | photo 6ms | swipe later",
+    "card 6 Tailored Fit Two-Fold 120 White Cotton Shirt with Kent Collar and 2-Button Cuffs | photo 6ms | swipe like",
+    "card 7 Spread Collar Poplin Dress Shirt in Navy Mini Gingham | photo 6ms | swipe later",
+    "card 8 Tailored Fit White Pleated Front Shirt with Kent Collar and Double Cuffs | photo 6ms | swipe later",
+    "gallery & details {\"card\":{\"title\":\"White St James' Collar Tailored Fit Single Cuff Poplin Shirt\",\"store\":\"New & Lingwood\",\"photos\":2,\"onPhoto\":0,\"layout\":{\"photoBottom\":722,\"titleBottom\":843,\"screen\":844}},\"flipMs\":35,\"tapVoted\":false,\"cardZoom\":{\"opened\":true,\"photo\":2,\"opensAt\":{\"scale\":1.44,\"fill\":1.44,\"shown\":\"1\"},\"sharpMs\":474,\"closed\":true},\"zoomScale\":2.2,\"moreMs\":2,\"details\":{\"thumbs\":2,\"desc\":\"A Jermyn Street staple, this crisp two-fold 100% cotton poplin dress shirt is cut trim but not tight, with a classic spread collar and barrel cuffs (convertible to single link) for maximum versatility. Featuring single-needle stitching for elegance and comfort, a split-yoke back, full-length tail, a\",\"sizes\":[\"15\",\"15.5\",\"16\",\"16.5\",\"17\",\"17.5\",\"18\",\"18.5\",\"19\"],\"specs\":[\"COLOUR: White\",\"FABRIC: Poplin\"]},\"back\":{\"was\":\"White St James' Collar Tailored Fit Single Cuff Poplin Shirt\",\"nowShowing\":\"Tailored Fit White Pleated Front Shirt with Kent Collar and Double Cuffs\",\"expected\":\"Tailored Fit White Pleated Front Shirt with Kent Collar and Double Cuffs\",\"ok\":true,\"thenNext\":\"White St James' Collar Tailored Fit Single Cuff Poplin Shirt\"},\"saved\":{\"screen\":\"saved\",\"cards\":1,\"photos\":1},\"liked\":{\"cards\":[\"Tailored Fit Two-Fold 120 White Cotton Shirt with Kent Collar and 2-Button Cuffs\",\"Cotton Poplin Button-Down Collar Dress Shirt\"],\"hearted\":[\"Cotton Poplin Button-Down Collar Dress Shirt\",\"Tailored Fit Two-Fold 120 White Cotton Shirt with Kent Collar and 2-Button Cuffs\"]}}",
+    "shoes {\"cards\":[\"Drake's | Running sneakers | New Balance ‘Luxury Leather’ Chocolate Plum and Caramel Made in UK 991v1 Trainers\",\"Turnbull & Asser | Derbies | White Weekend Fit Linen Finch Shirt With Derby Collar And Chest Pocket\",\"New & Lingwood | Mules & clogs | Sand Suede All Day Slipper\",\"Anglo-Italian | Chukkas & desert boots | Desert Boot Vibram Sole Brown Suede\",\"Drake's | Loafers | Black Suede Charles Mk II Goodyear Welted Penny Loafer\",\"Todd Snyder | Running sneakers | Asics Gel-1130 Sneaker\",\"New & Lingwood | Mules & clogs | Geometric Print Velvet Slippers\",\"Anglo-Italian | Oxfords | Crockett & Jones Hurlingham Oxford Dark Brown Suede City Sole\",\"Drake's | Loafers | Sabah for Drake's Black Suede Bolo Shoe\",\"Todd Snyder | Running sneakers | New Balance 204V Sneaker\",\"Velasca | Moccasins & drivers | Lottador\",\"Anglo-Italian | Boots | Mountain Boot Crepe Sole Black Suede\",\"Drake's | Suede | Sabah Como Taba Suede Shoes\",\"New & Lingwood | Loafers | Tobacco Calf Suede Eton Loafers\",\"Todd Snyder | Running sneakers | New Balance 2002R Sneaker\",\"Orlebar Brown | Sandals & slides | Haston Stripe\",\"Beckett Simonon | Sneakers | Calder Sneakers - Suede - Men's\",\"Huntsman | Mules & clogs | Blue Devon Four Point Star Cashmere Slippers\",\"Todd Snyder | Chelsea boots | Nomad Chelsea Boot\",\"Anglo-Italian | Loafers | Crockett & Jones Unley Loafer Black Calf City Sole\"],\"sameModel\":[],\"kinds\":12,\"topMaker\":[\"new balance\",3]}",
+    "categories {\"Suits\":{\"pool\":304,\"first\":[\"Cordings | Navy 12oz Double Breasted Chalk Stripe Suit | Preppy: stripe\",\"Richard James | Hepworth Jacket – Grey Wool Chalk Stripe | Preppy: stripe\",\"Folk | Wide Fit Suit - Black Charcoal Stripe | Preppy: stripe\",\"New & Lingwood | White Dinner Jacket | Tuxedo & dinner\",\"Haspel | LIMITED EDITION Americana Red, White & Blue Seersucker Suit | Preppy: seersucker\"]},\"Swimwear\":{\"pool\":1097,\"first\":[\"Orlebar Brown | Bulldog | Preppy: seersucker, stripe\",\"Club Monaco | Bo Stripe Seersucker 7\\\" Swim Trunk | Preppy: seersucker, stripe\",\"Haspel | Sherwood Navy Seersucker Stretch Swimsuit | Preppy: seersucker\",\"Southern Tide | Rolling Waves Swim Trunk | Preppy: boat\",\"Orlebar Brown | Bulldog Drawcord | Preppy: stripe, boat\"]},\"Coats\":{\"pool\":660,\"first\":[\"Cordings | Navy Rugby Reefer Coat | Preppy: rugby\",\"New & Lingwood | Navy Stripe Lined Rain Mac | Preppy: stripe\",\"Kith | Stone Island Dense Oxford Nylon TC Fishtail Parka - Lead Grey | Preppy: oxford\",\"Todd Snyder | Italian Houndstooth Car Coat | Charcoal suits fair skin\",\"Cordings | Brown Double Breasted Polo Coat | Preppy: polo\"]},\"Sneakers\":{\"pool\":1063,\"first\":[\"Kith | Nike Air Bakin High SP - Varsity Royal / Black / Metallic Silver / White | Preppy: varsity\",\"Todd Snyder | Porto Low Court Sneaker | Court & canvas sneakers\",\"Johnnie-O | LaRosa Sneaker | Sneakers\",\"Drake's | New Balance ‘Luxury Leather’ Chocolate Plum and Caramel Made in UK 991v1 Trainers | Running sneakers\",\"Kith | Jordan Air Jordan 11 Retro - Multi Color / White / Black / Varsity Royal | Preppy: varsity\"]},\"Hats\":{\"pool\":2519,\"first\":[\"Drake's | Chamula for Drake's Brown Rombos Stripe Merino Knit Cap | Preppy: stripe\",\"Todd Snyder | Seersucker Baseball Cap in Tan | Preppy: seersucker\",\"Aimé Leon Dore | Chalk Stripe Logo Hat | Preppy: stripe\",\"Taylor Stitch | The Seafarer Beanie in Natural Donegal | Preppy: chino\",\"Drake's | Yellow and Red Stripe Geelongora Ribbed Knit Cap | Preppy: stripe\"]}}",
+    "about you {\"notSet\":{\"long\":0,\"suitYou\":0,\"first\":[\"Turnbull & Asser | Tartan Red and White Reversible Quilted Gilet in Wool | Vest\",\"New & Lingwood | Olive Green Walker Jacket | Cotton\",\"Kith | Kith & New Balance Poplin Mix Madison V Jacket - Biking Red | Poplin\",\"Sunspel | Men's Wool Twin Pocket Jacket in Truffle | Overcoat\",\"Orlebar Brown | Hopper | Vest\",\"New & Lingwood | Navy Single Breasted Seersucker Jacket | Seersucker\"]},\"shortSlim\":{\"long\":0,\"suitYou\":20,\"first\":[\"John Elliott | Heritage Denim Jacket Type III / Char | Cropped, good for your height\",\"Stoffa | Flight Jacket (Anthracite Lamb Suede) | Cropped, good for your height\",\"Taylor Stitch | The Short Sleeve Hawthorne in Port Shell | Cropped, good for your height\",\"Wythe | Embroidered Bedford Cord Ranch Jacket - Off White | Cropped, good for your height\",\"Todd Snyder | Bowery Jacket – Denim | Cropped, good for your height\",\"Stoffa | Flight Jacket (Taupe Plongé Leather) | Cropped, good for your height\"]}}",
+    "1.8 {\"again\":{\"answered\":8,\"waiting\":36,\"shownAgain\":[]},\"words\":{\"read\":\"184 cm (over 182) · 95 kg (broad build) · fair skin · for a wedding\",\"styles\":[\"Tailored\",\"Wedding\"],\"first\":[\"Huntsman | Ecru Barathea Shawl Lapel Dinner Jacket | Wedding: tuxedo, dinner | \",\"Richard James | Chapman Jacket – Grey Summer Sharkskin | Tailored: tailored, suit | Grey suits fair skin\",\"Drake's | Black Barathea Wool Double-Breasted Dinner Jacket | Tailored: wool, blazer | \",\"Todd Snyder | Italian Wool Sutton Tuxedo | Tailored: wool, slim | \",\"Huntsman | Black Wool Single Breasted Morning Suit | Tailored: wool, suit | \",\"Richard James | Hepworth Jacket – Rust 130s Wool Twill | Tailored: tailored, wool | \"]},\"style\":{\"pool\":304,\"soldInPool\":13,\"cards\":36,\"soldOut\":2,\"notShipping\":5},\"shop\":{\"pool\":304,\"soldInPool\":13,\"cards\":36,\"soldOut\":0,\"notShipping\":0},\"brief\":{\"saved\":true,\"text\":\"Like this: Chapman Blazer – Navy Wool Hopsack (Richard James)\\nPhotos: https://richard-james.com/products/chapman-blazer-navy-wool-hopsack\\n\\nPiece: Navy · Blazers\\nCloth: Navy · wool, hopsack\\nDetails: two buttons, an undarted sack cut, patch pockets, a ticket pocket, side vents\\nCut for me: jacket length just covering the seat, a slightly higher button stance and moderate lapels, so the line stays long; close through the chest and waist without pulling; a little structure in the shoulder\\n\\nFrom the store: Description An elegant two-button Chapman blazer in a soft and lightly textured navy wool hopsack. Cut from our trademark, modern-classic Hyde block. With soft, unpadded shoulders, slightly wide\"}}",
+    "people {\"before\":{\"votes\":9,\"saved\":2},\"dan\":{\"name\":\"Dan\",\"screen\":\"profile\",\"votes\":0,\"saved\":0,\"about\":\"About Dan\",\"header\":\"DAN · SUITS · 0 VOTES\",\"first\":\"Cordings | Brown Merino Waistcoat | Waistcoat\"},\"back\":{\"name\":\"Me\",\"votes\":9,\"saved\":2,\"people\":[\"Me\",\"Dan\"]},\"same\":true}",
+    "1.11 {\"portrait\":{\"ok\":true,\"ms\":9698,\"status\":200,\"bytes\":404776,\"error\":\"\"},\"kb\":{\"1.10\":[32,32,32],\"1.11\":[20,20,20],\"heavy\":[82,82,82]},\"stylist 1.10\":{\"status\":200,\"ms\":9635,\"model\":\"gemma-4-26b-a4b-it\",\"summary\":\"Build a wardrobe around medium-contrast neutrals and rich earth tones to complement your coloring. Focus on slim, structured silhouettes that define your frame without being restrictive.\"},\"stylist 1.11\":{\"status\":200,\"ms\":5747,\"model\":\"gemma-4-26b-a4b-it\",\"summary\":\"Build a wardrobe around medium-contrast neutrals and rich earth tones to complement your coloring. Focus on slim, structured silhouettes that define your athletic build without being overly tight.\"},\"stylist heavy\":{\"status\":200,\"ms\":9237,\"model\":\"gemma-4-26b-a4b-it\",\"summary\":\"Build a wardrobe around medium-contrast neutrals and structured basics to complement your lean build. Focus on clean lines and tailored fits that emphasize your natural proportions.\"},\"photos\":[\"336x448 34KB\",\"336x448 34KB\",\"336x448 34KB\"],\"stylist\":{\"model\":\"gemma-4-26b-a4b-it\",\"ms\":7997,\"summary\":\"Build a wardrobe of classic, slim-fitting essentials in medium-contrast tones. Focus on clean lines and structured fabrics to add presence to a slim build.\",\"best\":[\"navy\",\"charcoal\",\"white\",\"sky blue\",\"olive\",\"burgundy\",\"camel\",\"stone\"],\"less\":[\"neon\",\"bright yellow\",\"saturated orange\",\"stark black\"],\"lookFor\":[\"slim fit\",\"mid rise\",\"tapered leg\",\"kent collar\",\"button-down collar\",\"structured shoulder\",\"short jacket length\"],\"avoid\":[\"oversized\",\"low rise\",\"longline\",\"wide leg\",\"heavy layering\"],\"wallMs\":6586},\"cards\":[{\"piece\":\"Ministry of Supply | Men's Kinetic Blazer - Navy (MPS)\",\"state\":\"ok\",\"ms\":3440,\"err\":\"\",\"waitedMs\":3410},{\"piece\":\"Percival | Tailored Blazer | Herringbone Wool | Navy\",\"state\":\"ok\",\"ms\":3532,\"err\":\"\",\"waitedMs\":3,\"looks\":1},{\"piece\":\"Orlebar Brown | Garret Linen\",\"state\":\"ok\",\"ms\":2731,\"err\":\"\",\"waitedMs\":3},{\"piece\":\"Billy Reid | Boiled Wool Sport Coat\",\"state\":\"ok\",\"ms\":2756,\"err\":\"\",\"waitedMs\":4},{\"piece\":\"Richard James | Hepworth Jacket – Navy Wool Chalk Stripe\",\"state\":\"ok\",\"ms\":2384,\"err\":\"\",\"waitedMs\":3},{\"piece\":\"Percival | Floral Tailored Blazer | Multi\",\"state\":\"ok\",\"ms\":1936,\"err\":\"\",\"waitedMs\":3}],\"onMe\":\"ON ME: on   drawn 7, drawing 2, failed 0, median 2731ms   stylist: read 2026-12-26T18:03:13.601Z\"}",
+    "1.12 {\"pieceSource\":\"Criquet | Oxford Knit Button Down - Dark Olive\",\"piece\":{\"model\":\"gemma-4-26b-a4b-it\",\"err\":\"\",\"items\":[\"Dark olive textured fabric |  | fabric swatch | olive green |  |  | 1 | -\"],\"wallMs\":3259},\"worn\":{\"model\":\"gemma-4-26b-a4b-it\",\"ms\":8349,\"err\":\"\",\"items\":[\"White crew neck t-shirt | T-shirts | t-shirt | white | cotton |  | 1 | -\",\"Dark wash slim jeans | Jeans | jeans | dark blue | denim |  | 2 | -\",\"White leather sneakers | Shoes | sneakers | white | leather |  | 2 | -\"],\"wallMs\":8429},\"closet\":{\"n\":4,\"groups\":{\"Tops\":1,\"Bottoms\":1,\"Shoes\":1,\"Other\":1},\"photos\":4},\"idbPhotos\":4,\"sheetPhotos\":1,\"more\":{\"before\":{\"photos\":1,\"brand\":\"\",\"size\":\"\",\"fabric\":\"\"},\"files\":2,\"ms\":440,\"photos\":3,\"brand\":\"\",\"size\":\"\",\"fabric\":\"\",\"claude\":\"\",\"strip\":3,\"stripH\":406},\"labelRead\":{\"ms\":1511,\"photos\":4,\"brand\":\"HACKETT LONDON\",\"size\":\"M\",\"fabric\":\"100% COTTON\",\"notes\":\"Made in PORTUGAL\\nCare: MACHINE WASH 30°\"},\"find\":{\"catalog\":[],\"stores\":[\"Albam | Islington Check Pocket Shirt in Dark Khaki\",\"Kestin | Moray Trouser in Olive Herringbone Wool Blend\",\"Reigning Champ | Cotton Canvas Grounds Standard Pant\",\"Chubbies | The Hidden Jungles 6\\\" (Everywear Performance Short)\"],\"searched\":[\"Albam\",\"Kestin\",\"Ministry of Supply\",\"Reigning Champ\",\"Chubbies\"],\"err\":\"\",\"wallMs\":336},\"report\":\"CLOSET: 4 pieces {\\\"Tops\\\":1,\\\"Bottoms\\\":1,\\\"Shoes\\\":1,\\\"Other\\\":1}, linked 0\"}",
+    "1.18 {\"withoutPhotos\":\"0 of 3 could be worn without counting photos\",\"home\":[\"Closet: 4 pieces\",\"Looks\",\"Inspiration\",\"Packing\",\"What's missing: 6 ideas\",\"Find something new: Carry on\",\"Saved: 5\"],\"looks\":{\"state\":\"done\",\"src\":\"ai\",\"model\":\"google/gemma-4-26b-a4b-it\",\"err\":\"\",\"ms\":6318,\"list\":[{\"title\":\"Classic Minimalist Look\",\"why\":\"A clean, timeless combination of white and dark indigo creates a sharp, high-contrast aesthetic.\",\"pieces\":[\"White crew neck t-shirt\",\"Dark wash slim jeans\",\"White leather sneakers\"],\"ok\":true},{\"title\":\"Casual Weekend Style\",\"why\":\"The simplicity of the white tee and dark denim is perfect for an effortless everyday silhouette.\",\"pieces\":[\"White crew neck t-shirt\",\"Dark wash slim jeans\"],\"ok\":true}]},\"wallMs\":6366,\"collages\":2,\"saved\":1,\"homeAfter\":\"1 saved\"}",
+    "1.19 {\"made\":[{\"err\":\"The studio photo didn't look right (3 shoes instead of a pair, more than one piece), so it wasn't kept\",\"check\":{\"ok\":false,\"count\":3,\"problems\":[\"3 shoes instead of a pair\",\"more than one piece\",\"a person is visible\"],\"model\":\"gemma-4-26b-a4b-it\",\"ms\":15930},\"wallMs\":21350}],\"wanted\":4,\"after\":[{\"name\":\"White crew neck t-shirt\",\"studio\":null,\"cover\":-1,\"err\":\"\"},{\"name\":\"Dark wash slim jeans\",\"studio\":null,\"cover\":-1,\"err\":\"\"},{\"name\":\"White leather sneakers\",\"studio\":null,\"cover\":-1,\"err\":\"The studio photo didn't look right (3 shoes instead of a pair, more than one piece), so it wasn't kept\"},{\"name\":\"Dark olive textured fabric\",\"studio\":null,\"cover\":-1,\"err\":\"\"}]}",
+    "1.30 {\"piece\":{\"ms\":1389,\"type\":\"image/webp\",\"size\":\"384x384\",\"clear\":0.02,\"whole\":false,\"check\":null},\"person\":{\"ms\":3521,\"type\":\"image/webp\",\"size\":\"900x900\",\"clear\":0.85,\"whole\":true,\"check\":{\"ok\":false,\"count\":null,\"problems\":[\"the piece described (Coats) is not present in the image\"],\"model\":\"gemma-4-26b-a4b-it\",\"ms\":1097}},\"closet\":[\"White crew neck t-shirt: none (not offered)\",\"Dark wash slim jeans: none (not offered)\",\"White leather sneakers: none (not offered)\",\"Dark olive textured fabric: none (not offered)\"],\"err\":\"\"}",
+    "1.21 {\"ms\":7498,\"sent\":[{\"weather\":\"high 20°C (feels like 21°C), low 13°C, overcast, 18% chance of rain, wind up to 11 km/h\",\"count\":3,\"pieces\":3}],\"today\":{\"wxLine\":\"Tel Aviv. 20° and overcast, 13° at night.\",\"wxErr\":\"\",\"day\":{\"date\":\"2026-12-26\",\"code\":3,\"max\":20.4,\"min\":13.4,\"fmax\":20.7,\"fmin\":14.2,\"rain\":18,\"wind\":11.2},\"src\":\"ai\",\"model\":\"google/gemma-4-26b-a4b-it\",\"err\":\"\",\"looks\":[{\"title\":\"Classic Casual Base\",\"why\":\"This clean, neutral combination is perfect for an overcast day, offering a timeless silhouette that works well in mild temperatures.\",\"pieces\":[\"White crew neck t-shirt\",\"Dark wash slim jeans\",\"White leather sneakers\"]},{\"title\":\"Clean Minimalist Look\",\"why\":\"The high-contrast pairing of white and dark denim is sharp and functional for a dry, mild day.\",\"pieces\":[\"White crew neck t-shirt\",\"Dark wash slim jeans\"]}],\"plate\":3},\"worn\":[\"Classic Casual Base\"],\"missing\":[\"Navy merino knit: 1 looks. Nothing warm yet for the cool days this week. Goes with 2 of your pieces.\",\"Grey crew neck: 1 looks. Goes with 2 of your pieces.\",\"Chukka or Chelsea boots: 1 looks. Goes with 2 of your pieces.\",\"A hip-length coat: 0 looks. No coat yet for the cold days this week.\",\"Grey wool trousers: 0 looks. For the cool days.\",\"An overshirt: 1 looks. Nothing yet to wear over a shirt. Goes with 3 of your pieces.\"]}",
+    "1.22 {\"ms\":7720,\"read\":{\"title\":\"Minimalist white and denim\",\"words\":[\"minimalist\",\"casual\",\"clean\"],\"palette\":[\"white\",\"dark blue\"],\"match\":[\"White crew neck t-shirt | T-shirts -> same: White crew neck t-shirt\",\"Dark wash slim jeans | Jeans -> same: Dark wash slim jeans\",\"White leather sneakers | Shoes -> same: White leather sneakers\"]},\"toast\":\"\",\"missingTop\":[\"Navy merino knit: Nothing warm yet for the cool days this week. Goes with 2 of your pieces.\",\"Grey crew neck: Goes with 2 of your pieces.\",\"Chukka or Chelsea boots: Goes with 2 of your pieces.\"]}",
+    "1.23 {\"soon\":{\"wxSrc\":\"forecast\",\"days\":[\"12-28 10-17 rain 0\",\"12-29 10-16 rain 0\",\"12-30 9-15 rain 11\",\"12-31 10-14 rain 10\"],\"packed\":[\"Dark wash slim jeans\",\"White crew neck t-shirt\",\"White leather sneakers\"],\"looks\":[3,3,3,3],\"miss\":[\"short-coat\",\"navy-blazer\"],\"err\":\"\",\"ms\":42},\"far\":{\"wxSrc\":\"last year\",\"days\":[\"02-24 13-17 rain 70\",\"02-25 11-22 rain 10\",\"02-26 11-16 rain 70\",\"02-27 9-16 rain 10\"],\"packed\":[\"Dark wash slim jeans\",\"White crew neck t-shirt\",\"White leather sneakers\"],\"looks\":[3,3,3,3],\"miss\":[\"light-jacket\",\"swim\",\"chino-shorts\"],\"err\":\"\",\"ms\":439}}",
+    "1.24 {\"r\":{\"piece\":\"White crew neck t-shirt\",\"photos\":2,\"ms\":11275,\"read\":{\"name\":\"White crew neck t-shirt\",\"type\":\"T-shirts\",\"kind\":\"t-shirt\",\"colour\":\"white\",\"colours\":[\"white\"],\"brand\":\"Nike\",\"size\":\"S\",\"fabric\":\"cotton\",\"pattern\":\"solid\",\"formality\":1,\"seasons\":[\"spring\",\"summer\",\"autumn\"]},\"best\":0,\"labels\":[1],\"model\":\"gemma-4-26b-a4b-it\"}}",
+    "1.13 {\"screenStart\":\"hub\",\"task\":{\"pending\":0,\"inReport\":0,\"withPhoto\":0,\"morePhotos\":0,\"kb\":0},\"update\":{\"before\":4,\"after\":8,\"web\":[4,5,6,7],\"webShown\":4,\"webErr\":\"\",\"model\":\"Test model 1\",\"last\":{\"at\":1798308296715,\"pieces\":1,\"kept\":4,\"failed\":0,\"err\":\"\"}},\"inbox\":{\"put\":\"200 {\\\"ok\\\":true,\\\"key\\\":\\\"1798308296848\\\",\\\"waiting\\\":1}\",\"ms\":224,\"applied\":\"Inbox model 2\",\"err\":\"\",\"leftAfter\":0},\"screenBefore\":\"hub\",\"sheetPhotos\":4,\"webShownLoaded\":[300,300,448,348],\"mainPhoto\":{\"cover\":-1,\"web\":[4,5,6,7],\"photos\":8},\"aboutAboveFields\":true,\"tryon\":{\"state\":\"ok\",\"ms\":3981,\"err\":\"\",\"wallMs\":4080},\"backup\":{\"line\":\"In the cloud: backed up just now (4 pieces, 307 KB)\",\"bytes\":314461,\"err\":\"\",\"ms\":824},\"list\":{\"state\":\"done\",\"list\":[{\"at\":\"2026-12-26T18:05:05.409Z\",\"bytes\":314461,\"items\":4,\"app\":\"1.32.2\",\"key\":\"latest\"},{\"at\":\"2026-12-26T18:04:14.482Z\",\"bytes\":208160,\"items\":4,\"app\":\"1.32.2\",\"key\":\"2026-12-26\"},{\"at\":\"2026-12-25T15:04:53.676Z\",\"bytes\":282125,\"items\":4,\"app\":\"1.31.3\",\"key\":\"2026-12-25\"},{\"at\":\"2026-12-24T16:50:20.853Z\",\"bytes\":392998,\"items\":4,\"app\":\"1.31.1\",\"key\":\"2026-12-24\"},{\"at\":\"2026-12-23T15:49:07.134Z\",\"bytes\":44686,\"items\":1,\"app\":\"1.30.0\",\"key\":\"2026-12-23\"},{\"at\":\"2026-12-19T15:09:38.329Z\",\"bytes\":383335,\"items\":4,\"app\":\"1.28.0\",\"key\":\"2026-12-19\"},{\"at\":\"2026-12-18T14:32:59.926Z\",\"bytes\":412235,\"items\":4,\"app\":\"1.27.1\",\"key\":\"2026-12-18\"},{\"at\":\"2026-12-17T09:50:50.807Z\",\"bytes\":656350,\"items\":4,\"app\":\"1.24.0\",\"key\":\"2026-12-17\"},{\"at\":\"2026-12-16T23:58:01.091Z\",\"bytes\":560130,\"items\":4,\"app\":\"1.21.0\",\"key\":\"2026-12-16\"},{\"at\":\"2026-12-03T18:03:38.944Z\",\"bytes\":558662,\"items\":4,\"app\":\"1.19.1\",\"key\":\"2026-12-03\"},{\"at\":\"2026-11-30T21:29:19.191Z\",\"bytes\":337396,\"items\":4,\"app\":\"1.17.2\",\"key\":\"2026-11-30\"},{\"at\":\"2026-11-29T07:32:34.412Z\",\"bytes\":325571,\"items\":4,\"app\":\"1.15.2\",\"key\":\"2026-11-29\"},{\"at\":\"2026-11-28T15:09:46.773Z\",\"bytes\":337634,\"items\":4,\"app\":\"1.15.1\",\"key\":\"2026-11-28\"},{\"at\":\"2026-11-27T17:08:32.997Z\",\"bytes\":332562,\"items\":5,\"app\":\"1.15.0\",\"key\":\"2026-11-27\"},{\"at\":\"2026-11-26T20:05:43.975Z\",\"bytes\":318546,\"items\":3,\"app\":\"1.14.1\",\"key\":\"2026-11-26\"}]},\"restored\":{\"before\":[4,11],\"after\":[4,11],\"idb\":11}}",
+    "deployed {\"version\":\"1.32.2\",\"home\":\"hub\",\"firstCardMs\":345,\"base\":\"https://raw.githubusercontent.com/IsraelToledano/Clothes/catalog-data/catalog/\",\"pool\":304,\"catalogFiles\":[{\"file\":\"stores.json\",\"status\":200,\"bytes\":94577},{\"file\":\"suits.json\",\"status\":200,\"bytes\":143582}],\"first\":\"Richard James | Chapman Jacket – Dark Teal Wool & Mohair\"}"
+  ],
+  "expectedServer": "1.14.1",
+  "deployed": "1.14.1",
+  "health": {
+    "ok": true,
+    "ms": 167,
+    "status": 200,
+    "body": {
+      "ok": true,
+      "ideas": true,
+      "images": true,
+      "version": "1.14.1",
+      "textModel": "gemma-4-26b-a4b-it",
+      "imageModel": "schnell for the first cards, klein after"
+    }
+  },
+  "catalog": {
+    "updated": "2026-12-26T08:40:59.276Z",
+    "counts": {
+      "Shoes": 4038,
+      "Accessories": 10912,
+      "Coats": 660,
+      "Overshirts": 887,
+      "Trousers": 4431,
+      "Suits": 304,
+      "Knitwear": 4554,
+      "Polos": 4087,
+      "Jackets": 3935,
+      "T-shirts": 4269,
+      "Sweatshirts": 2377,
+      "Shirts": 7876,
+      "Shorts": 1450,
+      "Blazers": 678,
+      "Jeans": 1321,
+      "Swimwear": 1097
+    },
+    "failedStores": [
+      "bonobos.com: gave up after retries"
+    ],
+    "format": 2,
+    "photosPerShirt": {
+      "median": 2,
+      "min": 1,
+      "max": 3,
+      "oneOnly": 2109,
+      "of": 7876
+    },
+    "details": {
+      "files": 128,
+      "pieces": 52876,
+      "withDescription": 50626,
+      "withSoldOutSizes": 31095,
+      "onSale": "2574 shirts"
+    }
+  },
+  "photosApi": [
+    {
+      "title": "TOKYO SLIM FIT - Spread Twill 200/4PLY",
+      "store": "Kamakura Shirts",
+      "width": 900,
+      "ok": true,
+      "ms": 136,
+      "status": 200,
+      "bytes": 122896
+    },
+    {
+      "title": "TOKYO SLIM FIT - Spread Twill 200/4PLY",
+      "store": "Kamakura Shirts",
+      "width": 2000,
+      "ok": true,
+      "ms": 177,
+      "status": 200,
+      "bytes": 383639
+    },
+    {
+      "title": "The Light Blue Gerrick Twill Check Custom Shirt",
+      "store": "Ledbury",
+      "width": 900,
+      "ok": true,
+      "ms": 179,
+      "status": 200,
+      "bytes": 157455
+    },
+    {
+      "title": "The Light Blue Gerrick Twill Check Custom Shirt",
+      "store": "Ledbury",
+      "width": 2000,
+      "ok": true,
+      "ms": 285,
+      "status": 200,
+      "bytes": 557230
+    },
+    {
+      "title": "Button Down Collar Shirt (Ecru Naturally Dyed Cotton Twill)",
+      "store": "Stoffa",
+      "width": 900,
+      "ok": true,
+      "ms": 448,
+      "status": 200,
+      "bytes": 47855
+    },
+    {
+      "title": "Button Down Collar Shirt (Ecru Naturally Dyed Cotton Twill)",
+      "store": "Stoffa",
+      "width": 2000,
+      "ok": true,
+      "ms": 723,
+      "status": 200,
+      "bytes": 1030810
+    },
+    {
+      "title": "Easy Cut Summerweight Shirt",
+      "store": "Todd Snyder",
+      "width": 900,
+      "ok": true,
+      "ms": 179,
+      "status": 200,
+      "bytes": 64703
+    },
+    {
+      "title": "Easy Cut Summerweight Shirt",
+      "store": "Todd Snyder",
+      "width": 2000,
+      "ok": true,
+      "ms": 198,
+      "status": 200,
+      "bytes": 222936
+    },
+    {
+      "title": "Linen SS Shirt - Emerald Green",
+      "store": "Colorful Standard",
+      "width": 900,
+      "ok": true,
+      "ms": 390,
+      "status": 200,
+      "bytes": 31747
+    },
+    {
+      "title": "Linen SS Shirt - Emerald Green",
+      "store": "Colorful Standard",
+      "width": 2000,
+      "ok": true,
+      "ms": 428,
+      "status": 200,
+      "bytes": 90398
+    },
+    {
+      "title": "Blue Multi Halo Stripe Mayfair Shirt",
+      "store": "Turnbull & Asser",
+      "width": 900,
+      "ok": true,
+      "ms": 132,
+      "status": 200,
+      "bytes": 105361
+    },
+    {
+      "title": "Blue Multi Halo Stripe Mayfair Shirt",
+      "store": "Turnbull & Asser",
+      "width": 2000,
+      "ok": true,
+      "ms": 120,
+      "status": 200,
+      "bytes": 221241
+    }
+  ],
+  "keywordsApi": {
+    "ok": true,
+    "ms": 2724,
+    "status": 200,
+    "body": {
+      "keywords": [
+        "oxford",
+        "button down",
+        "madras",
+        "gingham",
+        "chambray",
+        "rugby",
+        "stripe",
+        "navy",
+        "poplin",
+        "linen"
+      ],
+      "avoid": [
+        "streetwear",
+        "oversized",
+        "technical",
+        "minimalist"
+      ],
+      "stores": [
+        "Todd Snyder",
+        "Rowing Blazers",
+        "Drake's",
+        "Alex Mill",
+        "Percival"
+      ],
+      "why": "preppy american heritage aesthetic",
+      "model": "gemma"
+    }
+  },
+  "foodApi": {
+    "ok": true,
+    "ms": 4070,
+    "status": 200,
+    "body": {
+      "model": "gemma-4-26b-a4b-it",
+      "ms": 4027,
+      "mode": "text",
+      "title": "Fried eggs with salad and pita",
+      "note": "",
+      "items": [
+        {
+          "name": "fried eggs",
+          "key": "",
+          "g": 110,
+          "kcal": 155,
+          "p": 13,
+          "c": 1.1,
+          "f": 11,
+          "veg": 0,
+          "fruit": 0
+        },
+        {
+          "name": "olive oil",
+          "key": "",
+          "g": 5,
+          "kcal": 884,
+          "p": 0,
+          "c": 0,
+          "f": 100,
+          "veg": 0,
+          "fruit": 0
+        },
+        {
+          "name": "Israeli salad",
+          "key": "",
+          "g": 150,
+          "kcal": 20,
+          "p": 0.8,
+          "c": 3.5,
+          "f": 0.2,
+          "veg": 1,
+          "fruit": 0
+        },
+        {
+          "name": "whole-wheat pita",
+          "key": "",
+          "g": 80,
+          "kcal": 220,
+          "p": 9,
+          "c": 42,
+          "f": 1.5,
+          "veg": 0,
+          "fruit": 0
+        }
+      ]
+    }
+  },
+  "app": {
+    "requests": [
+      {
+        "kind": "/health",
+        "status": 200,
+        "ms": 136,
+        "at": 1798308096683
+      },
+      {
+        "kind": "/inbox",
+        "status": 200,
+        "ms": 257,
+        "at": 1798308099295
+      },
+      {
+        "kind": "/keywords",
+        "status": 200,
+        "ms": 2835,
+        "at": 1798308100967
+      },
+      {
+        "kind": "/keywords",
+        "status": 200,
+        "ms": 2451,
+        "at": 1798308105054
+      },
+      {
+        "kind": "/keywords",
+        "status": 200,
+        "ms": 3143,
+        "at": 1798308114639
+      },
+      {
+        "kind": "/keywords",
+        "status": 200,
+        "ms": 2147,
+        "at": 1798308130263
+      },
+      {
+        "kind": "/keywords",
+        "status": 200,
+        "ms": 2229,
+        "at": 1798308132012
+      },
+      {
+        "kind": "/keywords",
+        "status": 200,
+        "ms": 7761,
+        "at": 1798308134645
+      },
+      {
+        "kind": "/keywords",
+        "status": 200,
+        "ms": 2371,
+        "at": 1798308134829
+      },
+      {
+        "kind": "/keywords",
+        "status": 200,
+        "ms": 2336,
+        "at": 1798308136503
+      },
+      {
+        "kind": "/keywords",
+        "status": 200,
+        "ms": 2364,
+        "at": 1798308138183
+      },
+      {
+        "kind": "/keywords",
+        "status": 200,
+        "ms": 2484,
+        "at": 1798308139221
+      },
+      {
+        "kind": "/keywords",
+        "status": 200,
+        "ms": 2892,
+        "at": 1798308140778
+      },
+      {
+        "kind": "/keywords",
+        "status": 200,
+        "ms": 2727,
+        "at": 1798308141459
+      },
+      {
+        "kind": "/keywords",
+        "status": 200,
+        "ms": 1928,
+        "at": 1798308142383
+      },
+      {
+        "kind": "/keywords",
+        "status": 200,
+        "ms": 1306,
+        "at": 1798308143044
+      },
+      {
+        "kind": "/keywords",
+        "status": 200,
+        "ms": 3054,
+        "at": 1798308144140
+      },
+      {
+        "kind": "/keywords",
+        "failed": "net::ERR_ABORTED",
+        "ms": 14618
+      },
+      {
+        "kind": "/health",
+        "status": 200,
+        "ms": 32,
+        "at": 1798308146031
+      },
+      {
+        "kind": "/inbox",
+        "status": 200,
+        "ms": 83,
+        "at": 1798308148582
+      },
+      {
+        "kind": "/keywords",
+        "status": 200,
+        "ms": 1945,
+        "at": 1798308149431
+      },
+      {
+        "kind": "/health",
+        "status": 200,
+        "ms": 16,
+        "at": 1798308150212
+      },
+      {
+        "kind": "/inbox",
+        "status": 200,
+        "ms": 114,
+        "at": 1798308152811
+      },
+      {
+        "kind": "/stylist",
+        "status": 200,
+        "ms": 9627,
+        "at": 1798308170452
+      },
+      {
+        "kind": "/stylist",
+        "status": 200,
+        "ms": 5740,
+        "at": 1798308176203
+      },
+      {
+        "kind": "/stylist",
+        "status": 200,
+        "ms": 9216,
+        "at": 1798308185454
+      },
+      {
+        "kind": "/stylist",
+        "status": 200,
+        "ms": 8019,
+        "at": 1798308193602
+      },
+      {
+        "kind": "/keywords",
+        "status": 200,
+        "ms": 2227,
+        "at": 1798308196696
+      },
+      {
+        "kind": "/tryon",
+        "status": 200,
+        "ms": 3384,
+        "at": 1798308197884
+      },
+      {
+        "kind": "/tryon",
+        "status": 200,
+        "ms": 3477,
+        "at": 1798308197980
+      },
+      {
+        "kind": "/tryon",
+        "status": 200,
+        "ms": 2694,
+        "at": 1798308200615
+      },
+      {
+        "kind": "/tryon",
+        "status": 200,
+        "ms": 2719,
+        "at": 1798308201358
+      },
+      {
+        "kind": "/tryon",
+        "status": 200,
+        "ms": 2341,
+        "at": 1798308203069
+      },
+      {
+        "kind": "/tryon",
+        "status": 200,
+        "ms": 2294,
+        "at": 1798308204546
+      },
+      {
+        "kind": "/tryon",
+        "status": 200,
+        "ms": 1890,
+        "at": 1798308205699
+      },
+      {
+        "kind": "/inbox",
+        "status": 200,
+        "ms": 81,
+        "at": 1798308208478
+      },
+      {
+        "kind": "/tryon",
+        "status": 200,
+        "ms": 4060,
+        "at": 1798308208631
+      },
+      {
+        "kind": "/tryon",
+        "status": 200,
+        "ms": 3869,
+        "at": 1798308209605
+      },
+      {
+        "kind": "/tryon",
+        "status": 200,
+        "ms": 2098,
+        "at": 1798308210750
+      },
+      {
+        "kind": "/closet",
+        "status": 200,
+        "ms": 3095,
+        "at": 1798308212048
+      },
+      {
+        "kind": "/tryon",
+        "status": 200,
+        "ms": 2697,
+        "at": 1798308212366
+      },
+      {
+        "kind": "/closet",
+        "status": 200,
+        "ms": 8387,
+        "at": 1798308221841
+      },
+      {
+        "kind": "/closet",
+        "status": 200,
+        "ms": 1478,
+        "at": 1798308225590
+      },
+      {
+        "kind": "/find",
+        "status": 200,
+        "ms": 261,
+        "at": 1798308225914
+      },
+      {
+        "kind": "/outfits",
+        "status": 200,
+        "ms": 6313,
+        "at": 1798308232559
+      },
+      {
+        "kind": "/outfits",
+        "status": 200,
+        "ms": 3169,
+        "at": 1798308236233
+      },
+      {
+        "kind": "/studio",
+        "status": 200,
+        "ms": 2115,
+        "at": 1798308236571
+      },
+      {
+        "kind": "/studio-check",
+        "status": 200,
+        "ms": 557,
+        "at": 1798308237268
+      },
+      {
+        "kind": "/studio",
+        "status": 200,
+        "ms": 2399,
+        "at": 1798308239689
+      },
+      {
+        "kind": "/backup",
+        "status": 200,
+        "ms": 569,
+        "at": 1798308255034
+      },
+      {
+        "kind": "/studio-check",
+        "status": 200,
+        "ms": 15944,
+        "at": 1798308255772
+      },
+      {
+        "kind": "/cutout",
+        "status": 200,
+        "ms": 1565,
+        "at": 1798308257372
+      },
+      {
+        "kind": "/cutout",
+        "status": 200,
+        "ms": 1356,
+        "at": 1798308258605
+      },
+      {
+        "kind": "/cutout",
+        "status": 200,
+        "ms": 2918,
+        "at": 1798308258727
+      },
+      {
+        "kind": "/cutout",
+        "status": 200,
+        "ms": 3366,
+        "at": 1798308259176
+      },
+      {
+        "kind": "/studio-check",
+        "status": 200,
+        "ms": 2130,
+        "at": 1798308259624
+      },
+      {
+        "kind": "/studio-check",
+        "status": 200,
+        "ms": 926,
+        "at": 1798308260203
+      },
+      {
+        "kind": "/studio-check",
+        "status": 200,
+        "ms": 1852,
+        "at": 1798308260678
+      },
+      {
+        "kind": "/cutout",
+        "status": 200,
+        "ms": 1375,
+        "at": 1798308261029
+      },
+      {
+        "kind": "/cutout",
+        "status": 200,
+        "ms": 140,
+        "at": 1798308261220
+      },
+      {
+        "kind": "/cutout",
+        "status": 200,
+        "ms": 71,
+        "at": 1798308261343
+      },
+      {
+        "kind": "/cutout",
+        "status": 200,
+        "ms": 3460,
+        "at": 1798308262208
+      },
+      {
+        "kind": "/studio-check",
+        "status": 200,
+        "ms": 1253,
+        "at": 1798308262696
+      },
+      {
+        "kind": "/studio-check",
+        "status": 200,
+        "ms": 1112,
+        "at": 1798308263484
+      },
+      {
+        "kind": "/outfits",
+        "status": 200,
+        "ms": 7331,
+        "at": 1798308270982
+      },
+      {
+        "kind": "/closet",
+        "status": 200,
+        "ms": 7656,
+        "at": 1798308280888
+      },
+      {
+        "kind": "/closet",
+        "status": 200,
+        "ms": 11223,
+        "at": 1798308294258
+      },
+      {
+        "kind": "/img",
+        "status": 200,
+        "ms": 518,
+        "at": 1798308294791
+      },
+      {
+        "kind": "/img",
+        "status": 200,
+        "ms": 372,
+        "at": 1798308295522
+      },
+      {
+        "kind": "/img",
+        "status": 200,
+        "ms": 372,
+        "at": 1798308296435
+      },
+      {
+        "kind": "/img",
+        "status": 200,
+        "ms": 23,
+        "at": 1798308296646
+      },
+      {
+        "kind": "/inbox",
+        "status": 200,
+        "ms": 15,
+        "at": 1798308297038
+      },
+      {
+        "kind": "/inbox",
+        "status": 200,
+        "ms": 195,
+        "at": 1798308297238
+      },
+      {
+        "kind": "/tryon",
+        "status": 200,
+        "ms": 3919,
+        "at": 1798308305004
+      },
+      {
+        "kind": "/backup",
+        "status": 200,
+        "ms": 735,
+        "at": 1798308306126
+      },
+      {
+        "kind": "/backups",
+        "status": 200,
+        "ms": 125,
+        "at": 1798308306299
+      },
+      {
+        "kind": "/backup",
+        "status": 200,
+        "ms": 19,
+        "at": 1798308306360
+      }
+    ],
+    "errors": [],
+    "cards": [
+      {
+        "n": 1,
+        "id": "p-clubmonaco-6935009460296",
+        "title": "Tonal Plaid Lightweight Flannel Shirt",
+        "why": "Like Ralph Lauren: madras, flannel",
+        "colour": "",
+        "fabric": "Flannel",
+        "store": "Club Monaco",
+        "brand": "Club Monaco",
+        "price": 69,
+        "currency": "USD",
+        "url": "https://clubmonaco.com/products/tonal-plaid-lightweight-flannel-shirt-795102306-410",
+        "boost": 0,
+        "waitedMs": 436,
+        "photoMs": 190,
+        "swipe": "later"
+      },
+      {
+        "n": 2,
+        "id": "p-toddsnyder-7651452387399",
+        "title": "Cotton Poplin Button-Down Collar Dress Shirt",
+        "why": "Like Club Monaco: poplin, button-down",
+        "colour": "White",
+        "fabric": "Poplin",
+        "store": "Todd Snyder",
+        "brand": "Todd Snyder",
+        "price": 198,
+        "currency": "USD",
+        "url": "https://toddsnyder.com/products/poplin-button-down-collar-dress-shirt-white",
+        "boost": 0,
+        "waitedMs": 509,
+        "photoMs": 9,
+        "swipe": "like"
+      },
+      {
+        "n": 3,
+        "id": "p-alexmill-7758453833787",
+        "title": "Easy Striped Shirt",
+        "why": "Like Ralph Lauren: stripe, navy",
+        "colour": "Deep Navy Stripe",
+        "fabric": "",
+        "store": "Alex Mill",
+        "brand": "Alex Mill",
+        "price": 175,
+        "currency": "USD",
+        "url": "https://alexmill.com/products/easy-striped-shirt-in-deep-navy",
+        "boost": 0,
+        "waitedMs": 530,
+        "photoMs": 7,
+        "swipe": "later"
+      },
+      {
+        "n": 4,
+        "id": "p-toddsnyder-7508563099719",
+        "title": "Poplin Long Point Collar Dress Shirt",
+        "why": "More like: Cotton Poplin Button-Down Collar D",
+        "colour": "Blue",
+        "fabric": "Poplin",
+        "store": "Todd Snyder",
+        "brand": "Todd Snyder",
+        "price": 198,
+        "currency": "USD",
+        "url": "https://toddsnyder.com/products/heritage-blue-stripe-long-point-collar-dress-shirtblue",
+        "boost": 10,
+        "waitedMs": 508,
+        "photoMs": 166,
+        "swipe": "later"
+      },
+      {
+        "n": 5,
+        "id": "p-angloitalian-7190705963102",
+        "title": "Button Down Cotton Poplin Shirt White",
+        "why": "More like: Cotton Poplin Button-Down Collar D",
+        "colour": "White",
+        "fabric": "Poplin",
+        "store": "Anglo-Italian",
+        "brand": "Anglo-Italian",
+        "price": 238.72,
+        "currency": "GBP",
+        "url": "https://angloitalian.com/products/button-down-cotton-poplin-shirt-white",
+        "boost": 10,
+        "waitedMs": 509,
+        "photoMs": 6,
+        "swipe": "later"
+      },
+      {
+        "n": 6,
+        "id": "p-turnbullandasser-7615886458924",
+        "title": "Tailored Fit Two-Fold 120 White Cotton Shirt with Kent Collar and 2-Button Cuffs",
+        "why": "More like: Cotton Poplin Button-Down Collar D",
+        "colour": "White",
+        "fabric": "Poplin",
+        "store": "Turnbull & Asser",
+        "brand": "Turnbull & Asser",
+        "price": 215,
+        "currency": "USD",
+        "url": "https://turnbullandasser.com/products/tailored-fit-two-fold-120-white-cotton-shirt-with-kent-collar-and-2-button-cuffs",
+        "boost": 10,
+        "waitedMs": 509,
+        "photoMs": 6,
+        "swipe": "like"
+      },
+      {
+        "n": 7,
+        "id": "p-toddsnyder-6746889617479",
+        "title": "Spread Collar Poplin Dress Shirt in Navy Mini Gingham",
+        "why": "Like Club Monaco: poplin, madras",
+        "colour": "NAVY",
+        "fabric": "Poplin",
+        "store": "Todd Snyder",
+        "brand": "Todd Snyder",
+        "price": 54,
+        "currency": "USD",
+        "url": "https://toddsnyder.com/products/navy-mini-gingham-spread-collar-dress-shirt-navy",
+        "boost": 0,
+        "waitedMs": 534,
+        "photoMs": 6,
+        "swipe": "later"
+      },
+      {
+        "n": 8,
+        "id": "p-turnbullandasser-5254797164588",
+        "title": "Tailored Fit White Pleated Front Shirt with Kent Collar and Double Cuffs",
+        "why": "More like: Tailored Fit Two-Fold 120 White Co",
+        "colour": "White",
+        "fabric": "Poplin",
+        "store": "Turnbull & Asser",
+        "brand": "Turnbull & Asser",
+        "price": 155,
+        "currency": "USD",
+        "url": "https://turnbullandasser.com/products/tailored-fit-white-pleated-front-shirt-with-kent-collar-and-double-cuffs",
+        "boost": 10,
+        "waitedMs": 504,
+        "photoMs": 6,
+        "swipe": "later"
+      }
+    ],
+    "home": {
+      "screen": "hub",
+      "tiles": [
+        "Closet",
+        "Looks",
+        "Inspiration",
+        "Packing",
+        "What's missing",
+        "Find something new",
+        "Saved"
+      ]
+    },
+    "firstCardMs": 436,
+    "samePiece": [],
+    "gallery": {
+      "card": {
+        "title": "White St James' Collar Tailored Fit Single Cuff Poplin Shirt",
+        "store": "New & Lingwood",
+        "photos": 2,
+        "onPhoto": 0,
+        "layout": {
+          "photoBottom": 722,
+          "titleBottom": 843,
+          "screen": 844
+        }
+      },
+      "flipMs": 35,
+      "tapVoted": false,
+      "cardZoom": {
+        "opened": true,
+        "photo": 2,
+        "opensAt": {
+          "scale": 1.44,
+          "fill": 1.44,
+          "shown": "1"
+        },
+        "sharpMs": 474,
+        "closed": true
+      },
+      "zoomScale": 2.2,
+      "moreMs": 2,
+      "details": {
+        "thumbs": 2,
+        "desc": "A Jermyn Street staple, this crisp two-fold 100% cotton poplin dress shirt is cut trim but not tight, with a classic spread collar and barrel cuffs (convertible to single link) for maximum versatility. Featuring single-needle stitching for elegance and comfort, a split-yoke back, full-length tail, a",
+        "sizes": [
+          "15",
+          "15.5",
+          "16",
+          "16.5",
+          "17",
+          "17.5",
+          "18",
+          "18.5",
+          "19"
+        ],
+        "specs": [
+          "COLOUR: White",
+          "FABRIC: Poplin"
+        ]
+      },
+      "back": {
+        "was": "White St James' Collar Tailored Fit Single Cuff Poplin Shirt",
+        "nowShowing": "Tailored Fit White Pleated Front Shirt with Kent Collar and Double Cuffs",
+        "expected": "Tailored Fit White Pleated Front Shirt with Kent Collar and Double Cuffs",
+        "ok": true,
+        "thenNext": "White St James' Collar Tailored Fit Single Cuff Poplin Shirt"
+      },
+      "saved": {
+        "screen": "saved",
+        "cards": 1,
+        "photos": 1
+      },
+      "liked": {
+        "cards": [
+          "Tailored Fit Two-Fold 120 White Cotton Shirt with Kent Collar and 2-Button Cuffs",
+          "Cotton Poplin Button-Down Collar Dress Shirt"
+        ],
+        "hearted": [
+          "Cotton Poplin Button-Down Collar Dress Shirt",
+          "Tailored Fit Two-Fold 120 White Cotton Shirt with Kent Collar and 2-Button Cuffs"
+        ]
+      }
+    },
+    "shoes": {
+      "cards": [
+        "Drake's | Running sneakers | New Balance ‘Luxury Leather’ Chocolate Plum and Caramel Made in UK 991v1 Trainers",
+        "Turnbull & Asser | Derbies | White Weekend Fit Linen Finch Shirt With Derby Collar And Chest Pocket",
+        "New & Lingwood | Mules & clogs | Sand Suede All Day Slipper",
+        "Anglo-Italian | Chukkas & desert boots | Desert Boot Vibram Sole Brown Suede",
+        "Drake's | Loafers | Black Suede Charles Mk II Goodyear Welted Penny Loafer",
+        "Todd Snyder | Running sneakers | Asics Gel-1130 Sneaker",
+        "New & Lingwood | Mules & clogs | Geometric Print Velvet Slippers",
+        "Anglo-Italian | Oxfords | Crockett & Jones Hurlingham Oxford Dark Brown Suede City Sole",
+        "Drake's | Loafers | Sabah for Drake's Black Suede Bolo Shoe",
+        "Todd Snyder | Running sneakers | New Balance 204V Sneaker",
+        "Velasca | Moccasins & drivers | Lottador",
+        "Anglo-Italian | Boots | Mountain Boot Crepe Sole Black Suede",
+        "Drake's | Suede | Sabah Como Taba Suede Shoes",
+        "New & Lingwood | Loafers | Tobacco Calf Suede Eton Loafers",
+        "Todd Snyder | Running sneakers | New Balance 2002R Sneaker",
+        "Orlebar Brown | Sandals & slides | Haston Stripe",
+        "Beckett Simonon | Sneakers | Calder Sneakers - Suede - Men's",
+        "Huntsman | Mules & clogs | Blue Devon Four Point Star Cashmere Slippers",
+        "Todd Snyder | Chelsea boots | Nomad Chelsea Boot",
+        "Anglo-Italian | Loafers | Crockett & Jones Unley Loafer Black Calf City Sole"
+      ],
+      "sameModel": [],
+      "kinds": 12,
+      "topMaker": [
+        "new balance",
+        3
+      ]
+    },
+    "categories": {
+      "Suits": {
+        "pool": 304,
+        "first": [
+          "Cordings | Navy 12oz Double Breasted Chalk Stripe Suit | Preppy: stripe",
+          "Richard James | Hepworth Jacket – Grey Wool Chalk Stripe | Preppy: stripe",
+          "Folk | Wide Fit Suit - Black Charcoal Stripe | Preppy: stripe",
+          "New & Lingwood | White Dinner Jacket | Tuxedo & dinner",
+          "Haspel | LIMITED EDITION Americana Red, White & Blue Seersucker Suit | Preppy: seersucker"
+        ]
+      },
+      "Swimwear": {
+        "pool": 1097,
+        "first": [
+          "Orlebar Brown | Bulldog | Preppy: seersucker, stripe",
+          "Club Monaco | Bo Stripe Seersucker 7\" Swim Trunk | Preppy: seersucker, stripe",
+          "Haspel | Sherwood Navy Seersucker Stretch Swimsuit | Preppy: seersucker",
+          "Southern Tide | Rolling Waves Swim Trunk | Preppy: boat",
+          "Orlebar Brown | Bulldog Drawcord | Preppy: stripe, boat"
+        ]
+      },
+      "Coats": {
+        "pool": 660,
+        "first": [
+          "Cordings | Navy Rugby Reefer Coat | Preppy: rugby",
+          "New & Lingwood | Navy Stripe Lined Rain Mac | Preppy: stripe",
+          "Kith | Stone Island Dense Oxford Nylon TC Fishtail Parka - Lead Grey | Preppy: oxford",
+          "Todd Snyder | Italian Houndstooth Car Coat | Charcoal suits fair skin",
+          "Cordings | Brown Double Breasted Polo Coat | Preppy: polo"
+        ]
+      },
+      "Sneakers": {
+        "pool": 1063,
+        "first": [
+          "Kith | Nike Air Bakin High SP - Varsity Royal / Black / Metallic Silver / White | Preppy: varsity",
+          "Todd Snyder | Porto Low Court Sneaker | Court & canvas sneakers",
+          "Johnnie-O | LaRosa Sneaker | Sneakers",
+          "Drake's | New Balance ‘Luxury Leather’ Chocolate Plum and Caramel Made in UK 991v1 Trainers | Running sneakers",
+          "Kith | Jordan Air Jordan 11 Retro - Multi Color / White / Black / Varsity Royal | Preppy: varsity"
+        ]
+      },
+      "Hats": {
+        "pool": 2519,
+        "first": [
+          "Drake's | Chamula for Drake's Brown Rombos Stripe Merino Knit Cap | Preppy: stripe",
+          "Todd Snyder | Seersucker Baseball Cap in Tan | Preppy: seersucker",
+          "Aimé Leon Dore | Chalk Stripe Logo Hat | Preppy: stripe",
+          "Taylor Stitch | The Seafarer Beanie in Natural Donegal | Preppy: chino",
+          "Drake's | Yellow and Red Stripe Geelongora Ribbed Knit Cap | Preppy: stripe"
+        ]
+      }
+    },
+    "aboutYou": {
+      "notSet": {
+        "long": 0,
+        "suitYou": 0,
+        "first": [
+          "Turnbull & Asser | Tartan Red and White Reversible Quilted Gilet in Wool | Vest",
+          "New & Lingwood | Olive Green Walker Jacket | Cotton",
+          "Kith | Kith & New Balance Poplin Mix Madison V Jacket - Biking Red | Poplin",
+          "Sunspel | Men's Wool Twin Pocket Jacket in Truffle | Overcoat",
+          "Orlebar Brown | Hopper | Vest",
+          "New & Lingwood | Navy Single Breasted Seersucker Jacket | Seersucker"
+        ]
+      },
+      "shortSlim": {
+        "long": 0,
+        "suitYou": 20,
+        "first": [
+          "John Elliott | Heritage Denim Jacket Type III / Char | Cropped, good for your height",
+          "Stoffa | Flight Jacket (Anthracite Lamb Suede) | Cropped, good for your height",
+          "Taylor Stitch | The Short Sleeve Hawthorne in Port Shell | Cropped, good for your height",
+          "Wythe | Embroidered Bedford Cord Ranch Jacket - Off White | Cropped, good for your height",
+          "Todd Snyder | Bowery Jacket – Denim | Cropped, good for your height",
+          "Stoffa | Flight Jacket (Taupe Plongé Leather) | Cropped, good for your height"
+        ]
+      }
+    },
+    "v18": {
+      "again": {
+        "answered": 8,
+        "waiting": 36,
+        "shownAgain": []
+      },
+      "words": {
+        "read": "184 cm (over 182) · 95 kg (broad build) · fair skin · for a wedding",
+        "styles": [
+          "Tailored",
+          "Wedding"
+        ],
+        "first": [
+          "Huntsman | Ecru Barathea Shawl Lapel Dinner Jacket | Wedding: tuxedo, dinner | ",
+          "Richard James | Chapman Jacket – Grey Summer Sharkskin | Tailored: tailored, suit | Grey suits fair skin",
+          "Drake's | Black Barathea Wool Double-Breasted Dinner Jacket | Tailored: wool, blazer | ",
+          "Todd Snyder | Italian Wool Sutton Tuxedo | Tailored: wool, slim | ",
+          "Huntsman | Black Wool Single Breasted Morning Suit | Tailored: wool, suit | ",
+          "Richard James | Hepworth Jacket – Rust 130s Wool Twill | Tailored: tailored, wool | "
+        ]
+      },
+      "style": {
+        "pool": 304,
+        "soldInPool": 13,
+        "cards": 36,
+        "soldOut": 2,
+        "notShipping": 5
+      },
+      "shop": {
+        "pool": 304,
+        "soldInPool": 13,
+        "cards": 36,
+        "soldOut": 0,
+        "notShipping": 0
+      },
+      "brief": {
+        "saved": true,
+        "text": "Like this: Chapman Blazer – Navy Wool Hopsack (Richard James)\nPhotos: https://richard-james.com/products/chapman-blazer-navy-wool-hopsack\n\nPiece: Navy · Blazers\nCloth: Navy · wool, hopsack\nDetails: two buttons, an undarted sack cut, patch pockets, a ticket pocket, side vents\nCut for me: jacket length just covering the seat, a slightly higher button stance and moderate lapels, so the line stays long; close through the chest and waist without pulling; a little structure in the shoulder\n\nFrom the store: Description An elegant two-button Chapman blazer in a soft and lightly textured navy wool hopsack. Cut from our trademark, modern-classic Hyde block. With soft, unpadded shoulders, slightly wide"
+      }
+    },
+    "people": {
+      "before": {
+        "votes": 9,
+        "saved": 2
+      },
+      "dan": {
+        "name": "Dan",
+        "screen": "profile",
+        "votes": 0,
+        "saved": 0,
+        "about": "About Dan",
+        "header": "DAN · SUITS · 0 VOTES",
+        "first": "Cordings | Brown Merino Waistcoat | Waistcoat"
+      },
+      "back": {
+        "name": "Me",
+        "votes": 9,
+        "saved": 2,
+        "people": [
+          "Me",
+          "Dan"
+        ]
+      },
+      "same": true
+    },
+    "v111": {
+      "portrait": {
+        "ok": true,
+        "ms": 9698,
+        "status": 200,
+        "bytes": 404776,
+        "error": ""
+      },
+      "kb": {
+        "1.10": [
+          32,
+          32,
+          32
+        ],
+        "1.11": [
+          20,
+          20,
+          20
+        ],
+        "heavy": [
+          82,
+          82,
+          82
+        ]
+      },
+      "stylist 1.10": {
+        "status": 200,
+        "ms": 9635,
+        "model": "gemma-4-26b-a4b-it",
+        "summary": "Build a wardrobe around medium-contrast neutrals and rich earth tones to complement your coloring. Focus on slim, structured silhouettes that define your frame without being restrictive."
+      },
+      "stylist 1.11": {
+        "status": 200,
+        "ms": 5747,
+        "model": "gemma-4-26b-a4b-it",
+        "summary": "Build a wardrobe around medium-contrast neutrals and rich earth tones to complement your coloring. Focus on slim, structured silhouettes that define your athletic build without being overly tight."
+      },
+      "stylist heavy": {
+        "status": 200,
+        "ms": 9237,
+        "model": "gemma-4-26b-a4b-it",
+        "summary": "Build a wardrobe around medium-contrast neutrals and structured basics to complement your lean build. Focus on clean lines and tailored fits that emphasize your natural proportions."
+      },
+      "photos": [
+        "336x448 34KB",
+        "336x448 34KB",
+        "336x448 34KB"
+      ],
+      "stylist": {
+        "model": "gemma-4-26b-a4b-it",
+        "ms": 7997,
+        "summary": "Build a wardrobe of classic, slim-fitting essentials in medium-contrast tones. Focus on clean lines and structured fabrics to add presence to a slim build.",
+        "best": [
+          "navy",
+          "charcoal",
+          "white",
+          "sky blue",
+          "olive",
+          "burgundy",
+          "camel",
+          "stone"
+        ],
+        "less": [
+          "neon",
+          "bright yellow",
+          "saturated orange",
+          "stark black"
+        ],
+        "lookFor": [
+          "slim fit",
+          "mid rise",
+          "tapered leg",
+          "kent collar",
+          "button-down collar",
+          "structured shoulder",
+          "short jacket length"
+        ],
+        "avoid": [
+          "oversized",
+          "low rise",
+          "longline",
+          "wide leg",
+          "heavy layering"
+        ],
+        "wallMs": 6586
+      },
+      "cards": [
+        {
+          "piece": "Ministry of Supply | Men's Kinetic Blazer - Navy (MPS)",
+          "state": "ok",
+          "ms": 3440,
+          "err": "",
+          "waitedMs": 3410
+        },
+        {
+          "piece": "Percival | Tailored Blazer | Herringbone Wool | Navy",
+          "state": "ok",
+          "ms": 3532,
+          "err": "",
+          "waitedMs": 3,
+          "looks": 1
+        },
+        {
+          "piece": "Orlebar Brown | Garret Linen",
+          "state": "ok",
+          "ms": 2731,
+          "err": "",
+          "waitedMs": 3
+        },
+        {
+          "piece": "Billy Reid | Boiled Wool Sport Coat",
+          "state": "ok",
+          "ms": 2756,
+          "err": "",
+          "waitedMs": 4
+        },
+        {
+          "piece": "Richard James | Hepworth Jacket – Navy Wool Chalk Stripe",
+          "state": "ok",
+          "ms": 2384,
+          "err": "",
+          "waitedMs": 3
+        },
+        {
+          "piece": "Percival | Floral Tailored Blazer | Multi",
+          "state": "ok",
+          "ms": 1936,
+          "err": "",
+          "waitedMs": 3
+        }
+      ],
+      "onMe": "ON ME: on   drawn 7, drawing 2, failed 0, median 2731ms   stylist: read 2026-12-26T18:03:13.601Z"
+    },
+    "v112": {
+      "pieceSource": "Criquet | Oxford Knit Button Down - Dark Olive",
+      "piece": {
+        "model": "gemma-4-26b-a4b-it",
+        "err": "",
+        "items": [
+          "Dark olive textured fabric |  | fabric swatch | olive green |  |  | 1 | -"
+        ],
+        "wallMs": 3259
+      },
+      "worn": {
+        "model": "gemma-4-26b-a4b-it",
+        "ms": 8349,
+        "err": "",
+        "items": [
+          "White crew neck t-shirt | T-shirts | t-shirt | white | cotton |  | 1 | -",
+          "Dark wash slim jeans | Jeans | jeans | dark blue | denim |  | 2 | -",
+          "White leather sneakers | Shoes | sneakers | white | leather |  | 2 | -"
+        ],
+        "wallMs": 8429
+      },
+      "closet": {
+        "n": 4,
+        "groups": {
+          "Tops": 1,
+          "Bottoms": 1,
+          "Shoes": 1,
+          "Other": 1
+        },
+        "photos": 4
+      },
+      "idbPhotos": 4,
+      "sheetPhotos": 1,
+      "more": {
+        "before": {
+          "photos": 1,
+          "brand": "",
+          "size": "",
+          "fabric": ""
+        },
+        "files": 2,
+        "ms": 440,
+        "photos": 3,
+        "brand": "",
+        "size": "",
+        "fabric": "",
+        "claude": "",
+        "strip": 3,
+        "stripH": 406
+      },
+      "labelRead": {
+        "ms": 1511,
+        "photos": 4,
+        "brand": "HACKETT LONDON",
+        "size": "M",
+        "fabric": "100% COTTON",
+        "notes": "Made in PORTUGAL\nCare: MACHINE WASH 30°"
+      },
+      "find": {
+        "catalog": [],
+        "stores": [
+          "Albam | Islington Check Pocket Shirt in Dark Khaki",
+          "Kestin | Moray Trouser in Olive Herringbone Wool Blend",
+          "Reigning Champ | Cotton Canvas Grounds Standard Pant",
+          "Chubbies | The Hidden Jungles 6\" (Everywear Performance Short)"
+        ],
+        "searched": [
+          "Albam",
+          "Kestin",
+          "Ministry of Supply",
+          "Reigning Champ",
+          "Chubbies"
+        ],
+        "err": "",
+        "wallMs": 336
+      },
+      "report": "CLOSET: 4 pieces {\"Tops\":1,\"Bottoms\":1,\"Shoes\":1,\"Other\":1}, linked 0"
+    },
+    "v118": {
+      "withoutPhotos": "0 of 3 could be worn without counting photos",
+      "home": [
+        "Closet: 4 pieces",
+        "Looks",
+        "Inspiration",
+        "Packing",
+        "What's missing: 6 ideas",
+        "Find something new: Carry on",
+        "Saved: 5"
+      ],
+      "looks": {
+        "state": "done",
+        "src": "ai",
+        "model": "google/gemma-4-26b-a4b-it",
+        "err": "",
+        "ms": 6318,
+        "list": [
+          {
+            "title": "Classic Minimalist Look",
+            "why": "A clean, timeless combination of white and dark indigo creates a sharp, high-contrast aesthetic.",
+            "pieces": [
+              "White crew neck t-shirt",
+              "Dark wash slim jeans",
+              "White leather sneakers"
+            ],
+            "ok": true
+          },
+          {
+            "title": "Casual Weekend Style",
+            "why": "The simplicity of the white tee and dark denim is perfect for an effortless everyday silhouette.",
+            "pieces": [
+              "White crew neck t-shirt",
+              "Dark wash slim jeans"
+            ],
+            "ok": true
+          }
+        ]
+      },
+      "wallMs": 6366,
+      "collages": 2,
+      "saved": 1,
+      "homeAfter": "1 saved"
+    },
+    "v119": {
+      "made": [
+        {
+          "err": "The studio photo didn't look right (3 shoes instead of a pair, more than one piece), so it wasn't kept",
+          "check": {
+            "ok": false,
+            "count": 3,
+            "problems": [
+              "3 shoes instead of a pair",
+              "more than one piece",
+              "a person is visible"
+            ],
+            "model": "gemma-4-26b-a4b-it",
+            "ms": 15930
+          },
+          "wallMs": 21350
+        }
+      ],
+      "wanted": 4,
+      "after": [
+        {
+          "name": "White crew neck t-shirt",
+          "studio": null,
+          "cover": -1,
+          "err": ""
+        },
+        {
+          "name": "Dark wash slim jeans",
+          "studio": null,
+          "cover": -1,
+          "err": ""
+        },
+        {
+          "name": "White leather sneakers",
+          "studio": null,
+          "cover": -1,
+          "err": "The studio photo didn't look right (3 shoes instead of a pair, more than one piece), so it wasn't kept"
+        },
+        {
+          "name": "Dark olive textured fabric",
+          "studio": null,
+          "cover": -1,
+          "err": ""
+        }
+      ]
+    },
+    "v130": {
+      "piece": {
+        "ms": 1389,
+        "type": "image/webp",
+        "size": "384x384",
+        "clear": 0.02,
+        "whole": false,
+        "check": null
+      },
+      "person": {
+        "ms": 3521,
+        "type": "image/webp",
+        "size": "900x900",
+        "clear": 0.85,
+        "whole": true,
+        "check": {
+          "ok": false,
+          "count": null,
+          "problems": [
+            "the piece described (Coats) is not present in the image"
+          ],
+          "model": "gemma-4-26b-a4b-it",
+          "ms": 1097
+        }
+      },
+      "closet": [
+        "White crew neck t-shirt: none (not offered)",
+        "Dark wash slim jeans: none (not offered)",
+        "White leather sneakers: none (not offered)",
+        "Dark olive textured fabric: none (not offered)"
+      ],
+      "err": ""
+    },
+    "v121": {
+      "ms": 7498,
+      "sent": [
+        {
+          "weather": "high 20°C (feels like 21°C), low 13°C, overcast, 18% chance of rain, wind up to 11 km/h",
+          "count": 3,
+          "pieces": 3
+        }
+      ],
+      "today": {
+        "wxLine": "Tel Aviv. 20° and overcast, 13° at night.",
+        "wxErr": "",
+        "day": {
+          "date": "2026-12-26",
+          "code": 3,
+          "max": 20.4,
+          "min": 13.4,
+          "fmax": 20.7,
+          "fmin": 14.2,
+          "rain": 18,
+          "wind": 11.2
+        },
+        "src": "ai",
+        "model": "google/gemma-4-26b-a4b-it",
+        "err": "",
+        "looks": [
+          {
+            "title": "Classic Casual Base",
+            "why": "This clean, neutral combination is perfect for an overcast day, offering a timeless silhouette that works well in mild temperatures.",
+            "pieces": [
+              "White crew neck t-shirt",
+              "Dark wash slim jeans",
+              "White leather sneakers"
+            ]
+          },
+          {
+            "title": "Clean Minimalist Look",
+            "why": "The high-contrast pairing of white and dark denim is sharp and functional for a dry, mild day.",
+            "pieces": [
+              "White crew neck t-shirt",
+              "Dark wash slim jeans"
+            ]
+          }
+        ],
+        "plate": 3
+      },
+      "worn": [
+        "Classic Casual Base"
+      ],
+      "missing": [
+        "Navy merino knit: 1 looks. Nothing warm yet for the cool days this week. Goes with 2 of your pieces.",
+        "Grey crew neck: 1 looks. Goes with 2 of your pieces.",
+        "Chukka or Chelsea boots: 1 looks. Goes with 2 of your pieces.",
+        "A hip-length coat: 0 looks. No coat yet for the cold days this week.",
+        "Grey wool trousers: 0 looks. For the cool days.",
+        "An overshirt: 1 looks. Nothing yet to wear over a shirt. Goes with 3 of your pieces."
+      ]
+    },
+    "v122": {
+      "ms": 7720,
+      "read": {
+        "title": "Minimalist white and denim",
+        "words": [
+          "minimalist",
+          "casual",
+          "clean"
+        ],
+        "palette": [
+          "white",
+          "dark blue"
+        ],
+        "match": [
+          "White crew neck t-shirt | T-shirts -> same: White crew neck t-shirt",
+          "Dark wash slim jeans | Jeans -> same: Dark wash slim jeans",
+          "White leather sneakers | Shoes -> same: White leather sneakers"
+        ]
+      },
+      "toast": "",
+      "missingTop": [
+        "Navy merino knit: Nothing warm yet for the cool days this week. Goes with 2 of your pieces.",
+        "Grey crew neck: Goes with 2 of your pieces.",
+        "Chukka or Chelsea boots: Goes with 2 of your pieces."
+      ]
+    },
+    "v123": {
+      "soon": {
+        "wxSrc": "forecast",
+        "days": [
+          "12-28 10-17 rain 0",
+          "12-29 10-16 rain 0",
+          "12-30 9-15 rain 11",
+          "12-31 10-14 rain 10"
+        ],
+        "packed": [
+          "Dark wash slim jeans",
+          "White crew neck t-shirt",
+          "White leather sneakers"
+        ],
+        "looks": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "miss": [
+          "short-coat",
+          "navy-blazer"
+        ],
+        "err": "",
+        "ms": 42
+      },
+      "far": {
+        "wxSrc": "last year",
+        "days": [
+          "02-24 13-17 rain 70",
+          "02-25 11-22 rain 10",
+          "02-26 11-16 rain 70",
+          "02-27 9-16 rain 10"
+        ],
+        "packed": [
+          "Dark wash slim jeans",
+          "White crew neck t-shirt",
+          "White leather sneakers"
+        ],
+        "looks": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "miss": [
+          "light-jacket",
+          "swim",
+          "chino-shorts"
+        ],
+        "err": "",
+        "ms": 439
+      }
+    },
+    "v124": {
+      "r": {
+        "piece": "White crew neck t-shirt",
+        "photos": 2,
+        "ms": 11275,
+        "read": {
+          "name": "White crew neck t-shirt",
+          "type": "T-shirts",
+          "kind": "t-shirt",
+          "colour": "white",
+          "colours": [
+            "white"
+          ],
+          "brand": "Nike",
+          "size": "S",
+          "fabric": "cotton",
+          "pattern": "solid",
+          "formality": 1,
+          "seasons": [
+            "spring",
+            "summer",
+            "autumn"
+          ]
+        },
+        "best": 0,
+        "labels": [
+          1
+        ],
+        "model": "gemma-4-26b-a4b-it"
+      }
+    },
+    "v113": {
+      "screenStart": "hub",
+      "task": {
+        "pending": 0,
+        "inReport": 0,
+        "withPhoto": 0,
+        "morePhotos": 0,
+        "kb": 0
+      },
+      "update": {
+        "before": 4,
+        "after": 8,
+        "web": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "webShown": 4,
+        "webErr": "",
+        "model": "Test model 1",
+        "last": {
+          "at": 1798308296715,
+          "pieces": 1,
+          "kept": 4,
+          "failed": 0,
+          "err": ""
+        }
+      },
+      "inbox": {
+        "put": "200 {\"ok\":true,\"key\":\"1798308296848\",\"waiting\":1}",
+        "ms": 224,
+        "applied": "Inbox model 2",
+        "err": "",
+        "leftAfter": 0
+      },
+      "screenBefore": "hub",
+      "sheetPhotos": 4,
+      "webShownLoaded": [
+        300,
+        300,
+        448,
+        348
+      ],
+      "mainPhoto": {
+        "cover": -1,
+        "web": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "photos": 8
+      },
+      "aboutAboveFields": true,
+      "tryon": {
+        "state": "ok",
+        "ms": 3981,
+        "err": "",
+        "wallMs": 4080
+      },
+      "backup": {
+        "line": "In the cloud: backed up just now (4 pieces, 307 KB)",
+        "bytes": 314461,
+        "err": "",
+        "ms": 824
+      },
+      "list": {
+        "state": "done",
+        "list": [
+          {
+            "at": "2026-12-26T18:05:05.409Z",
+            "bytes": 314461,
+            "items": 4,
+            "app": "1.32.2",
+            "key": "latest"
+          },
+          {
+            "at": "2026-12-26T18:04:14.482Z",
+            "bytes": 208160,
+            "items": 4,
+            "app": "1.32.2",
+            "key": "2026-12-26"
+          },
+          {
+            "at": "2026-12-25T15:04:53.676Z",
+            "bytes": 282125,
+            "items": 4,
+            "app": "1.31.3",
+            "key": "2026-12-25"
+          },
+          {
+            "at": "2026-12-24T16:50:20.853Z",
+            "bytes": 392998,
+            "items": 4,
+            "app": "1.31.1",
+            "key": "2026-12-24"
+          },
+          {
+            "at": "2026-12-23T15:49:07.134Z",
+            "bytes": 44686,
+            "items": 1,
+            "app": "1.30.0",
+            "key": "2026-12-23"
+          },
+          {
+            "at": "2026-12-19T15:09:38.329Z",
+            "bytes": 383335,
+            "items": 4,
+            "app": "1.28.0",
+            "key": "2026-12-19"
+          },
+          {
+            "at": "2026-12-18T14:32:59.926Z",
+            "bytes": 412235,
+            "items": 4,
+            "app": "1.27.1",
+            "key": "2026-12-18"
+          },
+          {
+            "at": "2026-12-17T09:50:50.807Z",
+            "bytes": 656350,
+            "items": 4,
+            "app": "1.24.0",
+            "key": "2026-12-17"
+          },
+          {
+            "at": "2026-12-16T23:58:01.091Z",
+            "bytes": 560130,
+            "items": 4,
+            "app": "1.21.0",
+            "key": "2026-12-16"
+          },
+          {
+            "at": "2026-12-03T18:03:38.944Z",
+            "bytes": 558662,
+            "items": 4,
+            "app": "1.19.1",
+            "key": "2026-12-03"
+          },
+          {
+            "at": "2026-11-30T21:29:19.191Z",
+            "bytes": 337396,
+            "items": 4,
+            "app": "1.17.2",
+            "key": "2026-11-30"
+          },
+          {
+            "at": "2026-11-29T07:32:34.412Z",
+            "bytes": 325571,
+            "items": 4,
+            "app": "1.15.2",
+            "key": "2026-11-29"
+          },
+          {
+            "at": "2026-11-28T15:09:46.773Z",
+            "bytes": 337634,
+            "items": 4,
+            "app": "1.15.1",
+            "key": "2026-11-28"
+          },
+          {
+            "at": "2026-11-27T17:08:32.997Z",
+            "bytes": 332562,
+            "items": 5,
+            "app": "1.15.0",
+            "key": "2026-11-27"
+          },
+          {
+            "at": "2026-11-26T20:05:43.975Z",
+            "bytes": 318546,
+            "items": 3,
+            "app": "1.14.1",
+            "key": "2026-11-26"
+          }
+        ]
+      },
+      "restored": {
+        "before": [
+          4,
+          11
+        ],
+        "after": [
+          4,
+          11
+        ],
+        "idb": 11
+      }
+    },
+    "deployed": {
+      "version": "1.32.2",
+      "home": "hub",
+      "firstCardMs": 345,
+      "base": "https://raw.githubusercontent.com/IsraelToledano/Clothes/catalog-data/catalog/",
+      "pool": 304,
+      "catalogFiles": [
+        {
+          "file": "stores.json",
+          "status": 200,
+          "bytes": 94577
+        },
+        {
+          "file": "suits.json",
+          "status": 200,
+          "bytes": 143582
+        },
+        {
+          "file": "details/032.json",
+          "status": 200,
+          "bytes": 244567
+        },
+        {
+          "file": "details/057.json",
+          "status": 200,
+          "bytes": 225686
+        }
+      ],
+      "first": "Richard James | Chapman Jacket – Dark Teal Wool & Mohair"
+    },
+    "report": "app: 1.32.2   when: 2026-12-26T18:05:09.379Z   person: Me (2 on this phone: Me, Dan)\nscreen: closet\nua: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/130.0.6723.31 Safari/537.36\nai: on   server: https://clothes.srul7022.workers.dev   health: {\"ideas\":true,\"images\":true,\"version\":\"1.14.1\",\"textModel\":\"gemma-4-26b-a4b-it\",\"imageModel\":\"schnell for the first cards, klein after\"}\nai request: idle   last error: none   waiting ideas: 36\nserver version: 1.14.1   (app expects 1.8.0 or newer)\nidea model: gemma (last reply)   server says: gemma-4-26b-a4b-it\ncatalog: 104 stores, updated 2026-12-26T08:40:59.276Z, {\"Shoes\":4038,\"Accessories\":10912,\"Coats\":660,\"Overshirts\":887,\"Trousers\":4431,\"Suits\":304,\"Knitwear\":4554,\"Polos\":4087,\"Jackets\":3935,\"T-shirts\":4269,\"Sweatshirts\":2377,\"Shirts\":7876,\"Shorts\":1450,\"Blazers\":678,\"Jeans\":1321,\"Swimwear\":1097}   pool for this search: 678   AI words: slim fit, cropped, tailored, structured, short jacket   avoid: oversized, longline, boxy, wide, relaxed, long\nlast photo error: none\n\nSEARCH: mode=find a style  type=Blazers (Blazers & sport coats)  styles=-  text=\"\"\nANSWERED BEFORE: 15 answers; 7 of this search's pieces not shown again\nYOUR WORDS READ AS: brands -; styles -; look for -; avoid -; store styles +- --; stores -\nLIKED: Chapman Blazer – Navy Wool Hopsack; Tailored Fit Two-Fold 120 White Cotton Shirt with Kent Collar and 2-Button Cuffs; Cotton Poplin Button-Down Collar Dress Shirt\nPREFS: {\"budget\":\"any\",\"size\":\"M\",\"shoe\":\"43\",\"shipIL\":true,\"me\":{\"height\":\"short\",\"build\":\"slim\",\"fit\":\"\",\"skin\":\"fair\"}}\nON ME: on   drawn 11, drawing 0, failed 0, median 2756ms   stylist: read 2026-12-26T18:03:13.601Z\nCLOSET: 4 pieces {\"Tops\":1,\"Bottoms\":1,\"Shoes\":1,\"Other\":1}, linked 0\n  White crew neck t-shirt / T-shirts / white | id cmy4qa8nt0 | added worn | claude done | photos 1 (web kept 0, alone 0, web shown 0) | main none | studio waiting | cut-out: no photo good enough\n  Dark wash slim jeans / Jeans / dark blue | id cmy4qa8nx1 | added worn | claude done | photos 1 (web kept 0, alone 0, web shown 0) | main none | studio waiting | cut-out: no photo good enough\n  White leather sneakers / Shoes / white | id cmy4qa8nz2 | added worn | claude done | photos 1 (web kept 0, alone 0, web shown 0) | main none | studio failed: The studio photo didn't look right (3 shoes instead of a pair, more than one piece), so it wasn't kept | cut-out: no photo good enough\n  Dark olive textured fabric / olive green / Test brand / size M | id cmy4qa1340 | added piece | claude done | model Inbox model 2 | info yes | photos 8 (web kept 4, alone 0, web shown 4) | main none | studio waiting | cut-out: no photo good enough | shop photos: https://images.laced.com/products/11c39876-db31-4d2e-92b1-b26381496225.jpg?fm=jpg&fit=max&w=1200&q=80 https://images.laced.com/products/f0ce63e8-54f2-4cdf-a67f-4e8bd3b6427b.jpg?fm=jpg&fit=max&w=1200&q=80 https://images.laced.com/products/8a48b31c-5b68-4eaf-a36a-9784c3085500.jpg?width=1200 https://cdn.shopify.com/s/files/1/0272/3338/6538/products/OSS162-Brook-Shirt-BRE01BLU-Brecon-Blue-22_63395f4d-0be8-41fe-b1a5-e304e7bc3d03.jpg?v=1669216847\n  LAST UPDATE: {\"at\":1798308297039,\"pieces\":1,\"kept\":0,\"failed\":0,\"err\":\"\"}\nAI USE (calls that run a model, phone time):\n  2026-12-26: /keywords 18, /tryon 12, /cutout 8, /studio-check 7, /closet 5, /stylist 4, /outfits 3, /studio 2\n    by hour: /closet 20h 5, /cutout 20h 8, /keywords 20h 18, /outfits 20h 3, /studio 20h 2, /studio-check 20h 7, /stylist 20h 4, /tryon 20h 12\nSTILL TO FILL IN: 4\n  White crew neck t-shirt | id cmy4qa8nt0 | Studio photo: tomorrow (4 a day)\n  Dark wash slim jeans | id cmy4qa8nx1 | Studio photo: tomorrow (4 a day)\n  White leather sneakers | id cmy4qa8nz2 | Studio photo: tomorrow (4 a day)\n  Dark olive textured fabric | id cmy4qa1340 | Studio photo: tomorrow (4 a day)\nFILLED IN, BY DAY: [{\"d\":\"2026-12-26\",\"done\":[{\"id\":\"cmy4qa1340\",\"name\":\"Dark olive textured fabric\",\"what\":\"Claude's update\"}],\"left\":4,\"out\":true}]\nCUT-OUTS: 0 to make\nCLOUD: In the cloud: backed up just now (4 pieces, 307 KB)   INBOX: looked now, ok, last came in: Dark olive textured fabric\nPHOTOS: 336x448 34KB, 336x448 34KB, 336x448 34KB   LOOKS saved: 1\nSTYLIST (gemma-4-26b-a4b-it, 7997ms): Build a wardrobe of classic, slim-fitting essentials in medium-contrast tones. Focus on clean lines and structured fabrics to add presence to a slim build. | best navy, charcoal, white, sky blue, olive, burgundy, camel, stone | less neon, bright yellow, saturated orange, stark black | look for slim fit, mid rise, tapered leg, kent collar, button-down collar, structured shoulder, short jacket length | avoid oversized, low rise, longline, wide leg, heavy layering\nFOR YOU: +3 Your stylist: navy suits you   cut: -\n\nON SCREEN: Herringbone Archie Jacket — Billy Reid at Billy Reid, $898 [Navy, Herringbone, Tweed & wool] https://billyreid.com/products/herringbone-archie-jacket-navy-1\n  why: \"Your stylist: navy suits you\"   search: \"Herringbone Archie Jacket\"   photo 1 of 2\nNEXT UP: Rainer Pique; Corduroy Stretch Slim Fit Blazer - India Ink; Mouline Wool Tailored Jacket; Tailored Blazer | Brushed Moleskin | Forest; Garret Seersucker\n\nTHIS ROUND (6 votes, oldest first):\n  LATER Men's Kinetic Blazer - Navy (MPS)\n  LATER Tailored Blazer | Herringbone Wool | Navy\n  LATER Garret Linen\n  LATER Boiled Wool Sport Coat\n  LATER Hepworth Jacket – Navy Wool Chalk Stripe\n  LATER Floral Tailored Blazer | Multi\nAI insight: focus on slim, proportional cuts\n\nTASTE: more of: Navy, White, Poplin   less of: -\nPICKS: Chapman Blazer – Navy Wool Hopsack\nSAVED: White St James' Collar Tailored Fit Single Cuff Poplin Shirt; Chapman Blazer – Navy Wool Hopsack; Tailored Blazer | Herringbone Wool | Navy"
+  }
+}
