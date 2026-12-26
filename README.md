@@ -72,6 +72,14 @@ On the phone, tap the version badge next to the logo (or **Update app** in the t
 
 AI-drawn photos on the free plan were too generic and too slow, so Drape shows real products: real photos, prices and links.
 
+### Status bar and closer photos (since 1.32)
+
+While photos are being made, a bar at the top of every screen says how many are done, about how long is left (from the phone's own pace) and to keep Drape open; the phone's screen stays on meanwhile. When it stops it says "Done. You can close Drape", with what goes on by itself later and what needs you. The top of the closet says the same when nothing is running.
+
+A piece's catalogue photo (shop, studio, cut-out) fills its frame: the empty background around the piece is cut away, never the piece, and evened out to white, on a paler ground so colours read true. It's worked out once on the phone, without the AI, and kept beside the photo (`...|t1` in IndexedDB); the original stays. A photo with a busy background, or a piece that runs to the edge, is left as it is. "Zoom in" on a piece's photo opens it full screen.
+
+The live test keeps the AI answers that came back right (`live-results/ai`) and gives them again while the code behind them is the same, so the free AI is only used for what changed (`tests/ai-record.mjs`; `ai=all` asks everything again, `ai=none` nothing).
+
 ### What's still to fill in (since 1.31)
 
 The bottom of the closet lists every piece that still misses something and why (waiting for Claude, for the free AI to be back, for tomorrow's drawings, or for a clearer photo), and a day-by-day log of what was filled in and how many were left when the day's free AI ran out. The list is read from the pieces themselves, so nothing drops off until it's done; the work goes on from there each time the app opens. A piece whose studio photos failed twice is tried again after a week. The Drape report carries the list and the log.

@@ -19,10 +19,10 @@ for (const [file, n] of [["jeans", 0], ["shoes", 0], ["knitwear", 0], ["shirts",
   const buf = Buffer.from(await (await fetch(u + (u.includes("?") ? "&" : "?") + "width=900")).arrayBuffer());
   fs.writeFileSync(path.join(OUT, "cut-" + file + "-from.jpg"), buf);
   const r = await page.evaluate(async (src) => { try {
-    const p = await (await fetch(src)).blob(), t = Date.now(), c = await cutFetch(p), ms = Date.now() - t, tidy = await cutTidy(c);
+    const p = await (await fetch(src)).blob(), t = Date.now(), c = await cutFetch(p), ms = Date.now() - t, tidy = await cutTidy(c), shop = await tightPhoto(p), size = async (x) => { if (!x) return null; const m = await createImageBitmap(x); return m.width + "x" + m.height; };
     const im = await createImageBitmap(c), cv = document.createElement("canvas"); cv.width = im.width; cv.height = im.height; const g = cv.getContext("2d"); g.drawImage(im, 0, 0);
     const d = g.getImageData(0, 0, im.width, im.height).data; let clear = 0; for (let i = 3; i < d.length; i += 4) if (d[i] < 20) clear++;
-    return { ms, type: c.type, size: im.width + "x" + im.height, clear: +(clear / (d.length / 4)).toFixed(2), whole: !!tidy, url: tidy ? await new Promise((ok) => { const f = new FileReader(); f.onload = () => ok(f.result); f.readAsDataURL(tidy); }) : "" };
+    return { ms, type: c.type, size: im.width + "x" + im.height, clear: +(clear / (d.length / 4)).toFixed(2), whole: !!tidy, from: await size(p), framed: await size(shop), cutFramed: tidy ? await size(await tightPhoto(tidy)) : null, url: tidy ? await new Promise((ok) => { const f = new FileReader(); f.onload = () => ok(f.result); f.readAsDataURL(tidy); }) : "" };
   } catch (e) { return { err: e.message }; } }, "data:image/jpeg;base64," + buf.toString("base64"));
   if (r.url) fs.writeFileSync(path.join(OUT, "cut-" + file + ".jpg"), Buffer.from(r.url.split(",")[1], "base64"));
   delete r.url; rows.push({ file, ...r });

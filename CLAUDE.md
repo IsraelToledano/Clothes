@@ -26,7 +26,7 @@ looks from that closet, and a swipe search through real products from real store
   pages, looks, the swipe search's store products, search results) shows the garment alone: no model, no person,
   no face, hands, legs or feet. Best: the official shop's packshot (flat lay, ghost mannequin, plain background);
   else an AI-drawn studio photo of the garment alone; else the garment cut out of his own photo (since 1.30); else no photo
-  (the name) rather than one with a model. A piece with no photo is never offered in a look, and photos are never cropped. The
+  (the name) rather than one with a model. A piece with no photo is never offered in a look, and a piece is never cropped (since 1.32 the empty background around it is, so it fills its frame). The
   catalog build drops store photos with a person in them (`scripts/people-check.py`, since 1.28). Only his own
   photos (try-on, inspiration, his photos of a piece on its page) may show a person.
 
@@ -63,6 +63,8 @@ looks from that closet, and a swipe search through real products from real store
    (`gh api "repos/IsraelToledano/Clothes/actions/workflows/live-test.yml/runs?per_page=1" --jq '.workflow_runs[0] | [.status, .conclusion] | @tsv'`),
    then `git fetch origin live-results && git show origin/live-results:live-results/summary.md`
    (screenshots are in the same folder). Check the deployed version shown there is the new one.
+   It asks the real AI only for calls whose code changed or that never passed (the owner's rule: no AI on tests already
+   done); the summary's `AI:` line says which. `-f "inputs[ai]=all"` repeats everything: only if he asks. `ai=none`: no AI.
    With the day's free AI used up, `-f "inputs[only]=cutout"` tests the cut-outs alone (no AI allowance).
 7. Then tell the owner, in Hebrew.
 

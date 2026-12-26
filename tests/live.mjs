@@ -4,6 +4,7 @@
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
+import { recorder } from "./ai-record.mjs";
 
 const WORKER = process.env.WORKER || "https://clothes.srul7022.workers.dev";
 const OUT = path.resolve("results");
@@ -13,6 +14,10 @@ const R = { started: new Date().toISOString(), worker: WORKER, log: [] };
 const log = (...a) => { const line = a.map((x) => (typeof x === "string" ? x : JSON.stringify(x))).join(" "); console.log(line); R.log.push(line); };
 const save = () => fs.writeFileSync(path.join(OUT, "summary.json"), JSON.stringify(R, null, 2));
 const BRIEF = { type: "Shirts", styles: ["Smart-casual"], text: "Ralph Lauren, Club Monaco and J.Crew style" };
+
+// The real AI is asked only what it hasn't passed before (see ai-record.mjs); AI=all asks everything again.
+const AIR = recorder({ base: WORKER, dir: path.join(OUT, "ai"), mode: process.env.AI || "changed", workerSrc: fs.readFileSync("worker/worker.js", "utf8"), appSrc: fs.readFileSync("index.html", "utf8") });
+const fetch = (u, o) => AIR.fetch(u, o);
 
 // A short-lived GitHub token for this repo; the worker accepts it in place of the access code.
 async function token() {
@@ -88,6 +93,7 @@ try {
   const { chromium } = await import("playwright");
   const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, timezoneId: "Asia/Jerusalem" });
+  await AIR.attach(ctx);
   const page = await ctx.newPage();
   // Local dry run only: stand-in photos when the stores' image server can't be reached.
   if (process.env.FAKE_PHOTOS) await page.route("https://cdn.shopify.com/**", (r) => r.fulfill({ status: 200, contentType: "image/jpeg", body: fs.readFileSync(process.env.FAKE_PHOTOS) }));
@@ -478,6 +484,7 @@ try {
         await page.evaluate(() => localStorage.setItem("clothes:studio-auto", JSON.stringify("off")));
         await page.waitForTimeout(800);
         await page.screenshot({ path: path.join(OUT, "v119-closet.png"), fullPage: true });
+        if (!x.made.length || x.made.some((m) => m.err)) { AIR.drop("studio"); AIR.drop("studio-check"); }   // not right: drawn again the next time
         log("1.19", x);
       } catch (e) { R.app.v119 = Object.assign(R.app.v119 || {}, { err: String(e).slice(0, 300) }); }
       // 1.30: cut-outs, the real Cloudflare Images: the store's photo of a piece comes out whole; the made-up man's photo is refused (a person)
@@ -665,6 +672,7 @@ const photoMs = (a.cards || []).map((c) => c.photoMs).filter((x) => x != null);
 const md = [
   `# Drape live test — ${R.started}`,
   `Server: ${R.deployed} (expected ${R.expectedServer})`,
+  `AI: ${AIR.line()}`,
   `Catalog: ${JSON.stringify(R.catalog)}`,
   `Catalog photos: ${(R.photosApi || []).map((i) => i.store + " w" + i.width + " " + i.status + " " + i.ms + "ms " + i.bytes + "B").join(" | ")}`,
   `API keywords: ${JSON.stringify(R.keywordsApi)}`,

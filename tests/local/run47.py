@@ -37,7 +37,7 @@ async def main():
         await page.evaluate("""async (c) => { localStorage.clear(); localStorage.setItem('clothes:ai', JSON.stringify({url:'http://drape-ai.test', code:'x', on:true, health:{version:'1.14.0'}})); localStorage.setItem('clothes:studio-auto', '"off"'); localStorage.setItem('clothes:closet', JSON.stringify(c)); }""", closet)
         await page.reload(); await page.wait_for_timeout(300)
         await page.evaluate("async () => { const f = await (await fetch('tests/local/img/shirt.jpg')).blob(); for (const it of CLOSET) await IDB.put(cKey(it, 0), f); }")
-        assert "being made" in await page.evaluate("fillWhy(CLOSET[0])")
+        assert "next time you open" in await page.evaluate("fillWhy(CLOSET[0])")
         # 1. eight pieces, the first and third calls fail: the other six are made, three at a time, though started twice
         FAIL["cut"] = {1, 3}
         await page.evaluate("Promise.all([cutQueue(), cutQueue()])")

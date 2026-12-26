@@ -67,10 +67,10 @@ async def main():
         peek = lambda: page.locator("#peek").count()
         await page.click('[data-act="td-edit"]'); await page.wait_for_selector(".td-edit"); await page.wait_for_timeout(500)
         assert "Hold a photo" in await page.inner_text(".td-edit")
-        # 1. the shoes: cut to the piece, in the plate and in the row; other pieces keep their photo
+        # 1. the shoes: cut to the piece, in the plate and in the row; so are the other pieces (1.32)
         sh = await page.evaluate("""() => { const f = (q) => { const i = document.querySelector(q), r = i.getBoundingClientRect(), k = Math.min(r.width / i.naturalWidth, r.height / i.naturalHeight); return {nat:[i.naturalWidth, i.naturalHeight], shown:[Math.round(i.naturalWidth * k), Math.round(i.naturalHeight * k)]}; };
           return {plate:f('.td-edit .pl-shoes img'), tile:f('.te-pc[data-v="nb"] img'), shirt:f('.te-pc[data-v="hm"] img'), same:cover(CLOSET.find((x) => x.id === 'hm')) === document.querySelector('.te-pc[data-v="hm"] img').src}; }""")
-        print("1. shoes:", sh); assert sh["plate"]["nat"][1] < 1200 and sh["plate"]["shown"][0] >= 90 and sh["tile"]["shown"][0] >= 100 and sh["shirt"]["nat"] == [900, 1200] and sh["same"]
+        print("1. shoes:", sh); assert sh["plate"]["nat"][1] < 1200 and sh["plate"]["shown"][0] >= 90 and sh["tile"]["shown"][0] >= 100 and sh["shirt"]["nat"][0] < 900 and sh["same"]   # 1.32: every piece is cut close
         await page.screenshot(path=OUT + "z1-edit.png")
         # 2. where the piece is: a white shoe on white is found by its edges; a busy background or a full photo is left alone
         bx = await page.evaluate("""() => { const mk = (draw) => { const c = document.createElement('canvas'); c.width = 180; c.height = 240; const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, 180, 240); draw(g); return pieceBox(g.getImageData(0, 0, 180, 240).data, 180, 240); };

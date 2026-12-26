@@ -1,7 +1,8 @@
 # Live test: runs the real app against the real AI server (the Cloudflare Worker) and saves
 # timings, errors, screenshots and the AI photos to the "live-results" branch.
 # It signs in to the worker with a short-lived GitHub token for this repo, so no secret is stored.
-# Each run uses part of the free daily AI allowance: roughly 1,000-1,500 of the 10,000 daily neurons.
+# The AI answers that came back right are kept (live-results/ai) and given again while the code behind them is the
+# same, so a run uses the free daily AI allowance only for what changed (tests/ai-record.mjs).
 name: live test
 on:
   workflow_dispatch:
@@ -10,6 +11,10 @@ on:
         description: "Empty: everything. cutout: only the cut-outs (uses none of the free AI)"
         required: false
         default: ""
+      ai:
+        description: "changed: the AI is asked only what changed or never passed. all: everything again. none: no AI"
+        required: false
+        default: "changed"
   push:
     branches: [live-test]
 permissions:
@@ -38,10 +43,15 @@ jobs:
         run: |
           git fetch -q origin catalog-data && rm -rf catalog && git archive origin/catalog-data catalog | tar x
           curl -sS -o /dev/null -D - --compressed https://raw.githubusercontent.com/IsraelToledano/Clothes/catalog-data/catalog/shirts.json | grep -iE "^(HTTP|content-length|access-control-allow-origin|cache-control)" || true
+      - name: The AI answers kept from earlier runs
+        run: |
+          mkdir -p results
+          git fetch -q origin live-results && git archive origin/live-results live-results/ai 2>/dev/null | tar x --strip-components=1 -C results || echo "none yet"
       - name: Run the live test
         run: node ${{ inputs.only == 'cutout' && 'tests/live-cut.mjs' || 'tests/live.mjs' }}
         env:
           WORKER: https://clothes.srul7022.workers.dev
+          AI: ${{ inputs.ai || 'changed' }}
           SITE: https://israeltoledano.github.io/Clothes/
         continue-on-error: true
       - name: Save results to the live-results branch
