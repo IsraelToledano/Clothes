@@ -22,7 +22,7 @@
   --display:'Bricolage Grotesque',system-ui,-apple-system,sans-serif;
   --body:'DM Sans',system-ui,-apple-system,sans-serif;
   --mono:'DM Mono',ui-monospace,Menlo,monospace;
-  --photo:#FDFBF8;--safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px);
+  --safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px);
 }
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
@@ -829,9 +829,21 @@ textarea::placeholder,input::placeholder{color:#6E685F}
 /* 1.30: a piece's catalogue photo is always shown whole, never cropped to fill its box (jeans were cut in the middle) */
 .look-col img,.ht-mosaic img,.hub-row .ht-thumbs img,.sv-ph.own img,.pc-gal .whole img{object-fit:contain!important}
 .look-col img,.sv-ph.own img,.pc-gal .whole img,.pk-ph img{mix-blend-mode:multiply}
-/* 1.32: a paler ground under the pieces, so their colours read true, and only a hair of space around them */
-.sv-ph.own,.pc-gal .whole,.look-col > *,.plate:not(.quiet),.peek-ph{background:var(--photo)}
-.sv-ph.own img{inset:3%;width:94%;height:94%}
+/* 1.32.1: no frame around a piece. The picture takes the piece's own shape (--r: width / height), edge to edge, and
+   its background is the page itself, so all that shows is the piece, as big as the column. */
+.sv-ph.own,.pc-gal .whole,.look-col > *,.look-col,.plate:not(.quiet){background:var(--bg)}
+.sv-ph.own{aspect-ratio:max(var(--r,.8),.42)}
+.cl-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;margin:0 -10px}
+.cl-cols .sv-grid{display:flex;flex-direction:column;gap:26px}
+.packed{position:relative;display:block!important;height:auto!important;padding:0!important;aspect-ratio:var(--box)!important}
+.plate.packed,.look-col.packed{margin:0 -14px}
+.lk-saved .packed{margin:0}
+.insp-pair .plate.packed{margin:0 8px 0 0}
+.packed > button{position:absolute!important}
+.pc-gal .whole{aspect-ratio:auto;flex:0 0 min(100%,calc(74dvh * var(--r,.8)));height:auto}
+.pc-gal .whole:only-child{flex-basis:100%}
+.pc-gal .whole img{position:static!important;display:block;width:100%;height:auto!important;max-height:74dvh}
+.pc-gal:has(.whole){align-items:center}
 #work{all:unset;box-sizing:border-box;cursor:pointer;position:fixed;top:0;left:0;right:0;z-index:60;padding:calc(9px + var(--safe-t)) 20px 10px;background:var(--ink);color:var(--bg);overflow:hidden}
 #work .wk-t{display:flex;flex-direction:column;gap:1px;max-width:480px;margin:0 auto}
 #work b{font-weight:500;font-size:15px}
@@ -869,7 +881,7 @@ body.working .screen{padding-top:calc(72px + var(--safe-t))}
 .te-g h3{margin:0 0 8px;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .te-row{display:flex;gap:8px;overflow-x:auto;margin:0 -20px;padding:0 20px 4px;scrollbar-width:none}
 .te-pc{all:unset;cursor:pointer;flex:none;width:84px;display:flex;flex-direction:column;gap:5px}
-.te-pc img,.te-pc i{width:84px;height:100px;object-fit:contain;background:var(--soft);mix-blend-mode:multiply;border:1px solid transparent;box-sizing:border-box;display:grid;place-items:center}
+.te-pc img,.te-pc i{width:84px;height:100px;object-fit:contain;mix-blend-mode:multiply;border:1px solid transparent;box-sizing:border-box;display:grid;place-items:center}
 .te-pc i{font-family:var(--display);font-size:13px;text-align:center;padding:6px;mix-blend-mode:normal}
 .te-pc small{font-size:12px;line-height:1.3;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .te-pc[aria-pressed="true"] img,.te-pc[aria-pressed="true"] i{border-color:var(--ink)}
@@ -881,8 +893,8 @@ body.working .screen{padding-top:calc(72px + var(--safe-t))}
 [data-peek],[data-peek] img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
 .peek{position:fixed;inset:0;z-index:92;display:grid;place-items:center;padding:calc(20px + var(--safe-t)) 16px calc(20px + var(--safe-b));background:rgba(22,24,29,.55);touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .peek-card{position:relative;width:100%;max-width:520px;margin:0;background:var(--card)}
-.peek-ph{display:grid;place-items:center;min-height:240px;padding:22px;background:var(--soft)}
-.peek-ph img{display:block;width:100%;height:auto;max-height:min(58dvh,540px);object-fit:contain;mix-blend-mode:multiply;-webkit-touch-callout:none;-webkit-user-drag:none}
+.peek-ph{display:grid;place-items:center;min-height:160px;padding:6px;background:var(--card)}
+.peek-ph img{display:block;width:100%;height:auto;max-height:70dvh;object-fit:contain;mix-blend-mode:multiply;-webkit-touch-callout:none;-webkit-user-drag:none}
 .peek-card figcaption{padding:16px 64px 18px 20px;font-family:var(--display);font-size:21px;font-weight:500;line-height:1.2}
 .peek-card figcaption small{display:block;margin-top:4px;font-family:var(--body);font-size:14.5px;font-weight:400;color:var(--muted)}
 .peek-x{all:unset;cursor:pointer;position:absolute;right:8px;bottom:12px;width:44px;height:44px;display:grid;place-items:center}
@@ -952,7 +964,7 @@ body.working .screen{padding-top:calc(72px + var(--safe-t))}
 .pk-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px 8px}
 .pk-it{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:7px;width:100%}
 .pk-it:focus-visible{outline:1.5px solid var(--ink);outline-offset:3px}
-.pk-ph{position:relative;display:grid;place-items:center;aspect-ratio:3/4;background:var(--soft);overflow:hidden}
+.pk-ph{position:relative;display:grid;place-items:center;aspect-ratio:3/4;background:var(--bg);overflow:hidden}
 .pk-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
 .pk-ph i{font-family:var(--display);font-style:italic;font-size:14px;line-height:1.25;text-align:center;padding:8px}
 .pk-n{font-size:13px;line-height:1.3}
@@ -998,7 +1010,7 @@ body.working .screen{padding-top:calc(72px + var(--safe-t))}
    ideas, FLUX draws the photos, Google Shopping finds real products). It turns
    on once the access code is entered in the taste profile. Without it, ideas
    come from the SAMPLE_IDEAS list below and still adapt to your votes. */
-const APP_VERSION = "1.32.0";
+const APP_VERSION = "1.32.1";
 const DEFAULT_WORKER = "https://clothes.srul7022.workers.dev";
 const SERVER_EXPECTED = "1.8.0"; // 1.8.0: /studio, a shop's photo of a piece from your own photos // the worker/worker.js version this app was built with
 
@@ -3242,24 +3254,34 @@ async function closetImgs(items){
   for (const k of want) S.cimg[k] = "";
   try{ for (const k of want){ const b = await IDB.get(k); if (b) S.cimg[k] = URL.createObjectURL(b); else if (k.endsWith("|cut")){ const it = items.find((x) => cKey(x, "cut") === k); if (it) closetUpdate(it.id, {cut:0, cutTry:""}); } } }catch(e){}
   for (const k of close) try{ await tightLoad(k); }catch(e){}
+  for (const it of items){ const n = coverN(it), k = cKey(it, n); if (n >= 0 && !S.ratio[k] && S.cimg[k]) S.ratio[k] = await ratioOf(S.cimg[k]).catch(() => .8); }
   if (S.screen === "closet" || S.screen === "hub" || S.screen === "outfits" || S.citem || S.cadd) render();
 }
 const cImg = (it, n) => S.cimg[cKey(it, n || 0)] || "";
 /* 1.32: a piece's catalogue photo fills its frame. The empty background around the piece is cut away (never the piece),
    and what's left of it is evened out to white, so the photo melts into any frame. It's worked out on the phone, from the
-   photos already there (no AI), and kept beside them under the photo's key + "|t1"; the photo itself stays as it was. */
-S.tight = S.tight || {};
+   photos already there (no AI), and kept beside them under the photo's key + "|t2"; the photo itself stays as it was.
+   1.32.1: the picture then takes the piece's own shape (S.ratio, width / height), so there's no frame left around it. */
+S.tight = S.tight || {}; S.ratio = S.ratio || {};
+const ratioOf = async (u) => { const im = new Image(); im.src = u; await im.decode(); return im.naturalWidth / im.naturalHeight; };
+const pRatio = (it, n) => +(S.ratio[cKey(it, n)] || .8).toFixed(3);
+const coverRatio = (it) => coverN(it) >= 0 ? pRatio(it, coverN(it)) : it.cut ? pRatio(it, "cut") : .8;
 const cleanN = (it) => uniq([...packN(it), ...(photoOk(it, it.studio) ? [it.studio] : []), ...(it.cut ? ["cut"] : [])]);
 const pImg = (it, n) => S.tight[cKey(it, n)] || S.cimg[cKey(it, n)] || "";
-function imgForget(k){ for (const m of [S.cimg, S.tight]){ if (m[k]) URL.revokeObjectURL(m[k]); delete m[k]; } }
+function imgForget(k){ for (const m of [S.cimg, S.tight]){ if (m[k]) URL.revokeObjectURL(m[k]); delete m[k]; } delete S.ratio[k]; }
 async function tightLoad(k){
   const b = await IDB.get(k); if (!b) return;
-  let t = await IDB.get(k + "|t1");
-  if (!t || t.size !== b.size){ t = {size:b.size, blob:await tightPhoto(b).catch(() => null)}; await IDB.put(k + "|t1", t); }
+  let t = await IDB.get(k + "|t2");
+  if (!t || t.size !== b.size){
+    t = {size:b.size, blob:await tightPhoto(b).catch(() => null)};
+    const u = URL.createObjectURL(t.blob || b); t.r = await ratioOf(u).catch(() => .8); URL.revokeObjectURL(u);
+    await IDB.put(k + "|t2", t); await IDB.del(k + "|t1");
+  }
+  S.ratio[k] = t.r;
   if (t.blob) S.tight[k] = URL.createObjectURL(t.blob);
 }
 // Where the piece is, on a small copy with a plain light background: the box around it (parts of the photo) and the
-// background's tone in each corner; null when the background isn't plain, or the piece runs to the edge.
+// background's tone in each corner; null when the background isn't plain. A piece that runs to an edge keeps that edge.
 function tightBox(px, w, h){
   const spot = (x0, y0) => { const c = [[], [], []]; for (let y = y0; y < y0 + 5; y++) for (let x = x0; x < x0 + 5; x++) for (let i = 0; i < 3; i++) c[i].push(px[(y * w + x) * 4 + i]); return c.map((l) => l.sort((a, b) => a - b)[12]); };
   const bg = [spot(1, 1), spot(w - 6, 1), spot(1, h - 6), spot(w - 6, h - 6)];
@@ -3269,14 +3291,14 @@ function tightBox(px, w, h){
     for (let i = 0; i < 3; i++){ const b = (bg[0][i] * (1 - fx) + bg[1][i] * fx) * (1 - fy) + (bg[2][i] * (1 - fx) + bg[3][i] * fx) * fy; d = Math.max(d, Math.abs(px[(y * w + x) * 4 + i] - b)); }
     off[y * w + x] = d; }
   // the most sensitive level at which the photo's own edge is still empty: a white shirt on white is found too
-  for (const t of [5, 8, 12, 18]){
+  for (const [t, most] of [[5, .01], [8, .01], [12, .01], [18, .01], [18, .4]]){
     let edge = 0, n = 0; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (x < 2 || y < 2 || x > w - 3 || y > h - 3){ n++; if (off[y * w + x] > t) edge++; }
-    if (edge > n * .01) continue;
+    if (edge > n * most) continue;
     const cols = new Array(w).fill(0), rows = new Array(h).fill(0);
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (off[y * w + x] > t){ cols[x]++; rows[y]++; }
     const x0 = cols.findIndex((v) => v > 1), y0 = rows.findIndex((v) => v > 1), x1 = cols.findLastIndex((v) => v > 1), y1 = rows.findLastIndex((v) => v > 1);
     if (x0 < 0 || y0 < 0 || x1 - x0 < w * .12 || y1 - y0 < h * .08) return null;
-    const p = Math.max(x1 - x0, y1 - y0) * .025 + 1, l = Math.max(0, x0 - p), u = Math.max(0, y0 - p), r = Math.min(w, x1 + 1 + p), b = Math.min(h, y1 + 1 + p);
+    const p = Math.max(x1 - x0, y1 - y0) * .006 + 1, l = Math.max(0, x0 - p), u = Math.max(0, y0 - p), r = Math.min(w, x1 + 1 + p), b = Math.min(h, y1 + 1 + p);
     return {x:l / w, y:u / h, w:(r - l) / w, h:(b - u) / h, bg};
   }
   return null;
@@ -3781,9 +3803,26 @@ function lookVote(l, v){
   if (v < 0) OUTFITS.saved = OUTFITS.saved.filter((x) => outfitKey(x.ids) !== key);
   save("outfits", OUTFITS); cloudDirty();
 }
+// A look's pieces side by side, each in its own shape and as big as they go together (1.32.1): two columns, trying every
+// way to split them and how wide each is. In parts of the width; `tall` is the most the whole may take, in widths.
+function packLook(rs, tall){
+  const g = .02, n = rs.length; let best = null;
+  if (n < 2) { const w = Math.min(1, tall * (rs[0] || 1)); return {h:w / (rs[0] || 1), at:[{x:(1 - w) / 2, y:0, w, h:w / (rs[0] || 1)}]}; }
+  for (let m = 1; m < 1 << (n - 1); m++) for (let a = .3; a < .69; a += .02){
+    const col = rs.map((_, i) => i && m >> (i - 1) & 1), wide = [a, 1 - a - g], high = [-g, -g];
+    rs.forEach((r, i) => { high[+col[i]] += wide[+col[i]] / r + g; });
+    const H = Math.max(...high), z = Math.min(1, tall / H);
+    const score = rs.reduce((t, r, i) => t + Math.log((z * wide[+col[i]]) ** 2 / r), 0) - 1.5 * Math.abs(high[0] - high[1]) / H;
+    if (best && score <= best.score) continue;
+    const y = high.map((v) => (H - v) / 2 * z), left = (1 - z) / 2;
+    best = {score, h:H * z, at:rs.map((r, i) => { const c = +col[i], w = wide[c] * z, h = w / r, p = {x:left + (c ? (a + g) * z : 0), y:y[c], w, h}; y[c] += h + g * z; return p; })};
+  }
+  return best;
+}
+const packAt = (p, k) => { const q = p.at[k], c = (v) => +(v * 100).toFixed(2) + "%"; return `left:${c(q.x)};top:${c(q.y / p.h)};width:${c(q.w)};height:${c(q.h / p.h)}`; };
 function lookCollage(ids){
-  const items = lookOrder(ids);
-  return `<div class="look-col n${Math.min(5, items.length)}">${items.map((it) => `<button type="button" data-act="closet-open" data-v="${esc(it.id)}" aria-label="${esc(it.name)}">${cover(it) ? `<img src="${esc(cover(it))}" alt="" loading="lazy">` : `<span class="lk-name">${esc(shortName(it))}</span>`}</button>`).join("")}</div>`;
+  const items = lookOrder(ids), p = packLook(items.map(coverRatio), 1.3);
+  return `<div class="look-col packed n${Math.min(5, items.length)}" style="--box:${(1 / p.h).toFixed(4)}">${items.map((it, k) => `<button type="button" style="${packAt(p, k)}" data-act="closet-open" data-v="${esc(it.id)}" aria-label="${esc(it.name)}">${cover(it) ? `<img src="${esc(cover(it))}" alt="" loading="lazy">` : `<span class="lk-name">${esc(shortName(it))}</span>`}</button>`).join("")}</div>`;
 }
 function renderLooks(){
   closetImgs(CLOSET);
@@ -3974,7 +4013,7 @@ function renderTodayEdit(){
   return `<div class="scrim" data-act="scrim"><section class="sheet td-edit" role="dialog" aria-modal="true" aria-labelledby="te-h">
     <h2 id="te-h">Edit the look</h2>
     ${load("peeked", false) ? "" : `<p class="small-note te-hint">Hold a photo to see it bigger.</p>`}
-    ${lookPlate(E.ids.length ? E.ids : [])}
+    ${lookPlate(E.ids.length ? E.ids : [], .85)}
     ${groups.map(([name, l]) => `<div class="te-g"><h3>${esc(name)}</h3><div class="te-row">${l.map((it) => { const on = E.ids.includes(it.id); return `<button type="button" class="te-pc${roleOf(it) === "shoes" ? " shoes" : ""}" data-act="te-pick" data-v="${esc(it.id)}" data-peek="${esc(it.id)}" aria-pressed="${on}" aria-label="${esc(it.name)}">${cover(it) ? lookImg(it) : `<i>${esc(shortName(it))}</i>`}<small>${esc(shortName(it))}</small></button>`; }).join("")}</div></div>`).join("")}
     ${ok ? "" : `<p class="small-note" role="status">A look needs a top and trousers, or a suit.</p>`}
     <div class="te-acts"><button type="button" class="cta" data-act="te-save"${ok ? "" : " disabled"}>Done</button><button type="button" class="link-btn" data-act="te-close">Cancel</button></div>
@@ -4101,9 +4140,9 @@ function bindPeek(){
 bindPeek();
 
 // A look laid out like a catalogue plate: the pieces alone on ivory (a piece still without its catalogue photo shows its name).
-function lookPlate(ids){
-  const items = lookOrder(ids);
-  return `<div class="plate n${Math.min(5, items.length)}">${items.map((it) => `<button type="button" class="pl-${roleOf(it)}" data-act="closet-open" data-v="${esc(it.id)}" data-peek="${esc(it.id)}" aria-label="${esc(it.name)}">${cover(it) ? lookImg(it) : `<i>${esc(shortName(it))}</i>`}</button>`).join("")}</div>`;
+function lookPlate(ids, tall = 1.3){
+  const items = lookOrder(ids), p = tall && items.length ? packLook(items.map(coverRatio), tall) : null;
+  return `<div class="plate n${Math.min(5, items.length)}${p ? ` packed" style="--box:${(1 / p.h).toFixed(4)}` : ""}">${items.map((it, k) => `<button type="button"${p ? ` style="${packAt(p, k)}"` : ""} class="pl-${roleOf(it)}" data-act="closet-open" data-v="${esc(it.id)}" data-peek="${esc(it.id)}" aria-label="${esc(it.name)}">${cover(it) ? lookImg(it) : `<i>${esc(shortName(it))}</i>`}</button>`).join("")}</div>`;
 }
 
 /* ---------------- What's missing (1.21): the pieces that would do the most with what you have ---------------- */
@@ -4458,7 +4497,7 @@ function renderPacking(){
 }
 function tripDays(tr){
   return tr.days.map((w) => { const l = (tr.dayLooks || []).find((x) => x.date === w.date) || {ids:[]};
-    return `<li class="pk-day"><div class="pd-h"><b>${esc(dayLabel(w.date))}</b><small>${esc(deg(w.max) + ", " + (WMO[w.code] || "") + (l.occ && l.occ !== "Any day" ? ". " + l.occ : ""))}</small></div>${l.ids.length ? `${lookPlate(l.ids)}<p class="pd-t">${esc(l.title)}</p>` : `<p class="pd-t">Nothing packed suits this day</p>`}</li>`; }).join("");
+    return `<li class="pk-day"><div class="pd-h"><b>${esc(dayLabel(w.date))}</b><small>${esc(deg(w.max) + ", " + (WMO[w.code] || "") + (l.occ && l.occ !== "Any day" ? ". " + l.occ : ""))}</small></div>${l.ids.length ? `${lookPlate(l.ids, 0)}<p class="pd-t">${esc(l.title)}</p>` : `<p class="pd-t">Nothing packed suits this day</p>`}</li>`; }).join("");
 }
 async function tripSearch(q){
   const N = S.tripNew; q = String(q || "").trim(); if (!N || q.length < 2) return;
@@ -4732,7 +4771,7 @@ function closetUpdate(id, patch){
 async function closetRemove(id){
   const it = CLOSET.find((x) => x.id === id); if (!it) return;
   S.modal = {title:"Remove " + (it.name || "this piece") + "?", body:"It leaves your closet and its photos are deleted from this phone.", ok:"Remove", async run(){
-    for (const n of [...Array(it.photos || 0).keys(), "cut"]) try{ await IDB.del(cKey(it, n)); await IDB.del(cKey(it, n) + "|t1"); }catch(e){}
+    for (const n of [...Array(it.photos || 0).keys(), "cut"]) try{ await IDB.del(cKey(it, n)); await IDB.del(cKey(it, n) + "|t1"); await IDB.del(cKey(it, n) + "|t2"); }catch(e){}
     CLOSET = CLOSET.filter((x) => x.id !== id); save("closet", CLOSET); cloudDirty(); S.citem = null; toast("Removed"); render();
   }};
   render();
@@ -5145,7 +5184,7 @@ function renderCloset(){
       ${S.cdups ? `<ul class="dup-list">${dups.map((it) => `<li>${cover(it) ? `<img src="${esc(cover(it))}" alt="" class="dup-img">` : `<span class="dup-img c-ph">${ICON.hanger}</span>`}<span class="dup-t"><b>${esc(it.name)}</b><small>Same as your ${esc(CLOSET.find((y) => y.id === it.sameAs).name)}</small></span>
         <button type="button" class="outline-btn" data-act="dup-remove" data-v="${esc(it.id)}">Remove</button><button type="button" class="link-btn" data-act="dup-keep" data-v="${esc(it.id)}">Keep</button></li>`).join("")}</ul>` : ""}</section>` : ""}
     ${CLOSET.length ? `<nav class="c-tabs" aria-label="Show">${tab("All", CLOSET.length)}${CLOSET_GROUPS.filter(([g]) => by[g]).map(([g]) => tab(g, by[g])).join("")}${by.Other ? tab("Other", by.Other) : ""}</nav>
-    <ul class="sv-grid">${list.map((it) => `<li><button type="button" class="sv-card" data-act="closet-open" data-v="${esc(it.id)}"><span class="sv-ph${cover(it) ? " own" : ""}">${cover(it) ? `<img src="${esc(cover(it))}" alt="" loading="lazy">` : `<span class="c-ph c-pend"><i>${esc(pieceLabel(it))}</i>${it.readWait && !(it.quick > 0) ? `<small>${aiOut() ? "To be read" : "To be read"}</small>` : studioOn() && (studioWanted(it) || S.studioNow === it.id) ? `<small>Studio photo on its way</small>` : ""}</span>`}</span><span class="sv-b">${it.brand ? esc(it.brand) : "&nbsp;"}</span><span class="sv-t">${esc(pieceLabel(it))}</span>${it.colour && !String(it.name || "").toLowerCase().includes(String(it.colour).toLowerCase().split(/[ ,]/)[0]) ? `<span class="sv-s">${esc(it.colour)}</span>` : ""}</button></li>`).join("")}</ul>` : ""}
+    <div class="cl-cols">${twoCols(list).map((col) => `<ul class="sv-grid">${col.map((it) => `<li><button type="button" class="sv-card" data-act="closet-open" data-v="${esc(it.id)}"><span class="sv-ph${cover(it) ? " own" : ""}"${cover(it) ? ` style="--r:${coverRatio(it)}"` : ""}>${cover(it) ? `<img src="${esc(cover(it))}" alt="" loading="lazy">` : `<span class="c-ph c-pend"><i>${esc(pieceLabel(it))}</i>${it.readWait && !(it.quick > 0) ? `<small>${aiOut() ? "To be read" : "To be read"}</small>` : studioOn() && (studioWanted(it) || S.studioNow === it.id) ? `<small>Studio photo on its way</small>` : ""}</span>`}</span><span class="sv-b">${it.brand ? esc(it.brand) : "&nbsp;"}</span><span class="sv-t">${esc(pieceLabel(it))}</span>${it.colour && !String(it.name || "").toLowerCase().includes(String(it.colour).toLowerCase().split(/[ ,]/)[0]) ? `<span class="sv-s">${esc(it.colour)}</span>` : ""}</button></li>`).join("")}</ul>`).join("")}</div>` : ""}
     ${S.inboxNote && Date.now() - S.inboxNote.at < 30 * 60000 ? `<p class="insight-line" style="margin:0">${ICON.check}<span>Claude's update came in: ${esc(S.inboxNote.names.join(", "))}. Open ${S.inboxNote.names.length === 1 ? "it" : "them"} to see.</span></p>` : ""}
     <section class="c-care" aria-label="Claude and backup">
       ${renderFill()}
@@ -5215,6 +5254,12 @@ function renderClosetAdd(){
     </div>
   </section></div>`;
 }
+// The closet's two columns: each piece goes to the shorter one, as every picture has its piece's own height.
+function twoCols(list){
+  const cols = [[], []], h = [0, 0];
+  for (const it of list){ const k = h[1] < h[0] ? 1 : 0; cols[k].push(it); h[k] += 1 / Math.max(.42, cover(it) ? coverRatio(it) : .75) + .45; }
+  return cols;
+}
 function renderClosetItem(){
   const it = CLOSET.find((x) => x.id === S.citem);
   if (!it){ S.citem = null; return ""; }
@@ -5230,7 +5275,7 @@ function renderClosetItem(){
   const tryOk = PHOTOS.length && aiOn() && (it.photos || 0);
   return `<div class="scrim" data-act="scrim"><section class="sheet tryon" role="dialog" aria-modal="true" aria-labelledby="ci-t">
     <span class="grab" aria-hidden="true"></span>
-    ${pics.length ? `<div class="pc-gal ci-pics">${c < 0 && cover(it) ? `<button type="button" class="web-ph whole" data-act="lightbox" data-v="${esc(cover(it))}" aria-label="The piece, cut out of your photo"><img src="${esc(cover(it))}" alt=""><span class="pc-main">Main photo</span></button>` : ""}${pics.map((x) => `<button type="button" class="web-ph${x.n === it.studio || packN(it).includes(x.n) ? " whole" : ""}" data-act="cphoto-open" data-n="${x.n}" aria-label="Photo ${x.n + 1}${x.n === c ? ", the main one" : ""}"><img src="${esc(x.u)}" alt="">${x.n === c && pics.length > 1 ? `<span class="pc-main">Main photo</span>` : ""}${x.n === it.studio ? `<span class="pc-ai">AI studio photo</span>` : ""}</button>`).join("")}</div>` : ""}
+    ${pics.length ? `<div class="pc-gal ci-pics">${c < 0 && cover(it) ? `<button type="button" class="web-ph whole" style="--r:${coverRatio(it)}" data-act="lightbox" data-v="${esc(cover(it))}" aria-label="The piece, cut out of your photo"><img src="${esc(cover(it))}" alt=""><span class="pc-main">Main photo</span></button>` : ""}${pics.map((x) => `<button type="button" class="web-ph${x.n === it.studio || packN(it).includes(x.n) ? " whole" : ""}" style="--r:${pRatio(it, x.n)}" data-act="cphoto-open" data-n="${x.n}" aria-label="Photo ${x.n + 1}${x.n === c ? ", the main one" : ""}"><img src="${esc(x.u)}" alt="">${x.n === c && pics.length > 1 ? `<span class="pc-main">Main photo</span>` : ""}${x.n === it.studio ? `<span class="pc-ai">AI studio photo</span>` : ""}</button>`).join("")}</div>` : ""}
     <div>${it.brand ? `<p class="pc-brand">${esc(it.brand)}</p>` : ""}<h2 id="ci-t" class="pc-name">${esc(pieceLabel(it))}</h2>${it.readWait && !(it.quick > 0) ? `<p class="pc-worn">${aiOut() ? "Waiting to be read: Drape reads its photos when the free AI is back (next try at " + aiBackAt() + ")." : "Waiting to be read: Drape reads its photos the next time it can."}</p>` : ""}${it.model ? `<p class="pc-model">${esc(it.model)}</p>` : ""}${(() => { const w = lastWorn(it); if (!w) return ""; const a = daysAgo(w.d); return `<p class="pc-worn">${a <= 0 ? "Worn today" : a === 1 ? "Worn yesterday" : "Last worn " + new Date(w.d + "T12:00").toLocaleDateString("en-GB", {day:"numeric", month:"long"})}${w.n > 1 ? ", " + w.n + " times in Drape" : ""}</p>`; })()}</div>
     ${it.info || (it.links || []).length ? `<div class="about-it">${it.info ? `<p>${esc(it.info)}</p>` : ""}${(it.links || []).length ? `<p class="about-links">${it.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.title)} ${ICON.ext}</a>`).join("")}</p>` : ""}</div>` : ""}
     ${(it.details || []).length ? `<ul class="look-items">${it.details.map((d) => `<li>${esc(d)}</li>`).join("")}</ul>` : ""}

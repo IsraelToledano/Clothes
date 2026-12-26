@@ -69,7 +69,7 @@ async def main():
         assert await page.evaluate("document.querySelectorAll('.sv-ph.own img').length") == 4 and await page.evaluate("getComputedStyle(document.querySelector('.sv-ph.own img')).objectFit") == "contain"
         await page.evaluate("S.citem = 'tee'; render()"); await page.wait_for_timeout(300); await page.screenshot(path=OUT + "v130-piece.png")
         assert await page.locator(".pc-gal .whole img").count() == 1
-        await page.evaluate("S.citem = null; render(); const d = document.createElement('div'); d.id = 'lk'; d.innerHTML = lookCollage(['tee', 'two', 'jeans']) + lookPlate(['tee', 'jeans']); document.querySelector('main').prepend(d); scrollTo(0, 0)")
+        await page.wait_for_timeout(1200); await page.evaluate("S.citem = null; render(); const d = document.createElement('div'); d.id = 'lk'; d.innerHTML = lookCollage(['tee', 'two', 'jeans']) + lookPlate(['tee', 'jeans']); document.querySelector('main').prepend(d); scrollTo(0, 0)")
         await page.wait_for_timeout(300); await page.screenshot(path=OUT + "v130-look.png")
         assert await page.evaluate("[...document.querySelectorAll('#lk img')].length === 5 && [...document.querySelectorAll('#lk img')].every((x) => getComputedStyle(x).objectFit === 'contain')")
         # nothing to wear without a photo: not suggested, a look with such a piece isn't today's, and What's missing still counts it

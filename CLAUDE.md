@@ -26,7 +26,7 @@ looks from that closet, and a swipe search through real products from real store
   pages, looks, the swipe search's store products, search results) shows the garment alone: no model, no person,
   no face, hands, legs or feet. Best: the official shop's packshot (flat lay, ghost mannequin, plain background);
   else an AI-drawn studio photo of the garment alone; else the garment cut out of his own photo (since 1.30); else no photo
-  (the name) rather than one with a model. A piece with no photo is never offered in a look, and a piece is never cropped (since 1.32 the empty background around it is, so it fills its frame). The
+  (the name) rather than one with a model. A piece with no photo is never offered in a look, and a piece is never cropped (since 1.32 the empty background around it is; since 1.32.1 the picture has the piece's own shape, on the page's own colour: no box, no white frame, the piece as big as possible). The
   catalog build drops store photos with a person in them (`scripts/people-check.py`, since 1.28). Only his own
   photos (try-on, inspiration, his photos of a piece on its page) may show a person.
 

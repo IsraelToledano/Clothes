@@ -34,13 +34,20 @@ async def main():
         for it in closet: await page.evaluate("async ([id, u]) => IDB.put(cKey({id}, 0), await (await fetch(u)).blob())", [it["id"], b64(PH.get(it["id"], own))])
         await page.reload(); await page.wait_for_timeout(400); await page.evaluate("ACTIONS.closet()"); await page.wait_for_timeout(900)
         # 1. framing: the piece whole with a sliver of space, the ground white, its colour kept; kept on the phone, the original untouched
-        f = await page.evaluate("""async () => { const r = {}; for (const id of ['grey', 'pale', 'busy', 'edge', 'mine']){ const it = CLOSET.find((x) => x.id === id), k = cKey(it, 0), t = await IDB.get(k + '|t1');
+        f = await page.evaluate("""async () => { const r = {}; for (const id of ['grey', 'pale', 'busy', 'edge', 'mine']){ const it = CLOSET.find((x) => x.id === id), k = cKey(it, 0), t = await IDB.get(k + '|t2');
             r[id] = {shown:cover(it) === (S.tight[k] || S.cimg[k]) && !!cover(it), tight:!!S.tight[k]};
             if (t && t.blob){ const m = await createImageBitmap(t.blob), c = new OffscreenCanvas(m.width, m.height), g = c.getContext('2d'); g.drawImage(m, 0, 0); const at = (x, y) => [...g.getImageData(x, y, 1, 1).data].slice(0, 3); Object.assign(r[id], {w:m.width, h:m.height, corner:at(1, 1), mid:at(m.width >> 1, m.height >> 1)}); } }
           r.orig = await createImageBitmap(await IDB.get(cKey({id:'grey'}, 0))).then((m) => m.width); return r; }"""); print("1.", f)
         g = f["grey"]; assert 211 <= g["w"] <= 245 and 401 <= g["h"] <= 435 and min(g["corner"]) >= 250 and max(abs(a - c) for a, c in zip(g["mid"], (30, 50, 90))) <= 12 and f["orig"] == 900
         assert 401 <= f["pale"]["w"] <= 460, "a white piece on white is found, not cut into"
-        assert not f["busy"]["tight"] and not f["edge"]["tight"] and not f["mine"]["tight"] and all(f[k]["shown"] for k in ("busy", "edge", "mine"))
+        assert not f["busy"]["tight"] and not f["mine"]["tight"] and all(f[k]["shown"] for k in ("busy", "edge", "mine"))
+        assert 300 <= f["edge"]["w"] <= 335 and f["edge"]["h"] >= 799, "a piece that runs to an edge: the empty sides still go"
+        # 1b. no frame: in the closet the picture has the piece's own shape, and the piece takes at least 94% of its width and height
+        fr = await page.evaluate("""() => ['grey', 'pale', 'edge'].map((id) => { const b = document.querySelector(`.cl-cols [data-v="${id}"] .sv-ph`), i = b.querySelector('img'), r = b.getBoundingClientRect(), k = Math.min(r.width / i.naturalWidth, r.height / i.naturalHeight); return [id, r.width, i.naturalWidth * k / r.width, i.naturalHeight * k / r.height, getComputedStyle(b).backgroundColor === getComputedStyle(document.body).backgroundColor]; })"""); print("1b.", fr)
+        assert all(x[1] >= 175 and x[2] >= .9 and x[3] >= .98 and x[4] for x in fr)
+        # and in a look the pieces fill the plate, inside it and never over each other
+        lk = await page.evaluate("""() => [[.97, .44, 1.8], [.8, .5], [.8, .9, .42, 1.8], [.8, .9, .7, .42, 1.8], [1]].map((rs) => { const p = packLook(rs, 1.3), a = p.at; return {h:p.h, fill:a.reduce((t, q) => t + q.w * q.h, 0) / p.h, ok:a.every((q, i) => Math.abs(q.w / q.h - rs[i]) < .01 && q.x > -.001 && q.y > -.001 && q.x + q.w < 1.001 && q.y + q.h < p.h + .001 && a.every((o, j) => i === j || q.x + q.w <= o.x + .001 || o.x + o.w <= q.x + .001 || q.y + q.h <= o.y + .001 || o.y + o.h <= q.y + .001))}; })"""); print("1c.", lk)
+        assert all(x["ok"] and x["fill"] > .6 and x["h"] <= 1.301 for x in lk)
         # 2. what waits, said at the top of the closet, and nothing to keep the app open for
         note = await page.inner_text(".c-note"); print("2.", note); assert note.startswith("8 without a photo: 7 go on the next time you open Drape, 1 needs a better photo") and await page.locator("#work").count() == 0
         # 3. the run: a bar with the count and the time, the screen kept on, on any screen

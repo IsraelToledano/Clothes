@@ -76,7 +76,9 @@ AI-drawn photos on the free plan were too generic and too slow, so Drape shows r
 
 While photos are being made, a bar at the top of every screen says how many are done, about how long is left (from the phone's own pace) and to keep Drape open; the phone's screen stays on meanwhile. When it stops it says "Done. You can close Drape", with what goes on by itself later and what needs you. The top of the closet says the same when nothing is running.
 
-A piece's catalogue photo (shop, studio, cut-out) fills its frame: the empty background around the piece is cut away, never the piece, and evened out to white, on a paler ground so colours read true. It's worked out once on the phone, without the AI, and kept beside the photo (`...|t1` in IndexedDB); the original stays. A photo with a busy background, or a piece that runs to the edge, is left as it is. "Zoom in" on a piece's photo opens it full screen.
+A piece's catalogue photo (shop, studio, cut-out) fills its frame: the empty background around the piece is cut away, never the piece, and evened out to white, which melts into the page. It's worked out once on the phone, without the AI, and kept beside the photo (`...|t2` in IndexedDB); the original stays. A photo with a busy background is left as it is.
+
+Since 1.32.1 there's no frame around the piece at all: the picture takes the piece's own shape instead of a fixed 3:4 box, so trousers are tall and shoes are wide, each as big as its column (the closet's two columns fill like a mosaic). A look lays its pieces out by their shapes, trying every split into two columns for the biggest pieces (`packLook`). "Zoom in" on a piece's photo opens it full screen.
 
 The live test keeps the AI answers that came back right (`live-results/ai`) and gives them again while the code behind them is the same, so the free AI is only used for what changed (`tests/ai-record.mjs`; `ai=all` asks everything again, `ai=none` nothing).
 
