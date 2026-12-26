@@ -1,0 +1,4135 @@
+{
+ "updated": "2026-12-26T08:40:59.276Z",
+ "format": 2,
+ "chunks": 128,
+ "stores": [
+  {
+   "d": "rowingblazers.com",
+   "name": "Rowing Blazers",
+   "tags": [
+    "preppy",
+    "vintage",
+    "youthful",
+    "classic"
+   ],
+   "cur": "USD",
+   "il": true,
+   "ip": "https://cdn.shopify.com/s/files/1/1770/6343/files/"
+  },
+  {
+   "d": "alexmill.com",
+   "name": "Alex Mill",
+   "tags": [
+    "classic",
+    "relaxed",
+    "minimal",
+    "preppy"
+   ],
+   "cur": "USD",
+   "il": true,
+   "ip": "https://cdn.shopify.com/s/files/1/0295/5521/files/"
+  },
+  {
+   "d": "toddsnyder.com",
+   "name": "Todd Snyder",
+   "tags": [
+    "classic",
+    "tailored",
+    "preppy",
+    "smart"
+   ],
+   "cur": "USD",
+   "il": true,
+   "ip": "https://cdn.shopify.com/s/files/1/0186/1574/files/"
+  },
+  {
+   "d": "drakes.com",
+   "name": "Drake's",
+   "tags": [
+    "preppy",
+    "classic",
+    "tailored",
+    "luxe"
+   ],
+   "cur": "GBP",
+   "il": true,
+   "ip": "https://cdn.shopify.com/s/files/1/0640/6121/0837/files/"
+  },
+  {
+   "d": "aimeleondore.com",
+   "name": "Aim\u00e9 Leon Dore",
+   "tags": [
+    "preppy",
+    "streetwear",
+    "youthful",
+    "luxe"
+   ],
+   "cur": "USD",
+   "il": true,
+   "ip": "https://cdn.shopify.com/s/files/1/0302/7829/files/"
+  },
+  {
+   "d": "taylorstitch.com",
+   "name": "Taylor Stitch",
+   "tags": [
+    "workwear",
+    "classic",
+    "relaxed",
+    "vintage"
+   ],
+   "cur": "USD",
+   "il": true,
+   "ip": "https://cdn.shopify.com/s/files/1/0070/1922/files/"
+  },
+  {
+   "d": "noahny.com",
+   "name": "Noah",
+   "tags": [
+    "preppy",
+    "streetwear",
+    "youthful"
+   ],
+   "cur": "USD",
+   "il": true,
+   "ip": "https://cdn.shopify.com/s/files/1/1007/8070/files/"
+  },
+  {
+   "d": "percivalclo.com",
+   "name": "Percival",
+   "tags": [
+    "smart",
+    "minimal",
+    "youthful",
+    "relaxed"
+   ],
+   "cur": "GBP",
+   "il": true,
+   "ip": "https://cdn.shopify.com/s/files/1/1479/8488/files/"
+  },
+  {
+   "d": "portugueseflannel.com",
+   "name": "Portuguese Flannel",
+   "tags": [
+    "relaxed",
+    "classic",
+    "minimal"
+   ],
+   "cur": "EUR",
+   "il": true,
+   "ip": "https://cdn.shopify.com/s/files/1/1018/6883/files/"
+  },
+  {
+   "d": "oliverspencer.co.uk",
+   "name": "Oliver Spencer",
+   "tags": [
+    "smart",
+    "minimal",
+    "relaxed"
+   ],
+   "cur": "GBP",
+   "il": true,
+   "ip": "https://cdn.shopify.com/s/files/1/0272/3338/6538/files/"
+  },
+  {
+   "d": "universalworks.co.uk",
+   "name": "Universal Works",
+   "tags": [
+    "workwear",
+    "relaxed",
+    "vintage"
+   ],
+   "cur": "GBP",
+   "il": true,
+   "ip": "https://cdn.shopify.com/s/files/1/1831/8429/files/"
+  },
+  {
+   "d": "kith.com",
+   "name": "Kith",
+   "tags": [
+    "streetwear",
+    "youthful",
+    "preppy"
+   ],
+   "cur": "USD",
+   "il": true,
+   "ip": "https://cdn.shopify.com/s/files/1/0094/2252/files/"
+  },
+  {
+   "d": "corridornyc.com",
+   "name": "Corridor",
+   "tags": [
+    "relaxed",
+    "smart",
+    "vintage"
+   ],
+   "cur": "USD",
+   "il": true,
+   "ip": "https://cdn.shopify.com/s/files/1/0732/9117/files/"
+  },
+  {
+   "d": "outerknown.com",
+   "name": "Outerknown",
+   "tags": [
+    "relaxed",
+    "surf",
+    "minimal"
+   ],
+   "cur": "USD",
+   "il": true,
+   "ip": "https://cdn.shopify.com/s/files/1/2445/4975/files/"
+  },
+  {
+   "d": "howlerbros.com",
+   "name": "Howler Brothers",
+   "tags": [
+    "surf",
+    "relaxed",
+    "sporty"
+   ],
+   "cur": "USD",
+   "il": true,
+   "ip": "https://cdn.shopify.com/s/files/1/0206/9034/files/"
+  },
+  {
+   "d": "ledbury.com",
+   "name": "Ledbury",
+   "tags": [
+    "smart",
+    "tailored",
+    "classic"
+   ],
+   "cur": "USD",
+   "il": false,
+   "ip": "https://cdn.shopify.com/s/files/1/1614/0411/files/"
+  },
+  {
+   "d": "knickerbocker.nyc",
+   "name": "Knickerbocker",
+   "tags": [
+    "vintage",
+    "workwear",
+    "classic"
+   ],
+   "cur": "USD",
+   "il": false,
+   "ip": "https://cdn.shopify.com/s/files/1/0009/8100/8447/files/"
+  },
+  {
+   "d": "ironandresin.com",
+   "name": "Iron & Resin",
+   "tags": [
+    "workwear",
+    "vintage",
+    "rugged"
+   ],
+   "cur": "USD",
+   "il": false,
+   "ip": "https://cdn.shopify.com/s/files/1/0767/3853/files/"
+  },
+  {
+   "d": "clubmonaco.com",
+   "name": "Club Monaco",
+   "tags": [
+    "smart",
+    "minimal",
+    "classic",
+    "tailored"
+   ],
+   "cur": "USD",
+   "il": true,
+   "ip": "https://cdn.shopify.com/s/files/1/0570/2719/9048/files/"
+  },
+  {
+   "d": "jpressonline.com",
+   "name": "J.Press",
+   "tags": [
+    "preppy",
+    "classic",
+    "tailored",
+    "vintage"
+   ],
+   "cur": "USD",
+   "il": true,
+   "ip": "https://cdn.shopify.com/s/files/1/2116/8679/files/"
+  },
+  {
+   "d": "grayers.com",
+   "name": "Grayers",
+   "tags": [
+    "preppy",
+    "classic",
+    "relaxed"
+   ],
+   "cur": "USD",
+   "il": true,
+   "ip": "https://cdn.shopify.com/s/files/1/1171/4986/files/"
+  },
+  {
+   "d": "kamakurashirts.com",
+   "name": "Kamakura Shirts",
+   "tags": [
+    "classic",
+    "smart",
+    "tailored"
+   ],
+   "cur": "USD",
+   "il": true,
+   "ip": "https://cdn.shopify.com/s/files/1/0491/0497/8083/files/"
+  },
+  {
+   "d": "sunspel.com",
+   "name": "Sunspel",
+   "tags": [
+    "minimal",
+    "classic",
+    "luxe"
+   ],
+   "cur": "GBP",
+   "il": true,
+   "ip": "https://cdn.shopify.com/s/files/1/0636/5154/5319/files/"
+  },
+  {
+   "d": "privatewhitevc.com",
+   "name": "Private White V.C.",
+   "tags": [
+    "smart",
+    "luxe",
+    "rugged"
+   ],
+   "cur": "GBP",
+   "il": true,
+   "ip": "https://cdn.shopify.com/s/files/1/0042/4266/9632/files/"
+  },
+  {
+   "d": "colhays.com",
+   "name": "Colhay's",
+   "tags": [
+    "luxe",
+    "classic",
+    "minimal"
+   ],
+   "cur": "GBP",
+   "il": true,
+   "ip": "https://cdn.shopify.com/s/files/1/0115/3879/2544/products/"
+  },
+  {
+   "d": "norseprojects.com",
+   "name": "Norse Projects",
+   "tags": [
+    "minimal",
+    "smart",
+    "relaxed"
+   ],
+   "cur": "DKK",
+   "il": true,
+   "ip": "https://cdn.shopify.com/s/files/1/0960/6738/7723/files/"
+  },
+  {
+   "d": "billyreid.com",
+   "name": "Billy Reid",
+   "tags": [
+    "classic",
+    "preppy",
+    "relaxed"
+   ],
+   "cur": "USD",
+   "il": true,
+   "ip": "https://cdn.shopify.com/s/files/1/0314/3765/2012/files/"
+  },
+  {
+   "d": "orlebarbrown.com",
+   "name": "Orlebar Brown",
+   "tags": [
+    "luxe",
+    "smart",
+    "relaxed"
+   ],
+   "cur": "GBP",
+   "il": true,
+   "ip": "https://cdn.shopify.com/s/files/1/0679/6564/9115/files/"
+  },
+  {
+   "d": "debonnefacture.fr",
+   "name": "De Bonne Facture",
+   "tags": [
+    "minimal",
+    "luxe",
+    "workwear"
+   ],
+   "cur": "EUR",
+   "il": true,
+   "ip": "https://cdn.shopify.com/s/files/1/0097/1184/5439/files/"
+  },
+  {
+   "d": "akindofguise.com",
+   "name": "A Kind of Guise",
+   "tags": [
+    "relaxed",
+    "vintage",
+    "minimal"
+   ],
+   "cur": "EUR",
+   "il": true,
+   "ip": "https://cdn.shopify.com/s/files/1/0597/9989/6125/files/"
+  },
+  {
+   "d": "albamclothing.com",
+   "name": "Albam",
+   "tags": [
+    "minimal",
+    "workwear",
+    "relaxed"
+   ],
+   "cur": "GBP",
+   "il": true,
+   "ip": "https://cdn.shopify.com/s/files/1/1429/1636/files/"
+  },
+  {
+   "d": "folkclothing.com",
+   "name": "Folk",
+   "tags": [
+    "minimal",
+    "relaxed"
+   ],
+   "cur": "GBP",
+   "il": true,
+   "ip": "https://cdn.shopify.com/s/files/1/1010/6206/files/"
+  },
+  {
+   "d": "waxlondon.com",
+   "name": "Wax London",
+   "tags": [
+    "relaxed",
+    "workwear",
+    "vintage"
+   ],
+   "cur": "GBP",
+   "il": true,
+   "ip": "https://cdn.shopify.com/s/files/1/0575/9575/6709/files/"
+  },
+  {
+   "d": "youmustcreate.com",
+   "name": "YMC",
+   "tags": [
+    "relaxed",
+    "vintage",
+    "minimal"
+   ],
+   "cur": "GBP",
+   "il": true,
+   "ip": "https://cdn.shopify.com/s/files/1/0748/5377/7726/files/"
+  },
+  {
+   "d": "kestin.co",
+   "name": "Kestin",
+   "tags": [
+    "minimal",
+    "workwear",
+    "classic"
+   ],
+   "cur": "GBP",
+   "il": true,
+   "ip": "https://cdn.shopify.com/s/files/1/0258/6001/4152/files/"
+  },
+  {
+   "d": "mackweldon.com",
+   "name": "Mack Weldon",
+   "tags": [
+    "sporty",
+    "minimal"
+   ],
+   "cur": "USD",
+   "il": true,
+   "ip": "https://cdn.shopify.com/s/files/1/0078/6825/2273/files/"
+  },
+  {
+   "d": "reigningchamp.com",
+   "name": "Reigning Champ",
+   "tags": [
+    "sporty",
+    "minimal",
+    "streetwear"
+   ],
+   "cur": "USD",
+   "il": true,
+   "ip": "https://cdn.shopify.com/s/files/1/1499/3122/files/"
+  },
+  {
+   "d": "rancourtandcompany.com",
+   "name": "Rancourt & Co.",
+   "tags": [
+    "classic",
+    "preppy",
+    "workwear"
+   ],
+   "cur": "USD",
+   "il": true,
+   "ip": "https://cdn.shopify.com/s/files/1/0349/5493/6452/files/"
+  },
+  {
+   "d": "quoddy.com",
+   "name": "Quoddy",
+   "tags": [
+    "classic",
+    "workwear",
+    "rugged"
+   ],
+   "cur": "USD",
+   "il": true,
+   "ip": "https://cdn.shopify.com/s/files/1/0265/4001/files/"
+  },
+  {
+   "d": "paulevansny.com",
+   "name": "Paul Evans",
+   "tags": [
+    "classic",
+    "smart",
+    "tailored"
+   ],
+   "cur": "USD",
+   "il": true,
+   "ip": "https://cdn.shopify.com/s/files/1/0217/3274/products/"
+  },
+  {
+   "d": "thursdayboots.com",
+   "name": "Thursday Boots",
+   "tags": [
+    "rugged",
+    "workwear",
+    "classic"
+   ],
+   "cur": "USD",
+   "il": true,
+   "ip": "https://cdn.shopify.com/s/files/1/0419/1525/files/"
+  },
+  {
+   "d": "armorlux.com",
+   "name": "Armor-Lux",
+   "tags": [
+    "classic",
+    "relaxed",
+    "vintage"
+   ],
+   "cur": "EUR",
+   "il": true,
+   "ip": "https://cdn.shopify.com/s/files/1/0839/6206/9325/files/"
+  },
+  {
+   "d": "uskees.com",
+   "name": "Uskees",
+   "tags": [
+    "workwear",
+    "relaxed",
+    "vintage"
+   ],
+   "cur": "GBP",
+   "il": true,
+   "ip": "https://cdn.shopify.com/s/files/1/0047/6921/8632/files/"
+  },
+  {
+   "d": "stoffa.co",
+   "name": "Stoffa",
+   "tags": [
+    "luxe",
+    "minimal",
+    "tailored"
+   ],
+   "cur": "USD",
+   "il": true,
+   "ip": "https://cdn.shopify.com/s/files/1/0620/4413/files/"
+  },
+  {
+   "d": "pjohnson.com.au",
+   "name": "P Johnson",
+   "tags": [
+    "tailored",
+    "relaxed",
+    "luxe",
+    "minimal"
+   ],
+   "cur": "AUD",
+   "il": false,
+   "ip": "https://cdn.shopify.com/s/files/1/0100/0272/files/"
+  },
+  {
+   "d": "husbands-paris.com",
+   "name": "Husbands",
+   "tags": [
+    "tailored",
+    "vintage",
+    "luxe"
+   ],
+   "cur": "EUR",
+   "il": false,
+   "ip": "https://cdn.shopify.com/s/files/1/0904/1982/2936/files/"
+  },
+  {
+   "d": "huntsmansavilerow.com",
+   "name": "Huntsman",
+   "tags": [
+    "tailored",
+    "classic",
+    "luxe"
+   ],
+   "cur": "GBP",
+   "il": true,
+   "ip": "https://cdn.shopify.com/s/files/1/0685/7418/3739/files/"
+  },
+  {
+   "d": "richard-james.com",
+   "name": "Richard James",
+   "tags": [
+    "tailored",
+    "smart",
+    "classic"
+   ],
+   "cur": "GBP",
+   "il": true,
+   "ip": "https://cdn.shopify.com/s/files/1/0560/0539/4493/files/"
+  },
+  {
+   "d": "samanamel.com",
+   "name": "Saman Amel",
+   "tags": [
+    "tailored",
+    "minimal",
+    "luxe"
+   ],
+   "cur": "SEK",
+   "il": true,
+   "ip": "https://cdn.shopify.com/s/files/1/0615/3545/files/"
+  },
+  {
+   "d": "angloitalian.com",
+   "name": "Anglo-Italian",
+   "tags": [
+    "tailored",
+    "relaxed",
+    "classic",
+    "luxe"
+   ],
+   "cur": "GBP",
+   "il": true,
+   "ip": "https://cdn.shopify.com/s/files/1/1891/3565/files/"
+  },
+  {
+   "d": "newandlingwood.com",
+   "name": "New & Lingwood",
+   "tags": [
+    "classic",
+    "luxe",
+    "preppy"
+   ],
+   "cur": "GBP",
+   "il": true,
+   "ip": "https://cdn.shopify.com/s/files/1/0663/4055/2854/files/"
+  },
+  {
+   "d": "cordings.co.uk",
+   "name": "Cordings",
+   "tags": [
+    "classic",
+    "rugged",
+    "preppy"
+   ],
+   "cur": "GBP",
+   "il": true,
+   "ip": "https://cdn.shopify.com/s/files/1/1020/4495/9062/files/"
+  },
+  {
+   "d": "oliverbrown.org.uk",
+   "name": "Oliver Brown",
+   "tags": [
+    "classic",
+    "tailored",
+    "preppy"
+   ],
+   "cur": "GBP",
+   "il": false,
+   "ip": "https://cdn.shopify.com/s/files/1/0566/2975/5952/files/"
+  },
+  {
+   "d": "peregrineclothing.co.uk",
+   "name": "Peregrine",
+   "tags": [
+    "classic",
+    "rugged"
+   ],
+   "cur": "GBP",
+   "il": false,
+   "ip": "https://cdn.shopify.com/s/files/1/0600/9926/4751/files/"
+  },
+  {
+   "d": "turnbullandasser.com",
+   "name": "Turnbull & Asser",
+   "tags": [
+    "classic",
+    "luxe",
+    "tailored"
+   ],
+   "cur": "USD",
+   "il": false,
+   "ip": "https://cdn.shopify.com/s/files/1/0267/0107/0380/files/"
+  },
+  {
+   "d": "buddshirts.co.uk",
+   "name": "Budd",
+   "tags": [
+    "classic",
+    "tailored",
+    "smart"
+   ],
+   "cur": "GBP",
+   "il": true,
+   "ip": "https://cdn.shopify.com/s/files/1/0807/9265/0048/files/"
+  },
+  {
+   "d": "emmawillis.com",
+   "name": "Emma Willis",
+   "tags": [
+    "classic",
+    "tailored",
+    "luxe"
+   ],
+   "cur": "GBP",
+   "il": false,
+   "ip": "https://cdn.shopify.com/s/files/1/0018/8789/5619/files/"
+  },
+  {
+   "d": "ascotchang.com",
+   "name": "Ascot Chang",
+   "tags": [
+    "classic",
+    "tailored",
+    "smart"
+   ],
+   "cur": "HKD",
+   "il": false,
+   "ip": "https://cdn.shopify.com/s/files/1/2241/6463/products/"
+  },
+  {
+   "d": "gitman.com",
+   "name": "Gitman",
+   "tags": [
+    "classic",
+    "preppy"
+   ],
+   "cur": "USD",
+   "il": false,
+   "ip": "https://cdn.shopify.com/s/files/1/0245/3479/files/"
+  },
+  {
+   "d": "officinegenerale.com",
+   "name": "Officine G\u00e9n\u00e9rale",
+   "tags": [
+    "smart",
+    "minimal",
+    "relaxed",
+    "tailored"
+   ],
+   "cur": "EUR",
+   "il": true,
+   "ip": "https://cdn.shopify.com/s/files/1/0670/4925/9294/files/"
+  },
+  {
+   "d": "bonobos.com",
+   "name": "Bonobos",
+   "tags": [
+    "smart",
+    "classic",
+    "tailored"
+   ],
+   "cur": "USD",
+   "il": false,
+   "ip": ""
+  },
+  {
+   "d": "woolandprince.com",
+   "name": "Wool&Prince",
+   "tags": [
+    "smart",
+    "minimal"
+   ],
+   "cur": "USD",
+   "il": false,
+   "ip": "https://cdn.shopify.com/s/files/1/0236/4195/files/"
+  },
+  {
+   "d": "ministryofsupply.com",
+   "name": "Ministry of Supply",
+   "tags": [
+    "smart",
+    "minimal",
+    "sporty"
+   ],
+   "cur": "USD",
+   "il": true,
+   "ip": "https://cdn.shopify.com/s/files/1/0309/2321/files/"
+  },
+  {
+   "d": "ashanderie.com",
+   "name": "Ash & Erie",
+   "tags": [
+    "classic",
+    "smart",
+    "minimal",
+    "short-fit"
+   ],
+   "cur": "USD",
+   "il": true,
+   "ip": "https://cdn.shopify.com/s/files/1/0932/9384/files/"
+  },
+  {
+   "d": "petermanningnyc.com",
+   "name": "Peter Manning",
+   "tags": [
+    "classic",
+    "smart",
+    "short-fit"
+   ],
+   "cur": "USD",
+   "il": true,
+   "ip": "https://cdn.shopify.com/s/files/1/0108/7802/files/"
+  },
+  {
+   "d": "haspel.com",
+   "name": "Haspel",
+   "tags": [
+    "preppy",
+    "classic",
+    "tailored"
+   ],
+   "cur": "USD",
+   "il": true,
+   "ip": "https://cdn.shopify.com/s/files/1/0665/5557/files/"
+  },
+  {
+   "d": "holdernessandbourne.com",
+   "name": "Holderness & Bourne",
+   "tags": [
+    "preppy",
+    "classic",
+    "sporty"
+   ],
+   "cur": "USD",
+   "il": false,
+   "ip": "https://cdn.shopify.com/s/files/1/0269/8763/files/"
+  },
+  {
+   "d": "criquetshirts.com",
+   "name": "Criquet",
+   "tags": [
+    "preppy",
+    "sporty",
+    "vintage"
+   ],
+   "cur": "USD",
+   "il": true,
+   "ip": "https://cdn.shopify.com/s/files/1/2546/6304/files/"
+  },
+  {
+   "d": "duckhead.com",
+   "name": "Duck Head",
+   "tags": [
+    "preppy",
+    "classic"
+   ],
+   "cur": "USD",
+   "il": false,
+   "ip": "https://cdn.shopify.com/s/files/1/2032/2303/files/"
+  },
+  {
+   "d": "johnnie-o.com",
+   "name": "Johnnie-O",
+   "tags": [
+    "preppy",
+    "sporty"
+   ],
+   "cur": "USD",
+   "il": true,
+   "ip": "https://cdn.shopify.com/s/files/1/2275/0137/files/"
+  },
+  {
+   "d": "southerntide.com",
+   "name": "Southern Tide",
+   "tags": [
+    "preppy",
+    "sporty"
+   ],
+   "cur": "USD",
+   "il": false,
+   "ip": "https://cdn.shopify.com/s/files/1/2294/8559/files/"
+  },
+  {
+   "d": "castawaynantucket.com",
+   "name": "Castaway Nantucket",
+   "tags": [
+    "preppy",
+    "relaxed"
+   ],
+   "cur": "USD",
+   "il": false,
+   "ip": "https://cdn.shopify.com/s/files/1/0199/5468/files/"
+  },
+  {
+   "d": "kieljamespatrick.com",
+   "name": "Kiel James Patrick",
+   "tags": [
+    "preppy",
+    "vintage"
+   ],
+   "cur": "USD",
+   "il": false,
+   "ip": "https://cdn.shopify.com/s/files/1/1063/1742/files/"
+  },
+  {
+   "d": "chubbiesshorts.com",
+   "name": "Chubbies",
+   "tags": [
+    "youthful",
+    "sporty",
+    "relaxed"
+   ],
+   "cur": "USD",
+   "il": true,
+   "ip": "https://cdn.shopify.com/s/files/1/0077/0432/files/"
+  },
+  {
+   "d": "linksoul.com",
+   "name": "Linksoul",
+   "tags": [
+    "relaxed",
+    "surf",
+    "sporty"
+   ],
+   "cur": "USD",
+   "il": false,
+   "ip": "https://cdn.shopify.com/s/files/1/2048/2939/files/"
+  },
+  {
+   "d": "fairharborclothing.com",
+   "name": "Fair Harbor",
+   "tags": [
+    "surf",
+    "relaxed"
+   ],
+   "cur": "USD",
+   "il": true,
+   "ip": "https://cdn.shopify.com/s/files/1/1476/2654/files/"
+  },
+  {
+   "d": "frescobolcarioca.com",
+   "name": "Frescobol Carioca",
+   "tags": [
+    "surf",
+    "luxe",
+    "relaxed"
+   ],
+   "cur": "USD",
+   "il": false,
+   "ip": "https://cdn.shopify.com/s/files/1/0256/8673/6967/files/"
+  },
+  {
+   "d": "bather.com",
+   "name": "Bather",
+   "tags": [
+    "surf",
+    "relaxed"
+   ],
+   "cur": "USD",
+   "il": false,
+   "ip": "https://cdn.shopify.com/s/files/1/1210/3516/files/"
+  },
+  {
+   "d": "saturdaysnyc.com",
+   "name": "Saturdays NYC",
+   "tags": [
+    "surf",
+    "minimal",
+    "youthful"
+   ],
+   "cur": "AUD",
+   "il": false,
+   "ip": "https://cdn.shopify.com/s/files/1/0316/5388/8045/files/"
+  },
+  {
+   "d": "apc-us.com",
+   "name": "A.P.C.",
+   "tags": [
+    "minimal",
+    "smart"
+   ],
+   "cur": "USD",
+   "il": false,
+   "ip": "https://cdn.shopify.com/s/files/1/0007/0051/4360/files/"
+  },
+  {
+   "d": "sns-herning.com",
+   "name": "S.N.S. Herning",
+   "tags": [
+    "minimal",
+    "luxe",
+    "rugged"
+   ],
+   "cur": "EUR",
+   "il": false,
+   "ip": "https://cdn.shopify.com/s/files/1/0263/4167/0957/files/"
+  },
+  {
+   "d": "saint-james.com",
+   "name": "Saint James",
+   "tags": [
+    "classic",
+    "relaxed"
+   ],
+   "cur": "EUR",
+   "il": false,
+   "ip": "https://cdn.shopify.com/s/files/1/0512/1979/2036/files/"
+  },
+  {
+   "d": "colorfulstandard.com",
+   "name": "Colorful Standard",
+   "tags": [
+    "minimal",
+    "relaxed",
+    "youthful"
+   ],
+   "cur": "EUR",
+   "il": false,
+   "ip": "https://cdn.shopify.com/s/files/1/0053/5615/9064/files/"
+  },
+  {
+   "d": "kotn.com",
+   "name": "Kotn",
+   "tags": [
+    "minimal",
+    "relaxed"
+   ],
+   "cur": "CAD",
+   "il": false,
+   "ip": "https://cdn.shopify.com/s/files/1/0932/1356/files/"
+  },
+  {
+   "d": "jungmaven.com",
+   "name": "Jungmaven",
+   "tags": [
+    "relaxed",
+    "minimal"
+   ],
+   "cur": "USD",
+   "il": true,
+   "ip": "https://cdn.shopify.com/s/files/1/1123/4596/files/"
+  },
+  {
+   "d": "stussy.com",
+   "name": "St\u00fcssy",
+   "tags": [
+    "streetwear",
+    "youthful"
+   ],
+   "cur": "USD",
+   "il": false,
+   "ip": "https://cdn.shopify.com/s/files/1/0087/6193/3920/files/"
+  },
+  {
+   "d": "johnelliott.com",
+   "name": "John Elliott",
+   "tags": [
+    "streetwear",
+    "minimal",
+    "luxe"
+   ],
+   "cur": "USD",
+   "il": true,
+   "ip": "https://cdn.shopify.com/s/files/1/0259/3835/files/"
+  },
+  {
+   "d": "fearofgod.com",
+   "name": "Fear of God",
+   "tags": [
+    "streetwear",
+    "luxe",
+    "minimal"
+   ],
+   "cur": "USD",
+   "il": true,
+   "ip": "https://cdn.shopify.com/s/files/1/1003/3354/files/"
+  },
+  {
+   "d": "leftfieldnyc.com",
+   "name": "Left Field",
+   "tags": [
+    "vintage",
+    "workwear"
+   ],
+   "cur": "USD",
+   "il": false,
+   "ip": "https://cdn.shopify.com/s/files/1/0245/4759/files/"
+  },
+  {
+   "d": "nakedandfamousdenim.com",
+   "name": "Naked & Famous",
+   "tags": [
+    "workwear",
+    "vintage"
+   ],
+   "cur": "USD",
+   "il": false,
+   "ip": "https://cdn.shopify.com/s/files/1/0322/0537/files/"
+  },
+  {
+   "d": "imogeneandwillie.com",
+   "name": "imogene + willie",
+   "tags": [
+    "workwear",
+    "vintage",
+    "relaxed"
+   ],
+   "cur": "USD",
+   "il": false,
+   "ip": "https://cdn.shopify.com/s/files/1/0117/3112/files/"
+  },
+  {
+   "d": "3sixteen.com",
+   "name": "3sixteen",
+   "tags": [
+    "workwear",
+    "vintage",
+    "rugged"
+   ],
+   "cur": "USD",
+   "il": false,
+   "ip": "https://cdn.shopify.com/s/files/1/0028/6132/files/"
+  },
+  {
+   "d": "rogueterritory.com",
+   "name": "Rogue Territory",
+   "tags": [
+    "workwear",
+    "vintage",
+    "rugged"
+   ],
+   "cur": "USD",
+   "il": false,
+   "ip": "https://cdn.shopify.com/s/files/1/2633/5944/files/"
+  },
+  {
+   "d": "battenwear.com",
+   "name": "Battenwear",
+   "tags": [
+    "vintage",
+    "sporty",
+    "relaxed"
+   ],
+   "cur": "USD",
+   "il": false,
+   "ip": "https://cdn.shopify.com/s/files/1/0621/9589/files/"
+  },
+  {
+   "d": "ironheart.co.uk",
+   "name": "Iron Heart",
+   "tags": [
+    "workwear",
+    "rugged",
+    "vintage"
+   ],
+   "cur": "GBP",
+   "il": true,
+   "ip": "https://cdn.shopify.com/s/files/1/0726/6762/7786/files/"
+  },
+  {
+   "d": "stanray.com",
+   "name": "Stan Ray",
+   "tags": [
+    "workwear",
+    "relaxed",
+    "vintage"
+   ],
+   "cur": "GBP",
+   "il": true,
+   "ip": "https://cdn.shopify.com/s/files/1/2425/1015/files/"
+  },
+  {
+   "d": "wythenewyork.com",
+   "name": "Wythe",
+   "tags": [
+    "vintage",
+    "workwear",
+    "relaxed"
+   ],
+   "cur": "USD",
+   "il": false,
+   "ip": "https://cdn.shopify.com/s/files/1/0324/6935/2579/files/"
+  },
+  {
+   "d": "dehen1920.com",
+   "name": "Dehen 1920",
+   "tags": [
+    "vintage",
+    "workwear",
+    "sporty"
+   ],
+   "cur": "USD",
+   "il": false,
+   "ip": "https://cdn.shopify.com/s/files/1/0223/1536/8525/files/"
+  },
+  {
+   "d": "beckettsimonon.com",
+   "name": "Beckett Simonon",
+   "tags": [
+    "classic",
+    "smart"
+   ],
+   "cur": "USD",
+   "il": false,
+   "ip": "https://cdn.shopify.com/s/files/1/0175/8496/files/"
+  },
+  {
+   "d": "koio.co",
+   "name": "Koio",
+   "tags": [
+    "minimal",
+    "smart"
+   ],
+   "cur": "USD",
+   "il": false,
+   "ip": "https://cdn.shopify.com/s/files/1/0646/1285/files/"
+  },
+  {
+   "d": "ghbass.com",
+   "name": "G.H. Bass",
+   "tags": [
+    "preppy",
+    "classic"
+   ],
+   "cur": "USD",
+   "il": false,
+   "ip": "https://cdn.shopify.com/s/files/1/0975/3129/8160/files/"
+  },
+  {
+   "d": "velasca.com",
+   "name": "Velasca",
+   "tags": [
+    "classic",
+    "smart",
+    "tailored"
+   ],
+   "cur": "USD",
+   "il": false,
+   "ip": "https://cdn.shopify.com/s/files/1/1627/0215/files/"
+  },
+  {
+   "d": "meermin.com",
+   "name": "Meermin",
+   "tags": [
+    "classic",
+    "tailored"
+   ],
+   "cur": "USD",
+   "il": false,
+   "ip": "https://cdn.shopify.com/s/files/1/0312/7659/7384/files/"
+  },
+  {
+   "d": "sundaysomewhere.com",
+   "name": "Sunday Somewhere",
+   "tags": [
+    "minimal",
+    "streetwear"
+   ],
+   "cur": "GBP",
+   "il": true,
+   "ip": "https://cdn.shopify.com/s/files/1/0310/2629/files/"
+  }
+ ],
+ "counts": {
+  "Shoes": 4038,
+  "Accessories": 10912,
+  "Coats": 660,
+  "Overshirts": 887,
+  "Trousers": 4431,
+  "Suits": 304,
+  "Knitwear": 4554,
+  "Polos": 4087,
+  "Jackets": 3935,
+  "T-shirts": 4269,
+  "Sweatshirts": 2377,
+  "Shirts": 7876,
+  "Shorts": 1450,
+  "Blazers": 678,
+  "Jeans": 1321,
+  "Swimwear": 1097
+ },
+ "report": [
+  {
+   "store": "rowingblazers.com",
+   "pages": 3,
+   "raw": 684,
+   "kept": 475,
+   "soldOut": 78,
+   "drop": {
+    "notHis": 195,
+    "notClothes": 10,
+    "soldOut": 0,
+    "noPhoto": 0,
+    "noType": 4
+   },
+   "samples": {
+    "notHis": [
+     "Holly Organza Button Down Navy [Shirts & Blouses] <Blouses>",
+     "Sam Blackwatch Madras Corset Top Navy [Shirts & Blouses] <Corset>",
+     "Bryn U-Neck Shaped Blackwatch Madras Dress Navy [Dresses] <Dress>",
+     "Tati Organza Midi Pencil Skirt Brown [Skirts] <Skirt>",
+     "Holly Organza Button Down Brown [Shirts & Blouses] <Blouses>"
+    ],
+    "noType": [
+     "Rowing Blazers x '47 New York Yankees White [Hats]",
+     "Rowing Blazers x '47 New York Yankees Neon Yellow [Hats]",
+     "L.G.R X ROWING BLAZERS REUNION FEZ BOLD GOLD HAVANA [Accessories]",
+     "L.G.R X ROWING BLAZERS REUNION EXPLORER GOLD HAVANA [Accessories]"
+    ]
+   },
+   "ms": 2936
+  },
+  {
+   "store": "alexmill.com",
+   "pages": 5,
+   "raw": 1014,
+   "kept": 250,
+   "soldOut": 18,
+   "drop": {
+    "notHis": 746,
+    "notClothes": 4,
+    "soldOut": 0,
+    "noPhoto": 1,
+    "noType": 13
+   },
+   "samples": {
+    "notHis": [
+     "Jane Mid-Rise Straight Jean [Women's Pants] <Women>",
+     "Painted Taxi Weekday Tote [Unisex Accessories] <women>",
+     "The Perfect Canvas Pouch [Unisex Accessories] <women>",
+     "The Perfect Weekend Tote [Unisex Accessories] <women>",
+     "The Perfect Daily Tote [Unisex Accessories] <women>"
+    ],
+    "noType": [
+     "J Letter Charm in Leather []",
+     "C Letter Charm in Leather []",
+     "B Letter Charm in Leather []",
+     "A Letter Charm in Leather []",
+     "S Charm in Leather []"
+    ]
+   },
+   "ms": 4577
+  },
+  {
+   "store": "toddsnyder.com",
+   "pages": 14,
+   "raw": 3464,
+   "kept": 2830,
+   "soldOut": 854,
+   "drop": {
+    "notHis": 9,
+    "notClothes": 394,
+    "soldOut": 81,
+    "noPhoto": 2,
+    "noType": 148
+   },
+   "samples": {
+    "notHis": [
+     "Italian Suede Dress Belt [Belt] <Dress>",
+     "Italian Suede Dress Belt [Belt] <Dress>",
+     "Italian Leather Dress Belt [TS ACCESSORIES] <Dress>",
+     "Italian Leather Dress Belt [TS ACCESSORIES] <Dress>",
+     "Classic Suede Dress Belt in Tobacco [Belt] <Dress>"
+    ],
+    "noType": [
+     "Il Bisonte Scarlino Keycase [Wallet]",
+     "Il Bistone Leather Coaster Set [Accessory]",
+     "Il Bisonte Scarlino Keycase [Wallet]",
+     "Todd Snyder x Corgi in White *merging inv* [Socks]",
+     "Steamery Cirrus Icon Iron Steamer [Accessory]"
+    ]
+   },
+   "ms": 14269
+  },
+  {
+   "store": "drakes.com",
+   "pages": 9,
+   "raw": 2171,
+   "kept": 2020,
+   "soldOut": 527,
+   "drop": {
+    "notHis": 0,
+    "notClothes": 44,
+    "soldOut": 69,
+    "noPhoto": 0,
+    "noType": 38
+   },
+   "samples": {
+    "notHis": [],
+    "noType": [
+     "Il Bisonte Leather Bi-fold Card Case [Accessories]",
+     "Il Bisonte Brown Leather Card Case [Accessories]",
+     "Il Bisonte Leather Envelope Fold Card Case [Accessories]",
+     "Il Bisonte Seppia Leather Laptop Case [Accessories]",
+     "Il Bisonte Natural Leather Coin Case [Accessories]"
+    ]
+   },
+   "ms": 10016
+  },
+  {
+   "store": "aimeleondore.com",
+   "pages": 5,
+   "raw": 1146,
+   "kept": 848,
+   "soldOut": 72,
+   "drop": {
+    "notHis": 123,
+    "notClothes": 83,
+    "soldOut": 0,
+    "noPhoto": 0,
+    "noType": 92
+   },
+   "samples": {
+    "notHis": [
+     "Monogram Cashwool Scarf [Soft Goods] <women>",
+     "Kids Script Sweatpants [Sweatpants] <Kids>",
+     "Kids Script Sweatpants [Sweatpants] <Kids>",
+     "Kids Buddy Crewneck Sweatshirt [Sweatshirts] <Kids>",
+     "Kids Buddy Crewneck Sweatshirt [Sweatshirts] <Kids>"
+    ],
+    "noType": [
+     "Aim\u00e9 Leon Dore [Lifestyle]",
+     "ALD / Porsche Fleet Wrapping Paper [Lifestyle]",
+     "ALD / Porsche Teddy Bear [Lifestyle]",
+     "ALD / Porsche Titleist Pro V1\u00ae Golf Ball 3-Pack [Lifestyle]",
+     "Unisphere Snow Globe [Lifestyle]"
+    ]
+   },
+   "ms": 4007
+  },
+  {
+   "store": "taylorstitch.com",
+   "pages": 16,
+   "raw": 3913,
+   "kept": 1576,
+   "soldOut": 980,
+   "drop": {
+    "notHis": 69,
+    "notClothes": 82,
+    "soldOut": 2142,
+    "noPhoto": 3,
+    "noType": 41
+   },
+   "samples": {
+    "notHis": [
+     "The Lodge Sweater in Sand Donegal [Knits] <baby>",
+     "The Lodge Sweater in Timber Donegal [Knits] <baby>",
+     "The Lodge Sweater in Bonfire Donegal [Knits] <baby>",
+     "The Rib Beanie in Dark Spruce [Accessories] <baby>",
+     "The Rib Beanie in Oat Heather [Accessories] <baby>"
+    ],
+    "noType": [
+     "The Twisted Cuff in Copper [Accessories]",
+     "The Hammered Cuff in Brass [Accessories]",
+     "The Rough Cuff in Brass [Accessories]",
+     "The Grateful Dead Bolt Patch Set [Accessories]",
+     "The Grateful Dead \u201865 Patch Set [Accessories]"
+    ]
+   },
+   "ms": 15836
+  },
+  {
+   "store": "noahny.com",
+   "pages": 2,
+   "raw": 446,
+   "kept": 335,
+   "soldOut": 41,
+   "drop": {
+    "notHis": 1,
+    "notClothes": 16,
+    "soldOut": 0,
+    "noPhoto": 0,
+    "noType": 94
+   },
+   "samples": {
+    "notHis": [
+     "Pleated Wool Jumpsuit [] <Jumpsuit>"
+    ],
+    "noType": [
+     "Noah x Timex Oval Moon Phase [Accessories]",
+     "Harris Tweed Tartan Football [Accessories]",
+     "Shetland 5-Panel [Hats]",
+     "Core Logo Zippo Lighter [Accessories]",
+     "Goose Zippo Lighter [Accessories]"
+    ]
+   },
+   "ms": 1271
+  },
+  {
+   "store": "percivalclo.com",
+   "pages": 4,
+   "raw": 960,
+   "kept": 876,
+   "soldOut": 340,
+   "drop": {
+    "notHis": 5,
+    "notClothes": 52,
+    "soldOut": 1,
+    "noPhoto": 2,
+    "noType": 24
+   },
+   "samples": {
+    "notHis": [
+     "Ivy Boys Oversized T Shirt | Percival x Aaron Chang | White [Jersey] <Boys>",
+     "Loafer Dress Ribbed Socks | 100% Cotton | Sage [Accessories] <Dress>",
+     "Loafer Dress Ribbed Socks | 100% Cotton | White [Accessories] <Dress>",
+     "Leather Dress Belt | Made In England | Black [Accessories] <Dress>",
+     "Leather Dress Belt | Made In England | Brown [Accessories] <Dress>"
+    ],
+    "noType": [
+     "100ml Home Mist | Earl of East | Smoke & Musk [Accessories]",
+     "100ml Home Mist | Earl of East | Atlas Cedar [Accessories]",
+     "Socks | Cashmere Blend | Oak [Accessories]",
+     "Socks | Cashmere Blend | Burgundy [Accessories]",
+     "Socks | Cashmere Blend | Forest [Accessories]"
+    ]
+   },
+   "ms": 4716
+  },
+  {
+   "store": "portugueseflannel.com",
+   "pages": 1,
+   "raw": 225,
+   "kept": 224,
+   "soldOut": 20,
+   "drop": {
+    "notHis": 0,
+    "notClothes": 1,
+    "soldOut": 0,
+    "noPhoto": 0,
+    "noType": 0
+   },
+   "samples": {
+    "notHis": [],
+    "noType": []
+   },
+   "ms": 1324
+  },
+  {
+   "store": "oliverspencer.co.uk",
+   "pages": 4,
+   "raw": 800,
+   "kept": 734,
+   "soldOut": 50,
+   "drop": {
+    "notHis": 8,
+    "notClothes": 54,
+    "soldOut": 0,
+    "noPhoto": 0,
+    "noType": 4
+   },
+   "samples": {
+    "notHis": [
+     "Blenheim Crew Neck Jumper Rosen Burgundy [Knitwear-Winter 26] <baby>",
+     "Blenheim Crew Neck Jumper Rosen Mushroom Grey [Knitwear-Winter 26] <baby>",
+     "Blenheim Crew Neck Jumper Rosen Forest Green [Knitwear-Winter 26] <baby>",
+     "Soane Scarf Rosen Burgundy [Scarves-Winter 26] <baby>",
+     "Soane Scarf Rosen Forest Green [Scarves-Winter 26] <baby>"
+    ],
+    "noType": [
+     "Attirecare The Protector 250ml [Home & Garden-Rollover]",
+     "Attirecare Garment Spray Aureum 250ml [Home & Garden-Rollover]",
+     "Attirecare Stain Removing Extract 500ml [Home & Garden-Rollover]",
+     "Attirecare Garment Protector [Home & Garden-Rollover]"
+    ]
+   },
+   "ms": 3415
+  },
+  {
+   "store": "universalworks.co.uk",
+   "pages": 5,
+   "raw": 1239,
+   "kept": 1080,
+   "soldOut": 7,
+   "drop": {
+    "notHis": 0,
+    "notClothes": 133,
+    "soldOut": 0,
+    "noPhoto": 0,
+    "noType": 26
+   },
+   "samples": {
+    "notHis": [],
+    "noType": [
+     "Paraboot x Universal Works Thiers/Jannu in Caf\u00e9 Leather/Suede [Collab]",
+     "Olive Polar Fleece Loose Zip Neck [Fleece]",
+     "Navy Polar Fleece Loose Zip Neck [Fleece]",
+     "Indigo Denim Apron [Accessories]",
+     "Paraboot x Universal Works Thiers/Jannu in Sand Leather/Suede [Collab]"
+    ]
+   },
+   "ms": 5197
+  },
+  {
+   "store": "kith.com",
+   "pages": 20,
+   "raw": 5000,
+   "kept": 2451,
+   "soldOut": 369,
+   "drop": {
+    "notHis": 2269,
+    "notClothes": 197,
+    "soldOut": 0,
+    "noPhoto": 0,
+    "noType": 83
+   },
+   "samples": {
+    "notHis": [
+     "Kithmas Kids Shearling Slippers - Loft [Slippers] <Kids>",
+     "Kithmas Shearling Slippers - Loft [Slippers] <wmns>",
+     "Veja WMNS Campo - Extra White / Black [Low Top Sneakers] <WMNS>",
+     "Veja Junior V-10 - White / Black [Low Top Sneakers] <kids>",
+     "Veja Junior V-12 - Extra White / Esplar Platine [Low Top Sneakers] <kids>"
+    ],
+    "noType": [
+     "Jordan Air Jordan 4 Retro - Fauna Brown / Baroque Brown / Muslin / Gym Red [Drawing]",
+     "Nike Kobe 6 Protro - Black / Venom Green / Purple Venom [Drawing]",
+     "Houseplant x Droplet Scent Burner Set [Lifestyle]",
+     "MADE-TO-ORDER | Kith for Nike Air Max 95 BB - Black Spruce / Fir / Coriander - PH [Placeholder]",
+     "MADE-TO-ORDER | Kith for Nike Air Max 95 BB - Chocolate / Silver / Red Sepia - PH [Placeholder]"
+    ]
+   },
+   "ms": 20311
+  },
+  {
+   "store": "corridornyc.com",
+   "pages": 2,
+   "raw": 476,
+   "kept": 438,
+   "soldOut": 154,
+   "drop": {
+    "notHis": 0,
+    "notClothes": 13,
+    "soldOut": 0,
+    "noPhoto": 0,
+    "noType": 25
+   },
+   "samples": {
+    "notHis": [],
+    "noType": [
+     "Superfine Merino Balaclava - Navy [Hat]",
+     "Boucle Balaclava - Black [Hat]",
+     "Dickinson LS [LS w/ 2 Patch Pockets and Buttons]",
+     "Pigment Dyed Waffle LS - Natural [LS]",
+     "Pigment Dyed Waffle LS - Purple [LS]"
+    ]
+   },
+   "ms": 1421
+  },
+  {
+   "store": "outerknown.com",
+   "pages": 5,
+   "raw": 1026,
+   "kept": 414,
+   "soldOut": 112,
+   "drop": {
+    "notHis": 470,
+    "notClothes": 101,
+    "soldOut": 0,
+    "noPhoto": 9,
+    "noType": 32
+   },
+   "samples": {
+    "notHis": [
+     "Hightide Wide Leg Pant - Outerworn [Loungewear Bottoms] <womens>",
+     "The West Tank - Outerworn [Woven Shirts] <womens>",
+     "S.E.A. Suit - Outerworn [Jumpsuits] <Jumpsuits>",
+     "The West Tank - Outerworn [Woven Shirts] <womens>",
+     "Women's Nostalgic Sweater [Sweaters] <Women>"
+    ],
+    "noType": [
+     "Statesman Relaxed Fit - Outerworn [Denim Bottoms]",
+     "Drifter Tapered Fit - Outerworn [Denim Bottoms]",
+     "The Team Crew - Outerworn [Loungewear Tops]",
+     "Local Straight Fit: Selvedge - Outerworn [Denim Bottoms]",
+     "S.E.A. Legs Slim Rugged - Outerworn [Non-Denim Bottoms]"
+    ]
+   },
+   "ms": 4387
+  },
+  {
+   "store": "howlerbros.com",
+   "pages": 4,
+   "raw": 865,
+   "kept": 743,
+   "soldOut": 162,
+   "drop": {
+    "notHis": 0,
+    "notClothes": 57,
+    "soldOut": 0,
+    "noPhoto": 0,
+    "noType": 65
+   },
+   "samples": {
+    "notHis": [],
+    "noType": [
+     "Category Five Shortsleeve []",
+     "Javelinas Unlimited Foam Dome - Orange Camo [Hats]",
+     "Javelinas Unlimited Foam Dome []",
+     "Texas Longhorns Foam Dome - Bevo Stripe : Burnt Orange [Hats]",
+     "Texas Longhorns Foam Dome []"
+    ]
+   },
+   "ms": 3626
+  },
+  {
+   "store": "ledbury.com",
+   "pages": 3,
+   "raw": 584,
+   "kept": 541,
+   "soldOut": 203,
+   "drop": {
+    "notHis": 1,
+    "notClothes": 10,
+    "soldOut": 6,
+    "noPhoto": 25,
+    "noType": 1
+   },
+   "samples": {
+    "notHis": [
+     "Trafalgar Broderick Leather Dress Belt [Belt] <Dress>"
+    ],
+    "noType": [
+     "Trafalgar Sutton Genuine Onyx Tuxedo 4 Piece Stud Set [Cufflinks]"
+    ]
+   },
+   "ms": 2331
+  },
+  {
+   "store": "knickerbocker.nyc",
+   "pages": 1,
+   "raw": 97,
+   "kept": 84,
+   "soldOut": 3,
+   "drop": {
+    "notHis": 0,
+    "notClothes": 9,
+    "soldOut": 0,
+    "noPhoto": 0,
+    "noType": 4
+   },
+   "samples": {
+    "notHis": [],
+    "noType": [
+     "The Classic [Eyewear]",
+     "The Sport [Eyewear]",
+     "Catch-All Leather [Wallets]",
+     "Card Case Leather [Wallets]"
+    ]
+   },
+   "ms": 283
+  },
+  {
+   "store": "ironandresin.com",
+   "pages": 1,
+   "raw": 232,
+   "kept": 206,
+   "soldOut": 74,
+   "drop": {
+    "notHis": 5,
+    "notClothes": 6,
+    "soldOut": 0,
+    "noPhoto": 4,
+    "noType": 11
+   },
+   "samples": {
+    "notHis": [
+     "Women's Obispo Shirt [] <Women>",
+     "Women's Cayucos Jacket [Outerwear] <Women>",
+     "Women's Scout Jacket [] <Women>",
+     "Women's Sandy Jacket [Outerwear] <Women>",
+     "Camp Club Women's Tee [] <Women>"
+    ],
+    "noType": [
+     "Free returns on your order [return]",
+     "Iron & Resin More Whiskey Less Problems Crop []",
+     "Gran Prix Jersey [Moto Jerseys]",
+     "Ascot Jersey []",
+     "Checkers Jersey []"
+    ]
+   },
+   "ms": 459
+  },
+  {
+   "store": "clubmonaco.com",
+   "pages": 1,
+   "raw": 175,
+   "kept": 163,
+   "soldOut": 142,
+   "drop": {
+    "notHis": 2,
+    "notClothes": 0,
+    "soldOut": 0,
+    "noPhoto": 1,
+    "noType": 9
+   },
+   "samples": {
+    "notHis": [
+     "Refined Dress Belt [Men-Belts] <Dress>",
+     "Refined Dress Belt [Men-Belts] <Dress>"
+    ],
+    "noType": [
+     "Refined Texture Crew []",
+     "Stitch Stripe Crew []",
+     "Stitch Stripe Crew []",
+     "Stitch Stripe Crew []",
+     "Maddox Texture []"
+    ]
+   },
+   "ms": 439
+  },
+  {
+   "store": "jpressonline.com",
+   "pages": 1,
+   "raw": 240,
+   "kept": 78,
+   "soldOut": 9,
+   "drop": {
+    "notHis": 11,
+    "notClothes": 46,
+    "soldOut": 0,
+    "noPhoto": 0,
+    "noType": 105
+   },
+   "samples": {
+    "notHis": [
+     "Women's Black Classic Dan Penny Loafers [Sebago] <Women>",
+     "Women's Burgundy Classic Dan Penny Loafers [Sebago] <Women>",
+     "Made-in-England Women's Gordon Modern Tartan Slippers [Shoes] <Women>",
+     "Made-in-England Women's Royal Stewart Tartan Slippers [Shoes] <Women>",
+     "Made-in-England Women's Black Velvet Slippers [Shoes] <Women>"
+    ],
+    "noType": [
+     "Made-in-UK Yale College Shield [College Shields]",
+     "Yale School of Art Shield [College Shields]",
+     "Yale Trumbull College Shield [College Shields]",
+     "Yale Timothy Dwight College Shield [College Shields]",
+     "Yale Silliman College Shield [College Shields]"
+    ]
+   },
+   "ms": 401
+  },
+  {
+   "store": "grayers.com",
+   "pages": 3,
+   "raw": 510,
+   "kept": 461,
+   "soldOut": 2,
+   "drop": {
+    "notHis": 35,
+    "notClothes": 5,
+    "soldOut": 0,
+    "noPhoto": 0,
+    "noType": 9
+   },
+   "samples": {
+    "notHis": [
+     "Joanna Women's Blouse - Red Cream (Final Sale) [Women] <Women>",
+     "Women's Boho Blouse - Blue Chambray (Final Sale) [Women] <Women>",
+     "Stacy Popover Women's Blouse - Cream Floral (Final Sale) [Women] <Women>",
+     "Twiggy Women's Pants - Blue/White (Final Sale) [Women] <Women>",
+     "Grace Women's Utility Short - Olive Drab (Final Sale) [Women] <Women>"
+    ],
+    "noType": [
+     "Hestra John - Brown [Accessories]",
+     "Hestra John - Cork [Accessories]",
+     "Hestra Tore - Nat Yellow [Accessories]",
+     "Hestra Tore - Black [Accessories]",
+     "Maidstone Laptop Cover - Charcoal Multi-Color Plaid [Accessories]"
+    ]
+   },
+   "ms": 2765
+  },
+  {
+   "store": "kamakurashirts.com",
+   "pages": 1,
+   "raw": 249,
+   "kept": 119,
+   "soldOut": 10,
+   "drop": {
+    "notHis": 0,
+    "notClothes": 123,
+    "soldOut": 0,
+    "noPhoto": 0,
+    "noType": 7
+   },
+   "samples": {
+    "notHis": [],
+    "noType": [
+     "TOKYO SLIM FIT - Cutaway Twill J-Tech EASY CARE [Men Easy Care]",
+     "TOKYO FIT - Casual Band Broadcloth [Men Casual]",
+     "TOKYO SLIM FIT (Old Size) - Cutaway Broadcloth [Men TK Slim]",
+     "TOKYO SLIM FIT - Premium J-Tech Stretch EASY CARE [Men Easy Care]",
+     "TOKYO SLIM FIT - Tab Broadcloth [Men TK Slim]"
+    ]
+   },
+   "ms": 881
+  },
+  {
+   "store": "sunspel.com",
+   "pages": 10,
+   "raw": 2491,
+   "kept": 1839,
+   "soldOut": 562,
+   "drop": {
+    "notHis": 434,
+    "notClothes": 166,
+    "soldOut": 4,
+    "noPhoto": 0,
+    "noType": 48
+   },
+   "samples": {
+    "notHis": [
+     "Women's Ribbed Tank Top in Peppermint [Womens T-Shirt] <Women>",
+     "Women's Ribbed Henley in Ecru [Womens T-Shirt] <Women>",
+     "Women's Ribbed Tank Top in Almond [Womens T-Shirt] <Women>",
+     "Women's Ribbed Tank Top in Blue Mist [Womens T-Shirt] <Women>",
+     "Women's Classic Vest in White [Womens T-Shirt] <Women>"
+    ],
+    "noType": [
+     "Men's Sunspel x Nigel Cabourn Sneaker in Army Green [Accessories]",
+     "Men's Sunspel x Nigel Cabourn Sneaker in Stone [Accessories]",
+     "Men's Sunspel x Nigel Cabourn Sneaker in Navy [Accessories]",
+     "Men's Leather Loafer in Black [Accessories]",
+     "Men's Suede Loafer in Brown [Accessories]"
+    ]
+   },
+   "ms": 10940
+  },
+  {
+   "store": "privatewhitevc.com",
+   "pages": 2,
+   "raw": 281,
+   "kept": 265,
+   "soldOut": 171,
+   "drop": {
+    "notHis": 0,
+    "notClothes": 3,
+    "soldOut": 1,
+    "noPhoto": 0,
+    "noType": 12
+   },
+   "samples": {
+    "notHis": [],
+    "noType": [
+     "The Lifeline [Jersey]",
+     "The PW Crew Neck Sweat 2.0 - Ink [Jersey]",
+     "The PW Crew Neck Sweat 2.0 - Charcoal [Jersey]",
+     "The PW Crew Neck Sweat 2.0 - Pebble [Jersey]",
+     "The Lifeline - Charcoal [Jersey]"
+    ]
+   },
+   "ms": 1472
+  },
+  {
+   "store": "colhays.com",
+   "pages": 1,
+   "raw": 79,
+   "kept": 78,
+   "soldOut": 15,
+   "drop": {
+    "notHis": 0,
+    "notClothes": 1,
+    "soldOut": 0,
+    "noPhoto": 0,
+    "noType": 0
+   },
+   "samples": {
+    "notHis": [],
+    "noType": []
+   },
+   "ms": 336
+  },
+  {
+   "store": "norseprojects.com",
+   "pages": 3,
+   "raw": 665,
+   "kept": 660,
+   "soldOut": 85,
+   "drop": {
+    "notHis": 0,
+    "notClothes": 0,
+    "soldOut": 0,
+    "noPhoto": 0,
+    "noType": 5
+   },
+   "samples": {
+    "notHis": [],
+    "noType": [
+     "Norse x Hestra Svante [GLOVES]",
+     "Norse x Hestra Svante [GLOVES]",
+     "Norse x Hestra Svante [GLOVES]",
+     "Norse x Hestra Salen [GLOVES]",
+     "Norse x Hestra Salen [GLOVES]"
+    ]
+   },
+   "ms": 2416
+  },
+  {
+   "store": "billyreid.com",
+   "pages": 3,
+   "raw": 535,
+   "kept": 389,
+   "soldOut": 11,
+   "drop": {
+    "notHis": 125,
+    "notClothes": 8,
+    "soldOut": 0,
+    "noPhoto": 0,
+    "noType": 13
+   },
+   "samples": {
+    "notHis": [
+     "The Utility Shirt [W L/S CASUAL SHIRTS] <women>",
+     "Denim Halterneck Shirt Dress [W DRESSES] <women>",
+     "Silk Brush Stroke Wrap Dress [W DRESSES] <women>",
+     "Moroccan Screen Silk V-Pleat Maxi Dress [W DRESSES] <women>",
+     "Cashmere Reversible V-Neck Sweater [W SWEATERS] <women>"
+    ],
+    "noType": [
+     "Justin Lyons Custom Print [HOME/GIFTS]",
+     "Smithey Suede Potholder [HOME/GIFTS]",
+     "Handmade Walnut 3 Piece Serving Spoon Set [HOME/GIFTS]",
+     "Justin Lyons Painting [HOME/GIFTS]",
+     "Handmade Maple Serving Spoon [HOME/GIFTS]"
+    ]
+   },
+   "ms": 2103
+  },
+  {
+   "store": "orlebarbrown.com",
+   "pages": 6,
+   "raw": 1406,
+   "kept": 1093,
+   "soldOut": 80,
+   "drop": {
+    "notHis": 18,
+    "notClothes": 44,
+    "soldOut": 0,
+    "noPhoto": 121,
+    "noType": 130
+   },
+   "samples": {
+    "notHis": [
+     "Russell [Kids Coronaria Print Swim Shorts in Night Iris] <Kids>",
+     "Digby [Kids' Towelling Resort Polo Shirt In Nova Blue] <Kids>",
+     "Russell [Kids Paisley Print Swim Shorts in Pink Lemonade] <Kids>",
+     "Digby [Kids' Towelling Resort Polo Shirt In Caddie Green] <Kids>",
+     "Russell [Kids' Night Iris/ White Sand Printed Swim Shorts] <Kids>"
+    ],
+    "noType": [
+     "Bulldog []",
+     "Setter []",
+     "Setter []",
+     "Dane Drawcord []",
+     "Giles Poplin []"
+    ]
+   },
+   "ms": 6562
+  },
+  {
+   "store": "debonnefacture.fr",
+   "pages": 1,
+   "raw": 160,
+   "kept": 154,
+   "soldOut": 9,
+   "drop": {
+    "notHis": 0,
+    "notClothes": 6,
+    "soldOut": 0,
+    "noPhoto": 0,
+    "noType": 0
+   },
+   "samples": {
+    "notHis": [],
+    "noType": []
+   },
+   "ms": 444
+  },
+  {
+   "store": "akindofguise.com",
+   "pages": 1,
+   "raw": 249,
+   "kept": 206,
+   "soldOut": 13,
+   "drop": {
+    "notHis": 29,
+    "notClothes": 4,
+    "soldOut": 0,
+    "noPhoto": 0,
+    "noType": 10
+   },
+   "samples": {
+    "notHis": [
+     "SPAIN BOOK [BOOK] <women>",
+     "BOOK SET OF 6 [BOOK] <women>",
+     "MALAY SHIRT [Clothing] <womens>",
+     "MALAY SHIRT [Clothing] <womens>",
+     "MALAY SHIRT [Clothing] <womens>"
+    ],
+    "noType": [
+     "TALA OVERALL []",
+     "TALA OVERALL []",
+     "ARI DUNGAREES []",
+     "PARCHE OVERPULL [Clothing]",
+     "DIGITAL GIFT VOUCHER []"
+    ]
+   },
+   "ms": 541
+  },
+  {
+   "store": "albamclothing.com",
+   "pages": 1,
+   "raw": 61,
+   "kept": 59,
+   "soldOut": 2,
+   "drop": {
+    "notHis": 0,
+    "notClothes": 1,
+    "soldOut": 0,
+    "noPhoto": 0,
+    "noType": 1
+   },
+   "samples": {
+    "notHis": [],
+    "noType": [
+     "Albam x Cubitts Workwear Apron [Accessories]"
+    ]
+   },
+   "ms": 303
+  },
+  {
+   "store": "folkclothing.com",
+   "pages": 6,
+   "raw": 1450,
+   "kept": 914,
+   "soldOut": 209,
+   "drop": {
+    "notHis": 531,
+    "notClothes": 2,
+    "soldOut": 0,
+    "noPhoto": 1,
+    "noType": 2
+   },
+   "samples": {
+    "notHis": [
+     "Melange Socks - Midnight Mix [Socks] <womens>",
+     "Melange Socks - Forest Mix [Socks] <womens>",
+     "Melange Sock - Summer Blue Mix [Socks] <womens>",
+     "Melange Sock - Ocean Blue Mix [Socks] <womens>",
+     "Lunar Anorak - Soft Black Ripstop [Outerwear] <womens>"
+    ],
+    "noType": [
+     "Cawley | Waxed Oilskin Sunhat - Gold [Headwear & Gloves]",
+     "Cawley | Dry Oilskin Sunhat - Natural [Headwear & Gloves]"
+    ]
+   },
+   "ms": 7346
+  },
+  {
+   "store": "waxlondon.com",
+   "pages": 3,
+   "raw": 611,
+   "kept": 603,
+   "soldOut": 119,
+   "drop": {
+    "notHis": 0,
+    "notClothes": 8,
+    "soldOut": 0,
+    "noPhoto": 0,
+    "noType": 0
+   },
+   "samples": {
+    "notHis": [],
+    "noType": []
+   },
+   "ms": 3120
+  },
+  {
+   "store": "youmustcreate.com",
+   "pages": 2,
+   "raw": 491,
+   "kept": 166,
+   "soldOut": 14,
+   "drop": {
+    "notHis": 324,
+    "notClothes": 1,
+    "soldOut": 0,
+    "noPhoto": 0,
+    "noType": 0
+   },
+   "samples": {
+    "notHis": [
+     "Lotus Cardigan [Cardigans] <womens>",
+     "Runaway Neck Jumper [Jumpers] <womens>",
+     "Jets Jumper [Jumpers] <womens>",
+     "Wallet [Wallets] <womens>",
+     "Clutch Bag [Bags] <womens>"
+    ],
+    "noType": []
+   },
+   "ms": 1447
+  },
+  {
+   "store": "kestin.co",
+   "pages": 1,
+   "raw": 147,
+   "kept": 117,
+   "soldOut": 3,
+   "drop": {
+    "notHis": 0,
+    "notClothes": 10,
+    "soldOut": 0,
+    "noPhoto": 0,
+    "noType": 20
+   },
+   "samples": {
+    "notHis": [],
+    "noType": [
+     "Gala Scarf in Peat Dunbar Tartan Lambswool [AW26 SEASONAL - ACCESSORIES]",
+     "Sanna Beanie in Military Cashmere [AW26 DTC - ACCESSORIES]",
+     "Balloch Beanie in Mushroom Brushed Lambswool [CORE PRODUCT - ACCESSORIES]",
+     "Balloch Beanie in Dark Navy Brushed Lambswool [CORE PRODUCT - ACCESSORIES]",
+     "Balloch Beanie in Rust Brushed Lambswool [CORE PRODUCT - ACCESSORIES]"
+    ]
+   },
+   "ms": 501
+  },
+  {
+   "store": "mackweldon.com",
+   "pages": 2,
+   "raw": 439,
+   "kept": 221,
+   "soldOut": 38,
+   "drop": {
+    "notHis": 1,
+    "notClothes": 201,
+    "soldOut": 0,
+    "noPhoto": 0,
+    "noType": 16
+   },
+   "samples": {
+    "notHis": [
+     "ACE Women\u2019s Crew Neck Sweatshirt [Final Sale] <Women>"
+    ],
+    "noType": [
+     "Harry\u2019s Plus Shave Set [Accessories]",
+     "18-Hour Jersey Lounge Set [Tops]",
+     "Atlas Duffle [Accessories]",
+     "Nova Card Case [Final Sale]",
+     "SILVER Active Gaiter [Final Sale]"
+    ]
+   },
+   "ms": 2313
+  },
+  {
+   "store": "reigningchamp.com",
+   "pages": 3,
+   "raw": 733,
+   "kept": 681,
+   "soldOut": 23,
+   "drop": {
+    "notHis": 1,
+    "notClothes": 16,
+    "soldOut": 0,
+    "noPhoto": 0,
+    "noType": 35
+   },
+   "samples": {
+    "notHis": [
+     "Gift Card [Gift Cards] <womens>"
+    ],
+    "noType": [
+     "Solotex Mesh RC33 Long Sleeve [MENS]",
+     "The Super Puff\u2122 Core x Reigning Champ [MENS]",
+     "The Super Puff\u2122 Core x Reigning Champ [MENS]",
+     "The Super Puff\u2122 Core x Reigning Champ [MENS]",
+     "The Super Puff\u2122 Core x Reigning Champ [MENS]"
+    ]
+   },
+   "ms": 2675
+  },
+  {
+   "store": "rancourtandcompany.com",
+   "pages": 1,
+   "raw": 206,
+   "kept": 154,
+   "soldOut": 3,
+   "drop": {
+    "notHis": 16,
+    "notClothes": 14,
+    "soldOut": 1,
+    "noPhoto": 0,
+    "noType": 21
+   },
+   "samples": {
+    "notHis": [
+     "Women's Beefroll Penny Loafer - Natural [FG:Footwear] <Women>",
+     "Women's Freeman Slipper - Heritage Brown - Biege Shearling [FG:Footwear] <Women>",
+     "Women's Belgrade Loafer - Rye Crazy Horse [FG:Footwear] <Women>",
+     "Women's Belgrade Loafer - Napa Canyon [FG:Footwear] <Women>",
+     "Women's Beefroll Penny Loafer - Heritage Brown [FG:Footwear] <Women>"
+    ],
+    "noType": [
+     "Mid-Calf Merino Wool - Herringbone - Sky Blue / Black [FG:Accessories:Socks]",
+     "Mid-Calf Merino Wool - Blue on Black [FG:Accessories:Socks]",
+     "Mid-Calf Merino Wool - Houndstooth - Olive / Navy [FG:Accessories:Socks]",
+     "Mid-Calf Merino Wool - Multi-Stripe Grey on Navy [FG:Accessories:Socks]",
+     "Mid-Calf Merino Wool - Multi-Stripe Navy [FG:Accessories:Socks]"
+    ]
+   },
+   "ms": 478
+  },
+  {
+   "store": "quoddy.com",
+   "pages": 3,
+   "raw": 649,
+   "kept": 406,
+   "soldOut": 35,
+   "drop": {
+    "notHis": 186,
+    "notClothes": 43,
+    "soldOut": 6,
+    "noPhoto": 0,
+    "noType": 8
+   },
+   "samples": {
+    "notHis": [
+     "Women\u2019s Windham Tassel Slip On: Bojos Suede Tobacco [Shoes] <Women>",
+     "Women\u2019s Windham Tassel Slip On: Bojos Suede Soft Off-White [Shoes] <Women>",
+     "Women\u2019s Windham Tassel Slip On: Bojos Suede Taupe Beige [Shoes] <Women>",
+     "Women\u2019s Windham Tassel Slip On: Bojos Suede Brick Red [Shoes] <Women>",
+     "Women\u2019s Windham Tassel Slip On: Bojos Suede Cool Light Grey [Shoes] <Women>"
+    ],
+    "noType": [
+     "Quoddy Coasters [Accessories]",
+     "Short Sleeve T-Shirt Stitched In Maine [Apparel & Accessories]",
+     "Water and Stain Repellant [Apparel & Accessories]",
+     "Quoddy MTO for You! []",
+     "Upcharge for special service: $25 [Service]"
+    ]
+   },
+   "ms": 2576
+  },
+  {
+   "store": "paulevansny.com",
+   "pages": 1,
+   "raw": 131,
+   "kept": 124,
+   "soldOut": 1,
+   "drop": {
+    "notHis": 0,
+    "notClothes": 4,
+    "soldOut": 0,
+    "noPhoto": 0,
+    "noType": 3
+   },
+   "samples": {
+    "notHis": [],
+    "noType": [
+     "7.5 Inch Silver Metal Shoe Horn [Accessory]",
+     "Horsehair Travel Shoe Shine Brush [Accessory]",
+     "Cotton Flannel Polishing Cloth [Accessory]"
+    ]
+   },
+   "ms": 523
+  },
+  {
+   "store": "thursdayboots.com",
+   "pages": 8,
+   "raw": 1794,
+   "kept": 971,
+   "soldOut": 33,
+   "drop": {
+    "notHis": 682,
+    "notClothes": 114,
+    "soldOut": 22,
+    "noPhoto": 1,
+    "noType": 4
+   },
+   "samples": {
+    "notHis": [
+     "Penny | Beige Bouquet [Shoes] <women>",
+     "Women's Era | Navy [Sneakers] <Women>",
+     "Women's Era | Forest [Sneakers] <Women>",
+     "Women's Era | Cloud [Sneakers] <Women>",
+     "Penny Legend | Black & Gold [boots] <women>"
+    ],
+    "noType": [
+     "TY/Status Test Product []",
+     "Adventure Pack | Coyote [Bags]",
+     "Adventure Pack | Dark Olive [Bags]",
+     "Adventure Pack | Black [Bags]"
+    ]
+   },
+   "ms": 8967
+  },
+  {
+   "store": "armorlux.com",
+   "pages": 17,
+   "raw": 4184,
+   "kept": 1822,
+   "soldOut": 52,
+   "drop": {
+    "notHis": 1903,
+    "notClothes": 70,
+    "soldOut": 0,
+    "noPhoto": 0,
+    "noType": 389
+   },
+   "samples": {
+    "notHis": [
+     "Pantalon velours - coton [Femme|Pantalons] <Femme>",
+     "Pantalon coupe droite - coton [Femme|Pantalons] <Femme>",
+     "Pyjama droit - coton [Femme|Nuit] <Femme>",
+     "Bonnet Morgan Kids - coton \u00e9pais [Enfant|Accessoires] <Kids>",
+     "Pantalon Trimaran - coton [Femme|Pantalon] <Femme>"
+    ],
+    "noType": [
+     "Bonnet ray\u00e9 Tr\u00e9guier - coton [Homme|Accessoires]",
+     "Chaussons ray\u00e9s Maoutig du 35 au 43 - laine [Homme|Chaussant]",
+     "Affiche Festival Interceltique de Lorient 2026 []",
+     "Ch\u00e8che imprim\u00e9 - coton [Homme|Accessoires]",
+     "Cale\u00e7on imprim\u00e9 - coton [Homme|Ss-Vetements-Bas]"
+    ]
+   },
+   "ms": 21951
+  },
+  {
+   "store": "uskees.com",
+   "pages": 1,
+   "raw": 249,
+   "kept": 220,
+   "soldOut": 19,
+   "drop": {
+    "notHis": 4,
+    "notClothes": 14,
+    "soldOut": 0,
+    "noPhoto": 0,
+    "noType": 11
+   },
+   "samples": {
+    "notHis": [
+     "7023 B-Boy Crew t-shirt - navy [T-SHIRTS_JERSEY] <Boy>",
+     "7023 B-Boy Crew t-shirt - white [T-SHIRTS_JERSEY] <Boy>",
+     "7023 Ski club t-shirt - baby yellow [T-SHIRTS_JERSEY] <baby>",
+     "6013 Advanced Oxford shirt - baby blue pinstripe [LONG_SLEEVES_OXFORD] <baby>"
+    ],
+    "noType": [
+     "Uskees House Chai [ACCESSORIES_TEA]",
+     "Wash Canister - black pepper and ginger soap [ACCESSORIES_SOAP]",
+     "Wash Canister - lemongrass and patchouli soap [ACCESSORIES_SOAP]",
+     "9003 Japanese-style canvas apron - coriander [APRONS_CANVAS]",
+     "9003 Japanese-style canvas apron - gold [APRONS_CANVAS]"
+    ]
+   },
+   "ms": 439
+  },
+  {
+   "store": "stoffa.co",
+   "pages": 6,
+   "raw": 1488,
+   "kept": 1385,
+   "soldOut": 1148,
+   "drop": {
+    "notHis": 4,
+    "notClothes": 7,
+    "soldOut": 30,
+    "noPhoto": 0,
+    "noType": 62
+   },
+   "samples": {
+    "notHis": [
+     "Lounge Jacket (Chestnut Baby Camel Hair) [Shirts] <Baby>",
+     "MTO - Traveler Jacket (Navy Baby Camel Hair) [Outerwear] <Baby>",
+     "Double Breasted Shirt Jacket (Chestnut Baby Camel Hair) [Outerwear] <Baby>",
+     "Traveler Jacket (Navy Baby Camel Hair) [Outerwear] <Baby>"
+    ],
+    "noType": [
+     "Scarf (Fig Cashmere Linen) [Scarves]",
+     "Scarf (Walnut Cashmere Linen) [Scarves]",
+     "Scarf (Sand Cashmere Linen) [Scarves]",
+     "Scarf (Ivory Cashmere Linen) [Scarves]",
+     "Patchwork Sculpture Scarf (Walnut Cashmere Linen) [Scarves]"
+    ]
+   },
+   "ms": 6017
+  },
+  {
+   "store": "pjohnson.com.au",
+   "pages": 1,
+   "raw": 248,
+   "kept": 178,
+   "soldOut": 29,
+   "drop": {
+    "notHis": 45,
+    "notClothes": 5,
+    "soldOut": 0,
+    "noPhoto": 0,
+    "noType": 20
+   },
+   "samples": {
+    "notHis": [
+     "New Corta Jacket - Black Linen [Jacket] <femme>",
+     "Chelsea Dress - Black Linen [Dress - Day] <femme>",
+     "Lee Blouse - Black [Shirt] <Blouse>",
+     "Rosie Mini Skirt - Brindle [Skirt - Short] <Skirt>",
+     "Double Breasted Raglan Overcoat - Gesso Cream [Overcoat] <femme>"
+    ],
+    "noType": [
+     "Citra Top - Black [Top - Occasion]",
+     "Papori Sarong - Aegean Blue [Sarong]",
+     "Tia Top - Papori Shadow [Top - Occasion]",
+     "Papori Sarong - Onyx Cotton [Sarong]",
+     "Laras Top - Flores [Top - Occasion]"
+    ]
+   },
+   "ms": 677
+  },
+  {
+   "store": "husbands-paris.com",
+   "pages": 1,
+   "raw": 178,
+   "kept": 116,
+   "soldOut": 15,
+   "drop": {
+    "notHis": 1,
+    "notClothes": 2,
+    "soldOut": 1,
+    "noPhoto": 0,
+    "noType": 58
+   },
+   "samples": {
+    "notHis": [
+     "CHEMISE BOY SCOUT EN SERG\u00c9 DE COTON - KAKI [] <BOY>"
+    ],
+    "noType": [
+     "TEST PRODUCT - 1 []",
+     "\u00c9CHARPE EN CACHEMIRE - ROYAL STEWART []",
+     "\u00c9CHARPE EN CACHEMIRE - BLEU MARINE []",
+     "\u00c9CHARPE EN CACHEMIRE - MACKENZIE []",
+     "\u00c9CHARPE EN CACHEMIRE - CAMEL STEWART []"
+    ]
+   },
+   "ms": 668
+  },
+  {
+   "store": "huntsmansavilerow.com",
+   "pages": 2,
+   "raw": 317,
+   "kept": 275,
+   "soldOut": 3,
+   "drop": {
+    "notHis": 1,
+    "notClothes": 27,
+    "soldOut": 0,
+    "noPhoto": 3,
+    "noType": 11
+   },
+   "samples": {
+    "notHis": [
+     "Grey/White Seersucker Striped Dress Shorts [Shorts] <Dress>"
+    ],
+    "noType": [
+     "The Cawdor Bear [Bear]",
+     "The Astaire Bear [Bear]",
+     "Teviotdale Tweed Shooting Breeks [Shooting Breeks]",
+     "The Carey Bear [Soft Toy]",
+     "Brown Havana Bridle Leather Passport Holder [Leather Goods]"
+    ]
+   },
+   "ms": 1874
+  },
+  {
+   "store": "richard-james.com",
+   "pages": 2,
+   "raw": 279,
+   "kept": 271,
+   "soldOut": 30,
+   "drop": {
+    "notHis": 0,
+    "notClothes": 5,
+    "soldOut": 0,
+    "noPhoto": 0,
+    "noType": 3
+   },
+   "samples": {
+    "notHis": [],
+    "noType": [
+     "Voyager Garment Carrier [Luggage & Bags]",
+     "Night Gown in Cotton [Nightgowns]",
+     "Night Gown in Silk [Nightgowns]"
+    ]
+   },
+   "ms": 2085
+  },
+  {
+   "store": "samanamel.com",
+   "pages": 1,
+   "raw": 33,
+   "kept": 32,
+   "soldOut": 2,
+   "drop": {
+    "notHis": 0,
+    "notClothes": 0,
+    "soldOut": 0,
+    "noPhoto": 0,
+    "noType": 1
+   },
+   "samples": {
+    "notHis": [],
+    "noType": [
+     "City Moc Deerskin - Brown []"
+    ]
+   },
+   "ms": 641
+  },
+  {
+   "store": "angloitalian.com",
+   "pages": 2,
+   "raw": 303,
+   "kept": 256,
+   "soldOut": 5,
+   "drop": {
+    "notHis": 0,
+    "notClothes": 4,
+    "soldOut": 0,
+    "noPhoto": 0,
+    "noType": 43
+   },
+   "samples": {
+    "notHis": [],
+    "noType": [
+     "Denim True Black Mk. II [Denim]",
+     "AWJ-30 [Fabric]",
+     "AWJ-29 [Fabric]",
+     "AWJ-01 [Fabric]",
+     "AWJ-12 [Fabric]"
+    ]
+   },
+   "ms": 1651
+  },
+  {
+   "store": "newandlingwood.com",
+   "pages": 4,
+   "raw": 861,
+   "kept": 745,
+   "soldOut": 165,
+   "drop": {
+    "notHis": 3,
+    "notClothes": 61,
+    "soldOut": 0,
+    "noPhoto": 0,
+    "noType": 52
+   },
+   "samples": {
+    "notHis": [
+     "Grey Donegal Baker Boy Cap [] <Boy>",
+     "Black Velvet Dress Slippers [] <Dress>",
+     "Navy Velvet Dress Slippers [] <Dress>"
+    ],
+    "noType": [
+     "Wentworth Shallow Cutaway Stiff Collar []",
+     "Purple & Green Peacock Unlined Silk Dressing Gown []",
+     "Fuchsia & Turquoise Peacock Unlined Silk Dressing Gown []",
+     "Blue & Orange Sohal Paisley Unlined Silk Dressing Gown []",
+     "Green & Blue Crystal Paisley Unlined Silk Dressing Gown []"
+    ]
+   },
+   "ms": 4146
+  },
+  {
+   "store": "cordings.co.uk",
+   "pages": 7,
+   "raw": 1571,
+   "kept": 956,
+   "soldOut": 4,
+   "drop": {
+    "notHis": 328,
+    "notClothes": 96,
+    "soldOut": 0,
+    "noPhoto": 0,
+    "noType": 191
+   },
+   "samples": {
+    "notHis": [
+     "Black Mohair Fairisle Sweater [KNITWEAR] <ladies>",
+     "Brown Alicia Wax Cotton Belted Jacket [FIELD CLOTHING] <ladies>",
+     "Tan Leather Plaited Belt [ACCESSORIES] <ladies>",
+     "Navy Leather Plaited Belt [ACCESSORIES] <ladies>",
+     "Yellow Leather Jessy Belt [ACCESSORIES] <ladies>"
+    ],
+    "noType": [
+     "Cream Cable Merino Throw [ACCESSORIES]",
+     "Blue Cable Merino Throw [ACCESSORIES]",
+     "Yellow Panama Brace [ACCESSORIES]",
+     "Navy Chelsea Shooting Stocking with Garter [HOSIERY]",
+     "Moss Green Chelsea Shooting Stocking with Garter [HOSIERY]"
+    ]
+   },
+   "ms": 5609
+  },
+  {
+   "store": "oliverbrown.org.uk",
+   "pages": 2,
+   "raw": 336,
+   "kept": 297,
+   "soldOut": 0,
+   "drop": {
+    "notHis": 2,
+    "notClothes": 11,
+    "soldOut": 0,
+    "noPhoto": 3,
+    "noType": 23
+   },
+   "samples": {
+    "notHis": [
+     "Rhodium-Plated Dress Studs - Onyx [Cufflinks, Collars & Studs] <Dress>",
+     "Rhodium-Plated Dress Studs - Mother of Pearl [Cufflinks, Collars & Studs] <Dress>"
+    ],
+    "noType": [
+     "A Year to Remember Calendar [Accessories]",
+     "Silk Twill Handkerchief - Plain Navy [Handkerchiefs & Pocket Squares]",
+     "Silk Twill Handkerchief - Plain White [Handkerchiefs & Pocket Squares]",
+     "Velvet Polishing Pad - Red [Top Hat Boxes / Accessories]",
+     "Starched Wing Collar - White [Cufflinks, Collars & Studs]"
+    ]
+   },
+   "ms": 2303
+  },
+  {
+   "store": "peregrineclothing.co.uk",
+   "pages": 1,
+   "raw": 116,
+   "kept": 82,
+   "soldOut": 17,
+   "drop": {
+    "notHis": 28,
+    "notClothes": 3,
+    "soldOut": 0,
+    "noPhoto": 0,
+    "noType": 3
+   },
+   "samples": {
+    "notHis": [
+     "Riley Crew Jumper [Women's Knitwear] <Women>",
+     "Helena Jumper Dress [Women's Knitwear] <Women>",
+     "Milliner Ribbed Beanie [Unisex Accessories] <womens>",
+     "Knitwear Care Set [Garment Care] <womens>",
+     "Beckett Zip Through Cardigan [Women's Knitwear] <Women>"
+    ],
+    "noType": [
+     "Bexley Neck Strap [Men's Accessories]",
+     "Halley Stevenson's Reproofing Spray [Garment Care]",
+     "Halley Stevenson's Reproofing Wax [Garment Care]"
+    ]
+   },
+   "ms": 348
+  },
+  {
+   "store": "turnbullandasser.com",
+   "pages": 17,
+   "raw": 4099,
+   "kept": 3129,
+   "soldOut": 463,
+   "drop": {
+    "notHis": 32,
+    "notClothes": 489,
+    "soldOut": 94,
+    "noPhoto": 15,
+    "noType": 340
+   },
+   "samples": {
+    "notHis": [
+     "Polka Dot Banana Yellow Dress Scarf in Silk [ACCESSORIES SCARVES] <Dress>",
+     "Polka Dot Red Dress Scarf in Silk [ACCESSORIES SCARVES] <Dress>",
+     "Polka Dot Pale Blue Dress Scarf in Silk [ACCESSORIES SCARVES] <Dress>",
+     "Geometric Turquoise Blue Dress Scarf in Silk [ACCESSORIES SCARVES] <Dress>",
+     "Geometric Banana Yellow Dress Scarf in Silk [ACCESSORIES SCARVES] <Dress>"
+    ],
+    "noType": [
+     "Tartan Check White on Navy Nightshirt in Cotton [NIGHTWEAR + U/W NIGHTSHIRTS]",
+     "SOCKS SHORT COTTON DIAMOND ON OLIVE [SOCKS COTTON SOCKS]",
+     "Chequered Navy & White Cravat in Silk [TIES TIES ASCOTS]",
+     "Navy and white polka dot gown with rolled hems silk []",
+     "MWAL003-ZAS003 [ACCESSORIES SLGs]"
+    ]
+   },
+   "ms": 16285
+  },
+  {
+   "store": "buddshirts.co.uk",
+   "pages": 9,
+   "raw": 2111,
+   "kept": 1499,
+   "soldOut": 634,
+   "drop": {
+    "notHis": 90,
+    "notClothes": 489,
+    "soldOut": 0,
+    "noPhoto": 33,
+    "noType": 0
+   },
+   "samples": {
+    "notHis": [
+     "Women's Grandad Pinpoint Button Cuff Shirt in Sky Blue [Women's Shirts] <Women>",
+     "Women's Cashmere Ribbed Long Socks in Natural [Socks] <Women>",
+     "Women's Cashmere Short Socks in White [Socks] <Women>",
+     "Plain Marcella Waistcoat in Black [Dress Waistcoats] <Dress>",
+     "Plain Moire 2.5\" Thistle Sized Bow Tie in Black [Bow Ties Dress] <Dress>"
+    ],
+    "noType": []
+   },
+   "ms": 10229
+  },
+  {
+   "store": "emmawillis.com",
+   "pages": 2,
+   "raw": 464,
+   "kept": 249,
+   "soldOut": 6,
+   "drop": {
+    "notHis": 12,
+    "notClothes": 202,
+    "soldOut": 0,
+    "noPhoto": 1,
+    "noType": 0
+   },
+   "samples": {
+    "notHis": [
+     "Hand Embroidered Womens Silk Pyjama Set [Nightwear] <Womens>",
+     "Jermyn Street Shirt [Womens Shirt] <Womens>",
+     "Pink Superior Cotton Slim Fit [Womens Shirt] <Womens>",
+     "Ice Blue Superior Cotton Slim Fit [Womens Shirt] <Womens>",
+     "White Silk Chiffon - Piccadilly Shirt [Womens Shirt] <Womens>"
+    ],
+    "noType": []
+   },
+   "ms": 1424
+  },
+  {
+   "store": "ascotchang.com",
+   "pages": 1,
+   "raw": 221,
+   "kept": 132,
+   "soldOut": 6,
+   "drop": {
+    "notHis": 0,
+    "notClothes": 12,
+    "soldOut": 77,
+    "noPhoto": 0,
+    "noType": 0
+   },
+   "samples": {
+    "notHis": [],
+    "noType": []
+   },
+   "ms": 557
+  },
+  {
+   "store": "gitman.com",
+   "pages": 2,
+   "raw": 459,
+   "kept": 342,
+   "soldOut": 56,
+   "drop": {
+    "notHis": 103,
+    "notClothes": 5,
+    "soldOut": 9,
+    "noPhoto": 0,
+    "noType": 0
+   },
+   "samples": {
+    "notHis": [
+     "Button Down Pinpoint White - Tailored [Mens Shirts - Dress] <Dress>",
+     "Medium Spread Pinpoint Lavender - Tailored [Mens Shirts - Dress] <Dress>",
+     "Medium Spread Pinpoint Lavender - Classic [Mens Shirts - Dress] <Dress>",
+     "Medium Spread Pinpoint Lavender [Mens Shirts - Dress] <Dress>",
+     "100's White Pinpoint MX2 Shirt [Mens Shirts - Dress] <Dress>"
+    ],
+    "noType": []
+   },
+   "ms": 1482
+  },
+  {
+   "store": "officinegenerale.com",
+   "pages": 3,
+   "raw": 668,
+   "kept": 339,
+   "soldOut": 12,
+   "drop": {
+    "notHis": 273,
+    "notClothes": 4,
+    "soldOut": 0,
+    "noPhoto": 0,
+    "noType": 52
+   },
+   "samples": {
+    "notHis": [
+     "Polo lunea [KNITWEAR] <women>",
+     "Polo lunea [KNITWEAR] <women>",
+     "Pull lucci [KNITWEAR] <women>",
+     "D\u00e9bardeur asara [KNITWEAR] <women>",
+     "D\u00e9bardeur asara [KNITWEAR] <women>"
+    ],
+    "noType": [
+     "Cravate [ACCESSOIRES]",
+     "Cravate [ACCESSOIRES]",
+     "Cravate [ACCESSOIRES]",
+     "Cravate [ACCESSOIRES]",
+     "Echarpe []"
+    ]
+   },
+   "ms": 3994
+  },
+  {
+   "store": "bonobos.com",
+   "pages": 0,
+   "raw": 0,
+   "kept": 0,
+   "soldOut": 0,
+   "drop": {
+    "notHis": 0,
+    "notClothes": 0,
+    "soldOut": 0,
+    "noPhoto": 0,
+    "noType": 0
+   },
+   "samples": {
+    "notHis": [],
+    "noType": []
+   },
+   "error": "gave up after retries",
+   "ms": 27786
+  },
+  {
+   "store": "woolandprince.com",
+   "pages": 1,
+   "raw": 208,
+   "kept": 176,
+   "soldOut": 17,
+   "drop": {
+    "notHis": 1,
+    "notClothes": 31,
+    "soldOut": 0,
+    "noPhoto": 0,
+    "noType": 0
+   },
+   "samples": {
+    "notHis": [
+     "Midweight Baselayer Legging [Baselayer Leggings] <Legging>"
+    ],
+    "noType": []
+   },
+   "ms": 342
+  },
+  {
+   "store": "ministryofsupply.com",
+   "pages": 1,
+   "raw": 98,
+   "kept": 50,
+   "soldOut": 1,
+   "drop": {
+    "notHis": 46,
+    "notClothes": 2,
+    "soldOut": 0,
+    "noPhoto": 0,
+    "noType": 0
+   },
+   "samples": {
+    "notHis": [
+     "Women's Velocity Tailored Blazer - Dark Navy Heather (MPS) [Women's Blazers] <Women>",
+     "Women's Velocity Straight Leg Pant - Dark Navy Heather (MPS) [Women's Bottoms] <Women>",
+     "Labs Doppler Rain Cap - Navy [] <womens>",
+     "Women's Velocity Tailored Blazer - Black [Women's Blazers] <Women>",
+     "Women's Kinetic Pull-On Pant - Slate Blue [Women's Sale] <Women>"
+    ],
+    "noType": []
+   },
+   "ms": 318
+  },
+  {
+   "store": "ashanderie.com",
+   "pages": 3,
+   "raw": 591,
+   "kept": 588,
+   "soldOut": 4,
+   "drop": {
+    "notHis": 0,
+    "notClothes": 3,
+    "soldOut": 0,
+    "noPhoto": 0,
+    "noType": 0
+   },
+   "samples": {
+    "notHis": [],
+    "noType": []
+   },
+   "ms": 2951
+  },
+  {
+   "store": "petermanningnyc.com",
+   "pages": 2,
+   "raw": 340,
+   "kept": 325,
+   "soldOut": 11,
+   "drop": {
+    "notHis": 0,
+    "notClothes": 10,
+    "soldOut": 0,
+    "noPhoto": 0,
+    "noType": 5
+   },
+   "samples": {
+    "notHis": [],
+    "noType": [
+     "Printed Short Sleever [Master]",
+     "Linen Short Sleever [Master]",
+     "Premium Italian Denim Slim Fit [Master]",
+     "Premium Italian Denim Skinny Fit [Master]",
+     "The V Neck T [Master]"
+    ]
+   },
+   "ms": 1347
+  },
+  {
+   "store": "haspel.com",
+   "pages": 2,
+   "raw": 468,
+   "kept": 432,
+   "soldOut": 4,
+   "drop": {
+    "notHis": 2,
+    "notClothes": 20,
+    "soldOut": 2,
+    "noPhoto": 1,
+    "noType": 11
+   },
+   "samples": {
+    "notHis": [
+     "Haspel x vineyard vines Tartan Seersucker Nadine Strapless Dress [dress] <Dress>",
+     "Boy's Blue Ice Seersucker Nested Suit | Seersucker Suits [Boy's Seersucker Suit] <Boy>"
+    ],
+    "noType": [
+     "Aqua with Pink & White Stripe [Tie]",
+     "Leather British Tan Travel Kit [Wallets & Cases]",
+     "Leather Navy Travel Kit [Wallets & Cases]",
+     "Leather British Tan Padded Portfolio [Wallets & Cases]",
+     "Leather Navy Leather Padded Portfolio [Wallets & Cases]"
+    ]
+   },
+   "ms": 1543
+  },
+  {
+   "store": "holdernessandbourne.com",
+   "pages": 4,
+   "raw": 841,
+   "kept": 793,
+   "soldOut": 2,
+   "drop": {
+    "notHis": 29,
+    "notClothes": 6,
+    "soldOut": 0,
+    "noPhoto": 0,
+    "noType": 13
+   },
+   "samples": {
+    "notHis": [
+     "The Martin Boys Shirt: Vista Blue [Boys Shirts Polos] <Boys>",
+     "The Martin Boys Shirt: Faded Mauve [Boys Shirts Polos] <Boys>",
+     "The Portland Boys Shirt: Vista Blue & Faded Mauve [Boys Shirts Polos] <Boys>",
+     "The Wallace Boys Hoodie Sweater: Heathered Pacific Blue [Boys Layering Sweaters] <Boys>",
+     "The Wallace Boys Hoodie Sweater: Heathered California Spruce [Boys Layering Sweaters] <Boys>"
+    ],
+    "noType": [
+     "H&B x Tremont Hybrid Cover: Vista Blue [Other]",
+     "H&B x Tremont Hybrid Cover: Navy [Other]",
+     "H&B x Tremont Fairway Cover: Vista Blue [Other]",
+     "H&B x Tremont Fairway Cover: Navy [Other]",
+     "H&B x Tremont Driver Cover: Vista Blue [Other]"
+    ]
+   },
+   "ms": 4124
+  },
+  {
+   "store": "criquetshirts.com",
+   "pages": 1,
+   "raw": 244,
+   "kept": 217,
+   "soldOut": 3,
+   "drop": {
+    "notHis": 0,
+    "notClothes": 3,
+    "soldOut": 0,
+    "noPhoto": 0,
+    "noType": 24
+   },
+   "samples": {
+    "notHis": [],
+    "noType": [
+     "Short Sleeve Performance Pearl Snap - Dusty Blue Seersucker [Short Sleeve Performance Pearl Snap - Seersucker]",
+     "Short Sleeve Performance Pearl Snap - Burnt Orange Seersucker [Short Sleeve Performance Pearl Snap - Seersucker]",
+     "Short Sleeve Performance Pearl Snap - Olive Seersucker [Short Sleeve Performance Pearl Snap - Seersucker]",
+     "Short Sleeve Performance Pearl Snap - Stone Seersucker [Short Sleeve Performance Pearl Snap - Seersucker]",
+     "Short Sleeve Corduroy Pearl Snap - Silver Dollar [Short Sleeve Corduroy Pearl Snap]"
+    ]
+   },
+   "ms": 397
+  },
+  {
+   "store": "duckhead.com",
+   "pages": 4,
+   "raw": 855,
+   "kept": 808,
+   "soldOut": 189,
+   "drop": {
+    "notHis": 0,
+    "notClothes": 21,
+    "soldOut": 1,
+    "noPhoto": 0,
+    "noType": 25
+   },
+   "samples": {
+    "notHis": [],
+    "noType": [
+     "Waxed Canvas Cooler - Olive [Accessories]",
+     "Duck Fat Caramels [Accessories]",
+     "Leather Padfolio - Brown [GWP]",
+     "Wrench Bottle Opener [Accessories]",
+     "Needlepoint Flask [Accessories]"
+    ]
+   },
+   "ms": 4736
+  },
+  {
+   "store": "johnnie-o.com",
+   "pages": 20,
+   "raw": 5000,
+   "kept": 2967,
+   "soldOut": 0,
+   "drop": {
+    "notHis": 1496,
+    "notClothes": 84,
+    "soldOut": 0,
+    "noPhoto": 0,
+    "noType": 453
+   },
+   "samples": {
+    "notHis": [
+     "Sloane Performance 1/4 Zip Pullover [WKO] <women>",
+     "Brentwoods Jr. Belt [BBL] <boys>",
+     "Women's New Orleans Saints Maxine Featherweight Performance Polo [NFL CWPO] <Women>",
+     "Women's Detroit Lions Maxine Featherweight Performance Polo [NFL CWPO] <Women>",
+     "Women's Jacksonville Jaguars Maxine Featherweight Performance Polo [NFL CWPO] <Women>"
+    ],
+    "noType": [
+     "Chicago Bears Sully 1/4 Zip [MKO]",
+     "New England Patriots Sully 1/4 Zip [MKO]",
+     "Denver Broncos Sully 1/4 Zip [MKO]",
+     "Ole Miss Sully 1/4 Zip [MKO]",
+     "Dallas Cowboys Sully 1/4 Zip [MKO]"
+    ]
+   },
+   "ms": 25810
+  },
+  {
+   "store": "southerntide.com",
+   "pages": 7,
+   "raw": 1708,
+   "kept": 1182,
+   "soldOut": 2,
+   "drop": {
+    "notHis": 415,
+    "notClothes": 65,
+    "soldOut": 0,
+    "noPhoto": 0,
+    "noType": 46
+   },
+   "samples": {
+    "notHis": [
+     "Linley brrr\u00b0\u00ae-illiant Performance Hoodie - Caviar Black [W_KNIT] <women>",
+     "Linley brrr\u00b0\u00ae-illiant Performance Hoodie - Classic White [W_KNIT] <women>",
+     "Boys Driver Meadowbrook Stripe Performance Polo - Turtle Green [Y_Polo Shirts] <Boys>",
+     "Boys Driver Meadowbrook Stripe Performance Polo - Clearwater Blue [Y_Polo Shirts] <Boys>",
+     "Boys Driver Meadowbrook Stripe Performance Polo - Coral Beach [Y_Polo Shirts] <Boys>"
+    ],
+    "noType": [
+     "Woodford Reserve\u00ae Bourbon Barrel Aged Bitters 5-Pack [Non-Apparel]",
+     "Oyster Knife & Holder Set [Non-Apparel]",
+     "Coastal Catch Needlepoint Bauble Stocking [Non-Apparel]",
+     "Men's Caramel Flipjacks [M_Footwear]",
+     "Quilted Heather Reversible Quarter Snap [M_Pullover]"
+    ]
+   },
+   "ms": 8984
+  },
+  {
+   "store": "castawaynantucket.com",
+   "pages": 3,
+   "raw": 631,
+   "kept": 459,
+   "soldOut": 1,
+   "drop": {
+    "notHis": 116,
+    "notClothes": 36,
+    "soldOut": 0,
+    "noPhoto": 0,
+    "noType": 20
+   },
+   "samples": {
+    "notHis": [
+     "Ankle Capri Stretch Twill Black Stewart Plaid [LADIES PANTS] <LADIES>",
+     "Ankle Capri Stretch Twill Black with Turkey [LADIES PANTS] <LADIES>",
+     "Ladies Ankle Capri Stretch Twill Black with Stealing Christmas [LADIES PANTS] <Ladies>",
+     "Chase Shirt Blue Stripe with Dress Stewart Grosgrain Trim [MENS SPORT SHIRTS] <Dress>",
+     "Boys Port Pant Stretch Twill Black with Stealing Christmas [BOYS PANTS] <Boys>"
+    ],
+    "noType": [
+     "Three Saints 80th Anniversary 4oz Spray [ACCESSORIES NO GOOG SHOP]",
+     "Brooklyn Sneaker White Ostritch Grain [MENS ACCESSORIES]",
+     "Penny Loafer Freeport Gridiron [MENS ACCESSORIES]",
+     "St Johns Bay Rum 4oz Spray [ACCESSORIES NO GOOG SHOP]",
+     "Peter Beaton Sconset, Medium Brim - Packable Straw, Natural [ACCESSORIES]"
+    ]
+   },
+   "ms": 3135
+  },
+  {
+   "store": "kieljamespatrick.com",
+   "pages": 7,
+   "raw": 1532,
+   "kept": 571,
+   "soldOut": 188,
+   "drop": {
+    "notHis": 538,
+    "notClothes": 406,
+    "soldOut": 7,
+    "noPhoto": 3,
+    "noType": 7
+   },
+   "samples": {
+    "notHis": [
+     "McCallister Sweaters - Kid's [] <Kid>",
+     "Apr\u00e8s Ski Club Kids Sweatshirt [Kid's Sweatshirts] <Kids>",
+     "Alpine Holiday Ski Kids Sweater [Kid's Sweaters] <Kids>",
+     "Woodland Deer Embroidered Kids Shirt [Kid's Shirts (flannel)] <Kids>",
+     "Santa Baby Flannel Ruffle Skirt [Wmn's Skirt] <Baby>"
+    ],
+    "noType": [
+     "Ralphie the Christmas Truck [Accessories (belts/Men's)]",
+     "Corduroy Shirtdresses []",
+     "Shades of Pearl Sunglass Strap [Accessories (sunglass straps)]",
+     "The Great Pumpkin Patch Puzzle [Home (puzzles)]",
+     "Bear Isle Fleece [Unisex Fleece]"
+    ]
+   },
+   "ms": 6733
+  },
+  {
+   "store": "chubbiesshorts.com",
+   "pages": 7,
+   "raw": 1592,
+   "kept": 1098,
+   "soldOut": 10,
+   "drop": {
+    "notHis": 357,
+    "notClothes": 4,
+    "soldOut": 0,
+    "noPhoto": 2,
+    "noType": 131
+   },
+   "samples": {
+    "notHis": [
+     "The Vacay Token (Boys Active Tee)- Yellow [] <Boys>",
+     "The Mentally I'm Here (Boys Active Tee) [] <Boys>",
+     "The Friday Condition (Boys Active Tee) [] <Boys>",
+     "The Lil Great Pink Shark (Toddler Swim Trunk) [] <Toddler>",
+     "The Lil Swamp & Circumstances (Toddler Swim Trunk) [] <Toddler>"
+    ],
+    "noType": [
+     "The Tahoes 6\" (Everywear Stretch) []",
+     "The Clear Forecasts 4\" (Originals) []",
+     "The Clear Forecasts 7\" (Originals) []",
+     "The Mellow Marshes 4\" (Originals) []",
+     "The Clear Forecasts 2\" (Originals) []"
+    ]
+   },
+   "ms": 6905
+  },
+  {
+   "store": "linksoul.com",
+   "pages": 2,
+   "raw": 359,
+   "kept": 342,
+   "soldOut": 0,
+   "drop": {
+    "notHis": 1,
+    "notClothes": 2,
+    "soldOut": 0,
+    "noPhoto": 0,
+    "noType": 14
+   },
+   "samples": {
+    "notHis": [
+     "Kid's Astoria Polo [Polo] <Kid>"
+    ],
+    "noType": [
+     "Overland Long Sleeve Crew [Layer]",
+     "Bandon Quarter Snap Layer [Layer]",
+     "Linksoul Bottle Opener Magnet [GWP]",
+     "Hamlin Crew Layer [Layer]",
+     "Hamlin Crew Layer [Layer]"
+    ]
+   },
+   "ms": 1382
+  },
+  {
+   "store": "fairharborclothing.com",
+   "pages": 2,
+   "raw": 400,
+   "kept": 323,
+   "soldOut": 1,
+   "drop": {
+    "notHis": 51,
+    "notClothes": 17,
+    "soldOut": 0,
+    "noPhoto": 1,
+    "noType": 8
+   },
+   "samples": {
+    "notHis": [
+     "Kids Bungalow Trunk | Beach Check [Swim] <Kids>",
+     "Kids Bungalow Trunk | Black Wave Shark [Swim] <Kids>",
+     "Kids Anchor Trunk | Orange Crabs [Swim] <Kids>",
+     "Kids Anchor Trunk | Red Islander [Swim] <Kids>",
+     "Kids Anchor Trunk | Turquoise Starfish [Swim] <Kids>"
+    ],
+    "noType": [
+     "Anchor Rashguard | White [Rashguard]",
+     "Anchor Rashguard | Bay Blue [Rashguard]",
+     "Anchor Rashguard | Seastone [Rashguard]",
+     "Item Personalization [PPLR_HIDDEN_PRODUCT]",
+     "Anchor Rashguard | Light Blue [Rashguard]"
+    ]
+   },
+   "ms": 1333
+  },
+  {
+   "store": "frescobolcarioca.com",
+   "pages": 3,
+   "raw": 521,
+   "kept": 469,
+   "soldOut": 88,
+   "drop": {
+    "notHis": 5,
+    "notClothes": 19,
+    "soldOut": 0,
+    "noPhoto": 0,
+    "noType": 28
+   },
+   "samples": {
+    "notHis": [
+     "SALVADOR SPORT SWIM [Apparel] <baby>",
+     "FAUSTINO TERRY COTTON POLO [Apparel] <baby>",
+     "AUGUSTO TERRY COTTON SHORTS [Apparel] <baby>",
+     "ANGELO LINEN SHIRT [Apparel] <baby>",
+     "ANTONIO LINEN SHIRT [Apparel] <baby>"
+    ],
+    "noType": [
+     "TRANCOSO SIGNATURE BATS [Beach Bats]",
+     "LA MARZOCCO CAPPUCCINO CUPS []",
+     "Endless Summer []",
+     "The Weekend Away []",
+     "Beach Kit []"
+    ]
+   },
+   "ms": 2354
+  },
+  {
+   "store": "bather.com",
+   "pages": 1,
+   "raw": 249,
+   "kept": 216,
+   "soldOut": 4,
+   "drop": {
+    "notHis": 26,
+    "notClothes": 2,
+    "soldOut": 1,
+    "noPhoto": 0,
+    "noType": 4
+   },
+   "samples": {
+    "notHis": [
+     "Kids' Solid Stone Swim Trunk [Swim] <Kids>",
+     "Kids' Solid Pine Swim Trunk [Swim] <Kids>",
+     "Kids' Coral Fiesta Swim Trunk [Kids] <Kids>",
+     "Kids' Clover Checker Swim Trunk [Kids] <Kids>",
+     "Kids' Amber Checker Swim Trunk [Kids] <Kids>"
+    ],
+    "noType": [
+     "Solid Pine Technical Surf [Surf]",
+     "Solid Orange Technical Surf [Surf]",
+     "Solid Black Technical Surf [Surf]",
+     "Solid Navy Technical Surf [Surf]"
+    ]
+   },
+   "ms": 373
+  },
+  {
+   "store": "saturdaysnyc.com",
+   "pages": 1,
+   "raw": 249,
+   "kept": 198,
+   "soldOut": 1,
+   "drop": {
+    "notHis": 28,
+    "notClothes": 18,
+    "soldOut": 0,
+    "noPhoto": 0,
+    "noType": 5
+   },
+   "samples": {
+    "notHis": [
+     "Palmetto Fleece Pant [Pants] <womens>",
+     "Palmetto Fleece Pant [Pants] <womens>",
+     "Thea Pile Coat [Outerwear] <womens>",
+     "Thea Pile Coat [Outerwear] <womens>",
+     "Eldridge Relaxed Fleece Top [Sweats] <womens>"
+    ],
+    "noType": [
+     "Wing Foot Coin Key Chain [Accessories]",
+     "Fingerless Knit Mitts [Accessories]",
+     "Fingerless Knit Mitts [Accessories]",
+     "Fingerless Knit Mitts [Accessories]",
+     "Fingerless Knit Mitts [Accessories]"
+    ]
+   },
+   "ms": 396
+  },
+  {
+   "store": "apc-us.com",
+   "pages": 7,
+   "raw": 1743,
+   "kept": 914,
+   "soldOut": 157,
+   "drop": {
+    "notHis": 683,
+    "notClothes": 37,
+    "soldOut": 3,
+    "noPhoto": 0,
+    "noType": 106
+   },
+   "samples": {
+    "notHis": [
+     "Cleo square-toe ballet flats [Shoes] <women>",
+     "Etania blended wool coat [Outerwear] <women>",
+     "Alba Pants - Cotton gabardine cargo pants [Pants] <women>",
+     "Samantha cotton gabardine overshirt [Shirts] <women>",
+     "Leather Slip-On [Shoes] <women>"
+    ],
+    "noType": [
+     "Olive oil [Lifestyle]",
+     "Mountain headband (Unisex) [Hats]",
+     "Toutou Logo collar [Pet]",
+     "Toutou leather collar [Pet]",
+     "Toutou leather collar [Pet]"
+    ]
+   },
+   "ms": 6782
+  },
+  {
+   "store": "sns-herning.com",
+   "pages": 1,
+   "raw": 103,
+   "kept": 73,
+   "soldOut": 3,
+   "drop": {
+    "notHis": 0,
+    "notClothes": 16,
+    "soldOut": 0,
+    "noPhoto": 1,
+    "noType": 13
+   },
+   "samples": {
+    "notHis": [],
+    "noType": [
+     "STAMINA crew neck, navy blue (fw) [Half placket]",
+     "STAMINA half placket, argentite blue (fw) [Half placket]",
+     "NAVAL full zip, black void (f) [Full Zip]",
+     "MARINER crew neck, storm blue []",
+     "NAVAL full zip, navy blue (f) [Full Zip]"
+    ]
+   },
+   "ms": 482
+  },
+  {
+   "store": "saint-james.com",
+   "pages": 4,
+   "raw": 826,
+   "kept": 247,
+   "soldOut": 0,
+   "drop": {
+    "notHis": 512,
+    "notClothes": 1,
+    "soldOut": 8,
+    "noPhoto": 0,
+    "noType": 58
+   },
+   "samples": {
+    "notHis": [
+     "Marini\u00e8re Naval (NEIGE/NOIR) [Marini\u00e8res] <femme>",
+     "Marini\u00e8re Naval (NEIGE/TULIPE) [Marini\u00e8res] <femme>",
+     "Bonnet Gemini (NAVY) [Bonnets] <femme>",
+     "Chaussettes esprit sport (ECRU/MARINE/TULIPE) [Chaussures & chaussettes] <femme>",
+     "Pull Les Arcs (NAVY/ECUME/TULIPE) [Pulls & gilets] <femme>"
+    ],
+    "noType": [
+     "Echarpe Thones (TULIPE/ECUME/NAVY) [Echarpes & foulards]",
+     "Bonnet Bonneville (TULIPE/ECUME/NAVY) [Bonnets]",
+     "Echarpe Duguay et Bonnet Cartier []",
+     "Echarpe Canoe et Bonnet Albiez []",
+     "Foulard \u00e0 carreaux et Bonnet Canot []"
+    ]
+   },
+   "ms": 3949
+  },
+  {
+   "store": "colorfulstandard.com",
+   "pages": 10,
+   "raw": 2418,
+   "kept": 1063,
+   "soldOut": 116,
+   "drop": {
+    "notHis": 933,
+    "notClothes": 34,
+    "soldOut": 21,
+    "noPhoto": 0,
+    "noType": 367
+   },
+   "samples": {
+    "notHis": [
+     "Organic Oversized Hood - Teal Blue [CS1015/Organic Oversized Hood/F] <womens>",
+     "Oversized Organic T-Shirt - Teal Blue [CS2056/Oversized Organic T-Shirt/F] <womens>",
+     "Organic Oversized Crew - Teal Blue [CS1012/Organic Oversized Crew/F] <womens>",
+     "Women Merino Wool Turtleneck - Red Tangerine [CS5071/Women Merino Wool Turtleneck/F] <Women>",
+     "Women Merino Wool Turtleneck - Navy Blue [CS5071/Women Merino Wool Turtleneck/F] <Women>"
+    ],
+    "noType": [
+     "Organic Oversized Hood - Teal Blue [CS1015/Organic Oversized Hood/M]",
+     "Organic Oversized Crew - Teal Blue [CS1012/Organic Oversized Crew/M]",
+     "Classic Organic Crew - Sapphire Blue [CS1005/Classic Organic Crew/M]",
+     "Sunglass 03 - Coffee Brown - Green [Sunglasses]",
+     "Sunglass 15 - Petrol Blue - Blue [Sunglasses]"
+    ]
+   },
+   "ms": 10607
+  },
+  {
+   "store": "kotn.com",
+   "pages": 5,
+   "raw": 1232,
+   "kept": 389,
+   "soldOut": 86,
+   "drop": {
+    "notHis": 751,
+    "notClothes": 29,
+    "soldOut": 0,
+    "noPhoto": 0,
+    "noType": 63
+   },
+   "samples": {
+    "notHis": [
+     "Women's Crossover 3/4 Sleeve Top in White [] <Women>",
+     "Women's Embellished Taba Denim in Vintage Wash [] <Women>",
+     "Women's Boatneck Tee in Prism Violet [] <Women>",
+     "Women's Dalia Pointelle Top in White [] <Women>",
+     "Women's Wrapped Top in Poppy [] <Women>"
+    ],
+    "noType": [
+     "Grid Stitch Wool Throw in Natural/Taupe []",
+     "Grid Stitch Wool Throw in Aluminum/Deep Ocean []",
+     "Men's Midweight Crew in Carmine/Tawny Port Stripe []",
+     "Men's Heavyweight Crew in Black []",
+     "Striped Quilted Comforter in Taupe/Dark Slate/Deep Ocean []"
+    ]
+   },
+   "ms": 6007
+  },
+  {
+   "store": "jungmaven.com",
+   "pages": 2,
+   "raw": 274,
+   "kept": 240,
+   "soldOut": 0,
+   "drop": {
+    "notHis": 20,
+    "notClothes": 7,
+    "soldOut": 0,
+    "noPhoto": 0,
+    "noType": 7
+   },
+   "samples": {
+    "notHis": [
+     "Tennessee Skirt [Dress/Skirt] <Skirt>",
+     "Atlas Denim Mini Skirt [Dress/Skirt] <Skirt>",
+     "Denim Baez Dress [Dress/Skirt] <Skirt>",
+     "Baez 100% Hemp Dress [Dress/Skirt] <Skirt>",
+     "Mesh Bikini Brief [Underwear] <Bikini>"
+    ],
+    "noType": [
+     "Hemp Terry Beley by Phatee Wear [Hat]",
+     "PNW Postcards by Tomi Lahdesmaki [Accessory]",
+     "Wide Headband [Accessory]",
+     "Court Skort [Activewear]",
+     "Hemp Pillowcase [Bedding]"
+    ]
+   },
+   "ms": 1764
+  },
+  {
+   "store": "stussy.com",
+   "pages": 4,
+   "raw": 849,
+   "kept": 718,
+   "soldOut": 156,
+   "drop": {
+    "notHis": 15,
+    "notClothes": 30,
+    "soldOut": 0,
+    "noPhoto": 0,
+    "noType": 86
+   },
+   "samples": {
+    "notHis": [
+     "TRIANGLE BIKINI TOP [WOMENS] <BIKINI>",
+     "SURF STOCK ONE PIECE SWIMSUIT [WOMENS] <WOMENS>",
+     "SIDE TIE BIKINI BOTTOM [WOMENS] <BIKINI>",
+     "SIDE TIE BIKINI BOTTOM [WOMENS] <BIKINI>",
+     "BIKINI BOTTOM [WOMENS] <BIKINI>"
+    ],
+    "noType": [
+     "VARSITY S SKULLCAP [Headwear]",
+     "VARSITY S SKULLCAP [Headwear]",
+     "BASIC ST\u00dcSSY SKULLCAP [HEADWEAR]",
+     "ST\u00dcSSY SPORT STRIPE SKULLCAP [HEADWEAR]",
+     "BRUSHED OVAL STOCK SKULLCAP [HEADWEAR]"
+    ]
+   },
+   "ms": 3674
+  },
+  {
+   "store": "johnelliott.com",
+   "pages": 2,
+   "raw": 336,
+   "kept": 296,
+   "soldOut": 4,
+   "drop": {
+    "notHis": 12,
+    "notClothes": 6,
+    "soldOut": 0,
+    "noPhoto": 0,
+    "noType": 22
+   },
+   "samples": {
+    "notHis": [
+     "John Elliott X M.A.R.S Twist Link Bracelet / Gold [Accessories] <women>",
+     "John Elliott X M.A.R.S Twist Link X Pearl Necklace / Silver [Accessories] <women>",
+     "John Elliott X M.A.R.S Twist Link X Pearl Necklace / Gold [Accessories] <women>",
+     "John Elliott X M.A.R.S Diamond Pendant Necklace / Gold [Accessories] <women>",
+     "John Elliott X M.A.R.S Twist Link Necklace / Silver [Accessories] <women>"
+    ],
+    "noType": [
+     "Big Jim / Marshall [Denim]",
+     "Shearling AirPod Case / Henna [Accessories]",
+     "The Daze Selvedge / Drift [Denim]",
+     "The Daze Selvedge / Memphis [Denim]",
+     "Wyatt / Ithaca [Denim]"
+    ]
+   },
+   "ms": 1268
+  },
+  {
+   "store": "fearofgod.com",
+   "pages": 5,
+   "raw": 1169,
+   "kept": 854,
+   "soldOut": 110,
+   "drop": {
+    "notHis": 278,
+    "notClothes": 6,
+    "soldOut": 0,
+    "noPhoto": 0,
+    "noType": 31
+   },
+   "samples": {
+    "notHis": [
+     "Womens Storm Pant [Bottoms] <Womens>",
+     "Kids Training Flare Sweatpant [Bottoms] <Kids>",
+     "Kids Signature Flare Sweatpant [Bottoms] <Kids>",
+     "Kids Classic Sweatpant [Bottoms] <Kids>",
+     "Kids Campus 90s Hoodie [Tops] <Kids>"
+    ],
+    "noType": [
+     "Signature Trackpant Classic Fit [Bottoms]",
+     "Signature Trackpant Classic Fit [Bottoms]",
+     "Belted Duffle [BAGS AND PACKS]",
+     "Brief [Bottoms]",
+     "Classic Moto Trackpant [Bottoms]"
+    ]
+   },
+   "ms": 4478
+  },
+  {
+   "store": "leftfieldnyc.com",
+   "pages": 1,
+   "raw": 229,
+   "kept": 168,
+   "soldOut": 29,
+   "drop": {
+    "notHis": 3,
+    "notClothes": 5,
+    "soldOut": 24,
+    "noPhoto": 19,
+    "noType": 10
+   },
+   "samples": {
+    "notHis": [
+     "Women's 11.5 oz raw Japanese selvedge Jelt Denim Jean - *New Fit* [Jeans] <Women>",
+     "Women's Jelt Denim Jean(running under spec please size up one) [] <Women>",
+     "Christmas Coal for Naughty Boys and Girls [] <Boys>"
+    ],
+    "noType": [
+     "Chainstitch Hem Inseam Length []",
+     "Darning / Denim Repair []",
+     "Darning []",
+     "Blue and White Bamboo socks knit in California. [Socks]",
+     "Free Vegan Patch Option []"
+    ]
+   },
+   "ms": 425
+  },
+  {
+   "store": "nakedandfamousdenim.com",
+   "pages": 5,
+   "raw": 1161,
+   "kept": 928,
+   "soldOut": 485,
+   "drop": {
+    "notHis": 111,
+    "notClothes": 22,
+    "soldOut": 23,
+    "noPhoto": 0,
+    "noType": 77
+   },
+   "samples": {
+    "notHis": [
+     "Strong Girl - Natural Indigo Selvedge [Jeans] <Girl>",
+     "True Girl - Natural Indigo Selvedge [Jeans] <Girl>",
+     "Classic - Craftsman Selvedge [Women's] <Women>",
+     "True Girl - The Cat\u2019s Pyjamas Selvedge - Unsanforized [Jeans] <Girl>",
+     "Strong Girl - Dia De Los Muertos Selvedge - Bat [Jeans] <Girl>"
+    ],
+    "noType": [
+     "G-SHOCK GW-5000HS-1 - Black [Accessories]",
+     "Card Case - Shinki Cordovan Leather - Indigo [Accessories]",
+     "Knife Sheath - Black Vegetable Tanned Leather [Accessories]",
+     "Knife Sheath - Natural Vegetable Tanned Leather [Accessories]",
+     "Higonokami Pocket Knife - Titanium With VG10 Blade [Knife]"
+    ]
+   },
+   "ms": 5025
+  },
+  {
+   "store": "imogeneandwillie.com",
+   "pages": 4,
+   "raw": 861,
+   "kept": 442,
+   "soldOut": 101,
+   "drop": {
+    "notHis": 132,
+    "notClothes": 140,
+    "soldOut": 7,
+    "noPhoto": 0,
+    "noType": 140
+   },
+   "samples": {
+    "notHis": [
+     "jack jacket in washed slate [women's jackets] <women>",
+     "alameda printed lounge set in blue [women's wovens] <women>",
+     "alameda printed lounge set in rosewood [women's wovens] <women>",
+     "jack jacket in overdyed slate [women's jackets] <women>",
+     "the madisonville jacket [women's jackets] <women>"
+    ],
+    "noType": [
+     "vintage parrot bottle opener [one of a kind]",
+     "vintage hopi overlay pin [one of a kind]",
+     "vintage \"bertha\" pin [one of a kind]",
+     "vintage \"i'd rather be at a dead concert\" pin [one of a kind]",
+     "vintage \"steal your face\" pin [one of a kind]"
+    ]
+   },
+   "ms": 3756
+  },
+  {
+   "store": "3sixteen.com",
+   "pages": 2,
+   "raw": 438,
+   "kept": 318,
+   "soldOut": 22,
+   "drop": {
+    "notHis": 0,
+    "notClothes": 20,
+    "soldOut": 13,
+    "noPhoto": 0,
+    "noType": 87
+   },
+   "samples": {
+    "notHis": [],
+    "noType": [
+     "Wool Ballcap ~ Olive 3s [Hats]",
+     "CT-105xk ~ Classic Tapered - Heavyweight Indigo Kibata [Denim]",
+     "CS-105xk ~ Classic Straight - Heavyweight Indigo Kibata [Denim]",
+     "Goosebumps Molle Clip ~ Sterling Silver [Accessories]",
+     "Asymmetrical Fleece ~ Black [Active]"
+    ]
+   },
+   "ms": 1435
+  },
+  {
+   "store": "rogueterritory.com",
+   "pages": 1,
+   "raw": 123,
+   "kept": 88,
+   "soldOut": 8,
+   "drop": {
+    "notHis": 0,
+    "notClothes": 2,
+    "soldOut": 1,
+    "noPhoto": 0,
+    "noType": 32
+   },
+   "samples": {
+    "notHis": [],
+    "noType": [
+     "Stanton // 15oz Indigo Redline []",
+     "Relaxed Strider // 15oz Indigo Redline []",
+     "Stanton // 11oz Stealth [DENIM]",
+     "Stanton // 11oz Indigo [DENIM]",
+     "Strider // 11oz Indigo []"
+    ]
+   },
+   "ms": 373
+  },
+  {
+   "store": "battenwear.com",
+   "pages": 1,
+   "raw": 139,
+   "kept": 130,
+   "soldOut": 15,
+   "drop": {
+    "notHis": 0,
+    "notClothes": 0,
+    "soldOut": 0,
+    "noPhoto": 0,
+    "noType": 9
+   },
+   "samples": {
+    "notHis": [],
+    "noType": [
+     "Beach Breaker (Lined) - Brown Nylon []",
+     "Beach Breaker (Lined) - Hunter Green []",
+     "Beach Breaker (Lined) - Orange Nylon []",
+     "Day Hiker / Black [ACCESSORIES]",
+     "Day Hiker / Coyote [ACCESSORIES]"
+    ]
+   },
+   "ms": 371
+  },
+  {
+   "store": "ironheart.co.uk",
+   "pages": 6,
+   "raw": 1438,
+   "kept": 1143,
+   "soldOut": 289,
+   "drop": {
+    "notHis": 5,
+    "notClothes": 108,
+    "soldOut": 0,
+    "noPhoto": 0,
+    "noType": 182
+   },
+   "samples": {
+    "notHis": [
+     "Primaloft\u00ae Gold Quilted Vest - Black (IHV-44-BLK) Size Ladies-Medium [RELOVED Clothing] <Ladies>",
+     "OGL Obbies Dress Leather Belt - Full-Dyed Black [Accessories] <Dress>",
+     "OGL Obbies Dress Leather Belt - Hand Dyed Black [Accessories] <Dress>",
+     "OGL Obbies Dress Leather Belt - Natural [Accessories] <Dress>",
+     "Iron Heart Women's Work Boot Socks - Grey/Red [Footwear] <Women>"
+    ],
+    "noType": [
+     "Wolfman Barber Shop - Barber Comb [Accessories]",
+     "Wolfman Barber Shop - Skin Care Cream [Accessories]",
+     "18oz Raw Selvedge Denim Slim Straight Cut - Indigo (IH-666S) Tag 38, Hemmed to 30.0\" [RELOVED Clothing]",
+     "21oz Selvedge Denim - Indigo [Hall of Fades]",
+     "Andersen-Andersen - Navy Full Zip (with Pockets) - Dark Indigo [Tops]"
+    ]
+   },
+   "ms": 5700
+  },
+  {
+   "store": "stanray.com",
+   "pages": 4,
+   "raw": 758,
+   "kept": 685,
+   "soldOut": 160,
+   "drop": {
+    "notHis": 0,
+    "notClothes": 1,
+    "soldOut": 1,
+    "noPhoto": 10,
+    "noType": 61
+   },
+   "samples": {
+    "notHis": [],
+    "noType": [
+     "Apron (Indigo Denim) [APRONS]",
+     "Long Haul Crew (Washed Black) [SWEATS]",
+     "Patch Zip Hood (Grey Heather) [HOODS]",
+     "Patch Hood (Grey Heather) [HOODS]",
+     "Ray Vine Crew (Shale) [SWEATS]"
+    ]
+   },
+   "ms": 4424
+  },
+  {
+   "store": "wythenewyork.com",
+   "pages": 2,
+   "raw": 400,
+   "kept": 391,
+   "soldOut": 38,
+   "drop": {
+    "notHis": 2,
+    "notClothes": 5,
+    "soldOut": 2,
+    "noPhoto": 0,
+    "noType": 0
+   },
+   "samples": {
+    "notHis": [
+     "Corduroy Corncob Hat - Baby Blue [Hats] <Baby>",
+     "Corduroy Peace Hat - Baby Blue [Hats] <Baby>"
+    ],
+    "noType": []
+   },
+   "ms": 1290
+  },
+  {
+   "store": "dehen1920.com",
+   "pages": 2,
+   "raw": 274,
+   "kept": 250,
+   "soldOut": 18,
+   "drop": {
+    "notHis": 6,
+    "notClothes": 7,
+    "soldOut": 10,
+    "noPhoto": 0,
+    "noType": 1
+   },
+   "samples": {
+    "notHis": [
+     "Women's Varsity Jacket - Steel Blue [Jacket] <Women>",
+     "Women's Crissman Overshirt - Picnic Plaid Cotton [Womens] <Women>",
+     "Women's Chore Coat 2.0 - Dusty Blue Corduroy [Jacket] <Women>",
+     "Women's Classic Cardigan - Black [Womens] <Women>",
+     "Women's Classic Cardigan - Dark Navy [Womens] <Women>"
+    ],
+    "noType": [
+     "Refinishing Wax [Accessories]"
+    ]
+   },
+   "ms": 1304
+  },
+  {
+   "store": "beckettsimonon.com",
+   "pages": 1,
+   "raw": 232,
+   "kept": 167,
+   "soldOut": 0,
+   "drop": {
+    "notHis": 49,
+    "notClothes": 13,
+    "soldOut": 0,
+    "noPhoto": 0,
+    "noType": 3
+   },
+   "samples": {
+    "notHis": [
+     "Morgen Trainers - Metallic Leather & Suede - Women's [Sneakers] <Women>",
+     "Morgen Trainers - Leather/Suede - Gum Sole - Women's [Sneakers] <Women>",
+     "Morgen Trainers - Leather/Suede - Women's [Sneakers] <Women>",
+     "Lena Flats - Suede - Women's [Casual Shoe] <Women>",
+     "Lena Flats - Full Grain Leather - Women's [Casual Shoe] <Women>"
+    ],
+    "noType": [
+     "Davis Weekender Bag - Waxed Canvas and Pull-Up Leather - Men's [Bags]",
+     "Nieto Dopp Kit - Pull-Up - Men's [Bags]",
+     "Leather Desk Pad - Men's [Desk Pad]"
+    ]
+   },
+   "ms": 973
+  },
+  {
+   "store": "koio.co",
+   "pages": 1,
+   "raw": 114,
+   "kept": 101,
+   "soldOut": 12,
+   "drop": {
+    "notHis": 0,
+    "notClothes": 12,
+    "soldOut": 0,
+    "noPhoto": 0,
+    "noType": 1
+   },
+   "samples": {
+    "notHis": [],
+    "noType": [
+     "Koio Microfiber Cloth [Hickies]"
+    ]
+   },
+   "ms": 290
+  },
+  {
+   "store": "ghbass.com",
+   "pages": 1,
+   "raw": 213,
+   "kept": 88,
+   "soldOut": 21,
+   "drop": {
+    "notHis": 113,
+    "notClothes": 6,
+    "soldOut": 0,
+    "noPhoto": 0,
+    "noType": 6
+   },
+   "samples": {
+    "notHis": [
+     "Women's Wynn Easy Weejuns\u00ae [FOOTWEAR] <Women>",
+     "Women's Elena Ankle Boot [FOOTWEAR] <Women>",
+     "Women's Verity Penny Loafer [FOOTWEAR] <Women>",
+     "Women's Verity Penny Loafer [FOOTWEAR] <Women>",
+     "Women's Elena Ankle Boot [FOOTWEAR] <Women>"
+    ],
+    "noType": [
+     "Shine Sponge [SHOE_POLISH]",
+     "Protection Kit [SHOE_POLISH]",
+     "Leather Conditioner [SHOE_POLISH]",
+     "Comfort Kit [SHOE_POLISH]",
+     "Eco Protector [SHOE_POLISH]"
+    ]
+   },
+   "ms": 526
+  },
+  {
+   "store": "velasca.com",
+   "pages": 7,
+   "raw": 1612,
+   "kept": 1289,
+   "soldOut": 24,
+   "drop": {
+    "notHis": 2,
+    "notClothes": 3,
+    "soldOut": 12,
+    "noPhoto": 0,
+    "noType": 306
+   },
+   "samples": {
+    "notHis": [
+     "Scansano [Classic shirt] <baby>",
+     "Saluzzo [Cardigan] <baby>"
+    ],
+    "noType": [
+     "Carlina [Espresso cups]",
+     "L\u00e0s [Belt]",
+     "L\u00e0s [Belt]",
+     "L\u00e0s [Belt]",
+     "Plan [Beanie]"
+    ]
+   },
+   "ms": 6395
+  },
+  {
+   "store": "meermin.com",
+   "pages": 1,
+   "raw": 199,
+   "kept": 95,
+   "soldOut": 2,
+   "drop": {
+    "notHis": 1,
+    "notClothes": 47,
+    "soldOut": 1,
+    "noPhoto": 1,
+    "noType": 54
+   },
+   "samples": {
+    "notHis": [
+     "214054 - RUST WAXY COMMANDER - E [Boots] <womens>"
+    ],
+    "noType": [
+     "104135 - EXPRESSO ANTIQUE CALF [Belts]",
+     "104336 - CAPER GREEN WAXY SHELL CORDOVAN [Belts]",
+     "104235 - COGNAC NATURCALF [Belts]",
+     "104235 - BOURBON MUSEUM CALF [Belts]",
+     "104135 - OAK ANTIQUE CALF [Belts]"
+    ]
+   },
+   "ms": 452
+  },
+  {
+   "store": "sundaysomewhere.com",
+   "pages": 2,
+   "raw": 261,
+   "kept": 209,
+   "soldOut": 7,
+   "drop": {
+    "notHis": 52,
+    "notClothes": 0,
+    "soldOut": 0,
+    "noPhoto": 0,
+    "noType": 0
+   },
+   "samples": {
+    "notHis": [
+     "Daphne in Butterscotch [Sunglasses] <women>",
+     "Daphne in Wine [Sunglasses] <women>",
+     "Daphne in Champagne Marble [Sunglasses] <women>",
+     "Daphne [Sunglasses] <women>",
+     "Petunia in Butterscotch [Sunglasses] <women>"
+    ],
+    "noType": []
+   },
+   "ms": 1266
+  }
+ ],
+ "people": {
+  "pieces": 60871,
+  "kept": 52876,
+  "onlyPeople": 7993,
+  "notYet": 2,
+  "photos": 317666,
+  "photosKept": 160372,
+  "models": "yolo11s.pt >= 0.45 or CLIP ViT-B-16/dfn2b >= 0.12"
+ }
+}
