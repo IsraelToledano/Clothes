@@ -48,6 +48,10 @@ async def main():
         # and in a look the pieces fill the plate, inside it and never over each other
         lk = await page.evaluate("""() => [[.97, .44, 1.8], [.8, .5], [.8, .9, .42, 1.8], [.8, .9, .7, .42, 1.8], [1]].map((rs) => { const p = packLook(rs, 1.3), a = p.at; return {h:p.h, fill:a.reduce((t, q) => t + q.w * q.h, 0) / p.h, ok:a.every((q, i) => Math.abs(q.w / q.h - rs[i]) < .01 && q.x > -.001 && q.y > -.001 && q.x + q.w < 1.001 && q.y + q.h < p.h + .001 && a.every((o, j) => i === j || q.x + q.w <= o.x + .001 || o.x + o.w <= q.x + .001 || q.y + q.h <= o.y + .001 || o.y + o.h <= q.y + .001))}; })"""); print("1c.", lk)
         assert all(x["ok"] and x["fill"] > .6 and x["h"] <= 1.301 for x in lk)
+        # 1d. the closet: pieces with a photo first, each group in its own order
+        o = await page.evaluate("""() => { const at = twoCols(CLOSET.slice().sort((a, b) => hasPic(b) - hasPic(a))).flat().length, cols = [...document.querySelectorAll('.cl-cols .sv-grid')].map((u) => [...u.querySelectorAll('[data-act="closet-open"]')].map((b) => b.dataset.v)), i = (id) => CLOSET.findIndex((x) => x.id === id), pic = (id) => !!hasPic(CLOSET[i(id)]);
+          return {all:at === CLOSET.length && cols.flat().length === at, first:cols.every((c) => c.every((id, k) => !k || !(pic(id) && !pic(c[k - 1])))), same:cols.every((c) => c.every((id, k) => !k || pic(id) !== pic(c[k - 1]) || i(id) > i(c[k - 1]))), mixed:new Set(cols.flat().map(pic)).size, was:pic(CLOSET[0].id) && CLOSET.findIndex((x) => !hasPic(x)) < CLOSET.findLastIndex((x) => hasPic(x))}; }"""); print("1d.", o)
+        assert o["all"] and o["first"] and o["same"] and o["mixed"] == 2
         # 2. what waits, said at the top of the closet, and nothing to keep the app open for
         note = await page.inner_text(".c-note"); print("2.", note); assert note.startswith("8 without a photo: 7 go on the next time you open Drape, 1 needs a better photo") and await page.locator("#work").count() == 0
         # 3. the run: a bar with the count and the time, the screen kept on, on any screen

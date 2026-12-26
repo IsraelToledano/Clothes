@@ -78,7 +78,9 @@ While photos are being made, a bar at the top of every screen says how many are 
 
 A piece's catalogue photo (shop, studio, cut-out) fills its frame: the empty background around the piece is cut away, never the piece, and evened out to white, which melts into the page. It's worked out once on the phone, without the AI, and kept beside the photo (`...|t2` in IndexedDB); the original stays. A photo with a busy background is left as it is.
 
-Since 1.32.1 there's no frame around the piece at all: the picture takes the piece's own shape instead of a fixed 3:4 box, so trousers are tall and shoes are wide, each as big as its column (the closet's two columns fill like a mosaic). A look lays its pieces out by their shapes, trying every split into two columns for the biggest pieces (`packLook`). "Zoom in" on a piece's photo opens it full screen.
+Since 1.32.1 there's no frame around the piece at all: the picture takes the piece's own shape instead of a fixed 3:4 box, so trousers are tall and shoes are wide, each as big as its column (the closet's two columns fill like a mosaic). A look lays its pieces out by their shapes, trying every split into two columns for the biggest pieces (`packLook`).
+
+Since 1.32.2 the closet shows the pieces that have a photo first, then the ones still without one; within each, the order stays as it was. "Zoom in" on a piece's photo opens it full screen.
 
 The live test keeps the AI answers that came back right (`live-results/ai`) and gives them again while the code behind them is the same, so the free AI is only used for what changed (`tests/ai-record.mjs`; `ai=all` asks everything again, `ai=none` nothing).
 
