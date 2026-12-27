@@ -11,6 +11,7 @@
 //   POST /tryon   → you wearing a piece: your photo and the store's photo of it, drawn by FLUX.2 klein 4B
 //   POST /studio  → a shop's photo of a piece from your closet, from your own photos of it (FLUX.2 klein 9B since 1.12)
 //   POST /cutout  → a piece cut out of the owner's photo of it: the background taken away (Cloudflare Images, no neurons)
+//   POST /piece-look → Gemma 4 (vision) reads a piece's real colour and fabric from your photos of it, before it's drawn
 //   POST /studio-check → Gemma 4 (vision) looks at a studio photo next to your photo of the piece: one piece, whole,
 //                   no person, the same piece? (a bad one is never shown: the app tries again or leaves it to Claude)
 //   POST /stylist → what suits you, read from your photos by Gemma 4 (vision) the way a stylist would
@@ -34,7 +35,7 @@
 // On the free plan Cloudflare blocks requests past that instead of charging.
 
 // Bump with the app version so a report shows whether the server was redeployed.
-const SERVER_VERSION = "1.14.1";
+const SERVER_VERSION = "1.15.0";
 const APP_ORIGIN = "https://israeltoledano.github.io";
 // Gemma 4 26B (4B active) is fast and costs about a sixth of Llama 3.3 70B per idea in the free allowance.
 const TEXT_MODEL = "@cf/google/gemma-4-26b-a4b-it";
@@ -127,6 +128,13 @@ async function handle(req, env) {
         return json(url.pathname === "/products" ? await products(env, body) : await more(env, body), 200, origin);
       }
 
+      if (req.method === "POST" && url.pathname === "/piece-look") {
+        let body;
+        try { body = JSON.parse(await req.text()); } catch (e) { throw new HttpError(400, "Request isn't valid JSON"); }
+        await checkCode(env, body && body.code);
+        return json(await pieceLook(env, body), 200, origin);
+      }
+
       if (req.method === "POST" && url.pathname === "/studio-check") {
         let body;
         try { body = JSON.parse(await req.text()); } catch (e) { throw new HttpError(400, "Request isn't valid JSON"); }
@@ -160,11 +168,12 @@ async function handle(req, env) {
         if (/multipart\/form-data/i.test(req.headers.get("Content-Type") || "")) {
           const fd = await req.formData().catch(() => { throw new HttpError(400, "Request isn't a valid form"); });
           body = {};
-          for (const k of ["code", "type", "kind", "title", "colour", "fit", "w", "h", "garment", "fabric", "pattern", "details"]) body[k] = fd.get(k) || "";
+          for (const k of ["code", "type", "kind", "title", "colour", "fit", "w", "h", "garment", "fabric", "pattern", "details", "look_colour", "look_hex", "look_fabric"]) body[k] = fd.get(k) || "";
           body.photoFiles = fd.getAll("photo_files").filter((f) => f && typeof f === "object" && "size" in f && f.size > 500 && f.size < 400000).slice(0, 2);
           body.garments = fd.getAll("garments").map(String);
           body.garmentFiles = fd.getAll("garment_files").filter((f) => f && typeof f === "object" && "size" in f && f.size > 500 && f.size < 400000).slice(0, 2);
           body.photoFile = fd.get("photo");
+          const sw = fd.get("swatch_file"); body.swatch = sw && typeof sw === "object" && sw.size > 500 && sw.size < 400000 ? sw : null;
         } else {
           try { body = JSON.parse(await req.text()); } catch (e) { throw new HttpError(400, "Request isn't valid JSON"); }
         }
@@ -1025,16 +1034,22 @@ async function studio(env, b, origin) {
   const files = (b.photoFiles || []).slice(0, 2);
   if (!files.length) throw new HttpError(400, "Missing a photo of the piece");
   const type = clip(b.type, 30), shape = STUDIO_SHAPE[type] || "flat";
-  const what = clip([b.colour, b.kind && b.kind.toLowerCase() !== type.toLowerCase() ? b.kind : "", b.title].filter(Boolean).join(" · "), 200);
+  // 1.15: its colour and fabric as read from the owner's photo (/piece-look), plus a close-up of the cloth itself
+  const seen = clip(b.look_colour, 90), hex = /^#[0-9a-f]{6}$/i.test(b.look_hex || "") ? b.look_hex : "", cloth = clip(b.look_fabric, 200), swatch = b.swatch || null;
+  const what = clip([seen || b.colour, b.kind && b.kind.toLowerCase() !== type.toLowerCase() ? b.kind : "", b.title].filter(Boolean).join(" · "), 200);
   const more = clip([b.fabric, b.pattern && b.pattern !== "solid" ? b.pattern : "", b.details].filter(Boolean).join("; "), 260);
   const prompt = `${files.length > 1 ? "Images 0 and 1 are photos" : "Image 0 is a photo"} of one piece of men's clothing (${(type || "a piece").toLowerCase()}${what ? ": " + what : ""}${more ? "; " + more : ""}). ` +
     `In the photos it may be worn by a person, hung, folded, wrinkled, badly lit or partly cut off. ` +
     `Make a professional e-commerce studio photo of ${shape === "shoes" ? "one shoe of this exact pair" : "this exact piece"} alone, ${STUDIO_POSE[shape]}, the whole piece in frame and centred, small enough to leave a wide empty margin on all four sides${shape === "bottom" ? ", from the waistband down to both hems" : ""}. ` +
-    `Keep it exactly as in the photos: the same colour and shade, the same fabric and texture, pattern, collar, buttons, pockets, seams, logo and proportions. Complete any hidden or cut-off part naturally and add nothing that isn't there. ` +
+    (swatch ? `Image ${files.length} is a close-up of its cloth, cropped from the same photo: use it only to copy the colour and the weave, never as an object in the picture. ` : "") +
+    `COLOUR comes first: ${seen ? `the piece is ${seen}${hex ? ` (about ${hex})` : ""}. Paint exactly this shade` : "paint exactly the shade in the photos"}, not lighter, whiter, darker, cleaner, warmer or more saturated, and don't let the background or the studio light tint it. ` +
+    `FABRIC next: ${cloth ? cloth + ". Show" : "show"} the same material as in the photos, with its real weave or knit, weight, drape and sheen visible at true scale; never a smoother, shinier or plainer cloth. ` +
+    `Keep everything else as in the photos too: pattern, collar, buttons, pockets, seams, wash and fading, logo (same place, size and colour) and proportions. Complete any hidden or cut-off part naturally and add nothing that isn't there. ` +
     `Soft even studio light, a seamless very light warm-grey background (almost white, the same flat tone edge to edge), a soft natural shadow, crisp and sharp. No person, no face, no skin, no hands, no mannequin or neck form, no hanger, no props, no text, no watermark.`;
   const form = new FormData();
   form.append("prompt", prompt);
   files.forEach((f, k) => form.append("input_image_" + k, f, "piece" + k + ".jpg"));
+  if (swatch) form.append("input_image_" + files.length, swatch, "cloth.jpg");
   // 1.12: the 9B model (sharper, truer to the piece; about 1,500 of the 10,000 free neurons a day, so a few a day).
   // Billed for the first megapixel whatever the size, so it's drawn at just under one.
   form.append("width", "864"); form.append("height", "1152");
@@ -1069,7 +1084,9 @@ The photo FAILS if any of these is true:
 - more than one piece, or a duplicated piece (for shoes: one single shoe or one pair is right; three or more shoes fails);
 - the piece is cut off by the edge of the frame (a sleeve, a leg, a hem, a toe or a heel missing);
 - a person, face, skin, hand, leg or a mannequin is visible;
-- it is a different kind of piece, or clearly a different colour, pattern or material from image 1;
+- it is a different kind of piece or a different pattern from image 1;
+- side by side it is a different colour or shade from the real one, once the light in image 1 is allowed for (a grey piece drawn white, a faded navy drawn dark navy, beige drawn yellow);
+- its cloth is a different material: smooth where the real one is ribbed, knitted, brushed, corduroy, linen or denim, or the other way round;
 - deformed or garbled parts: melted shapes, extra or missing sleeves, legs, laces, soles, broken logos or text, impossible seams;
 - text, watermark, props or a busy background.
 First count and look: how many separate pieces or shoes are in image 0, one by one from left to right, and whether every end of the piece (both hems, both cuffs, toe and heel) is inside the frame.
@@ -1097,9 +1114,41 @@ function checkVerdict(out, type) {
   const ok = out.ok === true || out.ok === "true" || (pair && said.length > 0 && !left.length);
   return { ok: ok && !no.length, problems: no.concat(left).slice(0, 5) };
 }
+// 1.15: what the drawing must match, read from the owner's own photos: the true colour, the cloth, and where in the photo
+// the phone can measure it (a flat, evenly lit patch of the cloth).
+const LOOK_SYSTEM = `You are a textile colour expert. You get one or two real photos of ONE piece of men's clothing (it may be worn, folded or badly lit). Describe the cloth so that a photographer can match it exactly.
+- "photo": the number (0 or 1) of the photo that shows the cloth's colour best.
+- "box": in that photo, the largest patch that is ONLY the main cloth of the piece described: flat, evenly lit, not in deep shadow, not blown out, no logo, seam, button, skin, other garment or background. As [y1, x1, y2, x2], each 0 to 1000.
+- "hex": the cloth's true colour as #rrggbb, the way it looks in neutral daylight: allow for a yellow lamp or a shadow, but never drift to a cleaner or more typical colour.
+- "colour": that colour in 3 to 10 precise words: lightness, hue, undertone, any fading, wash or melange (e.g. "light cool grey with a faint green tint", "faded greyish navy"). Not just "grey" or "blue".
+- "fabric": the cloth in 5 to 20 words as seen: material, weave or knit, weight, surface, sheen (e.g. "thin smooth cotton jersey, matte, fine vertical knit lines").
+- "solid": true if the piece is one single colour apart from a small logo or trims; false for checks, stripes, prints, colour blocks, tweed or a strong denim wash.
+Answer in JSON only: {"photo": 0, "box": [0,0,0,0], "hex": "#000000", "colour": "", "fabric": "", "solid": true}`;
+async function pieceLook(env, b) {
+  const photos = (Array.isArray(b.photos) ? b.photos : []).slice(0, 2).map((x, k) => photoUrl(x, "Photo " + (k + 1)));
+  if (!photos.length) throw new HttpError(400, "Missing a photo of the piece");
+  const what = clip([b.title, b.type, b.kind, b.colour, b.fabric].filter(Boolean).join(" · "), 240);
+  const messages = [{ role: "system", content: LOOK_SYSTEM }, { role: "user", content: [{ type: "text", text: `The piece: ${what || "the main garment"}. JSON only.` }].concat(photos.map((u) => ({ type: "image_url", image_url: { url: u } }))) }];
+  const tries = [
+    [TEXT_MODEL, { messages, max_completion_tokens: 300, temperature: 0, response_format: { type: "json_object" }, chat_template_kwargs: { enable_thinking: false } }],
+    [VISION_BACKUP, { messages, max_tokens: 300, temperature: 0 }],
+  ];
+  let last = null;
+  const t0 = Date.now();
+  for (const [model, input] of tries) {
+    try {
+      const o = parseJSON(textOf(await timeLimit(runAI(env, model, input), 22000, model.split("/").pop())));
+      if (o && /^#[0-9a-f]{6}$/i.test(o.hex || "") && o.colour) {
+        const box = (Array.isArray(o.box) ? o.box : []).map(Number), good = box.length === 4 && box.every((v) => v >= 0 && v <= 1000) && box[2] - box[0] > 25 && box[3] - box[1] > 25;
+        return { photo: +o.photo === 1 && photos.length > 1 ? 1 : 0, box: good ? box : null, hex: o.hex.toLowerCase(), colour: clip(String(o.colour), 90), fabric: clip(String(o.fabric || ""), 200), solid: o.solid === true || o.solid === "true", model: model.split("/").pop(), ms: Date.now() - t0 };
+      }
+    } catch (e) { if (e instanceof HttpError && e.status === 429) throw e; last = e; }
+  }
+  throw last || new HttpError(502, "The model couldn't read the piece's colour");
+}
 async function studioCheck(env, b) {
   const made = photoUrl(b.made, "The studio photo"), real = photoUrl(b.photo, "The photo of the piece");
-  const what = clip([b.colour, b.kind, b.title, b.type].filter(Boolean).join(" · "), 200);
+  const what = clip([b.look || b.colour, b.kind, b.title, b.type].filter(Boolean).join(" · "), 330);
   const messages = [{ role: "system", content: b.cut ? CUT_SYSTEM : CHECK_SYSTEM }, { role: "user", content: [{ type: "text", text: `The piece: ${what || "one piece of clothing"}. JSON only.` }, { type: "image_url", image_url: { url: made } }, { type: "image_url", image_url: { url: real } }] }];
   const tries = [
     [TEXT_MODEL, { messages, max_completion_tokens: 300, temperature: 0, response_format: { type: "json_object" }, chat_template_kwargs: { enable_thinking: false } }],

@@ -33,6 +33,7 @@ Everything you do is saved on the phone (`localStorage`, keys prefixed `clothes:
 | Route | What it does | Model |
 |---|---|---|
 | `POST /studio` | A shop-style photo of a piece from your closet, from your own photos of it | FLUX.2 klein 4B |
+| `POST /piece-look` | The real colour and cloth of a piece, read from your photos of it, for its studio photo | Gemma 4 |
 | `POST /cutout` | A piece cut out of your own photo of it, on nothing | Cloudflare Images (`segment`), no neurons |
 | `POST /outfits` | Looks from your closet: 4 outfits using only your pieces' ids (anything else is dropped), for an occasion and (since 1.9.0) the day's weather, learning from the looks you loved or turned down and not repeating what you wore this week | Gemma 4 26B; Llama 3.3 70B as backup |
 | `POST /ideas` | Writes new ideas from the brief, today's swipes and long-term taste | Gemma 4 26B (`@cf/google/gemma-4-26b-a4b-it`); Llama 3.3 70B as backup |
@@ -71,6 +72,12 @@ On the phone, tap the version badge next to the logo (or **Update app** in the t
 ## Real products (since 1.0)
 
 AI-drawn photos on the free plan were too generic and too slow, so Drape shows real products: real photos, prices and links.
+
+### A studio photo in the piece's real colour and cloth (since 1.33, server 1.15)
+
+Before a piece is drawn, `POST /piece-look` (Gemma 4) reads your photos of it: the exact shade in words, the cloth (weave, weight, sheen) and where it lies flat; the phone measures the colour there (`pieceLook`, kept on the piece as `look`, once per set of photos). The drawing is asked for that shade and cloth first of all, with a close-up of the cloth cropped from your photo. Then, for a piece of one colour, the phone brings the drawn cloth to the measured colour (`studioColour`): folds, shadows, logo, buttons and background stay as drawn. The check that follows also refuses a different shade or a different material. A piece refused for its colour before 1.33 gets one more go.
+
+In Claude's update, `"redo_studio":"keep"` asks for a new studio photo while the old one stays (its colour put right at once) until a better one passes. The report shows Claude the studio photo of the pieces it sends (`studio_photo`). `only=colour` runs this alone in the live test (one drawing).
 
 ### Status bar and closer photos (since 1.32)
 

@@ -7,7 +7,7 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 
-const ENTRY = { "/keywords": "keywords", "/food": "foodRead", "/closet": "closetRead", "/outfits": "outfits", "/studio": "studio", "/studio-check": "studioCheck", "/stylist": "stylist", "/tryon": "tryon", "/portrait": "portrait" };
+const ENTRY = { "/keywords": "keywords", "/food": "foodRead", "/closet": "closetRead", "/outfits": "outfits", "/studio": "studio", "/studio-check": "studioCheck", "/piece-look": "pieceLook", "/stylist": "stylist", "/tryon": "tryon", "/portrait": "portrait" };
 const bare = (s) => s.replace(/^\s*\/\/.*$/gm, "").replace(/\s+/g, " ");
 // The top-level pieces of a script: name → its text.
 export function parts(src) {

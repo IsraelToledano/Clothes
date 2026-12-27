@@ -22,6 +22,8 @@ looks from that closet, and a swipe search through real products from real store
 - **Design**: the "Maison" look (1.18, warmed in 1.20) — a warm ivory page (`#F7F2E9`), near-black ink, warm
   greys, Libre Bodoni (names, headings) + Jost (text), square edges, a lot of air. Clean, prestigious, minimal (Dior, Chanel, Vogue), never utilitarian or crowded. Text must
   be easy to read.
+- **True colour and cloth.** An AI photo of a piece must match the owner's own photo of it in shade and fabric, before
+  anything else (since 1.33: `/piece-look` + `studioColour`). Never draw from a colour word alone; never whiter, cleaner or smoother.
 - **Clothes only in photos, never a model.** Every photo of a garment the app shows (the closet, its pieces'
   pages, looks, the swipe search's store products, search results) shows the garment alone: no model, no person,
   no face, hands, legs or feet. Best: the official shop's packshot (flat lay, ghost mannequin, plain background);
@@ -65,7 +67,7 @@ looks from that closet, and a swipe search through real products from real store
    (screenshots are in the same folder). Check the deployed version shown there is the new one.
    It asks the real AI only for calls whose code changed or that never passed (the owner's rule: no AI on tests already
    done); the summary's `AI:` line says which. `-f "inputs[ai]=all"` repeats everything: only if he asks. `ai=none`: no AI.
-   With the day's free AI used up, `-f "inputs[only]=cutout"` tests the cut-outs alone (no AI allowance).
+   With the day's free AI used up, `-f "inputs[only]=cutout"` tests the cut-outs alone (no AI allowance); `only=colour`: a studio photo's colour (one drawing).
 7. Then tell the owner, in Hebrew.
 
 ## "Drape report"

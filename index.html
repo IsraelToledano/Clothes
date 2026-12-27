@@ -1010,7 +1010,7 @@ body.working .screen{padding-top:calc(72px + var(--safe-t))}
    ideas, FLUX draws the photos, Google Shopping finds real products). It turns
    on once the access code is entered in the taste profile. Without it, ideas
    come from the SAMPLE_IDEAS list below and still adapt to your votes. */
-const APP_VERSION = "1.32.2";
+const APP_VERSION = "1.33.0";
 const DEFAULT_WORKER = "https://clothes.srul7022.workers.dev";
 const SERVER_EXPECTED = "1.8.0"; // 1.8.0: /studio, a shop's photo of a piece from your own photos // the worker/worker.js version this app was built with
 
@@ -3423,7 +3423,7 @@ function studioWanted(it){
   // not when you removed one: then only the button on its page makes another.
   // 1.27: only once Claude has looked for the shop's own photos and found none (a real photo first, the AI's only after),
   // and not after two made in a row didn't pass the check (Claude can be asked to look again on its page).
-  return !it.sameAs && !it.studioOff && it.claude === "done" && ((it.studioBad || 0) < 2 || Date.now() - (it.studioAt || 0) > 7 * 864e5) && !packN(it).length && !Number.isInteger(it.studio) && ownPhotos(it).length > 0 && !(it.studioErr && !/used up|allowance/i.test(it.studioErr) && Date.now() - (it.studioAt || 0) < 6 * 3600e3);
+  return !it.sameAs && !it.studioOff && it.claude === "done" && ((it.studioBad || 0) < 2 || Date.now() - (it.studioAt || 0) > 7 * 864e5) && !packN(it).length && (!Number.isInteger(it.studio) || !!it.studioRedo) && ownPhotos(it).length > 0 && !(it.studioErr && !/used up|allowance/i.test(it.studioErr) && Date.now() - (it.studioAt || 0) < 6 * 3600e3);
 }
 // A studio photo made before 1.30 is checked once more, by the stricter check (measured edges, shoes counted); one that fails is taken out.
 const studioOld = (it) => Number.isInteger(it.studio) && (it.studioV || 0) < 3 && !packN(it).length && ownPhotos(it).length > 0;
@@ -3437,13 +3437,94 @@ async function smallDataUrl(b, px){
   const g = c.getContext("2d"); g.imageSmoothingQuality = "high"; g.drawImage(img, 0, 0, c.width, c.height);
   return fitDataUrl(c, 160000);
 }
+/* 1.33: a drawing's colour and cloth come from your photo, not from a word like "light grey". Before it's drawn, the AI reads
+   the cloth in your photos (/piece-look) and says where it lies flat; the phone measures the colour there. The drawing is
+   asked for that shade and that cloth, with a close-up of it, and then, for a piece of one colour, the phone brings the
+   drawn cloth to the measured colour (its folds, shadows, logo and background stay as drawn). */
+const lin = (v) => { v /= 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; };
+const gam = (v) => 255 * (v <= .0031308 ? 12.92 * v : 1.055 * Math.max(0, v) ** (1 / 2.4) - .055);
+function toLab(r, g, b){ r = lin(r); g = lin(g); b = lin(b);
+  const l = Math.cbrt(.4122214708 * r + .5363325363 * g + .0514459929 * b), m = Math.cbrt(.2119034982 * r + .6806995451 * g + .1073969566 * b), s = Math.cbrt(.0883024619 * r + .2817188376 * g + .6299787005 * b);
+  return [.2104542553 * l + .793617785 * m - .0040720468 * s, 1.9779984951 * l - 2.428592205 * m + .4505937099 * s, .0259040371 * l + .7827717662 * m - .808675766 * s]; }
+function fromLab(L, a, b){
+  const l = (L + .3963377774 * a + .2158037573 * b) ** 3, m = (L - .1055613458 * a - .0638541728 * b) ** 3, s = (L - .0894841775 * a - 1.291485548 * b) ** 3;
+  return [gam(4.0767416621 * l - 3.3077115913 * m + .2309699292 * s), gam(-1.2684380046 * l + 2.6097574011 * m - .3413193965 * s), gam(-.0041960863 * l - .7034186147 * m + 1.707614701 * s)]; }
+const hexLab = (h) => toLab(...[1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)));
+const labHex = (c) => "#" + fromLab(...c).map((v) => Math.round(Math.min(255, Math.max(0, v))).toString(16).padStart(2, "0")).join("");
+const labFar = (x, y) => Math.hypot(x[0] - y[0], x[1] - y[1], x[2] - y[2]);
+const midOf = (l, q = .5) => l.sort((a, b) => a - b)[Math.min(l.length - 1, Math.floor(l.length * q))];
+async function photoCanvas(blob, px){
+  const u = URL.createObjectURL(blob), im = new Image(); im.src = u; try{ await im.decode(); }finally{ URL.revokeObjectURL(u); }
+  const k = Math.min(1, px / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement("canvas"); c.width = Math.max(1, Math.round(im.naturalWidth * k)); c.height = Math.max(1, Math.round(im.naturalHeight * k));
+  const g = c.getContext("2d", {willReadFrequently:true}); g.imageSmoothingQuality = "high"; g.drawImage(im, 0, 0, c.width, c.height); return {c, g, w:c.width, h:c.height};
+}
+// The colour measured on the photo and the one the AI names, as one: the photo decides, unless the light in it (or a patch
+// that isn't the cloth) took it far from what the AI sees.
+function lookColour(seen, said){
+  if (!seen) return said; const s = hexLab(seen), a = hexLab(said);
+  if (labFar(s, a) > .24) return said;
+  const k = Math.hypot(s[1] - a[1], s[2] - a[2]) < .05 ? .75 : .4;
+  return labHex([s[0] * .6 + a[0] * .4, s[1] * k + a[1] * (1 - k), s[2] * k + a[2] * (1 - k)]);
+}
+async function pieceLook(it){
+  const ns = ownPhotos(it).slice(0, 2), sig = "1:" + ns.join(",");
+  if (it.look && it.look.sig === sig) return it.look;
+  if (!serverAtLeast("1.15.0") || !ns.length) return null;
+  try{
+    const bs = []; for (const n of ns){ const b = await IDB.get(cKey(it, n)); if (b) bs.push(b); }
+    if (!bs.length) return null;
+    const r = await aiCall("/piece-look", {photos:await Promise.all(bs.map((b) => smallDataUrl(b, 640))), title:it.name || "", type:it.type || "", kind:it.kind || "", colour:it.colour || "", fabric:it.fabric || ""}, 50000);
+    if (!r || !r.hex) return null;
+    let seen = "";
+    if (r.box){ const p = await photoCanvas(bs[r.photo] || bs[0], 640), x = Math.floor(r.box[1] / 1000 * p.w), y = Math.floor(r.box[0] / 1000 * p.h), w = Math.max(4, Math.floor((r.box[3] - r.box[1]) / 1000 * p.w)), h = Math.max(4, Math.floor((r.box[2] - r.box[0]) / 1000 * p.h));
+      const d = p.g.getImageData(x, y, w, h).data, l = [[], [], []]; for (let i = 0; i < d.length; i += 4) toLab(d[i], d[i + 1], d[i + 2]).forEach((v, k) => l[k].push(v));
+      seen = labHex([midOf(l[0], .6), midOf(l[1]), midOf(l[2])]); }
+    const look = {sig, said:r.hex, seen, hex:lookColour(seen, r.hex), colour:r.colour || "", fabric:r.fabric || "", solid:!!r.solid && !(it.pattern && !/^(solid|plain)$/i.test(it.pattern)), photo:ns[r.photo] ?? ns[0], box:r.box || null};
+    closetUpdate(it.id, {look}); return look;
+  }catch(e){ if (aiOut()) throw e; return null; }   // without it, it's drawn the way it was before
+}
+// The close-up of the cloth that goes with the drawing.
+async function lookSwatch(it, look){
+  if (!look || !look.box) return null;
+  const b = await IDB.get(cKey(it, look.photo)); if (!b) return null;
+  const p = await photoCanvas(b, 1600), [y1, x1, y2, x2] = look.box, w = (x2 - x1) / 1000 * p.w, h = (y2 - y1) / 1000 * p.h, k = Math.max(384 / Math.min(w, h), Math.min(1, 512 / Math.max(w, h)));
+  if (Math.min(w, h) < 40 || Math.max(w, h) * k > 1200) return null;
+  const c = document.createElement("canvas"); c.width = Math.round(w * k); c.height = Math.round(h * k); const g = c.getContext("2d"); g.imageSmoothingQuality = "high";
+  g.drawImage(p.c, x1 / 1000 * p.w, y1 / 1000 * p.h, w, h, 0, 0, c.width, c.height); return await dataBlob(fitDataUrl(c, 300000));
+}
+// The drawn cloth brought to the piece's colour. The background is what joins the photo's edge in one flat tone; what's
+// far from the cloth's own colour (a logo, buttons, a label) keeps its colour.
+async function studioColour(blob, look){
+  if (!look || !look.solid) return blob;
+  const p = await photoCanvas(blob, 1200), {w, h} = p, im = p.g.getImageData(0, 0, w, h), d = im.data, N = w * h;
+  const bg = [0, 1, 2].map((k) => midOf([[3, 3], [w - 4, 3], [3, h - 4], [w - 4, h - 4], [w >> 1, 3]].map(([x, y]) => d[(y * w + x) * 4 + k])));
+  const flat = (i) => Math.max(Math.abs(d[i * 4] - bg[0]), Math.abs(d[i * 4 + 1] - bg[1]), Math.abs(d[i * 4 + 2] - bg[2])) <= 9;
+  const out = new Uint8Array(N), q = new Int32Array(N); let n = 0;
+  const add = (i) => { if (!out[i] && flat(i)){ out[i] = 1; q[n++] = i; } };
+  for (let x = 0; x < w; x++){ add(x); add((h - 1) * w + x); } for (let y = 0; y < h; y++){ add(y * w); add(y * w + w - 1); }
+  while (n){ const i = q[--n], x = i % w; if (x) add(i - 1); if (x < w - 1) add(i + 1); if (i >= w) add(i - w); if (i < N - w) add(i + w); }
+  const lab = new Float32Array(N * 3), l = [[], [], []]; let inside = 0;
+  for (let i = 0; i < N; i++) if (!out[i]){ const c = toLab(d[i * 4], d[i * 4 + 1], d[i * 4 + 2]); lab.set(c, i * 3); inside++; if (i % 7 === 0) c.forEach((v, k) => l[k].push(v)); }
+  if (inside < N * .06 || inside > N * .97) return blob;
+  const m = l.map((v) => midOf(v)), t = hexLab(look.hex); if (labFar(m, t) < .012) return blob;
+  const kL = Math.min(1.7, Math.max(.55, t[0] / Math.max(.05, m[0]))), da = t[1] - m[1], db = t[2] - m[2], soft = (v, a, b) => v <= a ? 1 : v >= b ? 0 : 1 - (v - a) / (b - a);
+  for (let i = 0; i < N; i++) if (!out[i]){
+    const L = lab[i * 3], a = lab[i * 3 + 1], b = lab[i * 3 + 2];
+    // how much of the piece's edge this pixel is (no line of the old colour around it), and how much it is the cloth
+    const x = i % w; let e = 0; for (const j of [x ? i - 1 : i, x < w - 1 ? i + 1 : i, i >= w ? i - w : i, i < N - w ? i + w : i]) e += out[j];
+    const k = soft(Math.hypot(a - m[1], b - m[2]), .045, .1) * soft(Math.abs(L - m[0]), .26, .4) * (1 - e * .2); if (k <= 0) continue;
+    const c = fromLab(Math.min(1, L * (1 + (kL - 1) * k)), a + da * k, b + db * k); for (let z = 0; z < 3; z++) d[i * 4 + z] = c[z];
+  }
+  p.g.putImageData(im, 0, 0);
+  return await new Promise((ok) => p.c.toBlob(ok, "image/jpeg", .92));
+}
 // The made photo next to your own photo of the piece: one piece, whole, no person, the same piece?
 async function studioCheck(it, blob, cutFrom){
   const n = cutFrom === undefined ? ownPhotos(it)[0] : cutFrom, ref = Number.isInteger(n) ? await IDB.get(cKey(it, n)) : null;
   if (!ref) return {ok:true, problems:[]};
   // 1.30: what can be measured is measured here, without the AI: a piece that runs into the edge of its photo is cut off
   if (cutFrom === undefined && await runsOff(blob)) return {ok:false, problems:["the piece is cut off by the edge of the photo"]};
-  return aiCall("/studio-check", {cut:cutFrom !== undefined, made:await smallDataUrl(blob, 640), photo:await smallDataUrl(ref, 640), type:it.type || "", kind:it.kind || "", title:it.name || "", colour:it.colour || ""}, 50000);
+  return aiCall("/studio-check", {cut:cutFrom !== undefined, made:await smallDataUrl(blob, 640), photo:await smallDataUrl(ref, 640), type:it.type || "", kind:it.kind || "", title:it.name || "", colour:it.colour || "", look:cutFrom === undefined && it.look ? [it.look.colour, it.look.fabric].filter(Boolean).join("; ") : ""}, 50000);
 }
 // Does the piece touch the edge? The studio background is one flat tone: anything clearly different from it along
 // more than 5% of an edge is the piece running out of the photo.
@@ -3545,8 +3626,10 @@ async function cutOne(it){
 async function studioFetch(it, again){
   const fd = new FormData();
   const f = {code:AI.code, type:it.type || "", kind:it.kind || "", title:it.name || "", colour:it.colour || "", fabric:it.fabric || "", pattern:it.pattern || "", details:(it.details || []).join("; ")};
+  const look = await pieceLook(it); if (look) Object.assign(f, {look_colour:look.colour, look_hex:look.hex, look_fabric:look.fabric});
   for (const k in f) fd.append(k, f[k]);
   for (const n of ownPhotos(it).slice(0, 2)){ const b = await IDB.get(cKey(it, n)); if (b) fd.append("photo_files", await refBlob(b), "p" + n + ".jpg"); }
+  const sw = await lookSwatch(it, look).catch(() => null); if (sw) fd.append("swatch_file", sw, "cloth.jpg");
   const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 58000);
   try{
     const r = await fetch(workerBase() + "/studio", {method:"POST", body:fd, signal:ctl.signal});
@@ -3592,10 +3675,10 @@ async function studioMake(it){
     // 1.27: checked before it's kept; a bad one is drawn once more, and never shown
     let blob = null, why = [];
     for (let k = 0; k < 2 && !blob; k++){
-      if (k && !it.studioManual && studioToday() >= STUDIO_DAY) break;   // each drawing counts toward the day's few
-      const b = await studioJpeg(await studioFetch(it));
+      if (k && !it.studioManual && !it.studioRedo && studioToday() >= STUDIO_DAY) break;   // each drawing counts toward the day's few
+      const raw = await studioJpeg(await studioFetch(it)), look = (CLOSET.find((x) => x.id === it.id) || it).look, b = await studioColour(raw, look).catch(() => raw);
       if (!it.studioManual) studioCount();
-      const c = S.studioCheck = await studioCheck(it, b);
+      const c = S.studioCheck = await studioCheck(CLOSET.find((x) => x.id === it.id) || it, b);
       if (c.ok) blob = b; else why = c.problems || [];
     }
     if (!blob) throw new StudioBad("The studio photo didn't look right" + (why.length ? " (" + why.slice(0, 2).join(", ") + ")" : "") + ", so it wasn't kept");
@@ -3603,7 +3686,7 @@ async function studioMake(it){
     const n = Number.isInteger(cur.studio) && cur.studio < (cur.photos || 0) ? cur.studio : (cur.photos || 0);
     const k = cKey(cur, n); imgForget(k);
     await IDB.put(k, blob);
-    closetUpdate(cur.id, {studio:n, photos:Math.max(cur.photos || 0, n + 1), studioAt:Date.now(), studioErr:"", studioOff:false, studioV:3, studioBad:0});
+    closetUpdate(cur.id, {studio:n, photos:Math.max(cur.photos || 0, n + 1), studioAt:Date.now(), studioErr:"", studioOff:false, studioV:3, studioBad:0, studioRedo:false});
     closetImgs([cur]); fillNote(cur, "Studio photo");
   }catch(e){
     const cur = CLOSET.find((x) => x.id === it.id) || it;
@@ -3615,19 +3698,31 @@ async function studioMake(it){
 let STUDIO_RUN = null, STUDIO_Q = null;
 // One run at a time: opening the app and then the closet used to start two side by side.
 function studioQueue(){ return STUDIO_Q || (STUDIO_Q = workRun(studioAll).finally(() => { STUDIO_Q = null; paintWork(); })); }
+// The studio photo a piece already has, brought to the colour in your photo of it: no new drawing.
+async function studioRight(it){
+  if (!Number.isInteger(it.studio) || it.studioFit) return;
+  const look = await pieceLook(it), k = cKey(it, it.studio), b = await IDB.get(k); if (!look || !b) return;
+  const c = await studioColour(b, look); if (c !== b){ imgForget(k); await IDB.put(k, c); }
+  closetUpdate(it.id, {studioFit:true}); await closetImgs([CLOSET.find((x) => x.id === it.id)]); render();
+}
 async function studioAll(){
   if (STUDIO_RUN || !studioOn() || aiOut() || load("studio-auto", "on") === "off") return;
   if (serverAtLeast("1.14.0")) await studioRecheck();   // with the stricter check
+  // 1.33: refused for its colour or cloth before those were read from your photo: once more
+  if (serverAtLeast("1.15.0")) for (const it of CLOSET.filter((x) => (x.studioBad || 0) >= 2 && !x.lookTry && /colou?r|shade|material|fabric/i.test(x.studioErr || ""))) closetUpdate(it.id, {studioBad:0, studioAt:0, studioErr:"", lookTry:true});
   await cutQueue();
   if (CLOSET.length) fillLeft();
   if (aiOut() || !serverAtLeast("1.14.0")) return;   // only the checked photos (1.30: one shoe, everything whole)
   // the pieces with no photo at all first, then the ones with a cut-out
-  const list = CLOSET.filter(studioWanted).sort((a, b) => (a.cut ? 1 : 0) - (b.cut ? 1 : 0)).slice(0, Math.min(STUDIO_AUTO, STUDIO_DAY - studioToday()));
+  // (1.33: before them, the ones asked for again: their colour is put right at once, and the old photo stays until a better one is made)
+  const want = CLOSET.filter(studioWanted), again = want.filter((it) => it.studioRedo);
+  for (const it of again) try{ await studioRight(it); }catch(e){ if (aiOut()) return; }
+  const list = again.concat(want.filter((it) => !it.studioRedo).sort((a, b) => (a.cut ? 1 : 0) - (b.cut ? 1 : 0)).slice(0, Math.max(0, Math.min(STUDIO_AUTO, STUDIO_DAY - studioToday()))));
   if (!list.length) return;
   STUDIO_RUN = {n:list.length, done:0, failed:0}; render();
   for (const it of list){
     if (aiOut()) break;   // the rest carry over to when it's back
-    if (!CLOSET.includes(it) || !studioWanted(it) || studioToday() >= STUDIO_DAY){ STUDIO_RUN.done++; continue; }
+    if (!CLOSET.includes(it) || !studioWanted(it) || (studioToday() >= STUDIO_DAY && !it.studioRedo)){ STUDIO_RUN.done++; continue; }
     const t = Date.now(); try{ await studioMake(it); workPace("studio", Date.now() - t); }catch(e){ STUDIO_RUN.failed++; STUDIO_RUN.err = e.message; }
     STUDIO_RUN.done++; render();
   }
@@ -3640,7 +3735,7 @@ async function studioAll(){
 let WORK = {on:false, cuts:{n:0, done:0}, end:null};
 const PACE = Object.assign({cut:9000, studio:26000}, load("pace", {}));
 function workPace(k, ms){ PACE[k] = Math.round(PACE[k] * .7 + Math.min(ms, 90000) * .3); save("pace", PACE); }
-const studioPlan = () => aiOut() ? 0 : Math.max(0, Math.min(STUDIO_AUTO, STUDIO_DAY - studioToday(), CLOSET.filter(studioWanted).length));
+const studioPlan = () => aiOut() ? 0 : CLOSET.filter((it) => it.studioRedo && studioWanted(it)).length + Math.max(0, Math.min(STUDIO_AUTO, STUDIO_DAY - studioToday(), CLOSET.filter((it) => !it.studioRedo && studioWanted(it)).length));
 const noPhoto = () => CLOSET.filter((it) => !it.sameAs && !hasPic(it));
 function workState(){
   if (!WORK.on) return null;
@@ -4666,6 +4761,7 @@ function claudeMatch(m){
   if (!m || typeof m !== "object") return null;
   if (Array.isArray(m.or)){ for (const o of m.or){ if (o && !o.adding){ const it = claudeMatch(o); if (it) return it; } } return null; }
   if (m.adding === true && Object.keys(m).length === 1) return null;
+  if (m.piece) return CLOSET.find((it) => it.id === m.piece) || null;   // 1.33: older versions don't know it, and keep the update until they're new
   if (m.id) return CLOSET.find((it) => it.id === m.id) || null;
   const low = (v) => String(v || "").toLowerCase();
   const fits = CLOSET.filter((it) => !it.sameAs && (!m.brand || low(it.brand).includes(low(m.brand))) && (!Array.isArray(m.types) || m.types.includes(it.type))
@@ -5038,9 +5134,9 @@ async function claudeTask(){
     const more = [];
     const mine = Array.from({length:it.photos || 0}, (_, n) => n).filter((n) => n > 0 && !(it.web || []).includes(n) && n !== it.studio).slice(0, CLAUDE_MORE);
     for (const n of mine){ const u = await thumbOf(it, n, CLAUDE_MORE_PX, 0.75); if (u && u.length <= budget){ more.push(u); budget -= u.length; } }
-    list.push({id:it.id, name:it.name, type:it.type, kind:it.kind, colour:it.colour, pattern:it.pattern, fabric:it.fabric, brand:it.brand, size:it.size, fit:it.fit, details:it.details, notes:it.notes, linked:it.match ? it.match.url : "", photo:await thumbOf(it, 0, 384), more_photos:more});
+    list.push({id:it.id, name:it.name, type:it.type, kind:it.kind, colour:it.colour, pattern:it.pattern, fabric:it.fabric, brand:it.brand, size:it.size, fit:it.fit, details:it.details, notes:it.notes, linked:it.match ? it.match.url : "", photo:await thumbOf(it, 0, 384), more_photos:more, look:it.look ? {colour:it.look.colour, fabric:it.look.fabric, hex:it.look.hex, seen:it.look.seen, said:it.look.said} : null, studio_photo:Number.isInteger(it.studio) ? await thumbOf(it, it.studio, 480) : ""});
   }
-  return "\nCLAUDE TASK (improve these " + want.length + " closet pieces" + (all.length > want.length ? "; " + (all.length - want.length) + " more come in the next report" : "") + "): find each one's exact model online (brand, model name, colourway; \"photo\" is the piece, \"more_photos\" its other photos, often its label: read the brand and any model or article number), what it's made of and other facts, and 2-4 product photo addresses (https, the photo files themselves) that show the piece ALONE, the way a catalogue does: a flat lay, a ghost mannequin, or the piece on a plain background (the first is the main photo in the closet). Never a person, a model, a face, hands or feet in shoes, or a styled scene; check each photo before you send it. If you can't find this exact piece alone, send no photos: the app draws a studio photo of it from its own photos. A piece you can't identify: include it with \"tried\":true and what you could tell, so it isn't sent again. Send the update straight into the app: run the repo's claude-inbox workflow (inputs person, and update = the JSON gzipped then base64); the app applies it when it opens. The update:\n" +
+  return "\nCLAUDE TASK (improve these " + want.length + " closet pieces" + (all.length > want.length ? "; " + (all.length - want.length) + " more come in the next report" : "") + "): find each one's exact model online (brand, model name, colourway; \"photo\" is the piece, \"more_photos\" its other photos, \"studio_photo\" the AI's drawing of it the closet shows now; the others are often its label: read the brand and any model or article number), what it's made of and other facts, and 2-4 product photo addresses (https, the photo files themselves) that show the piece ALONE, the way a catalogue does: a flat lay, a ghost mannequin, or the piece on a plain background (the first is the main photo in the closet). Never a person, a model, a face, hands or feet in shoes, or a styled scene; check each photo before you send it. If you can't find this exact piece alone, send no photos: the app draws a studio photo of it from its own photos. A piece you can't identify: include it with \"tried\":true and what you could tell, so it isn't sent again. Send the update straight into the app: run the repo's claude-inbox workflow (inputs person, and update = the JSON gzipped then base64); the app applies it when it opens. The update:\n" +
     '{"kind":"drape-closet-update","packshots":true,"person":"' + person().name + '","items":[{"id":"…","set":{"name":"…","brand":"…","model":"…","colour":"…","fabric":"…","fit":"…","size":"…","details":["…"]},"info":"2-3 sentences","links":[{"title":"…","url":"…"}],"photos":["https://…"]}]}\n' +
     "A piece that is one already in the closet (the same piece from another photo): add \"same_as\":\"<that piece's id>\" and the app offers to remove it. The rest of the closet: " + JSON.stringify(CLOSET.filter((it) => !want.includes(it)).map((it) => ({id:it.id, name:it.name, type:it.type, colour:it.colour}))) + "\n" +
     "PIECES: " + JSON.stringify(list) + "\n";
@@ -5130,6 +5226,8 @@ async function claudeApply(){
     }
     it.claude = "done"; it.improvedAt = Date.now(); n++; if (x.redo_studio !== true) fillNote(it, "Claude's update");
     // 1.30: "redo_studio":true takes a bad studio photo out; a new, checked one is made in its place
+    // 1.33: "redo_studio":"keep": a new one is made, and the old one stays (its colour put right) until it's there
+    if (x.redo_studio === "keep" && Number.isInteger(it.studio)){ Object.assign(it, {studioRedo:true, studioFit:false, look:null, studioOff:false, studioErr:"", studioAt:0, studioBad:0}); redo = true; }
     if (x.redo_studio === true && Number.isInteger(it.studio)){ await photoDrop(it, it.studio, {studioOff:false, studioErr:"", studioAt:0, studioBad:0, studioV:0}); redo = true; }
   }
   save("closet", CLOSET); cloudDirty(); S.cupd = null; claudeTask().then((t) => { S.claudeTask = t; });
