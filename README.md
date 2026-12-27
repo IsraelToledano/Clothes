@@ -77,7 +77,7 @@ AI-drawn photos on the free plan were too generic and too slow, so Drape shows r
 
 Before a piece is drawn, `POST /piece-look` (Gemma 4) reads your photos of it: the exact shade in words, the cloth (weave, weight, sheen) and where it lies flat; the phone measures the colour there (`pieceLook`, kept on the piece as `look`, once per set of photos). The drawing is asked for that shade and cloth first of all, with a close-up of the cloth cropped from your photo. Then, for a piece of one colour, the phone brings the drawn cloth to the measured colour (`studioColour`): folds, shadows, logo, buttons and background stay as drawn. The check that follows also refuses a different shade or a different material. A piece refused for its colour before 1.33 gets one more go.
 
-In Claude's update, `"redo_studio":"keep"` asks for a new studio photo while the old one stays (its colour put right at once) until a better one passes. The report shows Claude the studio photo of the pieces it sends (`studio_photo`). `only=colour` runs this alone in the live test (one drawing).
+In Claude's update, `"redo_studio":"keep"` asks for a new studio photo while the old one stays (its colour put right at once) until a better one passes. `"look":{"hex","colour","fabric","solid","box"}` (1.33.1) is Claude's own reading of the piece's colour from its photo: the studio photo is brought to it at once, without the AI. The report shows Claude the studio photo of the pieces it sends (`studio_photo`). `only=colour` runs this alone in the live test (one drawing).
 
 ### Status bar and closer photos (since 1.32)
 

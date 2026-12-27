@@ -45,11 +45,18 @@ async def main():
         px = await page.evaluate(AT, ["c", None]); assert near(px["cloth"], (232, 228, 220), 4), "a photo nobody asked about isn't touched"
         # 2. "keep": an older version waits; here the old one's colour is right at once and it stays when the new one is refused
         MODE["ok"] = False; n = len(STUDIO)
-        await page.evaluate("""async () => { CWAIT = [{at:Date.now(), x:{match:{words:['zz-needs-1.33'], piece:'c'}, redo_studio:'keep', set:{}}}]; await claudeWaitRetry(); await studioQueue(); }""")
+        await page.evaluate("""async () => { CWAIT = [{at:Date.now(), x:{match:{words:['zz-needs-1.33'], of:'c'}, redo_studio:'keep', set:{}}}]; await claudeWaitRetry(); await studioQueue(); }""")
         x = await page.evaluate("CLOSET.find((x) => x.id === 'c')"); px = await page.evaluate(AT, ["c", None]); print("2.", {k: x.get(k) for k in ("studio", "studioRedo", "studioBad", "photos")}, px, len(STUDIO) - n)
         assert x["studio"] == 1 and x["photos"] == 2 and x["studioRedo"] and near(px["cloth"], rgb(x["look"]["hex"])) and len(STUDIO) - n == 2
         MODE["ok"] = True; await page.evaluate("closetUpdate('c', {studioAt:0, studioErr:'', studioBad:0}); studioQueue()"); await page.wait_for_function("!STUDIO_Q", timeout=30000)
         x = await page.evaluate("CLOSET.find((x) => x.id === 'c')"); assert not x["studioRedo"] and x["studio"] == 1 and x["photos"] == 2 and not await page.evaluate("studioWanted(CLOSET.find((x) => x.id === 'c'))")
+        # 2b. Claude's own reading of the colour: at once, with the free AI used up and nothing asked; a later version's update waits
+        k, n = len(LOOKS), len(STUDIO)
+        r = await page.evaluate("""async () => { AI_OUT = Date.now() + 9e5; CWAIT = [{at:Date.now(), x:{match:{words:['zz-needs-1.33.1'], of:'d'}, look:{hex:'#b4b9bb', colour:'light cool grey', fabric:'cotton jersey', box:[500, 200, 800, 550]}, redo_studio:'keep', set:{}}}, {at:Date.now(), x:{match:{words:['zz'], app:'99.0.0', of:'a'}, set:{name:'later'}}}];
+            await claudeWaitRetry(); await new Promise((ok) => setTimeout(ok, 500)); const w = CWAIT.length; CWAIT = []; const u = studioWanted(CLOSET.find((x) => x.id === 'd')); return {w, u}; }""")
+        x = await page.evaluate("CLOSET.find((x) => x.id === 'd')"); px = await page.evaluate(AT, ["d", None]); print("2b.", r, px, x["look"])
+        assert r == {"w": 1, "u": True} and near(px["cloth"], (180, 185, 187)) and near(px["logo"], LOGO, 14) and x["studioRedo"] and len(LOOKS) == k and len(STUDIO) == n
+        await page.evaluate("AI_OUT = 0; closetUpdate('d', {studioRedo:false})")
         # 3. a checked shirt keeps its drawn colours; the report shows Claude the drawing
         same = await page.evaluate("async (u) => { const b = await (await fetch(u)).blob(); return (await studioColour(b, {solid:false, hex:'#aabbcc'})) === b; }", b64(drawn((200, 40, 40)))); assert same
         await page.evaluate("closetUpdate('c', {claude:'asked'})"); t = await page.evaluate("claudeTask()"); assert '"studio_photo":"data:image' in t and '"look":{"colour"' in t

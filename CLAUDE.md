@@ -94,6 +94,10 @@ gh api -X POST repos/IsraelToledano/Clothes/actions/workflows/claude-inbox.yml/d
 # take one back before the app picks it up:  -f "inputs[drop]=<key>"   (the run's log prints "Waiting: <key> (n pieces)")
 ```
 
+A studio photo in the wrong colour: read the shade off the owner's photo yourself (a flat, lit patch) and send
+`"look":{"hex":"#…","colour":"light cool grey…","fabric":"thin cotton jersey, matte","solid":true,"box":[y1,x1,y2,x2 in 0-1000]}`:
+the photo is recoloured on the phone at once, no AI (1.33.1); add `"redo_studio":"keep"` for a new drawing as well.
+
 The app picks it up the next time it opens. Work on report files outside the repo and never commit them.
 When you don't have a piece's id (e.g. it's still being added), put `"match": {"brand": "…", "types": ["…"], "words": ["…"]}`
 in the item instead of `"id"`: the update waits on the phone until a piece fits (since 1.24). A report sent while a piece

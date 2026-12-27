@@ -35,7 +35,7 @@
 // On the free plan Cloudflare blocks requests past that instead of charging.
 
 // Bump with the app version so a report shows whether the server was redeployed.
-const SERVER_VERSION = "1.15.0";
+const SERVER_VERSION = "1.15.1";
 const APP_ORIGIN = "https://israeltoledano.github.io";
 // Gemma 4 26B (4B active) is fast and costs about a sixth of Llama 3.3 70B per idea in the free allowance.
 const TEXT_MODEL = "@cf/google/gemma-4-26b-a4b-it";
@@ -1041,7 +1041,7 @@ async function studio(env, b, origin) {
   const prompt = `${files.length > 1 ? "Images 0 and 1 are photos" : "Image 0 is a photo"} of one piece of men's clothing (${(type || "a piece").toLowerCase()}${what ? ": " + what : ""}${more ? "; " + more : ""}). ` +
     `In the photos it may be worn by a person, hung, folded, wrinkled, badly lit or partly cut off. ` +
     `Make a professional e-commerce studio photo of ${shape === "shoes" ? "one shoe of this exact pair" : "this exact piece"} alone, ${STUDIO_POSE[shape]}, the whole piece in frame and centred, small enough to leave a wide empty margin on all four sides${shape === "bottom" ? ", from the waistband down to both hems" : ""}. ` +
-    (swatch ? `Image ${files.length} is a close-up of its cloth, cropped from the same photo: use it only to copy the colour and the weave, never as an object in the picture. ` : "") +
+    (swatch ? `Image ${files.length} is a close-up of its cloth, cropped from the same photo: use it only to copy the colour and the weave, never as an object in the picture, and ignore its creases, blur and any wavy moiré lines from the camera. ` : "") +
     `COLOUR comes first: ${seen ? `the piece is ${seen}${hex ? ` (about ${hex})` : ""}. Paint exactly this shade` : "paint exactly the shade in the photos"}, not lighter, whiter, darker, cleaner, warmer or more saturated, and don't let the background or the studio light tint it. ` +
     `FABRIC next: ${cloth ? cloth + ". Show" : "show"} the same material as in the photos, with its real weave or knit, weight, drape and sheen visible at true scale; never a smoother, shinier or plainer cloth. ` +
     `Keep everything else as in the photos too: pattern, collar, buttons, pockets, seams, wash and fading, logo (same place, size and colour) and proportions. Complete any hidden or cut-off part naturally and add nothing that isn't there. ` +

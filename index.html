@@ -1010,7 +1010,7 @@ body.working .screen{padding-top:calc(72px + var(--safe-t))}
    ideas, FLUX draws the photos, Google Shopping finds real products). It turns
    on once the access code is entered in the taste profile. Without it, ideas
    come from the SAMPLE_IDEAS list below and still adapt to your votes. */
-const APP_VERSION = "1.33.0";
+const APP_VERSION = "1.33.1";
 const DEFAULT_WORKER = "https://clothes.srul7022.workers.dev";
 const SERVER_EXPECTED = "1.8.0"; // 1.8.0: /studio, a shop's photo of a piece from your own photos // the worker/worker.js version this app was built with
 
@@ -3466,8 +3466,9 @@ function lookColour(seen, said){
   const k = Math.hypot(s[1] - a[1], s[2] - a[2]) < .05 ? .75 : .4;
   return labHex([s[0] * .6 + a[0] * .4, s[1] * k + a[1] * (1 - k), s[2] * k + a[2] * (1 - k)]);
 }
+const lookSig = (it) => "1:" + ownPhotos(it).slice(0, 2).join(",");
 async function pieceLook(it){
-  const ns = ownPhotos(it).slice(0, 2), sig = "1:" + ns.join(",");
+  const ns = ownPhotos(it).slice(0, 2), sig = lookSig(it);
   if (it.look && it.look.sig === sig) return it.look;
   if (!serverAtLeast("1.15.0") || !ns.length) return null;
   try{
@@ -4761,7 +4762,8 @@ function claudeMatch(m){
   if (!m || typeof m !== "object") return null;
   if (Array.isArray(m.or)){ for (const o of m.or){ if (o && !o.adding){ const it = claudeMatch(o); if (it) return it; } } return null; }
   if (m.adding === true && Object.keys(m).length === 1) return null;
-  if (m.piece) return CLOSET.find((it) => it.id === m.piece) || null;   // 1.33: older versions don't know it, and keep the update until they're new
+  // 1.33.1: {"of":"<id>", "app":"1.40.0", "words":["zz-needs-1.40"]} waits for that version of the app (before 1.33.1 the words, which nothing has, make it wait)
+  if (m.of){ const v = (x) => String(x || "0").split(".").reduce((t, p) => t * 1000 + (+p || 0), 0); return v(m.app) > v(APP_VERSION) ? null : CLOSET.find((it) => it.id === m.of) || null; }
   if (m.id) return CLOSET.find((it) => it.id === m.id) || null;
   const low = (v) => String(v || "").toLowerCase();
   const fits = CLOSET.filter((it) => !it.sameAs && (!m.brand || low(it.brand).includes(low(m.brand))) && (!Array.isArray(m.types) || m.types.includes(it.type))
@@ -5227,7 +5229,11 @@ async function claudeApply(){
     it.claude = "done"; it.improvedAt = Date.now(); n++; if (x.redo_studio !== true) fillNote(it, "Claude's update");
     // 1.30: "redo_studio":true takes a bad studio photo out; a new, checked one is made in its place
     // 1.33: "redo_studio":"keep": a new one is made, and the old one stays (its colour put right) until it's there
-    if (x.redo_studio === "keep" && Number.isInteger(it.studio)){ Object.assign(it, {studioRedo:true, studioFit:false, look:null, studioOff:false, studioErr:"", studioAt:0, studioBad:0}); redo = true; }
+    // 1.33.1: "look": the colour and cloth as Claude reads them from the photo; the studio photo it has is brought to that colour at once, without the AI
+    if (x.look && /^#[0-9a-f]{6}$/i.test(x.look.hex || "")){ const ns = ownPhotos(it), l = x.look, box = Array.isArray(l.box) && l.box.length === 4 && l.box.every((v) => +v >= 0 && +v <= 1000) ? l.box.map(Number) : null;
+      it.look = {sig:lookSig(it), said:l.hex.toLowerCase(), seen:"", hex:l.hex.toLowerCase(), colour:String(l.colour || "").slice(0, 90), fabric:String(l.fabric || "").slice(0, 200), solid:l.solid !== false, photo:ns[+l.photo || 0] ?? ns[0], box, by:"claude"}; it.studioFit = false; }
+    if (x.redo_studio === "keep" && Number.isInteger(it.studio)){ Object.assign(it, {studioRedo:true, studioFit:false, look:x.look ? it.look : null, studioOff:false, studioErr:"", studioAt:0, studioBad:0}); redo = true; }
+    if (x.look && it.look && x.redo_studio !== true) await studioRight(it).catch(() => {});
     if (x.redo_studio === true && Number.isInteger(it.studio)){ await photoDrop(it, it.studio, {studioOff:false, studioErr:"", studioAt:0, studioBad:0, studioV:0}); redo = true; }
   }
   save("closet", CLOSET); cloudDirty(); S.cupd = null; claudeTask().then((t) => { S.claudeTask = t; });
