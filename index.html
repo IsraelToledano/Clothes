@@ -1018,7 +1018,7 @@ body.working .screen{padding-top:calc(72px + var(--safe-t))}
    ideas, FLUX draws the photos, Google Shopping finds real products). It turns
    on once the access code is entered in the taste profile. Without it, ideas
    come from the SAMPLE_IDEAS list below and still adapt to your votes. */
-const APP_VERSION = "1.35.2";
+const APP_VERSION = "1.35.3";
 const DEFAULT_WORKER = "https://clothes.srul7022.workers.dev";
 const SERVER_EXPECTED = "1.8.0"; // 1.8.0: /studio, a shop's photo of a piece from your own photos // the worker/worker.js version this app was built with
 
@@ -3520,20 +3520,41 @@ async function studioColour(blob, look){
   const add = (i) => { if (!out[i] && flat(i)){ out[i] = 1; q[n++] = i; } };
   for (let x = 0; x < w; x++){ add(x); add((h - 1) * w + x); } for (let y = 0; y < h; y++){ add(y * w); add(y * w + w - 1); }
   while (n){ const i = q[--n], x = i % w; if (x) add(i - 1); if (x < w - 1) add(i + 1); if (i >= w) add(i - w); if (i < N - w) add(i + w); }
-  const lab = new Float32Array(N * 3), l = [[], [], []]; let inside = 0;
-  for (let i = 0; i < N; i++) if (!out[i]){ const c = toLab(d[i * 4], d[i * 4 + 1], d[i * 4 + 2]); lab.set(c, i * 3); inside++; if (i % 7 === 0) c.forEach((v, k) => l[k].push(v)); }
+  const lab = new Float32Array(N * 3), B = toLab(...bg); let inside = 0;
+  for (let i = 0; i < N; i++){ lab.set(toLab(d[i * 4], d[i * 4 + 1], d[i * 4 + 2]), i * 3); if (!out[i]) inside++; }
+  const cloth = (o) => { const l = [[], [], []]; for (let i = 0; i < N; i += 7) if (!o[i]) for (let k = 0; k < 3; k++) l[k].push(lab[i * 3 + k]); return l.map((v) => midOf(v)); };
   if (inside < N * .06 || inside > N * .97) return blob;
-  const m = l.map((v) => midOf(v)), t = hexLab(look.hex); if (labFar(m, t) < .012) return blob;
+  // 1.35.3: the piece's shadow belongs to the background (recoloured, it was a light line around the piece): the background's
+  // own hue, getting darker little by little, never over a step like the piece's edge. A grey piece as light as its own shadow has
+  // no such step: then the server cuts the piece out (Cloudflare Images, no AI allowance) and that says what's piece.
+  const m0 = cloth(out), far0 = Math.hypot(m0[1] - B[1], m0[2] - B[2]), near = Math.max(.012, far0 * .45), sh = out.slice(); let left = inside; n = 0;
+  const go = (i, j) => { if (!sh[j] && Math.abs(lab[j * 3] - lab[i * 3]) < .02 && lab[j * 3] < B[0] + .03 && Math.hypot(lab[j * 3 + 1] - B[1], lab[j * 3 + 2] - B[2]) < near){ sh[j] = 1; left--; q[n++] = j; } };
+  for (let i = 0; i < N; i++) if (out[i]) q[n++] = i;
+  while (n){ const i = q[--n], x = i % w; if (x) go(i, i - 1); if (x < w - 1) go(i, i + 1); if (i >= w) go(i, i - w); if (i < N - w) go(i, i + w); }
+  let cut = null;
+  if (left > inside * .5) out.set(sh);
+  else if (cut = await cutMask(blob, w, h).catch(() => null)) for (let i = 0; i < N; i++) out[i] = cut[i * 4 + 3] < 40 ? 1 : 0;
+  const m = cloth(out), hue = Math.hypot(m[1] - B[1], m[2] - B[2]), t = hexLab(look.hex); if (labFar(m, t) < .012) return blob;
   const kL = Math.min(1.7, Math.max(.55, t[0] / Math.max(.05, m[0]))), da = t[1] - m[1], db = t[2] - m[2], soft = (v, a, b) => v <= a ? 1 : v >= b ? 0 : 1 - (v - a) / (b - a);
   for (let i = 0; i < N; i++) if (!out[i]){
     const L = lab[i * 3], a = lab[i * 3 + 1], b = lab[i * 3 + 2];
     // how much of the piece's edge this pixel is (no line of the old colour around it), and how much it is the cloth
     const x = i % w; let e = 0; for (const j of [x ? i - 1 : i, x < w - 1 ? i + 1 : i, i >= w ? i - w : i, i < N - w ? i + w : i]) e += out[j];
-    const k = soft(Math.hypot(a - m[1], b - m[2]), .045, .1) * soft(Math.abs(L - m[0]), .26, .4) * (1 - e * .2); if (k <= 0) continue;
+    const k = soft(Math.hypot(a - m[1], b - m[2]), .045, .1) * soft(Math.abs(L - m[0]), .26, .4) * (1 - e * .2)
+      // what's left of the shadow at the piece's edge: by how far its hue is from the background's toward the cloth's
+      * (hue > .02 ? 1 - soft(((a - B[1]) * (m[1] - B[1]) + (b - B[2]) * (m[2] - B[2])) / (hue * hue), .25, .6) : 1) * (cut ? cut[i * 4 + 3] / 255 : 1); if (k <= 0) continue;
     const c = fromLab(Math.min(1, L * (1 + (kL - 1) * k)), a + da * k, b + db * k); for (let z = 0; z < 3; z++) d[i * 4 + z] = c[z];
   }
   p.g.putImageData(im, 0, 0);
   return await new Promise((ok) => p.c.toBlob(ok, "image/jpeg", .92));
+}
+// The piece in a drawing, as the server cuts it out: its transparency, pixel by pixel; null when that isn't a sensible piece.
+async function cutMask(blob, w, h){
+  if (!aiOn() || !serverAtLeast("1.14.0")) return null;
+  const m = await createImageBitmap(await cutFetch(blob)), c = document.createElement("canvas"); c.width = w; c.height = h;
+  const g = c.getContext("2d", {willReadFrequently:true}); g.drawImage(m, 0, 0, w, h); const d = g.getImageData(0, 0, w, h).data;
+  let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 127) n++;
+  return n > w * h * .06 && n < w * h * .9 ? d : null;
 }
 // The made photo next to your own photo of the piece: one piece, whole, no person, the same piece?
 async function studioCheck(it, blob, cutFrom){

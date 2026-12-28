@@ -74,6 +74,11 @@ On the phone, tap the version badge next to the logo (or **Update app** in the t
 
 AI-drawn photos on the free plan were too generic and too slow, so Drape shows real products: real photos, prices and links.
 
+### 1.35.3: no light line around a recoloured piece
+
+- `studioColour` took the soft shadow around a drawn piece for cloth and lightened it (seen live). The shadow now counts as background.
+  A grey piece in the shade of its own shadow is told apart with the free cut-out (`cutMask`).
+
 ### 1.35.2 (server 1.16.2): good drawings no longer refused
 
 - The check refused a whole, good drawing as "cut off" because the owner's own photo of the piece was (seen live). It's told to judge only

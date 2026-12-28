@@ -12,9 +12,12 @@ CLOTH, LOGO = (150, 158, 160), (25, 32, 80)
 own = Image.new("RGB", (900, 1200), (90, 70, 50)); d = ImageDraw.Draw(own); d.rectangle((100, 150, 800, 1150), fill=CLOTH); d.rectangle((560, 350, 640, 430), fill=LOGO)
 def drawn(c):   # what the model draws: too white and warm, with a fold and the logo
     m = Image.new("RGB", (864, 1152), (246, 245, 243)); g = ImageDraw.Draw(m); g.rectangle((180, 200, 690, 950), fill=c); g.rectangle((400, 300, 420, 900), fill=tuple(int(v * .85) for v in c)); g.rectangle((560, 350, 620, 410), fill=LOGO); return jpg(m)
-LOOKS, STUDIO, CHECKS = [], [], []; MODE = {"solid": True, "ok": True, "gone": False}
+LOOKS, STUDIO, CHECKS, CUTS = [], [], [], []; MODE = {"solid": True, "ok": True, "gone": False}
 async def ai(route):
     r = route.request
+    if "/cutout" in r.url:
+        CUTS.append(1); m = Image.new("RGBA", (675, 900), (0, 0, 0, 0)); ImageDraw.Draw(m).polygon([(x * 675 / 864, y * 900 / 1152) for x, y in [(300, 140), (560, 140), (700, 220), (820, 460), (720, 510), (680, 430), (680, 1000), (180, 1000), (180, 430), (140, 510), (40, 460), (160, 220)]], fill=(150, 152, 155, 255)); f = io.BytesIO(); m.save(f, "PNG")
+        return await route.fulfill(status=200, headers={**H, "Content-Type": "image/png"}, body=f.getvalue())
     if "/piece-look" in r.url:
         LOOKS.append(json.loads(r.post_data)); return await route.fulfill(status=200, headers=H, body=json.dumps({"photo": 0, "box": [500, 200, 800, 550], "hex": "#a4acae", "colour": "light cool grey with a faint green tint", "fabric": "thin smooth cotton jersey, matte", "solid": MODE["solid"]}))
     if "/studio-check" in r.url: CHECKS.append(json.loads(r.post_data)); return await route.fulfill(status=200, headers=H, body=json.dumps({"ok": MODE["ok"], "problems": [] if MODE["ok"] else ["a different shade"]}))
@@ -60,6 +63,15 @@ async def main():
         # 3. a checked shirt keeps its drawn colours; the report shows Claude the drawing
         same = await page.evaluate("async (u) => { const b = await (await fetch(u)).blob(); return (await studioColour(b, {solid:false, hex:'#aabbcc'})) === b; }", b64(drawn((200, 40, 40)))); assert same
         await page.evaluate("closetUpdate('c', {claude:'asked'})"); t = await page.evaluate("claudeTask()"); assert '"studio_photo":"data:image' in t and '"look":{"colour"' in t
+        # 3b. (1.35.3) the shadow around a drawn piece isn't lightened with it (it was a light line all around); a grey piece in the
+        # shade of its own shadow is told apart with the cut-out, asked only then
+        TEE = """async ([cloth, hex]) => { const c = document.createElement("canvas"); c.width = 864; c.height = 1152; const g = c.getContext("2d", {willReadFrequently:true}); g.fillStyle = "#cbccca"; g.fillRect(0, 0, 864, 1152); g.shadowColor = "rgba(60,62,64,.75)"; g.shadowBlur = 60; g.shadowOffsetY = 14; g.fillStyle = cloth;
+      g.beginPath(); [[300, 140], [560, 140], [700, 220], [820, 460], [720, 510], [680, 430], [680, 1000], [180, 1000], [180, 430], [140, 510], [40, 460], [160, 220]].forEach(([x, y]) => g.lineTo(x, y)); g.closePath(); g.fill();
+      const b = await new Promise((r) => c.toBlob(r, "image/jpeg", .95)), o = await studioColour(b, { solid: true, hex }), was = await photoCanvas(b, 1200), now = await photoCanvas(o, 1200), px = (q, x, y) => [...q.g.getImageData(x, y, 1, 1).data].slice(0, 3); let halo = 0;
+      for (let k = 6; k < 60; k += 2) for (const [x, y] of [[430, 1000 + k], [180 - k, 800], [680 + k, 800], [430, 140 - k]]) halo = Math.max(halo, px(now, x, y)[1] - px(was, x, y)[1]);
+      return { halo, cloth: labHex(toLab(...px(now, 430, 600))), off: +labFar(toLab(...px(now, 430, 600)), hexLab(hex)).toFixed(3), edge: px(now, 676, 800), same: o === b, url: await new Promise((r) => { const f = new FileReader(); f.onload = () => r(f.result); f.readAsDataURL(o); }) }; }"""
+        for cloth, hx, cuts in (("#283046", "#5a6478", 0), ("#ececea", "#e4e0d6", 0), ("#b8a594", "#c6b4a4", 0), ("#96989b", "#bec4c4", 1)):
+            CUTS.clear(); r = await page.evaluate(TEE, [cloth, hx]); open(OUT + "tee-" + cloth[1:] + ".jpg", "wb").write(base64.b64decode(r.pop("url").split(",")[1])); print("3b.", cloth, r, len(CUTS)); assert r["halo"] <= 8 and r["off"] < .02 and not r["same"] and len(CUTS) == cuts
         # 4. an older server: drawn as before, nothing asked
         k = len(LOOKS); await page.evaluate("AI.health.version = '1.14.1'; closetUpdate('d', {look:null}); pieceLook(CLOSET.find((x) => x.id === 'd'))"); assert len(LOOKS) == k
         assert not errs, errs; print("OK"); await b.close()
