@@ -35,9 +35,8 @@ async def main():
         f = await page.evaluate("FILL[0]"); l = await page.evaluate(L); print("2.", f, l, N)
         wait = await page.evaluate("(AI_OUT - Date.now()) / 60000"); assert 0 < wait <= 60, 'tried again within the hour, not at the next midnight'
         assert [x["name"] for x in f["done"]] == ["Navy linen trousers"] and f["left"] == 5 and f["out"] and N["studio"] == 2 and "when the free AI is back" in l[0]
-        await page.evaluate("ACTIONS.closet()"); await page.wait_for_timeout(400); await page.click('[data-act="fill-open"]'); await page.click('[data-act="fill-log"]'); await page.wait_for_timeout(200)
-        t = await page.inner_text(".fill"); print("3.", t[:260].replace("\n", " / ")); assert "5 of 7 pieces" in t and "Black cords" in t and "Studio photo: Navy linen trousers" in t and "5 left when the day's share of the free AI was used up" in t
-        await page.locator(".fill").scroll_into_view_if_needed(); await page.locator(".fill").screenshot(path=OUT + "v131-fill.png")
+        await page.evaluate("ACTIONS.closet()"); await page.wait_for_timeout(400); rep = await page.evaluate("askSnapshot()"); assert "STILL TO FILL IN: 5" in rep and "Black cords" in rep and "Navy linen trousers" in rep
+        c = await page.locator(".c-care h2").all_inner_texts(); after = await page.evaluate("[...document.querySelector('.cl-cols').parentElement.children].slice([...document.querySelector('.cl-cols').parentElement.children].indexOf(document.querySelector('.cl-cols')) + 1).map((x) => x.className)"); print("3. below the photos:", c, after); assert c == ["Backup"] and after == ["c-care"], "1.35.4: only the backup below the photos"
         # the next day: on from there
         N["limit"] = 99
         await page.evaluate("localStorage.removeItem('clothes:ai-out'); AI_OUT = 0; save('studio-day', {}); FILL[0].d = '2020-01-01'; save('fill', FILL)"); await page.evaluate("studioQueue()"); await page.wait_for_timeout(700)

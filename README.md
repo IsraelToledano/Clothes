@@ -74,6 +74,19 @@ On the phone, tap the version badge next to the logo (or **Update app** in the t
 
 AI-drawn photos on the free plan were too generic and too slow, so Drape shows real products: real photos, prices and links.
 
+### 1.35.4: a tidier closet
+
+- **Photos line up**: the closet is rows of two, both photos of a row at the same height, so tops, bottoms and names are level
+  (`closetRows`); each piece stands next to the one closest to it in shape. Still no frames. In a look, the two columns start and end
+  on the same lines (`packLook`).
+- **AI photos on a grey, shaded background** couldn't be trimmed (`tightBox` needs a plain one), so they stood as grey boxes with a
+  small piece in each. The server now cuts the piece out (`boxQueue` / `boxOut`: the free `/cutout`, no AI allowance, once a photo,
+  three tries), and it's trimmed like the rest. The photo itself is kept. The report lists photos still with their background.
+- **Edit the look**: a cross on every chosen piece; a tap takes it off. The rows and the page no longer jump when a piece is added.
+- **Below the photos there's only Backup.** "Still to fill in", its log and the Claude section (with "Paste a block") are gone from the
+  screen; what's missing is still in the report. Claude's updates come in by themselves; that note is now at the top.
+- The round Claude button sits in the bottom corner; pages and sheets leave room for it at their end. It can still be dragged.
+
 ### 1.35.3: no light line around a recoloured piece
 
 - `studioColour` took the soft shadow around a drawn piece for cloth and lightened it (seen live). The shadow now counts as background.
@@ -93,7 +106,7 @@ AI-drawn photos on the free plan were too generic and too slow, so Drape shows r
 ### 1.35: a cleaner page for a piece
 
 - **Send to Claude is one round button over every screen** (`askFabInit`, outside `#app`), sheets and full-screen photos included.
-  Drag it to either side: it stays there (`clothes:ask-at`). On a piece's page it sends that piece first. It's gone from the headers,
+  Drag it to either side: it stays there (`clothes:ask-at2`). On a piece's page it sends that piece first. It's gone from the headers,
   the piece's page and the closet's list, and it isn't in the report's picture.
 - **One photo button, "Studio photo"**: draws now if the free AI is there; if it isn't, or the drawing isn't good, the piece waits for
   the next night. A second tap takes it off the list. "Bad photo" is gone.

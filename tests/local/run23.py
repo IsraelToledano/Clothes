@@ -59,12 +59,12 @@ async def main():
         pieces = json.loads(task[len("PIECES: "):]); print("3. report task:", pieces[0]["name"], pieces[0]["brand"], pieces[0]["size"], "| photo", len(pieces[0]["photo"]), "chars")
         assert pieces[0]["photo"].startswith("data:image/jpeg;base64,") and "CLAUDE TASK" in snap
         await page.click('[data-act="closet-close"]'); await page.wait_for_timeout(200)
-        assert await page.locator('[aria-label="Claude"]').count() == 1
+        assert await page.locator(".c-care-row").count() == 1
         await page.screenshot(path=OUT + "d1-closet.png")
         # 4. Claude's answer, pasted
         upd = {"kind": "drape-closet-update", "packshots": True, "person": "Me", "items": [{"id": iid, "set": {"name": "New Balance 990v6 Grey", "brand": "New Balance", "model": "990v6 (M990GL6)", "colour": "grey", "fabric": "pigskin suede and mesh", "details": ["ENCAP midsole", "made in USA"]}, "info": "The sixth 990, released in 2022; made in the USA.", "links": [{"title": "New Balance", "url": "https://www.newbalance.com/pd/made-in-usa-990v6/M990V6-40366.html"}], "photos": ["https://nb.example/990v6-side.jpg", "https://nb.example/990v6-top.jpg", "https://nb.example/blocked-1.jpg"]}]}
         await page.evaluate("(t) => navigator.clipboard.writeText(t)", "Here you go:\n```json\n" + json.dumps(upd) + "\n```")
-        await page.click('[data-act="claude-paste"]'); await page.wait_for_selector('[data-act="claude-apply"]', timeout=4000); await page.wait_for_timeout(300)
+        await page.evaluate("navigator.clipboard.readText().then(claudePaste)"); await page.wait_for_selector('[data-act="claude-apply"]', timeout=4000); await page.wait_for_timeout(300)
         diff = await page.locator(".cu-diff li").all_inner_texts(); print("4. update shows:", [x.replace("\n", " ") for x in diff])
         await page.screenshot(path=OUT + "d2-update.png")
         await page.click('[data-act="claude-apply"]'); await page.wait_for_function("!S.cupd", timeout=8000); await page.wait_for_timeout(500)

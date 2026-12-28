@@ -66,7 +66,7 @@ async def main():
             x, y = await mid(sel); await touch("touchStart", x, y); await page.wait_for_timeout(ms); seen = await page.locator("#peek").count(); await touch("touchEnd"); await page.wait_for_timeout(500); return seen
         peek = lambda: page.locator("#peek").count()
         await page.click('[data-act="td-edit"]'); await page.wait_for_selector(".td-edit"); await page.wait_for_timeout(500)
-        assert "Hold a photo" in await page.inner_text(".td-edit")
+        assert "Hold it to see it bigger" in await page.inner_text(".td-edit")
         # 1. the shoes: cut to the piece, in the plate and in the row; so are the other pieces (1.32)
         sh = await page.evaluate("""() => { const f = (q) => { const i = document.querySelector(q), r = i.getBoundingClientRect(), k = Math.min(r.width / i.naturalWidth, r.height / i.naturalHeight); return {nat:[i.naturalWidth, i.naturalHeight], shown:[Math.round(i.naturalWidth * k), Math.round(i.naturalHeight * k)]}; };
           return {plate:f('.td-edit .pl-shoes img'), tile:f('.te-pc[data-v="nb"] img'), shirt:f('.te-pc[data-v="hm"] img'), same:cover(CLOSET.find((x) => x.id === 'hm')) === document.querySelector('.te-pc[data-v="hm"] img').src}; }""")

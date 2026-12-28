@@ -37,6 +37,21 @@ for (const [name, cloth, hex] of [["navy", "#283046", "#5a6478"], ["grey", "#969
   if (r.url) fs.writeFileSync(path.join(OUT, "cut-tee-" + name + ".jpg"), Buffer.from(r.url.split(",")[1], "base64"));
   delete r.url; rows.push({ tee: name, ...r });
 }
+// 1.35.4: a photo on a grey background that shades from side to side: the app gets the piece out of it by itself (boxQueue)
+for (const [name, cloth, from] of [["navy tee", "#283046"], ["white tee", "#f1f0ec"], ["grey tee", "#96989b"], ["shoes", "", "cut-shoes-from.jpg"], ["knitwear", "", "cut-knitwear-from.jpg"]]) {
+  const src = from && fs.existsSync(path.join(OUT, from)) ? "data:image/jpeg;base64," + fs.readFileSync(path.join(OUT, from)).toString("base64") : ""; if (from && !src) continue;
+  const r = await page.evaluate(async ([cloth, src]) => { try {
+    const c = document.createElement("canvas"); c.width = 864; c.height = 1152; const g = c.getContext("2d"), l = g.createLinearGradient(0, 0, 864, 1152); l.addColorStop(0, "#e2e1de"); l.addColorStop(1, "#a9a8a5"); g.fillStyle = l; g.fillRect(0, 0, 864, 1152);
+    if (src) { const im = await createImageBitmap(await (await fetch(src)).blob()), k = Math.min(620 / im.width, 820 / im.height); g.globalCompositeOperation = "multiply"; g.drawImage(im, 432 - im.width * k / 2, 576 - im.height * k / 2, im.width * k, im.height * k); }
+    else { g.shadowColor = "rgba(60,62,64,.6)"; g.shadowBlur = 50; g.shadowOffsetY = 14; g.fillStyle = cloth; g.beginPath(); [[340, 300], [520, 300], [620, 350], [700, 520], [630, 560], [600, 500], [600, 850], [260, 850], [260, 500], [230, 560], [160, 520], [240, 350]].forEach(([x, y]) => g.lineTo(x, y)); g.closePath(); g.fill(); }
+    const b = await new Promise((r) => c.toBlob(r, "image/jpeg", .93)), k = "live|x|0", plain = !!(await tightPhoto(b)); await IDB.put(k, b); imgForget(k); await tightLoad(k); const queued = BOXED.has(k); await boxQueue();
+    const t = await IDB.get(k + "|t2"); if (!t.blob) return { plain, queued, out: null, err: S.boxErr || "", tries: t.no || 0 };
+    const m = await createImageBitmap(t.blob), d = document.createElement("canvas"); d.width = m.width; d.height = m.height; const q = d.getContext("2d"); q.drawImage(m, 0, 0);
+    return { plain, queued, out: m.width + "x" + m.height, ratio: +t.r.toFixed(2), corner: [...q.getImageData(2, m.height - 3, 1, 1).data].slice(0, 3), mid: [...q.getImageData(m.width >> 1, m.height >> 1, 1, 1).data].slice(0, 3), url: d.toDataURL("image/jpeg", .9), was: c.toDataURL("image/jpeg", .8) };
+  } catch (e) { return { err: e.message }; } }, [cloth, src]);
+  for (const x of ["url", "was"]) { if (r[x]) fs.writeFileSync(path.join(OUT, "box-" + name.replace(" ", "-") + (x === "was" ? "-from" : "") + ".jpg"), Buffer.from(r[x].split(",")[1], "base64")); delete r[x]; }
+  rows.push({ boxed: name, wants: cloth, ...r });
+}
 await b.close(); srv.close();
 const md = "# Drape cut-outs, live: " + new Date().toISOString() + "\nServer: " + server + "\n" + rows.map((r) => JSON.stringify(r)).join("\n") + "\n";
 fs.writeFileSync(path.join(OUT, "summary.md"), md); console.log(md);
