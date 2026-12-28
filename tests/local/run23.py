@@ -53,7 +53,7 @@ async def main():
         # 3. Mark it for Claude: the report carries the task with a small photo
         iid = await page.evaluate("CLOSET[0].id")
         await page.click(f'[data-act="closet-open"][data-v="{iid}"]'); await page.wait_for_selector("#ci-t")
-        assert "Send to Claude" in await page.inner_text(".pc-acts") and "when you send the report" in await page.inner_text(".pc-claude"), "nothing to mark: it goes to Claude by itself"
+        assert "Claude" not in await page.inner_text(".sheet") and await page.locator("#askFab").count() == 1, "1.35: sending is the round button, not on the piece's page"
         await page.wait_for_function("S.claudeTask && S.claudeTask.includes('PIECES')", timeout=5000)
         snap = await page.evaluate("askSnapshot()"); task = [l for l in snap.split("\n") if l.startswith("PIECES:")][0]
         pieces = json.loads(task[len("PIECES: "):]); print("3. report task:", pieces[0]["name"], pieces[0]["brand"], pieces[0]["size"], "| photo", len(pieces[0]["photo"]), "chars")
@@ -76,11 +76,11 @@ async def main():
         await page.click(f'[data-act="closet-open"][data-v="{iid}"]'); await page.wait_for_selector("#ci-t"); await page.wait_for_timeout(500)
         assert await page.locator(".pc-gal img").count() == 3 and await page.locator(".pc-web img").count() == 1; await page.screenshot(path=OUT + "d3-item.png")
         ab = await page.locator(".about-it").bounding_box(); fld = await page.locator('details.pc-edit').bounding_box(); print("   About it at", round(ab["y"]), "above the fields at", round(fld["y"])); assert ab["y"] < fld["y"]
-        about = await page.inner_text(".about-it"); model = await page.inner_text(".pc-model"); assert "990v6 (M990GL6)" in model and "sixth 990" in about
+        assert await page.locator(".about-it a").count() == 0; await page.click('[data-act="closet-about"]'); assert await page.locator(".about-it a").count() == 1 and await page.locator(".about-it li").count() == 2; about = await page.inner_text(".about-it"); model = await page.inner_text(".pc-model"); assert "990v6 (M990GL6)" in model and "sixth 990" in about
         await page.click('.pc-web button'); await page.wait_for_selector(".lightbox"); assert "Make it the main photo" in await page.inner_text(".lightbox"); await page.screenshot(path=OUT + "d3b-lightbox.png")
         await page.click(".lightbox"); await page.wait_for_timeout(200); assert await page.locator(".lightbox").count() == 0
         print("   pending", await page.evaluate("claudePending().map((x) => x.id)"), "send buttons", await page.locator('.c-care [data-act="ask-report"]').count()); assert await page.evaluate("claudePending().length") == 0 and await page.locator('.c-care [data-act="ask-report"]').count() == 0
-        await page.click('[data-act="closet-claude-send"]'); await page.wait_for_timeout(1500)
+        await page.click("#askFab"); await page.wait_for_timeout(1500)
         assert await page.evaluate("claudePending().map(x => x.id)") == [iid]; print("   done, then 'Improve again' puts it back in line")
         # thirteen pieces: all in one report (1.30)
         task = await page.evaluate("async () => { for (let k = 0; k < 12; k++) CLOSET.push({id:'z' + k, name:'Piece ' + k, type:'Shirts', photos:0}); const t = await claudeTask(); CLOSET = CLOSET.filter(x => !x.id.startsWith('z')); return t; }")

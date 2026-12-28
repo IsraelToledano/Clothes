@@ -196,8 +196,6 @@ a.cta{text-decoration:none}
 .brand{display:flex;align-items:center;gap:10px;min-width:0}
 .ver{height:30px;border-radius:15px;border:1px solid var(--line);background:var(--card);color:var(--muted);font-family:var(--mono);font-size:12px;padding:0 10px;display:inline-flex;align-items:center;gap:6px;flex:none}
 .ver svg{width:13px;height:13px}
-.ask-btn{color:var(--accent);border-color:var(--accent)}
-.ask-btn.ready{width:auto;padding:0 16px;font-size:14px;font-weight:700;background:var(--accent);color:#fff}
 .ask-msg{position:fixed;left:50%;transform:translateX(-50%);top:calc(64px + var(--safe-t));z-index:70;background:var(--ink);color:#fff;font-size:14px;padding:10px 16px;border-radius:14px;max-width:calc(100% - 32px);text-align:center;display:none;box-shadow:0 4px 16px rgba(0,0,0,.18)}
 .ask-msg.show{display:block}
 .small-note .link-btn{min-height:0;padding:0;font-size:13px;color:var(--muted)}
@@ -547,8 +545,6 @@ textarea::placeholder,input::placeholder{color:#9A958F}
 .tchip{border-radius:0}
 .ver{border:0;border-radius:0;background:transparent;font-family:var(--body);font-size:11.5px;letter-spacing:.04em;padding:0}
 .badge{background:#000;border-radius:0;font-family:var(--body)}
-.ask-btn,.ask-btn.ready{border-radius:0}
-.ask-btn.ready{background:#000;color:#fff}
 .dot.on{background:#000}
 .about-line{font-size:13.5px}
 .small-note{font-size:12.5px}
@@ -582,12 +578,21 @@ textarea::placeholder,input::placeholder{color:#9A958F}
 .sv-s{font-size:12px;color:var(--muted)}
 .sv-b{font-size:10.5px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#000;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sv-flag{border-radius:0;background:#000}
-/* 1.34: marked for a new photo in the next night run */
-.dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:#C8102E;flex:none}
-.sv-card{position:relative}
-.sv-card > .dot{position:absolute;top:2px;right:2px;width:15px;height:15px;border:2px solid var(--bg);z-index:1}
-.c-note .dot{align-self:flex-start;margin-top:4px}
-.pc-acts button .dot{margin:0 3px}
+/* 1.35: a clock on every piece whose photo is on its way: never made, or made and not good */
+.sv-card,.pc-gal{position:relative}
+.clk{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg)}
+.clk svg{width:18px;height:18px}
+.sv-card > .clk{position:absolute;top:6px;right:6px;z-index:1}
+.c-note span.clk{flex:none}
+.c-note .clk svg{width:18px;height:18px}
+.pc-wait{display:flex;align-items:center;gap:12px;margin:0;font-size:14.5px;line-height:1.4}
+/* 1.35: send to Claude, one round button over every screen; it can be dragged out of the way */
+#askFab{position:fixed;z-index:93;right:14px;bottom:calc(212px + var(--safe-b));width:52px;height:52px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg);box-shadow:0 0 0 1.5px var(--bg),0 4px 18px rgba(40,30,15,.28);font:500 14px var(--body);touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#askFab svg{width:24px;height:24px}
+#askFab.ready{box-shadow:0 0 0 1.5px var(--bg),0 0 0 4px var(--ink)}
+#askFab:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.about-it .clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.about-it .link-btn{align-self:flex-start;min-height:32px;padding:0}
 .cf span{font-family:var(--body);letter-spacing:.02em;text-transform:none;font-size:12px}
 .cf input,.cf select,.cf textarea{border-radius:0;border:0;border-bottom:1px solid var(--line);background:transparent;padding:8px 0;min-height:40px}
 .cadd{border-radius:0}
@@ -736,10 +741,7 @@ textarea::placeholder,input::placeholder{color:#7E7973}
 .pc-acts{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);border-left:1px solid var(--line)}
 .pc-acts button{display:flex;align-items:center;gap:10px;min-height:54px;padding:0 14px;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff;color:#000;font-size:14px;text-align:left}
 .pc-acts svg{width:18px;height:18px;flex:none}
-.pc-claude{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13.5px;color:var(--muted)}
-div.pc-claude{flex-direction:column;align-items:stretch;gap:10px;font-size:14px;line-height:1.45}
-.pc-acts .pc-send{grid-column:1/-1}
-.pc-claude .link-btn{min-height:32px;padding:0;font-size:13.5px}
+.pc-acts small{display:block;font-size:12.5px;font-weight:400;color:var(--muted)}
 details.pc-edit{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 details.pc-edit summary{min-height:52px;font-size:14.5px;color:#000;list-style:none;display:flex;justify-content:space-between;align-items:center}
 details.pc-edit summary::-webkit-details-marker{display:none}
@@ -1016,7 +1018,7 @@ body.working .screen{padding-top:calc(72px + var(--safe-t))}
    ideas, FLUX draws the photos, Google Shopping finds real products). It turns
    on once the access code is entered in the taste profile. Without it, ideas
    come from the SAMPLE_IDEAS list below and still adapt to your votes. */
-const APP_VERSION = "1.34.0";
+const APP_VERSION = "1.35.0";
 const DEFAULT_WORKER = "https://clothes.srul7022.workers.dev";
 const SERVER_EXPECTED = "1.8.0"; // 1.8.0: /studio, a shop's photo of a piece from your own photos // the worker/worker.js version this app was built with
 
@@ -1184,6 +1186,7 @@ const ICON = {
   thumb: sv('<path d="M7 10v11H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1h3z"/><path d="M7 10l4-8a3 3 0 0 1 3 3v4h5.5a2 2 0 0 1 2 2.3l-1.4 8A2 2 0 0 1 18.1 21H7"/>'),
   heart: sv('<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/>', {fill:"currentColor", w:1.5}),
   bag: sv('<path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/>'),
+  clock: sv('<circle cx="12" cy="12" r="9"/><path d="M12 6.8V12l3.4 2.2"/>'),
   sliders: sv('<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>'),
   image: sv('<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>', {w:1.6}),
   later: sv('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
@@ -2445,7 +2448,7 @@ function renderDetail(){
   const specs = [["Colour", i.colour], ["Fabric", i.fabric], ["Fit", i.fit], ["Kind", i.kind && i.kind !== i.fabric && i.kind !== i.type ? i.kind : ""]].filter((x) => x[1]);
   const src = (u, w) => esc(pr ? sized(u, w) : u);
   return `<div class="detail" id="detail" data-id="${esc(i.id)}" role="dialog" aria-modal="true" aria-labelledby="dt-t" tabindex="-1"><div class="dt${card ? "" : " nobar"}">
-    <div class="dt-top"><button type="button" class="icon-btn" data-act="dt-close" aria-label="Back">${ICON.back}</button>${askBtn().replace(' id="askFab"', "")}</div>
+    <div class="dt-top"><button type="button" class="icon-btn" data-act="dt-close" aria-label="Back">${ICON.back}</button></div>
     <div class="dt-gal">
       <div class="dt-photos" id="dtPhotos">${n ? photos.map((u, j) => `<button type="button" class="dt-ph" data-act="zoom" data-v="${j}" aria-label="Photo ${j + 1} of ${n}: open it full screen to zoom in"><img src="${src(u, 900)}" alt="" draggable="false"${j > 1 ? ' loading="lazy"' : ""}${pr ? "" : ' crossorigin="anonymous"'}></button>`).join("") : `<div class="dt-ph"><div class="ph">${ICON.image}<span class="mono-label">No photo</span></div></div>`}</div>
       ${n ? `<span class="dt-count" id="dtCount">${ICON.zoom}<span>${k + 1} / ${n}</span></span>` : ""}
@@ -3425,7 +3428,8 @@ const studioOn = () => aiOn() && serverAtLeast("1.8.0");
 // Your own photos of a piece: not the shop photos Claude kept, not the label, not the studio photo.
 function ownPhotos(it){
   const not = new Set([...(it.web || []), ...(it.labels || []), Number.isInteger(it.studio) ? it.studio : -1]);
-  return Array.from({length:it.photos || 0}, (_, n) => n).filter((n) => !not.has(n));
+  const own = Array.from({length:it.photos || 0}, (_, n) => n).filter((n) => !not.has(n)), read = own.filter((n) => !(it.newPh || []).includes(n));
+  return read.length ? read : own;   // one just added may be a label: not drawn from until it's been looked at
 }
 function studioWanted(it){
   // not when you removed one: then only the button on its page makes another.
@@ -3731,6 +3735,8 @@ const nightSave = (x) => { Object.assign(NIGHT, x); save("night", NIGHT); };
 const nightOn = () => cloudOn() && serverAtLeast("1.16.0") && (!NIGHT.since || Date.now() - Math.max(NIGHT.last, NIGHT.since) < 48 * 3600e3);
 const nightSig = (it) => lookSig(it) + ":" + (it.redoAt || 0);
 const nightWanted = (it) => !it.sameAs && ownPhotos(it).length > 0 && it.nightNo !== nightSig(it) && (!!it.studioRedo || (!it.studioOff && !packN(it).length && !Number.isInteger(it.studio) && coverN(it) < 0));
+// 1.35: its photo is on its way (the clock): never made yet, or made and not good.
+const photoWaits = (it) => !it.sameAs && aiOn() && (!!it.studioRedo || (nightOn() ? nightWanted(it) : studioOn() && !hasPic(it) && studioWanted(it)) || (!hasPic(it) && cutWanted(it)));
 const nightRank = (it) => it.studioRedo ? 0 : hasPic(it) ? 2 : 1;
 async function nightCall(path, o){
   const r = await fetch(workerBase() + path + (path.includes("?") ? "&" : "?") + "person=" + encodeURIComponent(person().name), Object.assign({cache:"no-store"}, o, {headers:Object.assign({"X-Drape-Code":AI.code}, (o || {}).headers)}));
@@ -3785,13 +3791,13 @@ async function nightTake(it, r){
   const cur = CLOSET.find((x) => x.id === it.id); if (!cur) return false;
   await studioKeep(cur, await studioColour(raw, cur.look).catch(() => raw)); return true;
 }
-// "This photo isn't good": the red dot, until the new one is in. The old photo stays meanwhile.
-function nightMark(it){
+// Asked for a studio photo that can't be drawn now: the clock, until the new one is in. The old photo stays meanwhile.
+function nightMark(it, said){
   if (it.studioRedo) closetUpdate(it.id, {studioRedo:false, redoAt:0});
   else {
     if (!ownPhotos(it).length) return toast("Add a photo of the piece first: the new one is made from it");
     closetUpdate(it.id, {studioRedo:true, redoAt:Date.now(), studioOff:false, studioBad:0, studioAt:0, studioErr:"", nightBad:0});
-    toast(nightOn() ? "Marked: a new photo is made in the next night run" : "Marked: a new photo is made the next time it can be");
+    toast(said || (nightOn() ? "Pending: its photo is made in one of the next nights" : "Pending: its photo is made the next time it can be"));
   }
   render(); nightSync();
 }
@@ -4812,6 +4818,7 @@ async function quickQueue(){
   if (aiOut()) return aiBackLater();
   S.quickBusy = true; S.quickDone = S.quickDone || 0;
   try{
+    if (quickOn()) for (const it of CLOSET.filter((x) => (x.newPh || []).length)){ try{ await newPhotosRead(it); }catch(e){ if (aiOut()) return aiBackLater(); } }
     for (const it of CLOSET.filter(quickWanted)){
       if (S.quickDone >= 12) break;
       S.quickDone++;
@@ -4826,7 +4833,7 @@ async function photoDrop(it, n, extra){
   try{ for (let k = n; k < last; k++){ const b = await IDB.get(cKey(it, k + 1)); if (b) await IDB.put(cKey(it, k), b); } await IDB.del(cKey(it, last)); }catch(e){ return; }
   const wk = (it.web || []).indexOf(n), webSrc = (it.webSrc || []).slice(); if (wk >= 0 && wk < webSrc.length) webSrc.splice(wk, 1);
   const sh = (a) => (a || []).filter((k) => k !== n).map((k) => k > n ? k - 1 : k), one = (v) => v === n ? null : Number.isInteger(v) && v > n ? v - 1 : v;
-  closetForget(it); closetUpdate(it.id, Object.assign({photos:last, web:sh(it.web), webSrc, labels:sh(it.labels), pack:sh(it.pack), cover:one(it.cover), studio:one(it.studio)}, extra || {}));
+  closetForget(it); closetUpdate(it.id, Object.assign({photos:last, web:sh(it.web), webSrc, labels:sh(it.labels), newPh:sh(it.newPh), pack:sh(it.pack), cover:one(it.cover), studio:one(it.studio)}, extra || {}));
 }
 // Claude's update for a piece it knows by what it is rather than its id ("match"): it waits on this phone until
 // exactly one piece fits (the newest wins when several do), for up to 30 days.
@@ -4889,7 +4896,7 @@ const CLOSET_IN = (() => { const i = document.createElement("input"); i.type = "
   i.addEventListener("change", async () => {
     const f = Array.from(i.files || []), mode = i.dataset.mode || "piece"; i.value = "";
     if (!f.length) return;
-    if (mode === "label" || mode === "more"){ const it = CLOSET.find((x) => x.id === S.citem); if (it) closetAddPhotos(it, f, mode === "label"); return; }
+    if (mode === "more"){ const it = CLOSET.find((x) => x.id === S.citem); if (it) closetAddPhotos(it, f); return; }
     if (mode === "extra"){ if (S.cadd && S.cadd.items[0]){ for (const x of f.slice(0, 8)){ try{ const u = (await shrinkPhoto(x)).url; if (!S.cadd.items[0].src) S.cadd.items[0].src = u; else S.cadd.extra = (S.cadd.extra || []).concat([u]); }catch(e){ toast(e.message); } } render(); } return; }
     if (mode === "piece"){ caddCollect(f); return; }
     if (mode === "manual-photo"){ if (S.cadd){ try{ S.cadd.items[0].src = (await shrinkPhoto(f[0])).url; }catch(e){ toast(e.message); } render(); } return; }
@@ -4981,27 +4988,43 @@ function labelPatch(it, labels){
 const readLabels = (shots) => Promise.all(shots.map((ph) => aiCall("/closet", {photo:ph.url, mode:"label"}, 55000).then((j) => j.label || {}, () => ({}))));
 // More photos of a piece you have: the back, a detail, its label. Labels are read by themselves, and the piece
 // goes back to Claude in the next report with the new photos.
-async function closetAddPhotos(it, files, label){
+async function closetAddPhotos(it, files){
   const shots = [];
   for (const f of files.slice(0, 8)){ try{ shots.push(await shrinkPhoto(f)); }catch(e){ toast(e.message); } }
   if (!shots.length) return;
   try{
     let n = it.photos || 0; const first = n;
     for (const ph of shots){ await IDB.put(cKey(it, n), await dataBlob(ph.url)); n++; }
-    const labels = label ? (it.labels || []).concat(Array.from({length:n - first}, (_, k) => first + k)) : it.labels || [];
-    closetUpdate(it.id, {photos:n, labels, claude:it.claude === "done" ? "" : it.claude || ""}); closetImgs([it]);
+    closetUpdate(it.id, {photos:n, newPh:(it.newPh || []).concat(Array.from({length:n - first}, (_, k) => first + k)), claude:it.claude === "done" ? "" : it.claude || ""}); closetImgs([it]);
     claudeTask().then((t) => { S.claudeTask = t; });
   }catch(e){ return toast("Couldn't keep the photo: " + e.message); }
   const added = shots.length === 1 ? "Photo added" : shots.length + " photos added";
-  // Only a photo you say is a label is read: asked to read the back of a shirt, the AI makes a brand up.
-  if (!label || !aiOn()){ toast(added); return render(); }
-  S.cbusy = (shots.length === 1 ? "Reading the photo" : "Reading the " + shots.length + " photos") + " (a label fills in brand, size, fabric)…"; render();
-  const patch = labelPatch(it, await readLabels(shots)); closetUpdate(it.id, patch); if (patch.brand) S.cfound = null;
-  const got = Object.keys(patch).map((k) => k === "notes" ? "care" : k);
+  if (!quickOn() || aiOut()){ toast(added); aiBackLater(); return render(); }
+  S.cbusy = "Looking for a label in " + (shots.length === 1 ? "the photo" : "the photos") + "…"; render();
+  let got = []; try{ got = await newPhotosRead(CLOSET.find((x) => x.id === it.id)); }catch(e){ aiBackLater(); }
   toast(added + (got.length ? "; from the label: " + got.join(", ") : ""));
   S.cbusy = ""; render();
 }
-const closetLabel = (it, file) => closetAddPhotos(it, [file], true);
+// 1.35: which of the photos just added are labels (one look at all of them together); only those are read for brand,
+// size and fabric: asked to read the back of a shirt, the AI makes a brand up. With the free AI used up they wait (newPh).
+async function newPhotosRead(it){
+  if (!it || NEW_READ.has(it.id)) return [];
+  const at = (it.newPh || []).filter((n) => n < (it.photos || 0)).slice(0, QUICK_MAX), count = it.photos, urls = [];
+  if (!at.length) return [];
+  NEW_READ.add(it.id);
+  try{
+    for (const n of at){ const b = await IDB.get(cKey(it, n)); urls.push(b ? await new Promise((ok) => { const fr = new FileReader(); fr.onload = () => ok(fr.result); fr.readAsDataURL(b); }) : ""); }
+    if (urls.some((u) => !u)){ closetUpdate(it.id, {newPh:[]}); return []; }
+    const r = await quickRead(urls), cur = CLOSET.find((x) => x.id === it.id);
+    if (!cur || cur.photos !== count) return [];   // one was taken out meanwhile: the next look sorts it
+    closetUpdate(cur.id, {newPh:(cur.newPh || []).filter((n) => !at.includes(n)), labels:uniq((cur.labels || []).concat(r.labels.map((k) => at[k])))});
+    if (!r.labels.length) return [];
+    const patch = labelPatch(cur, await readLabels(r.labels.map((k) => ({url:urls[k]})))); closetUpdate(cur.id, patch); if (patch.brand) S.cfound = null;
+    nightSync();
+    return Object.keys(patch).map((k) => k === "notes" ? "care" : k);
+  } finally { NEW_READ.delete(it.id); }
+}
+const NEW_READ = new Set();
 // Your photos of a piece: the first is the main one (the closet, try-ons); move one there, or take one out.
 function closetForget(it){ for (let n = 0; n <= (it.photos || 0); n++)imgForget(cKey(it, n)); }
 async function closetPhotoMain(id, n){
@@ -5019,7 +5042,7 @@ function closetPhotoDel(id, n){
     const one = (v) => v === n ? null : Number.isInteger(v) && v > n ? v - 1 : v;
     const labels = (it.labels || []).filter((k) => k !== n).map((k) => k > n ? k - 1 : k);
     const pack = (it.pack || []).filter((k) => k !== n).map((k) => k > n ? k - 1 : k);
-    closetForget(it); closetUpdate(id, {photos:last, web, webSrc, labels, pack, cover:one(it.cover), studio:one(it.studio), studioOff:it.studioOff || n === it.studio}); toast("Photo removed"); closetImgs([it]); render();
+    closetForget(it); closetUpdate(id, {photos:last, web, webSrc, labels, newPh:(it.newPh || []).filter((k) => k !== n).map((k) => k > n ? k - 1 : k), pack, cover:one(it.cover), studio:one(it.studio), studioOff:it.studioOff || n === it.studio}); toast("Photo removed"); closetImgs([it]); render();
   }};
   render();
 }
@@ -5374,18 +5397,18 @@ function renderCloset(){
     <header class="top"><button type="button" class="icon-btn" data-act="closet-back" aria-label="Back">${ICON.back}</button><span class="meta">Closet</span>${hbtns(true)}</header>
     <div class="c-head"><div><h1 class="h1">${who} closet</h1><p class="sub">${CLOSET.length ? CLOSET.length + " piece" + (CLOSET.length === 1 ? "" : "s") : "Add the clothes you have: a photo of a piece, a photo of you wearing an outfit, or type it in."}</p></div><button type="button" class="c-add" data-act="closet-ways">Add</button></div>
     ${S.nightNote && Date.now() - S.nightNote.at < 6 * 3600e3 ? `<p class="insight-line" style="margin:0">${ICON.check}<span>New from the night: ${esc(S.nightNote.names.join(", "))}.</span></p>` : ""}
-    ${CLOSET.some((it) => it.studioRedo) ? `<div class="c-note c-marked"><i class="dot" aria-hidden="true"></i><span>${(() => { const n = CLOSET.filter((it) => it.studioRedo).length; return n + (n === 1 ? " piece" : " pieces") + " marked: a new photo in the next night runs."; })()}</span></div>` : ""}
-    ${!WORK.on && noPhoto().length && aiOn() ? `<button type="button" class="c-note" data-act="fill-show"><span>${noPhoto().length} without a photo: ${esc(workRest())}.</span>${ICON.fwd}</button>` : ""}
+    ${(() => { const n = CLOSET.filter(photoWaits).length, you = noPhoto().filter((it) => !photoWaits(it)).length; return n && !WORK.on ? `<button type="button" class="c-note c-marked" data-act="fill-show"><span class="clk" aria-hidden="true">${ICON.clock}</span><span>${n} photo${n === 1 ? "" : "s"} pending${nightOn() ? ", made at night" : ""}.${you ? ` ${you} more need${you === 1 ? "s" : ""} a photo from you.` : ""}</span>${ICON.fwd}</button>` : ""; })()}
+    ${!WORK.on && noPhoto().length && aiOn() && !CLOSET.some(photoWaits) ? `<button type="button" class="c-note" data-act="fill-show"><span>${noPhoto().length} without a photo: ${esc(workRest())}.</span>${ICON.fwd}</button>` : ""}
     ${dups.length ? `<section aria-label="Already in your closet"><button type="button" class="c-note" data-act="dups-toggle" aria-expanded="${!!S.cdups}"><span>Already in your closet? Claude found ${dups.length === 1 ? "a piece" : dups.length + " pieces"} you have twice.</span>${ICON.fwd}</button>
       ${S.cdups ? `<ul class="dup-list">${dups.map((it) => `<li>${cover(it) ? `<img src="${esc(cover(it))}" alt="" class="dup-img">` : `<span class="dup-img c-ph">${ICON.hanger}</span>`}<span class="dup-t"><b>${esc(it.name)}</b><small>Same as your ${esc(CLOSET.find((y) => y.id === it.sameAs).name)}</small></span>
         <button type="button" class="outline-btn" data-act="dup-remove" data-v="${esc(it.id)}">Remove</button><button type="button" class="link-btn" data-act="dup-keep" data-v="${esc(it.id)}">Keep</button></li>`).join("")}</ul>` : ""}</section>` : ""}
     ${CLOSET.length ? `<nav class="c-tabs" aria-label="Show">${tab("All", CLOSET.length)}${CLOSET_GROUPS.filter(([g]) => by[g]).map(([g]) => tab(g, by[g])).join("")}${by.Other ? tab("Other", by.Other) : ""}</nav>
-    <div class="cl-cols">${twoCols(list).map((col) => `<ul class="sv-grid">${col.map((it) => `<li><button type="button" class="sv-card" data-act="closet-open" data-v="${esc(it.id)}">${it.studioRedo ? `<span class="dot" role="img" aria-label="Marked for a new photo"></span>` : ""}<span class="sv-ph${cover(it) ? " own" : ""}"${cover(it) ? ` style="--r:${coverRatio(it)}"` : ""}>${cover(it) ? `<img src="${esc(cover(it))}" alt="" loading="lazy">` : `<span class="c-ph c-pend"><i>${esc(pieceLabel(it))}</i>${it.readWait && !(it.quick > 0) ? `<small>${aiOut() ? "To be read" : "To be read"}</small>` : nightOn() && nightWanted(it) && S.studioNow !== it.id ? `<small>Photo in a night run</small>` : studioOn() && (studioWanted(it) || S.studioNow === it.id) ? `<small>Studio photo on its way</small>` : ""}</span>`}</span><span class="sv-b">${it.brand ? esc(it.brand) : "&nbsp;"}</span><span class="sv-t">${esc(pieceLabel(it))}</span>${it.colour && !String(it.name || "").toLowerCase().includes(String(it.colour).toLowerCase().split(/[ ,]/)[0]) ? `<span class="sv-s">${esc(it.colour)}</span>` : ""}</button></li>`).join("")}</ul>`).join("")}</div>` : ""}
+    <div class="cl-cols">${twoCols(list).map((col) => `<ul class="sv-grid">${col.map((it) => `<li><button type="button" class="sv-card" data-act="closet-open" data-v="${esc(it.id)}">${photoWaits(it) ? `<span class="clk" role="img" aria-label="Photo pending">${ICON.clock}</span>` : ""}<span class="sv-ph${cover(it) ? " own" : ""}"${cover(it) ? ` style="--r:${coverRatio(it)}"` : ""}>${cover(it) ? `<img src="${esc(cover(it))}" alt="" loading="lazy">` : `<span class="c-ph c-pend"><i>${esc(pieceLabel(it))}</i>${it.readWait && !(it.quick > 0) ? `<small>${aiOut() ? "To be read" : "To be read"}</small>` : S.studioNow === it.id ? `<small>Making its photo</small>` : photoWaits(it) ? `<small>Photo pending</small>` : aiOn() ? `<small>Needs a photo from you</small>` : ""}</span>`}</span><span class="sv-b">${it.brand ? esc(it.brand) : "&nbsp;"}</span><span class="sv-t">${esc(pieceLabel(it))}</span>${it.colour && !String(it.name || "").toLowerCase().includes(String(it.colour).toLowerCase().split(/[ ,]/)[0]) ? `<span class="sv-s">${esc(it.colour)}</span>` : ""}</button></li>`).join("")}</ul>`).join("")}</div>` : ""}
     ${S.inboxNote && Date.now() - S.inboxNote.at < 30 * 60000 ? `<p class="insight-line" style="margin:0">${ICON.check}<span>Claude's update came in: ${esc(S.inboxNote.names.join(", "))}. Open ${S.inboxNote.names.length === 1 ? "it" : "them"} to see.</span></p>` : ""}
     <section class="c-care" aria-label="Claude and backup">
       ${renderFill()}
-      <div class="c-care-row" aria-label="Claude"><h2>Claude</h2><p>${pend ? pend + " piece" + (pend === 1 ? "" : "s") + " to improve: the exact model, more about it, shop photos. Send the report; the answer comes into the app by itself." + (pend > CLAUDE_BATCH ? " " + CLAUDE_BATCH + " go in each report." : "") : "Every piece has been through Claude. New pieces and new photos go to Claude by themselves."}</p>
-        <div class="acts2">${pend ? `<button type="button" class="outline-btn" style="width:auto;padding:0 22px" data-act="ask-report">Send to Claude</button>` : ""}<button type="button" class="link-btn" data-act="claude-paste">Paste a block</button></div></div>
+      <div class="c-care-row" aria-label="Claude"><h2>Claude</h2><p>${pend ? pend + " piece" + (pend === 1 ? "" : "s") + " to improve: the exact model, more about it, shop photos. Tap the round button to send; the answer comes in by itself." + (pend > CLAUDE_BATCH ? " " + CLAUDE_BATCH + " go in each report." : "") : "Every piece has been through Claude. New pieces and new photos go to Claude by themselves."}</p>
+        <div class="acts2"><button type="button" class="link-btn" data-act="claude-paste">Paste a block</button></div></div>
       <div class="c-care-row" aria-label="Backup"><h2>Backup</h2><p class="${CLOUD.err ? "bad-text" : ""}">${esc(cloudLine())}</p>
         <div class="acts2"><button type="button" class="link-btn" data-act="cloud-now"${cloudOn() && !S.cloudBusy ? "" : " disabled"}>Back up now</button><button type="button" class="link-btn" data-act="cloud-list"${dis}>Bring one back</button><button type="button" class="link-btn" data-act="closet-export"${CLOSET.length ? "" : " disabled"}>Save a file</button><button type="button" class="link-btn" data-act="closet-import">Open a file</button></div>
         ${S.cloudList ? `<div class="st-sec">${S.cloudList.state === "busy" ? `<p class="small-note" style="text-align:left;margin:0">Looking…</p>` : S.cloudList.err ? `<p class="fit-note bad" style="margin:0">${esc(S.cloudList.err)}</p>` : S.cloudList.list.length ? `<ul class="cl-list">${S.cloudList.list.map((b) => `<li><button type="button" class="link-btn" data-act="cloud-restore" data-v="${esc(b.key)}">${b.key === "latest" ? "The latest" : esc(b.key)}</button><small>${b.items || 0} pieces · ${b.bytes > 1e6 ? (b.bytes / 1e6).toFixed(1) + " MB" : Math.round((b.bytes || 0) / 1024) + " KB"}${b.at ? " · " + esc(new Date(b.at).toLocaleString()) : ""}</small></li>`).join("")}</ul>` : `<p class="small-note" style="text-align:left;margin:0">No backup in the cloud yet.</p>`}</div>` : ""}
@@ -5420,7 +5443,7 @@ function renderClosetAdd(){
     const m = (j.shots || []).length;
     return `<div class="scrim" data-act="scrim"><section class="sheet tryon" role="dialog" aria-modal="true" aria-labelledby="ca-t">
       <span class="grab" aria-hidden="true"></span>
-      <div class="cadd-h"><h2 id="ca-t">A piece of yours</h2>${askBtn()}</div>
+      <div class="cadd-h"><h2 id="ca-t">A piece of yours</h2></div>
       <p class="small-note" style="text-align:left;margin:0">${j.state === "reading" ? "Reading the photos together: the brand, the size, what it is… about 5–20 seconds." : "Add every photo of this one piece: the front, the back, the label, the size tag. Then tap Done." + (aiOn() && aiOut() ? " Today's free AI is used up: the piece is added now and read at " + aiBackAt() + "." : "")}</p>
       ${m ? shots(j.state === "reading") : ""}${j.busy ? `<p class="small-note" role="status" style="text-align:left;margin:0">Adding…</p>` : ""}
       <div class="bottom">
@@ -5440,7 +5463,7 @@ function renderClosetAdd(){
         ${x.on ? pieceFields(x, k) : ""}</li>`).join("")}</ul>`;
   return `<div class="scrim" data-act="scrim"><section class="sheet tryon" role="dialog" aria-modal="true" aria-labelledby="ca-t">
     <span class="grab" aria-hidden="true"></span>
-    <div class="cadd-h"><h2 id="ca-t">${j.mode === "worn" ? "What you're wearing" : j.mode === "manual" ? "Add a piece" : "A piece of yours"}</h2>${askBtn()}</div>
+    <div class="cadd-h"><h2 id="ca-t">${j.mode === "worn" ? "What you're wearing" : j.mode === "manual" ? "Add a piece" : "A piece of yours"}</h2></div>
     ${body}
     <div class="bottom">
       ${j.state === "review" ? `<button type="button" class="cta" data-act="closet-save"${n ? "" : " disabled"}>${n > 1 ? "Add " + n + " pieces" : "Add to my closet"} ${ICON.arrow}</button>` : ""}
@@ -5473,16 +5496,20 @@ function renderClosetItem(){
     <span class="grab" aria-hidden="true"></span>
     ${pics.length ? `<div class="pc-gal ci-pics">${c < 0 && cover(it) ? `<button type="button" class="web-ph whole" style="--r:${coverRatio(it)}" data-act="lightbox" data-v="${esc(cover(it))}" aria-label="The piece, cut out of your photo"><img src="${esc(cover(it))}" alt=""><span class="pc-main">Main photo</span></button>` : ""}${pics.map((x) => `<button type="button" class="web-ph${x.n === it.studio || packN(it).includes(x.n) ? " whole" : ""}" style="--r:${pRatio(it, x.n)}" data-act="cphoto-open" data-n="${x.n}" aria-label="Photo ${x.n + 1}${x.n === c ? ", the main one" : ""}"><img src="${esc(x.u)}" alt="">${x.n === c && pics.length > 1 ? `<span class="pc-main">Main photo</span>` : ""}${x.n === it.studio ? `<span class="pc-ai">AI studio photo</span>` : ""}</button>`).join("")}</div>` : ""}
     <div>${it.brand ? `<p class="pc-brand">${esc(it.brand)}</p>` : ""}<h2 id="ci-t" class="pc-name">${esc(pieceLabel(it))}</h2>${it.readWait && !(it.quick > 0) ? `<p class="pc-worn">${aiOut() ? "Waiting to be read: Drape reads its photos when the free AI is back (next try at " + aiBackAt() + ")." : "Waiting to be read: Drape reads its photos the next time it can."}</p>` : ""}${it.model ? `<p class="pc-model">${esc(it.model)}</p>` : ""}${(() => { const w = lastWorn(it); if (!w) return ""; const a = daysAgo(w.d); return `<p class="pc-worn">${a <= 0 ? "Worn today" : a === 1 ? "Worn yesterday" : "Last worn " + new Date(w.d + "T12:00").toLocaleDateString("en-GB", {day:"numeric", month:"long"})}${w.n > 1 ? ", " + w.n + " times in Drape" : ""}</p>`; })()}</div>
-    ${it.info || (it.links || []).length ? `<div class="about-it">${it.info ? `<p>${esc(it.info)}</p>` : ""}${(it.links || []).length ? `<p class="about-links">${it.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.title)} ${ICON.ext}</a>`).join("")}</p>` : ""}</div>` : ""}
-    ${(it.details || []).length ? `<ul class="look-items">${it.details.map((d) => `<li>${esc(d)}</li>`).join("")}</ul>` : ""}
+    ${(() => {   // 1.35: two lines, the rest under "More"
+      const links = it.links || [], det = it.details || [], text = it.info || det.join(", "), open = S.pcMore === it.id; if (!text && !links.length) return "";
+      const more = links.length || (it.info && det.length) || text.length > 90;
+      return `<div class="about-it">${text && !(open && !it.info) ? `<p${open ? "" : ` class="clamp"`}>${esc(text)}</p>` : ""}${open && det.length ? `<ul class="look-items">${det.map((d) => `<li>${esc(d)}</li>`).join("")}</ul>` : ""}${open && links.length ? `<p class="about-links">${links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.title)} ${ICON.ext}</a>`).join("")}</p>` : ""}${more ? `<button type="button" class="link-btn" data-act="closet-about" aria-expanded="${open}">${open ? "Less" : "More"}</button>` : ""}</div>`; })()}
     ${webOnly.length ? `<div class="st-sec"><span class="mono-label">More photos from the web: tap one to see it, or make it the main photo</span><div class="pc-web">${webOnly.map((u) => `<button type="button" data-act="pweb-open" data-v="${esc(u)}" aria-label="A photo from the web"><img src="${esc(u)}" alt="" referrerpolicy="no-referrer" loading="lazy"></button>`).join("")}</div>${it.webErr ? `<p class="small-note" style="text-align:left;margin:0">Some couldn't be kept on the phone: ${esc(it.webErr)}.</p>` : ""}</div>` : ""}
     ${it.match ? `<p class="insight-line" style="margin:0">${ICON.check}<span>Linked: <a href="${esc(it.match.url)}" target="_blank" rel="noopener">${esc(it.match.title)} · ${esc(it.match.store)}</a> · <button type="button" class="link-btn" data-act="closet-unlink">unlink</button></span></p>` : ""}
     ${S.cbusy ? `<p class="insight-line" style="margin:0">${ICON.sliders}<span>${esc(S.cbusy)}</span></p>` : ""}
-    ${S.studioNow === it.id ? `<p class="insight-line pc-studio" role="status" style="margin:0">${ICON.sliders}<span>Making a studio photo of it, then checking it… up to a minute</span></p>` : S.studioNow && S.studioNow !== it.id ? `<p class="small-note pc-studio" role="status" style="text-align:left;margin:0">Another piece's studio photo is being made: this one can be made in a minute.</p>` : aiOut() && studioOn() && ownPhotos(it).length && S.studioTap === it.id ? `<p class="small-note pc-studio" role="status" style="text-align:left;margin:0">Today's free AI is used up: it can be tried again at ${aiBackAt()}${studioWanted(it) ? ", by itself" : ""}.</p>` : it.studioErr ? `<p class="small-note pc-studio" role="status" style="text-align:left;margin:0">${/used up|allowance/i.test(it.studioErr) ? "Studio photo: today's free AI is used up. It's made by itself once it's back" + (aiOut() ? " (next try at " + aiBackAt() + ")" : "") + "." : /didn't look right/i.test(it.studioErr) ? esc(it.studioErr) + "." : "The studio photo didn't work: " + esc(it.studioErr)}</p>` : studioOn() && !Number.isInteger(it.studio) && !packN(it).length && it.claude !== "done" && ownPhotos(it).length ? `<p class="small-note" style="text-align:left;margin:0">Claude looks for the shop's own photo first. The AI makes a studio photo only if there's none.</p>` : ""}
-    <div class="pc-acts"><button type="button" class="pc-send" data-act="closet-claude-send">${ICON.share}<span>${askState === "working" ? "Preparing the report…" : askState === "ready" ? "Tap again to send" : it.claude === "done" ? "Send to Claude again" : "Send to Claude"}</span></button>${studioOn() && ownPhotos(it).length ? `<button type="button" data-act="closet-studio"${S.studioNow === it.id ? " aria-busy=\"true\"" : ""}>${ICON.spark}${S.studioNow === it.id ? "Making it…" : Number.isInteger(it.studio) ? "New studio photo" : "Studio photo"}</button>` : ""}${cloudOn() && hasPic(it) && ownPhotos(it).length ? `<button type="button" data-act="closet-mark" aria-pressed="${!!it.studioRedo}">${it.studioRedo ? `<i class="dot" aria-hidden="true"></i>Marked. Undo` : `${ICON.close}Bad photo`}</button>` : ""}<button type="button" data-act="closet-more">${ICON.camera}Add photos</button><button type="button" data-act="closet-label">${ICON.image}Photo of its label</button><button type="button" data-act="closet-find">${ICON.sliders}${f && f.state === "busy" ? "Looking…" : "Find it online"}</button>${tryOk ? `<button type="button" data-act="closet-tryon">${ICON.person}See it on ${youName() === "you" ? "you" : esc(youName())}</button>` : `<button type="button" data-act="outfits-with">${ICON.spark}Looks with it</button>`}</div>
-    <div class="pc-claude"><span>${it.claude === "done" ? (packN(it).length ? "Claude has improved it." : "Claude found no shop photo of it alone.") : "Claude finds its exact model and shop photos when you send the report."}</span></div>
+    ${S.studioNow === it.id ? `<p class="insight-line pc-studio" role="status" style="margin:0">${ICON.sliders}<span>Making its studio photo… up to a minute</span></p>`
+      : photoWaits(it) ? `<p class="pc-wait pc-studio" role="status"><span class="clk" aria-hidden="true">${ICON.clock}</span><span>${hasPic(it) ? "New photo" : "Photo"} pending: ${nightOn() ? "made in one of the next nights" : aiOut() ? "made when the free AI is back" : "made the next time it can be"}.</span></p>`
+      : S.studioNow && S.studioTap === it.id ? `<p class="small-note pc-studio" role="status" style="text-align:left;margin:0">Another piece's photo is being made. Try this one in a minute.</p>`
+      : it.studioErr ? `<p class="small-note pc-studio" role="status" style="text-align:left;margin:0">${/used up|allowance/i.test(it.studioErr) ? "Studio photo: today's free AI is used up" + (aiOut() ? " (next try at " + aiBackAt() + ")" : "") + "." : /didn't (look|come out) right/i.test(it.studioErr) ? esc(it.studioErr) + "." : "The studio photo didn't work: " + esc(it.studioErr)}</p>` : ""}
+    <div class="pc-acts">${studioOn() && ownPhotos(it).length ? `<button type="button" data-act="closet-studio" aria-pressed="${!!it.studioRedo}"${S.studioNow === it.id ? " aria-busy=\"true\"" : ""}>${S.studioNow === it.id ? `${ICON.spark}Making it…` : it.studioRedo ? `${ICON.clock}<span>Studio photo<small>Pending. Tap to undo</small></span>` : `${ICON.spark}Studio photo`}</button>` : ""}<button type="button" data-act="closet-more">${ICON.camera}Add photos</button>${it.match || it.model || (it.links || []).length ? "" : `<button type="button" data-act="closet-find">${ICON.sliders}${f && f.state === "busy" ? "Looking…" : "Find it online"}</button>`}${tryOk ? `<button type="button" data-act="closet-tryon">${ICON.person}See it on ${youName() === "you" ? "you" : esc(youName())}</button>` : `<button type="button" data-act="outfits-with">${ICON.spark}Looks with it</button>`}</div>
     ${f ? `<div class="st-sec"><span class="mono-label">${f.state === "busy" && !f.cat.length ? "Looking in the catalog and the stores…" : "Is it one of these?"}</span>
-      ${f.cat.length || f.web.length ? `<ul class="cm-list">${f.cat.map((p, k) => prod(p, k, "cat")).join("")}${f.web.map((p, k) => prod(p, k, "web")).join("")}</ul>` : f.state === "done" ? `<p class="small-note" style="text-align:left;margin:0">Nothing close${f.searched ? " in the catalog or at " + esc(f.searched.join(", ")) : " in the catalog"}. Add the brand (or a photo of the label) and look again.</p>` : ""}
+      ${f.cat.length || f.web.length ? `<ul class="cm-list">${f.cat.map((p, k) => prod(p, k, "cat")).join("")}${f.web.map((p, k) => prod(p, k, "web")).join("")}</ul>` : f.state === "done" ? `<p class="small-note" style="text-align:left;margin:0">Nothing close${f.searched ? " in the catalog or at " + esc(f.searched.join(", ")) : " in the catalog"}. Add its brand, or a photo of its label, and look again.</p>` : ""}
       ${f.err ? `<p class="small-note" style="text-align:left;margin:0">The stores' search didn't answer: ${esc(f.err)}</p>` : ""}</div>` : ""}
     <details class="pc-edit"${S.pcEdit || !(it.name && it.type) ? " open" : ""}><summary>Edit the details</summary>${pieceFields(it, "item")}
       <label class="cf wide" style="margin-top:10px"><span>Notes</span><textarea data-cf="notes" data-k="item" rows="2" placeholder="Where you bought it, how it fits…">${esc(it.notes || "")}</textarea></label></details>
@@ -5878,7 +5905,6 @@ const ACTIONS = {
   "closet-find"(){ const it = CLOSET.find((x) => x.id === S.citem); if (it) closetFind(it); },
   "closet-link"(el){ const it = CLOSET.find((x) => x.id === S.citem), f = S.cfound; if (it && f){ const p = (el.dataset.from === "cat" ? f.cat : f.web)[+el.dataset.v]; if (p) closetLink(it, p); } },
   "closet-unlink"(){ closetUpdate(S.citem, {match:null}); render(); },
-  "closet-label"(){ CLOSET_IN.dataset.mode = "label"; CLOSET_IN.multiple = false; CLOSET_IN.click(); },
   "closet-more"(){ CLOSET_IN.dataset.mode = "more"; CLOSET_IN.multiple = true; CLOSET_IN.click(); },
   "cphoto-open"(el){ const it = CLOSET.find((x) => x.id === S.citem); if (!it) return; S.lbOwn = {id:it.id, n:+el.dataset.n}; S.lightbox = cleanN(it).includes(+el.dataset.n) ? pImg(it, +el.dataset.n) : cImg(it, +el.dataset.n); render(); },
   "cphoto-main"(){ if (S.lbOwn) closetPhotoMain(S.lbOwn.id, S.lbOwn.n); },
@@ -5902,11 +5928,14 @@ const ACTIONS = {
   "dup-remove"(el){ closetRemove(el.dataset.v); },
   "dups-toggle"(){ S.cdups = !S.cdups; render(); },
   "closet-ways"(){ S.cways = true; render(); },
-  "closet-mark"(){ const it = CLOSET.find((x) => x.id === S.citem); if (it) nightMark(it); },
-  async "closet-studio"(){ const it = CLOSET.find((x) => x.id === S.citem); if (!it) return; S.studioTap = it.id;
-    // 1.27.1: never a silent tap: busy with another, or the AI out for today, says so on the page
-    if (S.studioNow || aiOut()){ render(); return; }
-    try{ await studioMake(Object.assign(it, {studioManual:true})).finally(() => { delete it.studioManual; }); const cur = CLOSET.find((x) => x.id === it.id); if (cur && (cur.web || []).length && !Number.isInteger(cur.cover)) closetUpdate(cur.id, {cover:cur.studio}); toast("Studio photo made: it's the main photo now"); }catch(e){ render(); } },
+  "closet-about"(){ S.pcMore = S.pcMore === S.citem ? null : S.citem; render(); },
+  // 1.35: the one photo button. It draws now when the AI can; when it can't, or the drawing isn't good, the piece
+  // waits for the next night (the clock). A second tap takes it off the list.
+  async "closet-studio"(){ const it = CLOSET.find((x) => x.id === S.citem); if (!it || S.studioNow === it.id) return; S.studioTap = it.id;
+    if (it.studioRedo) return nightMark(it);
+    if (S.studioNow || aiOut()) return cloudOn() ? nightMark(it) : render();
+    try{ await studioMake(Object.assign(it, {studioManual:true})).finally(() => { delete it.studioManual; }); const cur = CLOSET.find((x) => x.id === it.id); if (cur && (cur.web || []).length && !Number.isInteger(cur.cover)) closetUpdate(cur.id, {cover:cur.studio}); toast("Studio photo made: it's the main photo now"); }
+    catch(e){ const cur = CLOSET.find((x) => x.id === it.id); if (cur && nightOn() && !cur.studioRedo) nightMark(cur, aiOut() ? "" : "It didn't come out right: made again at night"); else render(); } },
   "closet-ways-close"(){ S.cways = false; render(); },
   "cadd-more"(){ CLOSET_IN.dataset.mode = "extra"; CLOSET_IN.multiple = true; CLOSET_IN.click(); },
   "pweb-open"(el){ const it = CLOSET.find((x) => x.id === S.citem); if (!it) return; S.lbOwn = null; S.lbWeb = {id:it.id, url:el.dataset.v}; S.lightbox = el.dataset.v; render(); },
@@ -5953,9 +5982,6 @@ const ACTIONS = {
   "copy-q"(el){ copyText(el.dataset.v, "Search copied"); },
   "more-like"(){ moreLike(); },
   ask(){ askClaude(); },
-  "ask-report"(){ askTap(); },
-  // 1.27.2: the piece's page sends the report itself, with this piece first in Claude's task
-  "closet-claude-send"(){ const it = CLOSET.find((x) => x.id === S.citem); if (!it) return; if (it.claude === "done") closetUpdate(it.id, {claude:"asked"}); S.claudeFirst = it.id; askTap(); },
   refresh(){ appRefresh(); },
   reset(){ S.modal = {title:"Reset your taste?", body:"This clears every vote and pick on this phone. Your saved pieces stay, and still count toward your taste.", ok:"Reset", run(){ TASTE = {w:{}, votes:[]}; PICKS = []; SAVED.forEach((x) => { for (const a of attrsOf(x)){ const k = akey(a); TASTE.w[k] = (TASTE.w[k] || 0) + SAVE_VAL; } }); save("taste", TASTE); save("picks", PICKS); S.round = {votes:[]}; toast("Taste reset"); }}; S.focus = ".modal .btn"; render(); },
   "ai-connect"(){ connectAI(); },
@@ -6066,9 +6092,32 @@ function bindSwipe(){
    data still goes). No share sheet = the data is copied to the clipboard. */
 const ASK_ICON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 2.5l1.9 5.6 5.6 1.9-5.6 1.9L10 17.5l-1.9-5.6L2.5 10l5.6-1.9z"/><path d="M18.5 13.5l.95 2.55 2.55.95-2.55.95-.95 2.55-.95-2.55-2.55-.95 2.55-.95z"/></svg>';
 let askState = "idle", askPending = null, askMsgT = null, askBusySince = 0;
-function askBtn(){
-  const label = askState === "working" ? "…" : askState === "ready" ? "Send" : ASK_ICON;
-  return `<button type="button" id="askFab" class="icon-btn ask-btn${askState === "ready" ? " ready" : ""}" data-act="ask-report" data-report-ui="1" aria-label="${askState === "ready" ? "Tap again to send" : "Send this screen to Claude"}">${label}</button>`;
+// 1.35: one round button that hovers over every screen (it lives outside #app, so a redraw doesn't touch it).
+// Drag it anywhere: it goes to the nearer side and stays at that height.
+function askPlace(){
+  const b = document.getElementById("askFab"), at = load("ask-at", null); if (!b || !at) return;
+  b.style.left = at.left ? "14px" : ""; b.style.right = at.left ? "auto" : "";
+  b.style.top = Math.max(70, Math.min(window.innerHeight - 70, at.y * window.innerHeight - 26)) + "px"; b.style.bottom = "auto";
+}
+function askFabInit(){
+  const b = document.createElement("button"); b.type = "button"; b.id = "askFab"; b.setAttribute("data-report-ui", "1"); document.body.append(b);
+  let d = null, dragged = 0;
+  b.addEventListener("pointerdown", (e) => { const r = b.getBoundingClientRect(); d = {x:e.clientX, y:e.clientY, dx:e.clientX - r.left, dy:e.clientY - r.top, on:false}; try{ b.setPointerCapture(e.pointerId); }catch(x){} });
+  b.addEventListener("pointermove", (e) => {
+    if (!d || (!d.on && Math.hypot(e.clientX - d.x, e.clientY - d.y) < 8)) return;
+    d.on = true; b.style.right = b.style.bottom = "auto"; b.style.left = (e.clientX - d.dx) + "px"; b.style.top = (e.clientY - d.dy) + "px";
+  });
+  const up = (e) => { if (d && d.on){ const r = b.getBoundingClientRect(); dragged = Date.now(); save("ask-at", {left:r.left + 26 < window.innerWidth / 2, y:(r.top + 26) / window.innerHeight}); askPlace(); } d = null; };
+  b.addEventListener("pointerup", up); b.addEventListener("pointercancel", up);
+  b.addEventListener("click", () => {
+    if (Date.now() - dragged < 400) return;
+    // on a piece's page the report is about that piece: it goes first in Claude's task
+    const it = !S.cadd && !S.cupd && CLOSET.find((x) => x.id === S.citem);
+    if (it && askState === "idle"){ if (it.claude === "done") closetUpdate(it.id, {claude:"asked"}); S.claudeFirst = it.id; }
+    askTap();
+  });
+  window.addEventListener("resize", askPlace);
+  askSetState(askState); askPlace();
 }
 function savedBtn(){
   const n = SAVED.length + likedList().filter((x) => !isSaved(x.id)).length;
@@ -6079,16 +6128,14 @@ function hbtns(withProfile){
   const saved = S.screen === "explore";
   const prof = withProfile && S.screen !== "explore";
   const closet = false; // the closet is on Home
-  return `<span class="hbtns">${askBtn()}${saved ? savedBtn() : ""}${closet ? `<button type="button" class="icon-btn" data-act="closet" aria-label="Your closet${CLOSET.length ? " (" + CLOSET.length + ")" : ""}">${ICON.hanger}</button>` : ""}${prof ? `<button type="button" class="icon-btn" data-act="profile" aria-label="Your taste profile">${ICON.person}</button>` : ""}</span>`;
+  return `<span class="hbtns">${saved ? savedBtn() : ""}${closet ? `<button type="button" class="icon-btn" data-act="closet" aria-label="Your closet${CLOSET.length ? " (" + CLOSET.length + ")" : ""}">${ICON.hanger}</button>` : ""}${prof ? `<button type="button" class="icon-btn" data-act="profile" aria-label="Your taste profile">${ICON.person}</button>` : ""}</span>`;
 }
 function askSetState(st){
   askState = st;
-  document.querySelectorAll(".pc-send span").forEach((b) => { b.textContent = st === "working" ? "Preparing the report…" : st === "ready" ? "Tap again to send" : "Send to Claude"; });
-  document.querySelectorAll(".ask-btn").forEach((b) => {
-    b.classList.toggle("ready", st === "ready");
-    b.innerHTML = st === "working" ? "…" : st === "ready" ? "Send" : ASK_ICON;
-    b.setAttribute("aria-label", st === "ready" ? "Tap again to send" : "Send this screen to Claude");
-  });
+  const b = document.getElementById("askFab"); if (!b) return;
+  b.classList.toggle("ready", st === "ready");
+  b.innerHTML = st === "working" ? "…" : st === "ready" ? "Send" : ASK_ICON;
+  b.setAttribute("aria-label", st === "ready" ? "Tap again to send" : "Send this screen to Claude");
 }
 function askSetMsg(t){
   const m = document.getElementById("askMsg"); if (!m) return;
@@ -6108,6 +6155,7 @@ function askLoadLib(){
   });
   return askLibP;
 }
+askFabInit();
 // Preload so the tap is fast: iOS stops treating a slow tap as a tap by the time share() runs.
 setTimeout(() => { askLoadLib().catch(() => {}); }, 2500);
 

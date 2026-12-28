@@ -18,6 +18,7 @@ def ai_route(route):
             {"name": "Navy crew-neck sweater", "type": "Knitwear", "kind": "crew neck sweater", "colour": "navy", "fabric": "wool", "formality": 3, "box": [0.32, 0.18, 0.68, 0.54]},
             {"name": "Stone chinos", "type": "Trousers", "kind": "chinos", "colour": "stone", "fabric": "cotton twill", "formality": 3, "box": [0.35, 0.52, 0.65, 0.9]},
             {"name": "Brown leather loafers", "type": "Shoes", "kind": "penny loafers", "colour": "brown", "fabric": "leather", "formality": 3, "box": [0.34, 0.87, 0.66, 0.95]}]}
+        elif m == "quick": j = {"items": [{"name": "A label", "brand": "Drake's"}], "best": 1, "labels": [1]}
         else: j = {"label": {"brand": "Drake's", "size": "M", "fabric": "100% cotton", "made_in": "England", "care": "Wash at 30"}}
         j.update({"model": "gemma-4-26b-a4b-it", "ms": 3000, "mode": m})
         return route.fulfill(status=200, headers={"Content-Type": "application/json", "Access-Control-Allow-Origin": "*"}, body=json.dumps(j))
@@ -86,10 +87,13 @@ async def main():
         await page.screenshot(path=OUT + "c5-find.png")
         await page.click('[data-act="closet-link"][data-from="cat"][data-v="0"]'); await page.wait_for_timeout(300)
         m = await page.evaluate(f"CLOSET.find(x => x.id === '{sid}').match"); print("   linked:", m["store"], m["title"]); assert m["url"].startswith("https://")
-        # 6. Its label: brand, size, fabric
-        async with page.expect_file_chooser() as fc: await page.click('[data-act="closet-label"]')
+        # 6. Its label, through Add photos (1.35): found by itself; brand, size, fabric. Found online: no "Find it online" any more
+        assert await page.locator('[data-act="closet-find"]').count() == 0 and await page.locator('[data-act="closet-label"]').count() == 0
+        await page.evaluate("AI.health.version = '1.14.0'")
+        async with page.expect_file_chooser() as fc: await page.click('[data-act="closet-more"]')
         await (await fc.value).set_files(IMG + "label.jpg"); await page.wait_for_function(f"CLOSET.find(x => x.id === '{sid}').brand === \"Drake's\"", timeout=8000); await page.wait_for_timeout(300)
-        it = await page.evaluate(f"CLOSET.find(x => x.id === '{sid}')"); print("6. after the label:", it["brand"], it["size"], it["fabric"], it["photos"], "photos |", it["notes"].replace("\n", " / ")); assert it["fabric"] == "100% cotton" and it["photos"] == 2
+        it = await page.evaluate(f"CLOSET.find(x => x.id === '{sid}')"); print("6. after the label:", it["brand"], it["size"], it["fabric"], it["photos"], "photos |", it["notes"].replace("\n", " / ")); assert it["fabric"] == "100% cotton" and it["photos"] == 2 and it["labels"] == [1] and it["newPh"] == []
+        await page.evaluate("AI.health.version = '1.4.0'")
         # edit a field in the sheet (no redraw while typing)
         await page.evaluate("S.pcEdit = true; render()"); await page.fill('[data-cf="notes"][data-k="item"]', "Bought in London"); await page.press('[data-cf="notes"][data-k="item"]', "Tab")
         assert (await page.evaluate(f"CLOSET.find(x => x.id === '{sid}').notes")) == "Bought in London"

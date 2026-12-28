@@ -59,7 +59,7 @@ async def main():
         await page.evaluate("(() => { const m = S.modal; S.modal = null; return m.run(); })()"); await page.wait_for_timeout(300)
         assert await page.evaluate(f"!CLOSET.some((x) => x.id === '{ov}') && CLOSET.some((x) => x.id === 'hm')"); print("3. Keep clears it; Remove takes the double out, the original stays")
         # 4. a label on a done piece sends it back to Claude
-        await page.evaluate(f"(async () => {{ const f = await ({MK})('label'); await closetLabel(CLOSET.find((x) => x.id === 'uq'), f); }})()"); await page.wait_for_timeout(400)
+        await page.evaluate(f"(async () => {{ const f = await ({MK})('label'); await closetAddPhotos(CLOSET.find((x) => x.id === 'uq'), [f]); }})()"); await page.wait_for_timeout(400)
         st = await page.evaluate("[CLOSET.find((x) => x.id === 'uq').claude, CLOSET.find((x) => x.id === 'uq').photos, claudePending().map((x) => x.id).includes('uq')]"); print("4. after a label:", st)
         assert st == ["", 1, True]
         t2 = await page.evaluate("claudeTask()"); P = json.loads(t2.split("PIECES: ")[1]); uq = [x for x in P if x["id"] == "uq"][0]; print("   in the report, photos:", 1 + len(uq["more_photos"]) if uq["photo"] else 0)

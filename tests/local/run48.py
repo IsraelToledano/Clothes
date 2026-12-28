@@ -53,7 +53,7 @@ async def main():
           return {all:at === CLOSET.length && cols.flat().length === at, first:cols.every((c) => c.every((id, k) => !k || !(pic(id) && !pic(c[k - 1])))), same:cols.every((c) => c.every((id, k) => !k || pic(id) !== pic(c[k - 1]) || i(id) > i(c[k - 1]))), mixed:new Set(cols.flat().map(pic)).size, was:pic(CLOSET[0].id) && CLOSET.findIndex((x) => !hasPic(x)) < CLOSET.findLastIndex((x) => hasPic(x))}; }"""); print("1d.", o)
         assert o["all"] and o["first"] and o["same"] and o["mixed"] == 2
         # 2. what waits, said at the top of the closet, and nothing to keep the app open for
-        note = await page.inner_text(".c-note"); print("2.", note); assert note.startswith("8 without a photo: 7 go on the next time you open Drape, 1 needs a better photo") and await page.locator("#work").count() == 0
+        note = await page.inner_text(".c-note"); print("2.", note); assert "7 photos pending. 1 more needs a photo from you." in note and await page.locator("#work").count() == 0
         # 3. the run: a bar with the count and the time, the screen kept on, on any screen
         await page.evaluate("localStorage.setItem('clothes:studio-auto', '\"on\"'); studioQueue(); 0"); await page.wait_for_timeout(500)
         t = await page.inner_text("#work"); print("3.", t.replace("\n", " | ")); assert "Making photos: " in t and " of 11" in t and "Keep Drape open, " in t and "left" in t

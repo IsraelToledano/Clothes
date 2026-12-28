@@ -19,7 +19,7 @@ Completely free: no API keys and no credit card.
   - Either way, a local taste model re-orders what's waiting after every vote.
 - **Pick**: "This is it" asks for budget, size and shipping to Israel.
 - **Shop**: opens the idea's search in stores, grouped and ordered by your budget: Google Shopping (Israel with your budget, and worldwide) and Lyst; Israel (Zara, Terminal X, Factory 54, Massimo Dutti); international stores that ship to Israel (ASOS, Amazon, END., Mr Porter, Farfetch); brands (Ralph Lauren, J.Crew); budget (Shein, AliExpress, eBay); and "See it styled" (GQ, Vogue, Pinterest, Google Images). Stores without a known search link open a Google search of that store's site.
-- **Send to Claude** (the sparkle button in the top bar of every screen): one tap shares a screenshot of the current screen plus a data file (app version, what's on screen, this round's votes, your taste, AI status and errors) to a Claude chat, like in Gym Bro and Skin Ritual. The access code is never included.
+- **Send to Claude** (the round sparkle button over every screen; drag it where you like): one tap shares a screenshot of the current screen plus a data file (app version, what's on screen, this round's votes, your taste, AI status and errors) to a Claude chat, like in Gym Bro and Skin Ritual. The access code is never included.
 - **Taste profile**: what you like and dislike, recent votes and picks, and the AI connection. "Ask Claude about my style" shares a summary to the Claude app.
 
 Everything you do is saved on the phone (`localStorage`, keys prefixed `clothes:`).
@@ -73,6 +73,18 @@ On the phone, tap the version badge next to the logo (or **Update app** in the t
 ## Real products (since 1.0)
 
 AI-drawn photos on the free plan were too generic and too slow, so Drape shows real products: real photos, prices and links.
+
+### 1.35: a cleaner page for a piece
+
+- **Send to Claude is one round button over every screen** (`askFabInit`, outside `#app`), sheets and full-screen photos included.
+  Drag it to either side: it stays there (`clothes:ask-at`). On a piece's page it sends that piece first. It's gone from the headers,
+  the piece's page and the closet's list, and it isn't in the report's picture.
+- **One photo button, "Studio photo"**: draws now if the free AI is there; if it isn't, or the drawing isn't good, the piece waits for
+  the next night. A second tap takes it off the list. "Bad photo" is gone.
+- **A clock instead of the red dot** (`photoWaits`): every piece whose photo is on its way, never made or made and not good.
+- **Labels come in through "Add photos"**: the new photos are looked at together (`newPhotosRead`, `/closet` "quick"), only the labels
+  are read. With the free AI used up they wait (`newPh`), and aren't drawn from meanwhile.
+- **Less text**: two lines about the piece, the rest under "More"; "Find it online" only while the piece hasn't been found.
 
 ### The night run (since 1.34, server 1.16)
 

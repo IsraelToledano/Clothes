@@ -64,12 +64,11 @@ async def main():
         await page.evaluate("closetUpdate('tr', {studio:null, photos:1, studioV:0})"); n0 = STUDIO["n"]
         await page.evaluate("studioQueue()"); await page.wait_for_timeout(1500); print("4. after 4 today: made", STUDIO["n"] - n0); assert STUDIO["n"] == n0
         # 5. the piece's page: what's happening, Ask Claude again, and the button still makes one (not counted)
-        await page.evaluate("S.citem = 'sh'; render()"); await page.wait_for_timeout(200)
+        await page.evaluate("(() => { const it = CLOSET.find((x) => x.id === 'sh'); it.cutTry = cutSig(it); S.citem = 'sh'; render(); })()"); await page.wait_for_timeout(200)
         t = await page.inner_text(".sheet"); print("5. page:", [l for l in t.split("\n") if "look right" in l or "Claude" in l])
-        assert "didn't look right (three shoes, cut off at the toe)" in t and "Claude found no shop photo of it alone" in t
+        assert "didn't look right (three shoes, cut off at the toe)" in t
         await page.evaluate("document.querySelector('.pc-acts').scrollIntoView({block:'center'})"); await page.screenshot(path=OUT + "s1-piece.png")
-        assert "Send to Claude again" in await page.inner_text(".pc-acts")
-        await page.click('[data-act="closet-claude-send"]'); await page.wait_for_timeout(1500)
+        await page.click("#askFab"); await page.wait_for_timeout(1500)
         assert await page.evaluate("CLOSET.find((x) => x.id === 'sh').claude") == "asked" and await page.evaluate("claudePending()[0].id") == "sh"
         await page.evaluate("askSetState('idle'); render()")
         CHECK["ok"] = [True]; await page.click('[data-act="closet-studio"]'); await page.wait_for_function("!S.studioNow", timeout=10000); await page.wait_for_timeout(300)
@@ -77,12 +76,12 @@ async def main():
         assert x["studio"] == 1 and x["studioBad"] == 0 and await page.evaluate("studioToday()") == 4
         # 6. a new piece: Claude first
         await page.evaluate("S.citem = 'nw'; render()"); await page.wait_for_timeout(200)
-        assert "Claude looks for the shop's own photo first" in await page.inner_text(".sheet")
+        assert "Studio photo" in await page.inner_text(".pc-acts")
         await page.screenshot(path=OUT + "s2-new.png")
         # 7. (1.27.1) a tap is never silent: the AI out for today says so on the page, without asking the server; a toast shows above the sheet
         await page.evaluate("AI_OUT = Date.now() + 3600e3; S.citem = 'sh'; render()"); n0 = STUDIO["n"]
         await page.click('[data-act="closet-studio"]'); await page.wait_for_timeout(200)
-        t = await page.inner_text(".pc-studio"); print("7. out:", t); assert "free AI is used up" in t and STUDIO["n"] == n0
+        t = await page.inner_text(".pc-studio"); print("7. out:", t); assert "pending: made when the free AI is back" in t and STUDIO["n"] == n0
         await page.evaluate("AI_OUT = 0; toast('Studio photo made: it is the main photo now')"); await page.wait_for_timeout(100)
         z = await page.evaluate("[+getComputedStyle(document.querySelector('.toast')).zIndex, +getComputedStyle(document.querySelector('.scrim')).zIndex]"); print("   toast over the sheet:", z); assert z[0] > z[1]
         await page.screenshot(path=OUT + "s3-out.png")

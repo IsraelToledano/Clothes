@@ -58,7 +58,7 @@ async def main():
         await (await fc.value).set_files([IMG + "shirt.jpg", IMG + "loafer.jpg"]); await page.wait_for_function("S.cadd.shots.length === 4 && !S.cadd.busy", timeout=5000)
         await page.click('[data-act="cadd-shot-del"][data-v="3"]'); await page.wait_for_timeout(150)
         print("2. collected:", await page.evaluate("[S.cadd.state, S.cadd.shots.length]"), "| reads so far:", len(SEEN["closet"]) - n0); assert len(SEEN["closet"]) == n0 and await page.evaluate("S.cadd.shots.length") == 3
-        assert await page.locator(".sheet #askFab").count() == 1, "the send-to-Claude button is on the sheet"
+        assert await page.evaluate("(() => { const r = askFab.getBoundingClientRect(); return document.elementFromPoint(r.left + 26, r.top + 26).closest('#askFab') === askFab; })()"), "the send-to-Claude button is over the sheet"
         rep = await page.evaluate("askFiles().then((f) => f[f.length - 1].text()).then((t) => { const m = JSON.parse(t.split('META: ')[1].split('\\n')[0]); return [m.adding.state, m.adding.photos.length]; })")
         print("   report while adding:", rep); assert rep == ["collect", 3]
         await page.screenshot(path=OUT + "a1-collect.png")

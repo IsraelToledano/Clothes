@@ -423,11 +423,11 @@ try {
         g.font = "bold 64px serif"; g.fillText("HACKETT", 350, 190); g.font = "34px serif"; g.fillText("LONDON", 350, 240); g.font = "40px sans-serif"; g.fillText("SIZE M", 350, 360); g.fillText("100% COTTON", 350, 450); g.fillText("MADE IN PORTUGAL", 350, 540); g.font = "28px sans-serif"; g.fillText("MACHINE WASH 30°", 350, 640);
         const f = new File([await new Promise((r) => c.toBlob(r, "image/jpeg", 0.9))], "label.jpg", { type: "image/jpeg" });
         const it = CLOSET.find((x) => x.id === id), t = Date.now();
-        try { await closetLabel(it, f); } catch (e) { return { err: e.message }; }
-        return { ms: Date.now() - t, photos: it.photos, brand: it.brand, size: it.size, fabric: it.fabric, notes: it.notes };
+        try { await closetAddPhotos(it, [f]); } catch (e) { return { err: e.message }; }
+        return { ms: Date.now() - t, photos: it.photos, brand: it.brand, size: it.size, fabric: it.fabric, notes: it.notes, labels: it.labels, waiting: (it.newPh || []).length };
       }, sid);
       const t3 = Date.now();
-      await page.click('[data-act="closet-find"]');
+      await page.evaluate(() => ACTIONS["closet-find"]());
       await page.waitForFunction(() => S.cfound && S.cfound.state === "done", null, { timeout: 45000 });
       v.find = await page.evaluate(() => ({ catalog: S.cfound.cat.map((p) => p.store + " | " + p.title).slice(0, 4), stores: S.cfound.web.map((p) => p.store + " | " + p.title).slice(0, 4), searched: S.cfound.searched, err: S.cfound.err || "" }));
       v.find.wallMs = Date.now() - t3;

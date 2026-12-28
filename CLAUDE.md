@@ -22,6 +22,8 @@ looks from that closet, and a swipe search through real products from real store
 - **Design**: the "Maison" look (1.18, warmed in 1.20) — a warm ivory page (`#F7F2E9`), near-black ink, warm
   greys, Libre Bodoni (names, headings) + Jost (text), square edges, a lot of air. Clean, prestigious, minimal (Dior, Chanel, Vogue), never utilitarian or crowded. Text must
   be easy to read.
+- **A piece's page stays short** (1.35): one photo button ("Studio photo"), "Add photos" (labels too), little text. Send to Claude is only
+  the round button over every screen (`askFabInit`). A photo on its way shows a clock (`photoWaits`), never a red dot.
 - **True colour and cloth.** An AI photo of a piece must match the owner's own photo of it in shade and fabric, before
   anything else (since 1.33: `/piece-look` + `studioColour`). Never draw from a colour word alone; never whiter, cleaner or smoother.
 - **Clothes only in photos, never a model.** Every photo of a garment the app shows (the closet, its pieces'
