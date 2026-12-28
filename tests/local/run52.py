@@ -13,7 +13,7 @@ def draw(kind, boxes):
     else: m = Image.new("RGBA", (900, 1200), (0, 0, 0, 0))
     d = ImageDraw.Draw(m); [d.rectangle(x, fill=INK if kind == "room" else INK + (255,)) for x in boxes]
     b = io.BytesIO(); m.save(b, "JPEG" if kind == "room" else "PNG", quality=92); return b.getvalue()
-TOP, PAIR = [(330, 420, 570, 780)], [(200, 500, 420, 800), (480, 500, 700, 800)]
+TOP, PAIR = [(330, 420, 570, 780)], [(250, 540, 410, 760), (490, 540, 650, 760)]
 async def ai(route):
     r = route.request
     if "/cutout" in r.url:
@@ -45,7 +45,7 @@ async def main():
             r[id] = {r:m.width / m.height, l:at(.2, .5), m:at(.5, .5), rt:at(.8, .5), orig:(await createImageBitmap(await IDB.get(k))).width}; } return r; }"""); print("2.", len(CUTS), r)
         near = lambda c, d: max(abs(a - b) for a, b in zip(c, d)) <= 10
         assert len(CUTS) == 11 and abs(r["s0"]["r"] - 240 / 360) < .04 and near(r["s0"]["m"], INK) and r["s0"]["orig"] == 900
-        assert abs(r["sh"]["r"] - 500 / 300) < .08 and near(r["sh"]["l"], INK) and near(r["sh"]["rt"], INK) and min(r["sh"]["m"]) > 245
+        assert abs(r["sh"]["r"] - 400 / 220) < .1 and near(r["sh"]["l"], INK) and near(r["sh"]["rt"], INK) and min(r["sh"]["m"]) > 245
         await page.wait_for_timeout(300); await page.screenshot(path=OUT + "v1354-closet.png")
         n = len(CUTS); await page.reload(); await page.evaluate("ACTIONS.closet()"); await page.wait_for_timeout(800); assert len(CUTS) == n and await page.evaluate("CLOSET.every((it) => S.tight[cKey(it, 0)])"), "once a photo"
         # 3. Edit the look: a top from the end of the row stays in sight with a cross; the plate has a cross on every piece, and a tap takes one off

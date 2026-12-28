@@ -74,6 +74,10 @@ On the phone, tap the version badge next to the logo (or **Update app** in the t
 
 AI-drawn photos on the free plan were too generic and too slow, so Drape shows real products: real photos, prices and links.
 
+### 1.35.5: small shoes too
+
+- A shoe drawn small on a grey background was left in its box (the cut-out was taken for a leftover, seen live). Now it's cut out as well.
+
 ### 1.35.4: a tidier closet
 
 - **Photos line up**: the closet is rows of two, both photos of a row at the same height, so tops, bottoms and names are level

@@ -1023,7 +1023,7 @@ body.working .screen{padding-top:calc(72px + var(--safe-t))}
    ideas, FLUX draws the photos, Google Shopping finds real products). It turns
    on once the access code is entered in the taste profile. Without it, ideas
    come from the SAMPLE_IDEAS list below and still adapt to your votes. */
-const APP_VERSION = "1.35.4";
+const APP_VERSION = "1.35.5";
 const DEFAULT_WORKER = "https://clothes.srul7022.workers.dev";
 const SERVER_EXPECTED = "1.8.0"; // 1.8.0: /studio, a shop's photo of a piece from your own photos // the worker/worker.js version this app was built with
 
@@ -3615,7 +3615,7 @@ async function cutTidy(blob, pair){
       for (const j of [x ? i - 1 : -1, x < W - 1 ? i + 1 : -1, i - W, i + W]) if (j >= 0 && j < W * H && !lab[j] && d[j * 4 + 3] >= 128){ lab[j] = L; stack[top++] = j; } }
     size[L] = n; if (n > bestN){ bestN = n; best = L; }
   }
-  if (bestN < W * H * 0.06 || faint > solid * 0.35) return null;
+  if (bestN < W * H * (pair ? 0.02 : 0.06) || faint > solid * 0.35) return null;
   // the piece only: anything not joined to it goes (its own soft edge, a few pixels, stays)
   const keep = new Uint8Array(W * H); let x0 = W, y0 = H, x1 = 0, y1 = 0; const edge = [0, 0, 0, 0];
   for (let i = 0; i < W * H; i++) if (lab[i] === best || (pair && lab[i] && size[lab[i]] > bestN * .3)){ const x = i % W, y = (i - x) / W;
