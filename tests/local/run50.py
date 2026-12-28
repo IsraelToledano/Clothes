@@ -56,6 +56,10 @@ async def main():
             setm(mode="out"); assert run()["did"] == "out" and J()["fine"]["tries"] == 0
             setm(mode="", ok=False); r = run(); assert r["did"] == "refused" and r["drawn"] == 5 and run("fine")["did"] == "nothing" and run()["did"] == "enough"; print("5.", r, J())
             assert "fine" in await page.evaluate("CLOSET.filter((x) => x.studioRedo).map((x) => x.id)")
+            # 1.35.2: refused only as cut off: looked at once more, alone; whole after all is good, really cut off stays refused
+            chk = "data:image/jpeg;base64," + base64.b64encode(jpg(made)).decode()
+            ask = lambda: json.loads(urllib.request.urlopen(urllib.request.Request(W + "/studio-check", data=json.dumps({"code": "x", "made": chk, "photo": chk, "type": "T-shirts"}).encode(), method="POST", headers={"X-Drape-Code": "x", "Content-Type": "application/json", "Origin": "http://localhost:8000"})).read())
+            setm(cut=True, whole=True); a1 = ask(); setm(whole=False); a2 = ask(); setm(cut=False); a3 = ask(); print("  ", a1, a2, a3); assert a1["ok"] and not a1["problems"] and not a2["ok"] and not a3["ok"] and a3["problems"] == ["a sleeve is missing"]
             for k in (1, 2): setm(days=k); assert run()["did"] == "refused"
             assert not J() and run()["did"] == "nothing"; await page.evaluate("nightSync()"); await page.wait_for_timeout(300)
             x = await page.evaluate("CLOSET.find((x) => x.id === 'fine')"); print("  ", x["studioErr"], x["studioRedo"], x["studio"]); assert "Three nights" in x["studioErr"] and not x["studioRedo"] and x["studio"] == 1 and not J()

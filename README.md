@@ -74,6 +74,11 @@ On the phone, tap the version badge next to the logo (or **Update app** in the t
 
 AI-drawn photos on the free plan were too generic and too slow, so Drape shows real products: real photos, prices and links.
 
+### 1.35.2 (server 1.16.2): good drawings no longer refused
+
+- The check refused a whole, good drawing as "cut off" because the owner's own photo of the piece was (seen live). It's told to judge only
+  the drawing, and when "cut off" is all that's wrong the drawing is looked at once more, alone (`isWhole`). The phone still measures its edges.
+
 ### 1.35.1 (server 1.16.1): whole pieces from close photos
 
 - The image model copies the framing of the photo it's given: a tee photographed close came out cut off at the hem (seen live, refused by

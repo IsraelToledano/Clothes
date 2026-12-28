@@ -36,7 +36,7 @@ for (const [k, p] of pick.entries()) {
         const t = Date.now(), wait = (ms) => new Promise((ok) => setTimeout(ok, ms)); let done = null, raw = null;
         await nightSync(); out.left = { ...NIGHT };
         for (let i = 0; i < 8; i++) { out.run = await nightCall("/night/run?show=1", { method: "POST" }); if (out.run.did !== "nothing") break; await wait(10000); }   // KV's list can lag a minute
-        out.ms = Date.now() - t; if (out.run.image) { out.urls.refused = "data:" + out.run.type + ";base64," + out.run.image; delete out.run.image; } if (out.run.did !== "made") return out;
+        out.ms = Date.now() - t; if (out.run.image) { out.urls.refused = "data:" + out.run.type + ";base64," + out.run.image; delete out.run.image; const rj = await studioJpeg(await dataBlob(out.urls.refused)), fx = await studioColour(rj, out.look); out.refused = { runsOff: await runsOff(rj), drawnOff: far(await mid(rj), out.look.hex), madeOff: far(await mid(fx), out.look.hex) }; out.urls.refusedfixed = await read(fx); } if (out.run.did !== "made") return out;
         const r = await nightCall("/night/photo?id=" + it.id); raw = await studioJpeg(await dataBlob("data:" + r.type + ";base64," + r.image));
         for (let i = 0; i < 8; i++) { await nightSync(); if (Number.isInteger((CLOSET.find((x) => x.id === it.id) || {}).studio)) break; await wait(10000); }
         const cur = CLOSET.find((x) => x.id === it.id); out.taken = { studio: cur.studio, cover: coverN(cur), err: cur.studioErr || "", night: NIGHT.err }; done = await IDB.get(cKey(cur, cur.studio));

@@ -38,7 +38,7 @@
 // On the free plan Cloudflare blocks requests past that instead of charging.
 
 // Bump with the app version so a report shows whether the server was redeployed.
-const SERVER_VERSION = "1.16.1";
+const SERVER_VERSION = "1.16.2";
 const APP_ORIGIN = "https://israeltoledano.github.io";
 // Gemma 4 26B (4B active) is fast and costs about a sixth of Llama 3.3 70B per idea in the free allowance.
 const TEXT_MODEL = "@cf/google/gemma-4-26b-a4b-it";
@@ -1167,10 +1167,10 @@ async function cutout(env, f, origin) {
 
 // 1.12: a studio photo is checked before the app shows it. Image 0 is the made photo, image 1 the owner's own photo of the piece.
 const CHECK_SYSTEM = `You check AI-made e-commerce photos of one piece of men's clothing before a shop shows them. Be strict: a customer must see exactly one piece, whole and true to the real one.
-Image 0 is the AI-made studio photo. Image 1 is a real photo of the piece (it may be worn, folded or badly lit: judge the piece, not the photo).
+Image 0 is the AI-made studio photo. Image 1 is a real photo of the piece (it may be worn, folded, badly lit, taken from close up and cut off by its own edges: that is fine, judge only image 0).
 The photo FAILS if any of these is true:
 - more than one piece, or a duplicated piece (for shoes: one single shoe or one pair is right; three or more shoes fails);
-- the piece is cut off by the edge of the frame (a sleeve, a leg, a hem, a toe or a heel missing);
+- in image 0 (never mind image 1) the piece is cut off by the edge of the frame (a sleeve, a leg, a hem, a toe or a heel missing);
 - a person, face, skin, hand, leg or a mannequin is visible;
 - it is a different kind of piece or a different pattern from image 1;
 - side by side it is a different colour or shade from the real one, once the light in image 1 is allowed for (a grey piece drawn white, a faded navy drawn dark navy, beige drawn yellow);
@@ -1237,7 +1237,7 @@ async function pieceLook(env, b) {
 async function studioCheck(env, b, max) {
   const made = photoUrl(b.made, "The studio photo", max), real = photoUrl(b.photo, "The photo of the piece");
   const what = clip([b.look || b.colour, b.kind, b.title, b.type].filter(Boolean).join(" · "), 330);
-  const messages = [{ role: "system", content: b.cut ? CUT_SYSTEM : CHECK_SYSTEM }, { role: "user", content: [{ type: "text", text: `The piece: ${what || "one piece of clothing"}.${b.recolour ? " Its exact shade is corrected after this check: don't fail it for a lighter, darker or slightly different shade." : ""} JSON only.` }, { type: "image_url", image_url: { url: made } }, { type: "image_url", image_url: { url: real } }] }];
+  const messages = [{ role: "system", content: b.cut ? CUT_SYSTEM : CHECK_SYSTEM }, { role: "user", content: [{ type: "text", text: `The piece: ${what || "one piece of clothing"}.${b.recolour ? " Its exact shade is corrected after this check: don't fail it for a lighter, darker or slightly different shade." : ""} JSON only.` }, { type: "text", text: "Image 0:" }, { type: "image_url", image_url: { url: made } }, { type: "text", text: "Image 1:" }, { type: "image_url", image_url: { url: real } }] }];
   const tries = [
     [TEXT_MODEL, { messages, max_completion_tokens: 300, temperature: 0, response_format: { type: "json_object" }, chat_template_kwargs: { enable_thinking: false } }],
     [TEXT_MODEL, { messages, max_completion_tokens: 300, temperature: 0 }],
@@ -1251,12 +1251,22 @@ async function studioCheck(env, b, max) {
     try {
       const out = parseJSON(textOf(await timeLimit(runAI(env, model, input), Math.min(left, 25000), model.split("/").pop())));
       if (out && (typeof out.ok === "boolean" || out.ok === "true" || out.ok === "false")) {
-        const { ok, problems } = checkVerdict(out, clip(b.type, 30));
+        let { ok, problems } = checkVerdict(out, clip(b.type, 30));
+        // 1.16.2: a whole tee was refused as cut off because the owner's own photo was (seen live): when that's all
+        // that's wrong, the made photo is looked at once more, alone.
+        if (!ok && !b.cut && problems.length && problems.every((x) => CUT_OFF.test(x)) && (await isWhole(env, made).catch((e) => { if (e.status === 429) throw e; return false; }))) { ok = true; problems = []; }
         return { ok, count: +out.count || null, problems, model: model.split("/").pop(), ms: Date.now() - t0 };
       }
     } catch (e) { if (e instanceof HttpError && e.status === 429) throw e; last = e; }
   }
   throw last || new HttpError(502, "The model couldn't check the photo");
+}
+
+const CUT_OFF = /cut[ -]?off|cropped|edge of the|out of (the )?frame/i;
+async function isWhole(env, made) {
+  const messages = [{ role: "user", content: [{ type: "text", text: `Look only at the framing of this photo of one piece of men's clothing. For each side, does the piece itself (not its shadow) touch or run past the edge of the photo, or is there empty background between them? JSON only: {"top": "touches" or "empty", "bottom": "...", "left": "...", "right": "...", "whole": true if every end of the piece (hems, cuffs, toes) can be seen} ` }, { type: "image_url", image_url: { url: made } }] }];
+  const out = parseJSON(textOf(await timeLimit(runAI(env, TEXT_MODEL, { messages, max_completion_tokens: 150, temperature: 0, chat_template_kwargs: { enable_thinking: false } }), 20000, "The framing check")));
+  return !!out && (out.whole === true || out.whole === "true") && ["top", "bottom", "left", "right"].every((k) => /empty/i.test(String(out[k])));
 }
 
 const VISION_BACKUP = "@cf/google/gemma-3-12b-it";

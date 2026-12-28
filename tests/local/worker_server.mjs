@@ -21,9 +21,12 @@ const env = {
       if (S.mode === "flagged" && /WHYS/.test(fd.get("prompt"))) throw new Error("3030: Your output has been flagged");
       return { image: IMG };
     }
+    if (Array.isArray(input.messages[0].content)) { LOG.push({ framing: input.messages[0].content.length }); const e = S.whole ? "empty" : "touches"; return { response: JSON.stringify({ top: "empty", bottom: e, left: "empty", right: "empty", whole: !!S.whole }) }; }
     const sys = input.messages[0].content, text = input.messages[1].content[0].text;
     if (/textile colour expert/.test(sys)) { LOG.push({ look: text }); return { response: JSON.stringify({ photo: 0, box: [500, 200, 800, 550], hex: "#a4acae", colour: "light cool grey", fabric: "smooth cotton jersey, matte", solid: true }) }; }
-    LOG.push({ check: text }); return { response: JSON.stringify({ count: 1, cut_off: false, ok: S.ok, problems: S.ok ? [] : ["a sleeve is missing"] }) };
+    LOG.push({ check: text });
+    if (S.cut) return { response: JSON.stringify({ count: 1, cut_off: true, ok: false, problems: ["the piece is cut off by the edge of the frame"] }) };
+    return { response: JSON.stringify({ count: 1, cut_off: false, ok: S.ok, problems: S.ok ? [] : ["a sleeve is missing"] }) };
   } },
 };
 http.createServer(async (q, s) => {
