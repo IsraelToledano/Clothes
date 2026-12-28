@@ -74,6 +74,12 @@ On the phone, tap the version badge next to the logo (or **Update app** in the t
 
 AI-drawn photos on the free plan were too generic and too slow, so Drape shows real products: real photos, prices and links.
 
+### 1.35.1 (server 1.16.1): whole pieces from close photos
+
+- The image model copies the framing of the photo it's given: a tee photographed close came out cut off at the hem (seen live, refused by
+  the check). His photos now go to it with a plain margin around (`roomBlob`), and the prompt says the piece goes on into it.
+- GitHub starts scheduled runs hours late: the night run has two earlier starts.
+
 ### 1.35: a cleaner page for a piece
 
 - **Send to Claude is one round button over every screen** (`askFabInit`, outside `#app`), sheets and full-screen photos included.

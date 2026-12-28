@@ -35,8 +35,8 @@ for (const [k, p] of pick.entries()) {
         // through the night run (1.34): left with the server, drawn and checked there, taken in here
         const t = Date.now(), wait = (ms) => new Promise((ok) => setTimeout(ok, ms)); let done = null, raw = null;
         await nightSync(); out.left = { ...NIGHT };
-        for (let i = 0; i < 8; i++) { out.run = await nightCall("/night/run", { method: "POST" }); if (out.run.did !== "nothing") break; await wait(10000); }   // KV's list can lag a minute
-        out.ms = Date.now() - t; if (out.run.did !== "made") return out;
+        for (let i = 0; i < 8; i++) { out.run = await nightCall("/night/run?show=1", { method: "POST" }); if (out.run.did !== "nothing") break; await wait(10000); }   // KV's list can lag a minute
+        out.ms = Date.now() - t; if (out.run.image) { out.urls.refused = "data:" + out.run.type + ";base64," + out.run.image; delete out.run.image; } if (out.run.did !== "made") return out;
         const r = await nightCall("/night/photo?id=" + it.id); raw = await studioJpeg(await dataBlob("data:" + r.type + ";base64," + r.image));
         for (let i = 0; i < 8; i++) { await nightSync(); if (Number.isInteger((CLOSET.find((x) => x.id === it.id) || {}).studio)) break; await wait(10000); }
         const cur = CLOSET.find((x) => x.id === it.id); out.taken = { studio: cur.studio, cover: coverN(cur), err: cur.studioErr || "", night: NIGHT.err }; done = await IDB.get(cKey(cur, cur.studio));
@@ -50,6 +50,17 @@ for (const [k, p] of pick.entries()) {
   fs.writeFileSync(path.join(OUT, `colour-${k}-shop.jpg`), Buffer.from(src.split(",")[1], "base64"));
   delete r.urls; rows.push(r);
 }
+// 1.35: a label among the photos added to a piece is found by itself, also when it's the only one; a photo of the tee isn't one.
+rows.push(await page.evaluate(async () => {
+  try {
+    const c = document.createElement("canvas"); c.width = 700; c.height = 900; const g = c.getContext("2d"); g.fillStyle = "#8d8a84"; g.fillRect(0, 0, 700, 900); g.fillStyle = "#f4f1ea"; g.fillRect(90, 120, 520, 620); g.fillStyle = "#111"; g.textAlign = "center";
+    g.font = "bold 64px serif"; g.fillText("HACKETT", 350, 240); g.font = "34px serif"; g.fillText("LONDON", 350, 290); g.font = "40px sans-serif"; g.fillText("SIZE M", 350, 410); g.fillText("100% COTTON", 350, 500); g.fillText("MADE IN PORTUGAL", 350, 590); g.font = "28px sans-serif"; g.fillText("MACHINE WASH 30\u00b0", 350, 680);
+    const label = new File([await new Promise((r) => c.toBlob(r, "image/jpeg", .9))], "label.jpg", { type: "image/jpeg" }), tee = new File([await IDB.get(cKey(CLOSET.find((x) => x.id === "livecol0"), 0))], "tee.jpg", { type: "image/jpeg" });
+    const say = (it) => ({ photos: it.photos, labels: it.labels, waiting: (it.newPh || []).length, brand: it.brand, size: it.size, fabric: it.fabric }), out = {};
+    for (const [n, files] of [["tee", [tee]], ["label", [label]], ["both", [tee, label]]]) { const it = { id: "livelab" + n, name: "Tee", type: "T-shirts", photos: 0, labels: [], brand: "", claude: "done" }; CLOSET.push(it); await closetAddPhotos(it, files); out[n] = say(CLOSET.find((x) => x.id === it.id)); }
+    return out;
+  } catch (e) { return { labels: e.message }; }
+}));
 await b.close(); srv.close();
 const md = "# Drape studio colour, live: " + new Date().toISOString() + "\nServer: " + server + " (expected " + want + ")\n" + rows.map((r) => JSON.stringify(r)).join("\n") + "\n";
 fs.writeFileSync(path.join(OUT, "summary.md"), md); console.log(md);

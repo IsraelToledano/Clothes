@@ -2,10 +2,13 @@
 # without one), while the app is closed. A few a night: the server stops at its own limit or when the day's free AI is used up.
 # At about 02:35, 04:35 and 06:35 in Israel (an hour later in summer). The free AI often isn't back at 00:00 UTC, so there are
 # catch-up starts at 09:35, 12:35 and 15:35: they stop at once when the night's few photos are done or nothing waits.
+# GitHub starts scheduled runs late, often by hours (the catalog's 02:17 run starts at about 08:00-10:00 UTC), so two more are
+# set for 22:35 and 00:35 Israel, to have some of them really start at night.
 # It signs in with GitHub's short-lived token for this workflow. The log is public: only counts are printed, never a piece.
 name: night run
 on:
   schedule:
+    - cron: "35 20,22 * * *"
     - cron: "35 0,2,4 * * *"
     - cron: "35 7,10,13 * * *"
   workflow_dispatch:

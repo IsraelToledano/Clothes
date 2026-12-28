@@ -1018,7 +1018,7 @@ body.working .screen{padding-top:calc(72px + var(--safe-t))}
    ideas, FLUX draws the photos, Google Shopping finds real products). It turns
    on once the access code is entered in the taste profile. Without it, ideas
    come from the SAMPLE_IDEAS list below and still adapt to your votes. */
-const APP_VERSION = "1.35.0";
+const APP_VERSION = "1.35.1";
 const DEFAULT_WORKER = "https://clothes.srul7022.workers.dev";
 const SERVER_EXPECTED = "1.8.0"; // 1.8.0: /studio, a shop's photo of a piece from your own photos // the worker/worker.js version this app was built with
 
@@ -3645,7 +3645,7 @@ async function studioFetch(it, again){
   const f = {code:AI.code, type:it.type || "", kind:it.kind || "", title:it.name || "", colour:it.colour || "", fabric:it.fabric || "", pattern:it.pattern || "", details:(it.details || []).join("; ")};
   const look = await pieceLook(it); if (look) Object.assign(f, {look_colour:look.colour, look_hex:look.hex, look_fabric:look.fabric});
   for (const k in f) fd.append(k, f[k]);
-  for (const n of ownPhotos(it).slice(0, 2)){ const b = await IDB.get(cKey(it, n)); if (b) fd.append("photo_files", await refBlob(b), "p" + n + ".jpg"); }
+  for (const n of ownPhotos(it).slice(0, 2)){ const b = await IDB.get(cKey(it, n)); if (b) fd.append("photo_files", await refBlob(await roomBlob(b)), "p" + n + ".jpg"); }
   const sw = await lookSwatch(it, look).catch(() => null); if (sw) fd.append("swatch_file", sw, "cloth.jpg");
   const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 58000);
   try{
@@ -3664,6 +3664,16 @@ async function studioFetch(it, again){
     if (e instanceof TypeError) throw new Error("No connection to the AI server");
     throw e;
   }finally{ clearTimeout(timer); }
+}
+// 1.35.1: the model copies the framing of the photo it's given: from a close photo of a tee came a tee cut off at the hem.
+// So the photo goes to it with a plain margin around, the size it should leave in the drawing.
+const ROOM = .72;
+async function roomBlob(b){
+  try{
+    const q = await photoCanvas(b, 1024 * ROOM), c = document.createElement("canvas"), g = c.getContext("2d"); c.width = Math.round(q.w / ROOM); c.height = Math.round(q.h / ROOM);
+    g.fillStyle = "#EDEBE8"; g.fillRect(0, 0, c.width, c.height); g.drawImage(q.c, Math.round((c.width - q.w) / 2), Math.round((c.height - q.h) / 2));
+    return await dataBlob(c.toDataURL("image/jpeg", .92));
+  }catch(e){ return b; }
 }
 // A photo for the image model: at least 384 px on its short side (a pair of shoes cropped from a photo of you can
 // be tiny, and the model refuses anything under 64 px), at most 1024 on its long side.
@@ -3733,7 +3743,7 @@ let NIGHT = Object.assign({since:0, last:0, drawn:0, made:0, jobs:[], err:""}, l
 const nightSave = (x) => { Object.assign(NIGHT, x); save("night", NIGHT); };
 // If no night has run for two days (GitHub's schedule stopped, say), the app draws by itself again while it's open.
 const nightOn = () => cloudOn() && serverAtLeast("1.16.0") && (!NIGHT.since || Date.now() - Math.max(NIGHT.last, NIGHT.since) < 48 * 3600e3);
-const nightSig = (it) => lookSig(it) + ":" + (it.redoAt || 0);
+const nightSig = (it) => lookSig(it) + ":" + (it.redoAt || 0) + ":r";   // r: 1.35.1, sent again with a margin around the photo
 const nightWanted = (it) => !it.sameAs && ownPhotos(it).length > 0 && it.nightNo !== nightSig(it) && (!!it.studioRedo || (!it.studioOff && !packN(it).length && !Number.isInteger(it.studio) && coverN(it) < 0));
 // 1.35: its photo is on its way (the clock): never made yet, or made and not good.
 const photoWaits = (it) => !it.sameAs && aiOn() && (!!it.studioRedo || (nightOn() ? nightWanted(it) : studioOn() && !hasPic(it) && studioWanted(it)) || (!hasPic(it) && cutWanted(it)));
@@ -3778,7 +3788,7 @@ async function nightForm(it){
   const fd = new FormData(), look = it.look && it.look.sig === lookSig(it) ? it.look : null;
   const f = {type:it.type || "", kind:it.kind || "", title:it.name || "", colour:it.colour || "", fabric:it.fabric || "", pattern:it.pattern || "", details:(it.details || []).join("; "), look_colour:look ? look.colour : "", look_hex:look ? look.hex : "", look_fabric:look ? look.fabric : "", solid:look && look.solid ? "1" : ""};
   for (const k in f) fd.append(k, f[k]);
-  for (const b of bs){ fd.append("photo_files", await refBlob(b), "piece.jpg"); fd.append("small", await smallDataUrl(b, 640)); }
+  for (const b of bs){ fd.append("photo_files", await refBlob(await roomBlob(b)), "piece.jpg"); fd.append("small", await smallDataUrl(b, 640)); }
   const sw = await lookSwatch(it, look).catch(() => null); if (sw) fd.append("swatch_file", sw, "cloth.jpg");
   return fd;
 }

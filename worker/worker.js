@@ -38,7 +38,7 @@
 // On the free plan Cloudflare blocks requests past that instead of charging.
 
 // Bump with the app version so a report shows whether the server was redeployed.
-const SERVER_VERSION = "1.16.0";
+const SERVER_VERSION = "1.16.1";
 const APP_ORIGIN = "https://israeltoledano.github.io";
 // Gemma 4 26B (4B active) is fast and costs about a sixth of Llama 3.3 70B per idea in the free allowance.
 const TEXT_MODEL = "@cf/google/gemma-4-26b-a4b-it";
@@ -216,7 +216,7 @@ async function handle(req, env) {
         if (!env.DRAPE) throw new HttpError(503, "The night run needs the worker's KV storage (DRAPE)");
         const run = req.method === "POST" && url.pathname === "/night/run";
         const who = await owner(env, req.headers.get("X-Drape-Code"), run ? "night" : "claude-inbox"), q = url.searchParams;
-        if (run) return json(await nightRun(env, who, clip(q.get("skip"), 900).split(",").filter(Boolean)), 200, origin);
+        if (run) return json(await nightRun(env, who, clip(q.get("skip"), 900).split(",").filter(Boolean), q.get("show") === "1"), 200, origin);
         const p = who + ":" + personKey(q.get("person")) + ":", id = clip(q.get("id"), 40).replace(/[^\w-]/g, "");
         if (req.method === "GET" && url.pathname === "/night") {
           const [jobs, out, log] = await Promise.all([env.DRAPE.list({ prefix: "nj:" + p }), env.DRAPE.list({ prefix: "no:" + p }), env.DRAPE.get("nl:" + who)]);
@@ -1045,7 +1045,8 @@ async function tryon(env, b, origin) {
 // kept: the piece is tried again another night, three times in all. At most NIGHT_MAX drawings a night: about 1,500 of
 // the 10,000 free neurons each, so some of the day's share is left for the day.
 const NIGHT_MAX = 5, NIGHT_TRIES = 3;
-async function nightRun(env, who, skip) {
+// show: the live test gets a refused drawing back too, to see what was wrong with it.
+async function nightRun(env, who, skip, show) {
   const day = new Date().toISOString().slice(0, 10), lk = "nl:" + who;
   let log = JSON.parse((await env.DRAPE.get(lk)) || "{}");
   if (log.day !== day) log = { day, drawn: 0, made: 0 };
@@ -1082,7 +1083,7 @@ async function nightRun(env, who, skip) {
     if (!j || !j.image) throw new HttpError(502, "The image model returned nothing usable");
     log.drawn++; await note();
     const c = small.length ? await studioCheck(env, { made: "data:" + j.type + ";base64," + j.image, photo: small[0], type: b.type, kind: b.kind, title: b.title, colour: b.colour, look: [b.look_colour, b.look_fabric].filter(Boolean).join("; "), recolour: solid }, 4e6) : { ok: true };
-    if (!c.ok) return await fail("It didn't look right" + (c.problems && c.problems.length ? ": " + c.problems.slice(0, 2).join(", ") : ""));
+    if (!c.ok) { const said = await fail("It didn't look right" + (c.problems && c.problems.length ? ": " + c.problems.slice(0, 2).join(", ") : "")); return show ? { ...said, image: j.image, type: j.type } : said; }
     await env.DRAPE.put(key.replace(/^nj:/, "no:"), JSON.stringify({ image: j.image, type: j.type, look }), { metadata: { id: m.id, sig: m.sig, ok: true, at: Date.now() }, expirationTtl: 30 * 86400 });
     await env.DRAPE.delete(key);
     log.made++; await note();
@@ -1126,7 +1127,7 @@ async function studio(env, b, origin) {
   const what = clip([seen || b.colour, b.kind && b.kind.toLowerCase() !== type.toLowerCase() ? b.kind : "", b.title].filter(Boolean).join(" · "), 200);
   const more = clip([b.fabric, b.pattern && b.pattern !== "solid" ? b.pattern : "", b.details].filter(Boolean).join("; "), 260);
   const prompt = `${files.length > 1 ? "Images 0 and 1 are photos" : "Image 0 is a photo"} of one piece of men's clothing (${(type || "a piece").toLowerCase()}${what ? ": " + what : ""}${more ? "; " + more : ""}). ` +
-    `In the photos it may be worn by a person, hung, folded, wrinkled, badly lit or partly cut off. ` +
+    `In the photos it may be worn by a person, hung, folded, wrinkled, badly lit or partly cut off. Each photo is set on a plain light margin: where the photo's edge cuts the piece, the piece goes on into that margin, so draw it to its real ends (both cuffs, the full hem) and never draw the photo's own straight edge. ` +
     `Make a professional e-commerce studio photo of ${shape === "shoes" ? "one shoe of this exact pair" : "this exact piece"} alone, ${STUDIO_POSE[shape]}, the whole piece in frame and centred, small enough to leave a wide empty margin on all four sides${shape === "bottom" ? ", from the waistband down to both hems" : ""}. ` +
     (swatch ? `Image ${files.length} is a close-up of its cloth, cropped from the same photo: use it only to copy the colour and the weave, never as an object in the picture, and ignore its creases, blur and any wavy moiré lines from the camera. ` : "") +
     `COLOUR comes first: ${seen ? `the piece is ${seen}${hex ? ` (about ${hex})` : ""}. Paint exactly this shade` : "paint exactly the shade in the photos"}, not lighter, whiter, darker, cleaner, warmer or more saturated, and don't let the background or the studio light tint it. ` +

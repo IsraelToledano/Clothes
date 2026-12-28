@@ -78,6 +78,9 @@ async def main():
         # a tiny crop (a pair of shoes from a photo of you) goes out big enough for the model
         dims = await page.evaluate("""async () => { const c = document.createElement('canvas'); c.width = 52; c.height = 30; c.getContext('2d').fillRect(0, 0, 52, 30); const b = await new Promise((r) => c.toBlob(r, 'image/jpeg')); const o = await refBlob(b); const i = new Image(); i.src = URL.createObjectURL(o); await i.decode(); return [i.naturalWidth, i.naturalHeight]; }""")
         print("   a 52x30 crop goes out as", dims); assert min(dims) >= 384 and max(dims) <= 1024
+        # 1.35.1: his photo goes to the image model with a plain margin around it, so a close photo isn't drawn cut off
+        rm = await page.evaluate("""async () => { const c = document.createElement('canvas'); c.width = 600; c.height = 800; const g = c.getContext('2d'); g.fillStyle = '#204080'; g.fillRect(0, 0, 600, 800); const q = await photoCanvas(await refBlob(await roomBlob(await new Promise((r) => c.toBlob(r, 'image/jpeg')))), 2000), at = (x, y) => q.g.getImageData(q.w * x, q.h * y, 1, 1).data[0]; return [q.w, q.h, at(.05, .5), at(.5, .05), at(.95, .95), at(.5, .5), at(.18, .5)]; }""")
+        print("   with room:", rm); assert max(rm[:2]) <= 1024 and min(rm[2:5]) > 225 and max(rm[5:]) < 60
         # an older server: no studio photos, no button
         await page.evaluate("AI.health.version = '1.7.0'; S.citem = 'ut'; render()"); await page.wait_for_timeout(200)
         assert await page.locator('[data-act="closet-studio"]').count() == 0 and not await page.evaluate("studioOn()"); print("7. server 1.7.0: off")
