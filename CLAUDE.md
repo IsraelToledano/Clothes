@@ -49,6 +49,8 @@ looks from that closet, and a swipe search through real products from real store
 - `tests/live.mjs` + `.github/workflows/live-test.yml` — the live test: the real app against the real worker.
 - `tests/local/` — Playwright tests against a mocked worker (see its README).
 - `.github/workflows/claude-inbox.yml` — sends Claude's closet updates into the app.
+- `.github/workflows/night.yml` — the night run (since 1.34): the server makes the photos the app left with it (marked = `studioRedo`,
+  then missing). Its log is public: counts only. `nightSync` / `nightMark` in the app; `tests/local/run50.py` runs the real worker.
 - `catalog/`, `scripts/build-catalog.mjs`, `catalog.yml`, `store-probe.yml` — the product catalog from stores.
 
 ## Ship a change

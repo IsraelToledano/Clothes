@@ -12,6 +12,9 @@
 //   POST /studio  → a shop's photo of a piece from your closet, from your own photos of it (FLUX.2 klein 9B since 1.12)
 //   POST /cutout  → a piece cut out of the owner's photo of it: the background taken away (Cloudflare Images, no neurons)
 //   POST /piece-look → Gemma 4 (vision) reads a piece's real colour and fabric from your photos of it, before it's drawn
+//   /night         → pieces waiting for a studio photo made at night, with the app closed: PUT /night the job (the same form
+//                   as /studio), GET /night what waits and what's ready, GET /night/photo one made photo, DELETE /night;
+//                   POST /night/run makes one (the repo's night.yml workflow calls it through the night)
 //   POST /studio-check → Gemma 4 (vision) looks at a studio photo next to your photo of the piece: one piece, whole,
 //                   no person, the same piece? (a bad one is never shown: the app tries again or leaves it to Claude)
 //   POST /stylist → what suits you, read from your photos by Gemma 4 (vision) the way a stylist would
@@ -35,7 +38,7 @@
 // On the free plan Cloudflare blocks requests past that instead of charging.
 
 // Bump with the app version so a report shows whether the server was redeployed.
-const SERVER_VERSION = "1.15.1";
+const SERVER_VERSION = "1.16.0";
 const APP_ORIGIN = "https://israeltoledano.github.io";
 // Gemma 4 26B (4B active) is fast and costs about a sixth of Llama 3.3 70B per idea in the free allowance.
 const TEXT_MODEL = "@cf/google/gemma-4-26b-a4b-it";
@@ -209,6 +212,38 @@ async function handle(req, env) {
         throw new HttpError(405, "Use PUT or GET");
       }
 
+      if (url.pathname === "/night" || url.pathname === "/night/photo" || url.pathname === "/night/run") {
+        if (!env.DRAPE) throw new HttpError(503, "The night run needs the worker's KV storage (DRAPE)");
+        const run = req.method === "POST" && url.pathname === "/night/run";
+        const who = await owner(env, req.headers.get("X-Drape-Code"), run ? "night" : "claude-inbox"), q = url.searchParams;
+        if (run) return json(await nightRun(env, who, clip(q.get("skip"), 900).split(",").filter(Boolean)), 200, origin);
+        const p = who + ":" + personKey(q.get("person")) + ":", id = clip(q.get("id"), 40).replace(/[^\w-]/g, "");
+        if (req.method === "GET" && url.pathname === "/night") {
+          const [jobs, out, log] = await Promise.all([env.DRAPE.list({ prefix: "nj:" + p }), env.DRAPE.list({ prefix: "no:" + p }), env.DRAPE.get("nl:" + who)]);
+          const l = JSON.parse(log || "{}");
+          return json({ jobs: jobs.keys.map((k) => k.metadata || {}).map((m) => ({ id: m.id, sig: m.sig, tries: m.tries || 0, err: m.err || "" })), done: out.keys.map((k) => k.metadata || {}), last: l.at || 0, drawn: l.drawn || 0, made: l.made || 0, out: !!l.out }, 200, origin);
+        }
+        if (!id) throw new HttpError(400, "Which piece?");
+        if (req.method === "GET") {
+          const v = await env.DRAPE.get("no:" + p + id, { type: "stream" });
+          if (!v) throw new HttpError(404, "No photo of it from the night");
+          return new Response(v, { headers: { "Content-Type": "application/json", "Cache-Control": "no-store", ...cors(origin) } });
+        }
+        if (req.method === "PUT") {
+          const ct = req.headers.get("Content-Type") || "", buf = await req.arrayBuffer();
+          if (!/multipart\/form-data/i.test(ct) || buf.byteLength < 500) throw new HttpError(400, "Not a piece's photos");
+          if (buf.byteLength > 2.5e6) throw new HttpError(413, "The piece's photos are too big");
+          await env.DRAPE.put("nj:" + p + id, buf, { metadata: { id, sig: clip(q.get("sig"), 60), p: +q.get("p") || 0, at: Date.now(), tries: 0, ct: ct.slice(0, 160) }, expirationTtl: 60 * 86400 });
+          return json({ ok: true }, 200, origin);
+        }
+        if (req.method === "DELETE") {
+          if (q.get("what") !== "photo") await env.DRAPE.delete("nj:" + p + id);
+          if (q.get("what") !== "job") await env.DRAPE.delete("no:" + p + id);
+          return json({ ok: true }, 200, origin);
+        }
+        throw new HttpError(405, "Use PUT, GET or DELETE");
+      }
+
       if (url.pathname === "/inbox") {
         if (!env.DRAPE) throw new HttpError(503, "The inbox needs the worker's KV storage (DRAPE)");
         const who = await owner(env, url.searchParams.get("code") || req.headers.get("X-Drape-Code"));
@@ -280,13 +315,13 @@ async function handle(req, env) {
 }
 
 // Whose backups: a hash of the access code (the code itself is never stored); the live test gets its own.
-async function owner(env, code) {
+async function owner(env, code, flow = "claude-inbox") {
   await checkCode(env, code);
   if (String(code).trim() !== String(env.ACCESS_CODE).trim()) {
     // Claude's updates come through the repo's claude-inbox workflow on main (only people who can write to the
     // repo can run it): they go to the owner's inbox. Any other GitHub sign-in (the live test) has its own.
     const c = await githubTestToken(code);
-    if (!(c && c.aud === "drape-claude-inbox" && String(c.workflow_ref || "").toLowerCase() === GH_REPO + "/.github/workflows/claude-inbox.yml@refs/heads/main")) return "test";
+    if (!(c && c.aud === "drape-claude-inbox" && String(c.workflow_ref || "").toLowerCase() === GH_REPO + "/.github/workflows/" + flow + ".yml@refs/heads/main")) return "test";
     code = env.ACCESS_CODE;
   }
   const d = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode("drape:" + String(code).trim())));
@@ -1005,6 +1040,58 @@ async function tryon(env, b, origin) {
   const out = await timeLimit(runAI(env, IMAGE_BACKUP, { multipart: { body: r.body, contentType: r.headers.get("content-type") } }), +env.TRYON_LIMIT_MS || 50000, "FLUX.2 klein");
   return imageOut(out, Date.now() - t0, origin);
 }
+// 1.16: the night run. One call makes one waiting piece's studio photo (so each stays inside the free plan's CPU time) and
+// checks it; the phone picks it up the next time the app opens, puts its colour right and shows it. A bad drawing isn't
+// kept: the piece is tried again another night, three times in all. At most NIGHT_MAX drawings a night: about 1,500 of
+// the 10,000 free neurons each, so some of the day's share is left for the day.
+const NIGHT_MAX = 5, NIGHT_TRIES = 3;
+async function nightRun(env, who, skip) {
+  const day = new Date().toISOString().slice(0, 10), lk = "nl:" + who;
+  let log = JSON.parse((await env.DRAPE.get(lk)) || "{}");
+  if (log.day !== day) log = { day, drawn: 0, made: 0 };
+  const note = (x) => env.DRAPE.put(lk, JSON.stringify(Object.assign(log, { at: Date.now(), out: false }, x || {})));
+  const all = (await env.DRAPE.list({ prefix: "nj:" + who + ":" })).keys.filter((k) => k.metadata && (k.metadata.tries || 0) < NIGHT_TRIES);
+  const todo = all.filter((k) => !skip.includes(k.metadata.id)).sort((a, b) => a.metadata.p - b.metadata.p || (a.metadata.tries || 0) - (b.metadata.tries || 0) || a.metadata.at - b.metadata.at);
+  const say = (did, x) => ({ did, waiting: all.length, drawn: log.drawn, made: log.made, ...(x || {}) });
+  if (!todo.length) { await note(); return say("nothing"); }
+  if (log.drawn >= NIGHT_MAX) return say("enough");
+  const key = todo[0].name, m = todo[0].metadata, buf = await env.DRAPE.get(key, { type: "arrayBuffer" });
+  if (!buf) return say("gone", { id: m.id });
+  const fd = await new Response(buf, { headers: { "Content-Type": m.ct } }).formData(), b = {};
+  for (const k of ["type", "kind", "title", "colour", "fabric", "pattern", "details", "look_colour", "look_hex", "look_fabric"]) b[k] = fd.get(k) || "";
+  b.photoFiles = fd.getAll("photo_files").filter((f) => f && typeof f === "object" && f.size > 500).slice(0, 2);
+  const sw = fd.get("swatch_file"), small = fd.getAll("small").map(String).slice(0, 2); b.swatch = sw && typeof sw === "object" && sw.size > 500 ? sw : null;
+  let look = null, solid = fd.get("solid") === "1";
+  // Not made: kept for another night, and after three the phone is told why.
+  const fail = async (err) => {
+    const n = { ...m, tries: (m.tries || 0) + 1, err: clip(err, 160) };
+    if (n.tries >= NIGHT_TRIES) { await env.DRAPE.put(key.replace(/^nj:/, "no:"), "{}", { metadata: { id: m.id, sig: m.sig, ok: false, err: n.err }, expirationTtl: 30 * 86400 }); await env.DRAPE.delete(key); }
+    else await env.DRAPE.put(key, buf, { metadata: n, expirationTtl: 60 * 86400 });
+    await note(); return say("refused", { id: m.id, why: n.err });
+  };
+  try {
+    if (!b.look_colour && small.length) try { look = await pieceLook(env, { ...b, photos: small }); b.look_colour = look.colour; b.look_hex = look.hex; b.look_fabric = look.fabric; solid = look.solid; } catch (e) { if (e.status === 429) throw e; }
+    let r;
+    try { r = await studio(env, b, null); }
+    catch (e) {
+      // the model's filter sometimes refuses a brand's name or a second photo: once more without them
+      if (!/3030|flagged/i.test(e.message)) throw e;
+      try { r = await studio(env, { ...b, title: "", details: "", photoFiles: b.photoFiles.slice(0, 1) }, null); } catch (e2) { if (/3030|flagged/i.test(e2.message)) return await fail("The image model refused this photo"); throw e2; }
+    }
+    const j = /json/.test(r.headers.get("Content-Type") || "") ? await r.json() : null;
+    if (!j || !j.image) throw new HttpError(502, "The image model returned nothing usable");
+    log.drawn++; await note();
+    const c = small.length ? await studioCheck(env, { made: "data:" + j.type + ";base64," + j.image, photo: small[0], type: b.type, kind: b.kind, title: b.title, colour: b.colour, look: [b.look_colour, b.look_fabric].filter(Boolean).join("; "), recolour: solid }, 4e6) : { ok: true };
+    if (!c.ok) return await fail("It didn't look right" + (c.problems && c.problems.length ? ": " + c.problems.slice(0, 2).join(", ") : ""));
+    await env.DRAPE.put(key.replace(/^nj:/, "no:"), JSON.stringify({ image: j.image, type: j.type, look }), { metadata: { id: m.id, sig: m.sig, ok: true, at: Date.now() }, expirationTtl: 30 * 86400 });
+    await env.DRAPE.delete(key);
+    log.made++; await note();
+    return say("made", { id: m.id });
+  } catch (e) {
+    if (e.status === 429) { await note({ out: true }); return say("out"); }
+    return say("error", { id: m.id, why: clip(String(e.message || e), 160) });
+  }
+}
 // The picture back as the model gave it: base64 in JSON (the phone turns it into an image), or the bytes as they are.
 function imageOut(out, ms, origin, model) {
   model = model || "flux-2-klein-4b";
@@ -1146,10 +1233,10 @@ async function pieceLook(env, b) {
   }
   throw last || new HttpError(502, "The model couldn't read the piece's colour");
 }
-async function studioCheck(env, b) {
-  const made = photoUrl(b.made, "The studio photo"), real = photoUrl(b.photo, "The photo of the piece");
+async function studioCheck(env, b, max) {
+  const made = photoUrl(b.made, "The studio photo", max), real = photoUrl(b.photo, "The photo of the piece");
   const what = clip([b.look || b.colour, b.kind, b.title, b.type].filter(Boolean).join(" · "), 330);
-  const messages = [{ role: "system", content: b.cut ? CUT_SYSTEM : CHECK_SYSTEM }, { role: "user", content: [{ type: "text", text: `The piece: ${what || "one piece of clothing"}. JSON only.` }, { type: "image_url", image_url: { url: made } }, { type: "image_url", image_url: { url: real } }] }];
+  const messages = [{ role: "system", content: b.cut ? CUT_SYSTEM : CHECK_SYSTEM }, { role: "user", content: [{ type: "text", text: `The piece: ${what || "one piece of clothing"}.${b.recolour ? " Its exact shade is corrected after this check: don't fail it for a lighter, darker or slightly different shade." : ""} JSON only.` }, { type: "image_url", image_url: { url: made } }, { type: "image_url", image_url: { url: real } }] }];
   const tries = [
     [TEXT_MODEL, { messages, max_completion_tokens: 300, temperature: 0, response_format: { type: "json_object" }, chat_template_kwargs: { enable_thinking: false } }],
     [TEXT_MODEL, { messages, max_completion_tokens: 300, temperature: 0 }],
@@ -1190,11 +1277,11 @@ Answer in JSON only, in English:
  "tips": ["up to 4 short tips"]}`;
 // The photos go to the model as they came (data URLs): no decoding here, so the worker stays far inside
 // the free plan's CPU time per request.
-function photoUrl(x, what) {
+function photoUrl(x, what, max) {
   const s = String(x || "");
   const m = /^data:image\/(jpeg|jpg|png|webp);base64,([A-Za-z0-9+/=]+)$/.exec(s);
   if (!m || m[2].length < 200) throw new HttpError(400, what + " isn't a usable photo");
-  if (m[2].length > 400000) throw new HttpError(413, what + " is too big (make it smaller than 512 px)");
+  if (m[2].length > (max || 400000)) throw new HttpError(413, what + " is too big (make it smaller than 512 px)");
   return s;
 }
 async function stylist(env, b) {

@@ -34,6 +34,7 @@ Everything you do is saved on the phone (`localStorage`, keys prefixed `clothes:
 |---|---|---|
 | `POST /studio` | A shop-style photo of a piece from your closet, from your own photos of it | FLUX.2 klein 4B |
 | `POST /piece-look` | The real colour and cloth of a piece, read from your photos of it, for its studio photo | Gemma 4 |
+| `/night`, `/night/photo`, `/night/run` | Studio photos made at night with the app closed: what waits, what's ready, make one | KV, FLUX.2 klein 9B, Gemma 4 |
 | `POST /cutout` | A piece cut out of your own photo of it, on nothing | Cloudflare Images (`segment`), no neurons |
 | `POST /outfits` | Looks from your closet: 4 outfits using only your pieces' ids (anything else is dropped), for an occasion and (since 1.9.0) the day's weather, learning from the looks you loved or turned down and not repeating what you wore this week | Gemma 4 26B; Llama 3.3 70B as backup |
 | `POST /ideas` | Writes new ideas from the brief, today's swipes and long-term taste | Gemma 4 26B (`@cf/google/gemma-4-26b-a4b-it`); Llama 3.3 70B as backup |
@@ -72,6 +73,10 @@ On the phone, tap the version badge next to the logo (or **Update app** in the t
 ## Real products (since 1.0)
 
 AI-drawn photos on the free plan were too generic and too slow, so Drape shows real products: real photos, prices and links.
+
+### The night run (since 1.34, server 1.16)
+
+New studio photos are made at night, with the app closed. When Drape is open it leaves the photos of the pieces that wait with your AI server (KV, `PUT /night`): first the ones you marked with **Bad photo** on the piece's page (a red dot in the closet until the new photo is in; the old one stays meanwhile), then the ones with no photo, then the ones with only a cut-out. `.github/workflows/night.yml` starts twice a night and has the server draw and check them one by one (`POST /night/run`), at most 5 a night so some of the free AI is left for the day. The next time Drape opens it takes the photos in and puts their colour right on the phone. A drawing that doesn't pass is tried on three nights in all, then the piece says so. Undoing the mark takes the piece back from the server. If no night has run for two days, the app draws by itself while it's open, as before.
 
 ### A studio photo in the piece's real colour and cloth (since 1.33, server 1.15)
 

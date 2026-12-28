@@ -1,6 +1,6 @@
 // The studio photo's colour against the real server: a store's own photo of a tee stands in for the owner's photo of it
 // (cropped to the chest, darker, under a warm lamp), it's read, drawn once and brought to its colour, and what comes out is
-// measured against both. Run by .github/workflows/live-test.yml with only=colour: one drawing and a few short looks.
+// measured against both; the drawing goes through the night run (1.34). Run by .github/workflows/live-test.yml with only=colour: one drawing and a few short looks.
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
@@ -32,9 +32,16 @@ for (const [k, p] of pick.entries()) {
       out.lookFromShop = far(out.look.hex, out.shop); out.lookFromPhoto = far(out.look.hex, out.photo);
       out.urls = { mine: await read(mine) };
       if (draw) {
-        const t = Date.now(), raw = await studioJpeg(await studioFetch(it)), done = await studioColour(raw, out.look); out.ms = Date.now() - t;
+        // through the night run (1.34): left with the server, drawn and checked there, taken in here
+        const t = Date.now(), wait = (ms) => new Promise((ok) => setTimeout(ok, ms)); let done = null, raw = null;
+        await nightSync(); out.left = { ...NIGHT };
+        for (let i = 0; i < 8; i++) { out.run = await nightCall("/night/run", { method: "POST" }); if (out.run.did !== "nothing") break; await wait(10000); }   // KV's list can lag a minute
+        out.ms = Date.now() - t; if (out.run.did !== "made") return out;
+        const r = await nightCall("/night/photo?id=" + it.id); raw = await studioJpeg(await dataBlob("data:" + r.type + ";base64," + r.image));
+        for (let i = 0; i < 8; i++) { await nightSync(); if (Number.isInteger((CLOSET.find((x) => x.id === it.id) || {}).studio)) break; await wait(10000); }
+        const cur = CLOSET.find((x) => x.id === it.id); out.taken = { studio: cur.studio, cover: coverN(cur), err: cur.studioErr || "", night: NIGHT.err }; done = await IDB.get(cKey(cur, cur.studio));
         out.drawn = await mid(raw); out.made = await mid(done); out.drawnOff = far(out.drawn, out.look.hex); out.madeOff = far(out.made, out.look.hex);
-        out.check = await studioCheck(it, done); Object.assign(out.urls, { raw: await read(raw), made: await read(done) });
+        Object.assign(out.urls, { raw: await read(raw), made: await read(done) });
       }
     } catch (e) { out.err = e.message; }
     return out;

@@ -1,0 +1,34 @@
+# The night run: has the AI server make the studio photos the app left with it (pieces marked for a new photo, and pieces
+# without one), while the app is closed. A few a night: the server stops at its own limit or when the day's free AI is used up.
+# Two starts, as the free AI doesn't always come back at 00:00 UTC. Times: about 02:35 and 05:05 in Israel (an hour later in summer).
+# It signs in with GitHub's short-lived token for this workflow. The log is public: only counts are printed, never a piece.
+name: night run
+on:
+  schedule:
+    - cron: "35 0 * * *"
+    - cron: "5 3 * * *"
+  workflow_dispatch:
+permissions:
+  id-token: write
+concurrency:
+  group: night-run
+  cancel-in-progress: false
+jobs:
+  photos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: One photo at a time
+        run: |
+          set -u
+          SKIP=""; ERRORS=0
+          for k in $(seq 1 12); do
+            TOKEN=$(curl -sS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=drape-claude-inbox" | jq -r .value)
+            echo "::add-mask::$TOKEN"
+            code=$(curl -sS -m 170 -o /tmp/r.json -w "%{http_code}" -X POST "https://clothes.srul7022.workers.dev/night/run?skip=$SKIP" -H "X-Drape-Code: $TOKEN" || true)
+            DID=$(jq -r '.did // "error"' /tmp/r.json 2>/dev/null || echo error)
+            echo "$k: $code $DID $(jq -c '{waiting, drawn, made}' /tmp/r.json 2>/dev/null || true)"
+            case "$DID" in nothing|enough|out) break;; esac
+            ID=$(jq -r '.id // ""' /tmp/r.json 2>/dev/null || true); [ -n "$ID" ] && SKIP="$SKIP,$ID"
+            if [ "$DID" = error ]; then ERRORS=$((ERRORS + 1)); [ "$ERRORS" -ge 4 ] && exit 1; sleep 20; fi
+          done
