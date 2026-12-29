@@ -74,6 +74,19 @@ On the phone, tap the version badge next to the logo (or **Update app** in the t
 
 AI-drawn photos on the free plan were too generic and too slow, so Drape shows real products: real photos, prices and links.
 
+### 1.36 (server 1.17): refused photos have their own mark; say what to change in a photo
+
+- **Refused isn't waiting**: a piece the image model refused to draw (its filter), or whose three nights didn't come out right, has a
+  red crossed circle instead of the clock (`photoRefused`), with what helps on its page. It goes when a photo comes, when you ask again
+  or add a photo, or with "Keep the photo it has". A refused piece is still tried on the nights it has left.
+- **Say what to change**: "Studio photo" on a piece that has one (or "Fix it" on the photo itself) asks what's wrong, in any language.
+  The server puts it for the image model (`fixRead`) and that same photo is corrected, so the rest stays; the check is told too. When it
+  can't be drawn now, or isn't good, it waits for the night with your words (two nights corrected, the third drawn anew). Left empty:
+  a whole new photo. What you said counts for every later drawing of the piece (`told`, up to 4; "Forget" clears it), and the photo
+  before the change can be brought back.
+- By day, a drawing the model refused is tried once more without the piece's name and with one photo, as at night.
+- `only=fix` runs this alone in the live test (one drawing).
+
 ### 1.35.5: small shoes too
 
 - A shoe drawn small on a grey background was left in its box (the cut-out was taken for a leftover, seen live). Now it's cut out as well.

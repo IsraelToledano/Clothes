@@ -38,7 +38,7 @@
 // On the free plan Cloudflare blocks requests past that instead of charging.
 
 // Bump with the app version so a report shows whether the server was redeployed.
-const SERVER_VERSION = "1.16.2";
+const SERVER_VERSION = "1.17.0";
 const APP_ORIGIN = "https://israeltoledano.github.io";
 // Gemma 4 26B (4B active) is fast and costs about a sixth of Llama 3.3 70B per idea in the free allowance.
 const TEXT_MODEL = "@cf/google/gemma-4-26b-a4b-it";
@@ -171,12 +171,13 @@ async function handle(req, env) {
         if (/multipart\/form-data/i.test(req.headers.get("Content-Type") || "")) {
           const fd = await req.formData().catch(() => { throw new HttpError(400, "Request isn't a valid form"); });
           body = {};
-          for (const k of ["code", "type", "kind", "title", "colour", "fit", "w", "h", "garment", "fabric", "pattern", "details", "look_colour", "look_hex", "look_fabric"]) body[k] = fd.get(k) || "";
+          for (const k of ["code", "type", "kind", "title", "colour", "fit", "w", "h", "garment", "fabric", "pattern", "details", "look_colour", "look_hex", "look_fabric", "note", "told"]) body[k] = fd.get(k) || "";
           body.photoFiles = fd.getAll("photo_files").filter((f) => f && typeof f === "object" && "size" in f && f.size > 500 && f.size < 400000).slice(0, 2);
           body.garments = fd.getAll("garments").map(String);
           body.garmentFiles = fd.getAll("garment_files").filter((f) => f && typeof f === "object" && "size" in f && f.size > 500 && f.size < 400000).slice(0, 2);
           body.photoFile = fd.get("photo");
           const sw = fd.get("swatch_file"); body.swatch = sw && typeof sw === "object" && sw.size > 500 && sw.size < 400000 ? sw : null;
+          const bf = fd.get("base_file"); body.base = bf && typeof bf === "object" && bf.size > 500 && bf.size < 400000 ? bf : null;
         } else {
           try { body = JSON.parse(await req.text()); } catch (e) { throw new HttpError(400, "Request isn't valid JSON"); }
         }
@@ -1059,9 +1060,11 @@ async function nightRun(env, who, skip, show) {
   const key = todo[0].name, m = todo[0].metadata, buf = await env.DRAPE.get(key, { type: "arrayBuffer" });
   if (!buf) return say("gone", { id: m.id });
   const fd = await new Response(buf, { headers: { "Content-Type": m.ct } }).formData(), b = {};
-  for (const k of ["type", "kind", "title", "colour", "fabric", "pattern", "details", "look_colour", "look_hex", "look_fabric"]) b[k] = fd.get(k) || "";
+  for (const k of ["type", "kind", "title", "colour", "fabric", "pattern", "details", "look_colour", "look_hex", "look_fabric", "note", "told"]) b[k] = fd.get(k) || "";
   b.photoFiles = fd.getAll("photo_files").filter((f) => f && typeof f === "object" && f.size > 500).slice(0, 2);
   const sw = fd.get("swatch_file"), small = fd.getAll("small").map(String).slice(0, 2); b.swatch = sw && typeof sw === "object" && sw.size > 500 ? sw : null;
+  // 1.17: his words on the photo it has: two nights that photo is corrected, the third a new one is drawn
+  const bf = fd.get("base_file"); b.base = bf && typeof bf === "object" && bf.size > 500 && (m.tries || 0) < 2 ? bf : null;
   let look = null, solid = fd.get("solid") === "1";
   // Not made: kept for another night, and after three the phone is told why.
   const fail = async (err) => {
@@ -1082,7 +1085,7 @@ async function nightRun(env, who, skip, show) {
     const j = /json/.test(r.headers.get("Content-Type") || "") ? await r.json() : null;
     if (!j || !j.image) throw new HttpError(502, "The image model returned nothing usable");
     log.drawn++; await note();
-    const c = small.length ? await studioCheck(env, { made: "data:" + j.type + ";base64," + j.image, photo: small[0], type: b.type, kind: b.kind, title: b.title, colour: b.colour, look: [b.look_colour, b.look_fabric].filter(Boolean).join("; "), recolour: solid }, 4e6) : { ok: true };
+    const c = small.length ? await studioCheck(env, { made: "data:" + j.type + ";base64," + j.image, photo: small[0], type: b.type, kind: b.kind, title: b.title, colour: b.colour, look: [b.look_colour, b.look_fabric].filter(Boolean).join("; "), recolour: solid, note: b.note, told: b.told }, 4e6) : { ok: true };
     if (!c.ok) { const said = await fail("It didn't look right" + (c.problems && c.problems.length ? ": " + c.problems.slice(0, 2).join(", ") : "")); return show ? { ...said, image: j.image, type: j.type } : said; }
     await env.DRAPE.put(key.replace(/^nj:/, "no:"), JSON.stringify({ image: j.image, type: j.type, look }), { metadata: { id: m.id, sig: m.sig, ok: true, at: Date.now() }, expirationTtl: 30 * 86400 });
     await env.DRAPE.delete(key);
@@ -1118,6 +1121,22 @@ const STUDIO_POSE = {
   shoes: "exactly one single shoe of the pair (not two, not three), in full side profile, the toe pointing left, standing level",
   flat: "laid flat, front view",
 };
+// 1.17: what the owner says is wrong in the photo it has, in any language, put for the image model: it follows what is there
+// ("a flat sole") better than what isn't ("no heel").
+const FIX_SYSTEM = `A man looked at an AI-made studio photo of a piece of his own clothing and said, in any language, how it differs from the real piece. Put his words for an image-editing model, in English.
+- "fix": what he says now, as one or two short, concrete instructions: the part to remove or change, and in positive words what is there instead (for "it added a heel, there isn't one": "Remove the raised heel. The sole is flat, one even thickness from toe to back."). Only what he said: invent nothing.
+- "known": what he said earlier, as short facts about the real piece ("" if nothing).
+Answer in JSON only: {"fix": "", "known": ""}`;
+async function fixRead(env, b) {
+  const now = clip(b.note, 300), old = clip(b.told, 600);
+  if (!now && !old) return { fix: "", known: "" };
+  const messages = [{ role: "system", content: FIX_SYSTEM }, { role: "user", content: [{ type: "text", text: `The piece: ${clip([b.kind, b.title, b.type].filter(Boolean).join(" · "), 160) || "a piece of clothing"}.\nHe says now: ${now || "(nothing)"}\nHe said earlier: ${old || "(nothing)"}\nJSON only.` }] }];
+  try {
+    const o = parseJSON(textOf(await timeLimit(runAI(env, TEXT_MODEL, { messages, max_completion_tokens: 250, temperature: 0, response_format: { type: "json_object" }, chat_template_kwargs: { enable_thinking: false } }), 12000, "Reading what to fix")));
+    if (o && (!now || o.fix)) return { fix: now ? clip(String(o.fix), 400) : "", known: old ? clip(String(o.known || ""), 400) || old : "" };
+  } catch (e) { if (e instanceof HttpError && e.status === 429) throw e; }
+  return { fix: now, known: old };   // his own words, as they are
+}
 async function studio(env, b, origin) {
   const files = (b.photoFiles || []).slice(0, 2);
   if (!files.length) throw new HttpError(400, "Missing a photo of the piece");
@@ -1126,18 +1145,26 @@ async function studio(env, b, origin) {
   const seen = clip(b.look_colour, 90), hex = /^#[0-9a-f]{6}$/i.test(b.look_hex || "") ? b.look_hex : "", cloth = clip(b.look_fabric, 200), swatch = b.swatch || null;
   const what = clip([seen || b.colour, b.kind && b.kind.toLowerCase() !== type.toLowerCase() ? b.kind : "", b.title].filter(Boolean).join(" · "), 200);
   const more = clip([b.fabric, b.pattern && b.pattern !== "solid" ? b.pattern : "", b.details].filter(Boolean).join("; "), 260);
-  const prompt = `${files.length > 1 ? "Images 0 and 1 are photos" : "Image 0 is a photo"} of one piece of men's clothing (${(type || "a piece").toLowerCase()}${what ? ": " + what : ""}${more ? "; " + more : ""}). ` +
+  const { fix, known } = await fixRead(env, b), base = fix && b.base ? b.base : null, facts = [base ? "" : fix, known].filter(Boolean).join(" ");
+  // 1.17: his photo is good but for one thing: that photo is edited, not drawn anew, so the rest stays
+  const edit = base && `Image 0 is a studio photo of ${shape === "shoes" ? "a shoe" : "a piece of men's clothing"}${what ? " (" + what + ")" : ""}. It is right except for this. Edit image 0: ${fix} ` +
+    `Change only that. Everything else in image 0 stays exactly as it is: the same piece, shape, angle, size and place in the frame, colour, fabric, pattern, logo, stitching, light, shadow and plain background. ` +
+    `${files.length > 1 ? "Images 1 and 2 are real photos" : "Image 1 is a real photo"} of the piece: look there only for how that part really is, and take nothing else from it (not its background, framing or light, and no person). ` +
+    (known ? `Also true of the real piece: ${known} ` : "") +
+    `The whole piece stays in frame with an empty margin on all sides. No person, no hands, no mannequin, no props, no text, no watermark.`;
+  const prompt = edit || `${files.length > 1 ? "Images 0 and 1 are photos" : "Image 0 is a photo"} of one piece of men's clothing (${(type || "a piece").toLowerCase()}${what ? ": " + what : ""}${more ? "; " + more : ""}). ` +
     `In the photos it may be worn by a person, hung, folded, wrinkled, badly lit or partly cut off. Each photo is set on a plain light margin: where the photo's edge cuts the piece, the piece goes on into that margin, so draw it to its real ends (both cuffs, the full hem) and never draw the photo's own straight edge. ` +
     `Make a professional e-commerce studio photo of ${shape === "shoes" ? "one shoe of this exact pair" : "this exact piece"} alone, ${STUDIO_POSE[shape]}, the whole piece in frame and centred, small enough to leave a wide empty margin on all four sides${shape === "bottom" ? ", from the waistband down to both hems" : ""}. ` +
     (swatch ? `Image ${files.length} is a close-up of its cloth, cropped from the same photo: use it only to copy the colour and the weave, never as an object in the picture, and ignore its creases, blur and any wavy moiré lines from the camera. ` : "") +
     `COLOUR comes first: ${seen ? `the piece is ${seen}${hex ? ` (about ${hex})` : ""}. Paint exactly this shade` : "paint exactly the shade in the photos"}, not lighter, whiter, darker, cleaner, warmer or more saturated, and don't let the background or the studio light tint it. ` +
     `FABRIC next: ${cloth ? cloth + ". Show" : "show"} the same material as in the photos, with its real weave or knit, weight, drape and sheen visible at true scale; never a smoother, shinier or plainer cloth. ` +
     `Keep everything else as in the photos too: pattern, collar, buttons, pockets, seams, wash and fading, logo (same place, size and colour) and proportions. Complete any hidden or cut-off part naturally and add nothing that isn't there. ` +
+    (facts ? `The owner says about the real piece, and it must be so in the photo: ${facts} ` : "") +
     `Soft even studio light, a seamless very light warm-grey background (almost white, the same flat tone edge to edge), a soft natural shadow, crisp and sharp. No person, no face, no skin, no hands, no mannequin or neck form, no hanger, no props, no text, no watermark.`;
   const form = new FormData();
   form.append("prompt", prompt);
-  files.forEach((f, k) => form.append("input_image_" + k, f, "piece" + k + ".jpg"));
-  if (swatch) form.append("input_image_" + files.length, swatch, "cloth.jpg");
+  (base ? [base, ...files] : files).forEach((f, k) => form.append("input_image_" + k, f, "piece" + k + ".jpg"));
+  if (swatch && !base) form.append("input_image_" + files.length, swatch, "cloth.jpg");
   // 1.12: the 9B model (sharper, truer to the piece; about 1,500 of the 10,000 free neurons a day, so a few a day).
   // Billed for the first megapixel whatever the size, so it's drawn at just under one.
   form.append("width", "864"); form.append("height", "1152");
@@ -1236,8 +1263,8 @@ async function pieceLook(env, b) {
 }
 async function studioCheck(env, b, max) {
   const made = photoUrl(b.made, "The studio photo", max), real = photoUrl(b.photo, "The photo of the piece");
-  const what = clip([b.look || b.colour, b.kind, b.title, b.type].filter(Boolean).join(" · "), 330);
-  const messages = [{ role: "system", content: b.cut ? CUT_SYSTEM : CHECK_SYSTEM }, { role: "user", content: [{ type: "text", text: `The piece: ${what || "one piece of clothing"}.${b.recolour ? " Its exact shade is corrected after this check: don't fail it for a lighter, darker or slightly different shade." : ""} JSON only.` }, { type: "text", text: "Image 0:" }, { type: "image_url", image_url: { url: made } }, { type: "text", text: "Image 1:" }, { type: "image_url", image_url: { url: real } }] }];
+  const what = clip([b.look || b.colour, b.kind, b.title, b.type].filter(Boolean).join(" · "), 330), said = b.cut ? "" : clip([b.told, b.note].filter(Boolean).join("; "), 700).replace(/"/g, "'");
+  const messages = [{ role: "system", content: b.cut ? CUT_SYSTEM : CHECK_SYSTEM }, { role: "user", content: [{ type: "text", text: `The piece: ${what || "one piece of clothing"}.${b.recolour ? " Its exact shade is corrected after this check: don't fail it for a lighter, darker or slightly different shade." : ""}${said ? ` The owner said this about an earlier made photo: "${said}". If image 0 still has what he says is wrong, it fails, with the problem "what you asked to change is still there".` : ""} JSON only.` }, { type: "text", text: "Image 0:" }, { type: "image_url", image_url: { url: made } }, { type: "text", text: "Image 1:" }, { type: "image_url", image_url: { url: real } }] }];
   const tries = [
     [TEXT_MODEL, { messages, max_completion_tokens: 300, temperature: 0, response_format: { type: "json_object" }, chat_template_kwargs: { enable_thinking: false } }],
     [TEXT_MODEL, { messages, max_completion_tokens: 300, temperature: 0 }],

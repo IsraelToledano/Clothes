@@ -23,7 +23,7 @@ looks from that closet, and a swipe search through real products from real store
   greys, Libre Bodoni (names, headings) + Jost (text), square edges, a lot of air. Clean, prestigious, minimal (Dior, Chanel, Vogue), never utilitarian or crowded. Text must
   be easy to read.
 - **A piece's page stays short** (1.35): one photo button ("Studio photo"), "Add photos" (labels too), little text. Send to Claude is only
-  the round button over every screen (`askFabInit`). A photo on its way shows a clock (`photoWaits`), never a red dot.
+  the round button over every screen (`askFabInit`). A photo on its way shows a clock (`photoWaits`), never a red dot; a refused one its own mark (`photoRefused`, 1.36). His words on a studio photo (`fix`, then `told`) go with every drawing.
 - **True colour and cloth.** An AI photo of a piece must match the owner's own photo of it in shade and fabric, before
   anything else (since 1.33: `/piece-look` + `studioColour`). Never draw from a colour word alone; never whiter, cleaner or smoother.
 - **Clothes only in photos, never a model.** Every photo of a garment the app shows (the closet, its pieces'
@@ -71,7 +71,7 @@ looks from that closet, and a swipe search through real products from real store
    (screenshots are in the same folder). Check the deployed version shown there is the new one.
    It asks the real AI only for calls whose code changed or that never passed (the owner's rule: no AI on tests already
    done); the summary's `AI:` line says which. `-f "inputs[ai]=all"` repeats everything: only if he asks. `ai=none`: no AI.
-   With the day's free AI used up, `-f "inputs[only]=cutout"` tests the cut-outs alone (no AI allowance); `only=colour`: a studio photo's colour (one drawing).
+   With the day's free AI used up, `-f "inputs[only]=cutout"` tests the cut-outs alone (no AI allowance); `only=colour`: a studio photo's colour (one drawing); `only=fix`: a photo corrected by his words (one drawing).
 7. Then tell the owner, in Hebrew.
 
 ## "Drape report"

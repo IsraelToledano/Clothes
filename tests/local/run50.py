@@ -33,7 +33,7 @@ async def main():
             # 2. marked on the piece's page: the clock in the closet, one line at the top; a shop photo can be marked too
             await page.evaluate("ACTIONS.closet()"); await page.wait_for_timeout(300); assert await page.locator(".sv-card .clk").count() == 2, "the ones never made"
             await page.evaluate("AI_OUT = Date.now() + 3600e3")   # the free AI used up: the one photo button leaves it for the night
-            for id in ("bad", "shop"): await page.evaluate("(id) => { S.citem = id; render(); }", id); await page.click('[data-act="closet-studio"]')
+            for id in ("bad", "shop"): await page.evaluate("(id) => { S.citem = id; render(); }", id); await page.click('[data-act="closet-studio"]'); await page.evaluate("S.pcFix && ACTIONS['studio-fix']()")   # 1.36: one that has a studio photo asks what to change first
             await page.wait_for_timeout(500); await page.screenshot(path=OUT + "n-piece.png"); assert "Pending" in await page.inner_text('[data-act="closet-studio"]')
             await page.evaluate("S.citem = null; render()"); await page.wait_for_timeout(3500); await page.screenshot(path=OUT + "n-closet.png")
             d = await page.evaluate("[...document.querySelectorAll('.sv-card')].filter((x) => x.querySelector('.clk')).map((x) => x.dataset.v)"); t = await page.inner_text(".c-marked"); print("2.", d, t, {k: v["p"] for k, v in J().items()})

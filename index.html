@@ -584,6 +584,11 @@ textarea::placeholder,input::placeholder{color:#9A958F}
 .clk svg{width:18px;height:18px}
 .sv-card > .clk{position:absolute;top:6px;right:6px;z-index:1}
 .c-note span.clk{flex:none}
+/* 1.36: refused: not a clock. A light badge with a red line through it */
+.clk.no svg{width:20px;height:20px}.clk.no{background:var(--bg);color:var(--danger);box-shadow:inset 0 0 0 1.5px var(--danger)}
+.pc-fix{display:grid;gap:10px}.pc-fix .cta{margin:0}.pc-fix .small-note{text-align:left;margin:0}
+.pc-fix textarea{width:100%;border:1px solid var(--line);border-radius:0;background:transparent;padding:10px 12px;font-size:16px;line-height:1.4;resize:none}
+.pc-undo{justify-self:start;align-self:flex-start}
 .c-note .clk svg{width:18px;height:18px}
 .pc-wait{display:flex;align-items:center;gap:12px;margin:0;font-size:14.5px;line-height:1.4}
 /* 1.35: send to Claude, one round button over every screen; it can be dragged out of the way */
@@ -608,6 +613,7 @@ textarea::placeholder,input::placeholder{color:#9A958F}
 .lightbox img{border-radius:0}
 .lb-acts button{border-radius:0;background:#fff;color:#000}
 .lb-acts span{color:#fff}
+.lb-acts{bottom:calc(92px + env(safe-area-inset-bottom))}   /* above the round Claude button */
 .person,.who-btn,.add-person input,.people-edit input{border-radius:0}
 .ph-thumb,.ph-add,.ph-row.small .ph-thumb,.ph-row.small .ph-add{border-radius:0}
 .ph-thumb.main{box-shadow:0 0 0 1.5px #000}
@@ -1023,7 +1029,7 @@ body.working .screen{padding-top:calc(72px + var(--safe-t))}
    ideas, FLUX draws the photos, Google Shopping finds real products). It turns
    on once the access code is entered in the taste profile. Without it, ideas
    come from the SAMPLE_IDEAS list below and still adapt to your votes. */
-const APP_VERSION = "1.35.5";
+const APP_VERSION = "1.36.0";
 const DEFAULT_WORKER = "https://clothes.srul7022.workers.dev";
 const SERVER_EXPECTED = "1.8.0"; // 1.8.0: /studio, a shop's photo of a piece from your own photos // the worker/worker.js version this app was built with
 
@@ -1191,6 +1197,7 @@ const ICON = {
   thumb: sv('<path d="M7 10v11H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1h3z"/><path d="M7 10l4-8a3 3 0 0 1 3 3v4h5.5a2 2 0 0 1 2 2.3l-1.4 8A2 2 0 0 1 18.1 21H7"/>'),
   heart: sv('<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/>', {fill:"currentColor", w:1.5}),
   bag: sv('<path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/>'),
+  refused: sv('<circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/>', {w:2}),
   clock: sv('<circle cx="12" cy="12" r="9"/><path d="M12 6.8V12l3.4 2.2"/>'),
   sliders: sv('<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>'),
   image: sv('<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>', {w:1.6}),
@@ -3419,7 +3426,8 @@ function fillWhy(it){
   if (it.readWait && !(it.quick > 0)) return "Its photos are read " + (back || "the next time the app opens");
   const l = [], bare = coverN(it) < 0;
   if (it.claude !== "done") l.push("Exact model and shop photos: waiting for Claude");
-  if (it.studioRedo) l.push("Marked: a new photo in the next night runs");
+  if (photoRefused(it)) l.push("Photo refused: " + (it.studioErr || "the image model wouldn't draw it") + (nightWanted(it) ? "; tried again at night" : ""));
+  else if (it.studioRedo) l.push("Marked: a new photo in the next night runs");
   else if (bare && nightOn() && nightWanted(it)) l.push("Photo: made in the next night runs");
   else if (bare && !back && aiOn() && cutWanted(it)) l.push(WORK.on ? "Photo: being made now" : "Photo: made the next time you open Drape");
   else if (bare){
@@ -3578,7 +3586,7 @@ async function studioCheck(it, blob, cutFrom){
   if (!ref) return {ok:true, problems:[]};
   // 1.30: what can be measured is measured here, without the AI: a piece that runs into the edge of its photo is cut off
   if (cutFrom === undefined && await runsOff(blob)) return {ok:false, problems:["the piece is cut off by the edge of the photo"]};
-  return aiCall("/studio-check", {cut:cutFrom !== undefined, made:await smallDataUrl(blob, 640), photo:await smallDataUrl(ref, 640), type:it.type || "", kind:it.kind || "", title:it.name || "", colour:it.colour || "", look:cutFrom === undefined && it.look ? [it.look.colour, it.look.fabric].filter(Boolean).join("; ") : ""}, 50000);
+  return aiCall("/studio-check", {cut:cutFrom !== undefined, made:await smallDataUrl(blob, 640), photo:await smallDataUrl(ref, 640), type:it.type || "", kind:it.kind || "", title:it.name || "", colour:it.colour || "", note:cutFrom === undefined ? it.fix || "" : "", told:cutFrom === undefined ? (it.told || []).join("; ") : "", look:cutFrom === undefined && it.look ? [it.look.colour, it.look.fabric].filter(Boolean).join("; ") : ""}, 50000);
 }
 // Does the piece touch the edge? The studio background is one flat tone: anything clearly different from it along
 // more than 5% of an edge is the piece running out of the photo.
@@ -3678,14 +3686,24 @@ async function cutOne(it){
   if (got){ const k = cKey(cur, "cut"); imgForget(k); await IDB.put(k, got); }
   closetUpdate(cur.id, {cut:got ? Date.now() : 0, cutTry:sig, cutNo:null}); if (got){ await closetImgs([cur]); fillNote(cur, "Cut-out photo"); render(); }
 }
+// 1.36: the image model's own filter wouldn't draw it (not a bad drawing, and not the free AI used up)
+const REFUSED = "The image model refused this photo", isRefused = (m) => /refused this photo/.test(m || "") || (/3030|flagged/i.test(m || "") && !/invalid input/i.test(m));
+// 1.36: what you said is wrong in the photo it has goes with the request, with that photo, so only that changes.
+async function fixForm(fd, it){
+  if (it.fix) fd.append("note", it.fix);
+  if ((it.told || []).length) fd.append("told", it.told.join("; "));
+  const b = it.fix && Number.isInteger(it.studio) ? await IDB.get(cKey(it, it.studio)) : null; if (b) fd.append("base_file", await refBlob(b), "made.jpg");
+}
+// again: once more after a lost connection; "plain": after the model refused it, without its name and with one photo
 async function studioFetch(it, again){
   const fd = new FormData();
-  const f = {code:AI.code, type:it.type || "", kind:it.kind || "", title:it.name || "", colour:it.colour || "", fabric:it.fabric || "", pattern:it.pattern || "", details:(it.details || []).join("; ")};
+  const plain = again === "plain", f = {code:AI.code, type:it.type || "", kind:it.kind || "", title:plain ? "" : it.name || "", colour:it.colour || "", fabric:it.fabric || "", pattern:it.pattern || "", details:plain ? "" : (it.details || []).join("; ")};
   const look = await pieceLook(it); if (look) Object.assign(f, {look_colour:look.colour, look_hex:look.hex, look_fabric:look.fabric});
   for (const k in f) fd.append(k, f[k]);
-  for (const n of ownPhotos(it).slice(0, 2)){ const b = await IDB.get(cKey(it, n)); if (b) fd.append("photo_files", await refBlob(await roomBlob(b)), "p" + n + ".jpg"); }
+  await fixForm(fd, it);
+  for (const n of ownPhotos(it).slice(0, plain ? 1 : 2)){ const b = await IDB.get(cKey(it, n)); if (b) fd.append("photo_files", await refBlob(await roomBlob(b)), "p" + n + ".jpg"); }
   const sw = await lookSwatch(it, look).catch(() => null); if (sw) fd.append("swatch_file", sw, "cloth.jpg");
-  const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 58000);
+  const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), it.fix || it.told ? 70000 : 58000);
   try{
     const r = await fetch(workerBase() + "/studio", {method:"POST", body:fd, signal:ctl.signal});
     const ct = r.headers.get("Content-Type") || "";
@@ -3698,7 +3716,8 @@ async function studioFetch(it, again){
     return await r.blob();
   }catch(e){
     if (ctl.signal.aborted) throw new Error("The AI didn't finish in a minute");
-    if (!again && (e instanceof TypeError || (/3030|flagged/i.test(e.message) && !/invalid input/i.test(e.message)))){ clearTimeout(timer); await new Promise((ok) => setTimeout(ok, 1200)); return studioFetch(it, true); }
+    if (!again && (e instanceof TypeError || isRefused(e.message))){ clearTimeout(timer); await new Promise((ok) => setTimeout(ok, 1200)); return studioFetch(it, e instanceof TypeError ? true : "plain"); }
+    if (isRefused(e.message)) throw new Error(REFUSED);
     if (e instanceof TypeError) throw new Error("No connection to the AI server");
     throw e;
   }finally{ clearTimeout(timer); }
@@ -3737,8 +3756,11 @@ class StudioBad extends Error {}
 // A good studio photo takes its place; for a piece marked for a new photo (1.34) it's the main one, whatever was there.
 async function studioKeep(cur, blob){
   const n = Number.isInteger(cur.studio) && cur.studio < (cur.photos || 0) ? cur.studio : (cur.photos || 0), k = cKey(cur, n);
+  // 1.36: after a change you asked for, the photo before it can be brought back, and your words count for every later drawing
+  const was = cur.fix && n === cur.studio ? await IDB.get(k) : null, fixed = cur.fix ? {fix:"", told:uniq([...(cur.told || []), cur.fix]).slice(-4)} : {};
+  if (was){ await IDB.put(cKey(cur, "prev"), was); fixed.prev = Date.now(); }
   imgForget(k); await IDB.put(k, blob);
-  closetUpdate(cur.id, Object.assign({studio:n, photos:Math.max(cur.photos || 0, n + 1), studioAt:Date.now(), studioErr:"", studioOff:false, studioV:3, studioBad:0, studioRedo:false, nightBad:0}, cur.studioRedo ? {cover:n, coverMine:false} : {}));
+  closetUpdate(cur.id, Object.assign(fixed, {refused:"", nightNo:"", studio:n, photos:Math.max(cur.photos || 0, n + 1), studioAt:Date.now(), studioErr:"", studioOff:false, studioV:3, studioBad:0, studioRedo:false, nightBad:0}, cur.studioRedo ? {cover:n, coverMine:false} : {}));
   closetImgs([cur]); fillNote(cur, "Studio photo");
 }
 async function studioMake(it){
@@ -3758,7 +3780,7 @@ async function studioMake(it){
     await studioKeep(cur, blob);
   }catch(e){
     const cur = CLOSET.find((x) => x.id === it.id) || it;
-    closetUpdate(it.id, {studioAt:Date.now(), studioErr:e.message, studioBad:e instanceof StudioBad ? (cur.studioBad || 0) + 1 : cur.studioBad || 0});
+    closetUpdate(it.id, {studioAt:Date.now(), studioErr:e.message, studioBad:e instanceof StudioBad ? (cur.studioBad || 0) + 1 : cur.studioBad || 0, refused:isRefused(e.message) ? nightSig(cur) : ""});
     throw e;
   }finally{ S.studioNow = null; render(); }
 }
@@ -3784,7 +3806,9 @@ const nightOn = () => cloudOn() && serverAtLeast("1.16.0") && (!NIGHT.since || D
 const nightSig = (it) => lookSig(it) + ":" + (it.redoAt || 0) + ":r";   // r: 1.35.1, sent again with a margin around the photo
 const nightWanted = (it) => !it.sameAs && ownPhotos(it).length > 0 && it.nightNo !== nightSig(it) && (!!it.studioRedo || (!it.studioOff && !packN(it).length && !Number.isInteger(it.studio) && coverN(it) < 0));
 // 1.35: its photo is on its way (the clock): never made yet, or made and not good.
-const photoWaits = (it) => !it.sameAs && aiOn() && (!!it.studioRedo || (nightOn() ? nightWanted(it) : studioOn() && !hasPic(it) && studioWanted(it)) || (!hasPic(it) && cutWanted(it)));
+// 1.36: the model refused it, or three nights' photos didn't come out right: its own mark, until a photo comes, you ask again, add one, or keep what it has.
+const photoRefused = (it) => !it.sameAs && aiOn() && ownPhotos(it).length > 0 && it.refusedOk !== nightSig(it) && (it.refused === nightSig(it) || it.nightNo === nightSig(it));
+const photoWaits = (it) => !it.sameAs && aiOn() && !photoRefused(it) && (!!it.studioRedo || (nightOn() ? nightWanted(it) : studioOn() && !hasPic(it) && studioWanted(it)) || (!hasPic(it) && cutWanted(it)));
 const nightRank = (it) => it.studioRedo ? 0 : hasPic(it) ? 2 : 1;
 async function nightCall(path, o){
   const r = await fetch(workerBase() + path + (path.includes("?") ? "&" : "?") + "person=" + encodeURIComponent(person().name), Object.assign({cache:"no-store"}, o, {headers:Object.assign({"X-Drape-Code":AI.code}, (o || {}).headers)}));
@@ -3803,13 +3827,14 @@ async function nightOnce(){
     const it = CLOSET.find((x) => x.id === d.id), url = "/night?id=" + encodeURIComponent(d.id);
     if (it && nightWanted(it) && d.sig === nightSig(it)){
       if (d.ok){ if (await nightTake(it, await nightCall("/night/photo?id=" + encodeURIComponent(d.id)))) made.push(it.name || "A piece"); }
-      else closetUpdate(it.id, {nightNo:nightSig(it), studioRedo:false, studioBad:2, studioAt:Date.now(), studioErr:"Three nights' studio photos didn't come out right (" + (d.err || "") + ")"});
+      else closetUpdate(it.id, {nightNo:nightSig(it), studioRedo:false, studioBad:2, studioAt:Date.now(), studioErr:isRefused(d.err) ? REFUSED : "Three nights' studio photos didn't come out right (" + (d.err || "") + ")"});
     }
     if (PEOPLE.active !== who) return;
     await nightCall(url + "&what=photo", {method:"DELETE"});
   }
   const want = CLOSET.filter(nightWanted), jobs = new Map((s.jobs || []).map((j) => [j.id, j]));
   for (const j of jobs.values()) if (!want.some((it) => it.id === j.id && nightSig(it) === j.sig)) await nightCall("/night?id=" + encodeURIComponent(j.id) + "&what=job", {method:"DELETE"});
+  for (const it of want){ const j = jobs.get(it.id); if (j && j.err && j.sig === nightSig(it)) closetUpdate(it.id, isRefused(j.err) ? {refused:j.sig, studioErr:REFUSED} : {refused:""}); }
   const there = want.filter((it) => (jobs.get(it.id) || {}).sig === nightSig(it)).map((it) => it.id);
   for (const it of want){
     if (there.includes(it.id)) continue;
@@ -3827,6 +3852,7 @@ async function nightForm(it){
   const f = {type:it.type || "", kind:it.kind || "", title:it.name || "", colour:it.colour || "", fabric:it.fabric || "", pattern:it.pattern || "", details:(it.details || []).join("; "), look_colour:look ? look.colour : "", look_hex:look ? look.hex : "", look_fabric:look ? look.fabric : "", solid:look && look.solid ? "1" : ""};
   for (const k in f) fd.append(k, f[k]);
   for (const b of bs){ fd.append("photo_files", await refBlob(await roomBlob(b)), "piece.jpg"); fd.append("small", await smallDataUrl(b, 640)); }
+  await fixForm(fd, it);
   const sw = await lookSwatch(it, look).catch(() => null); if (sw) fd.append("swatch_file", sw, "cloth.jpg");
   return fd;
 }
@@ -3841,7 +3867,7 @@ async function nightTake(it, r){
 }
 // Asked for a studio photo that can't be drawn now: the clock, until the new one is in. The old photo stays meanwhile.
 function nightMark(it, said){
-  if (it.studioRedo) closetUpdate(it.id, {studioRedo:false, redoAt:0});
+  if (it.studioRedo) closetUpdate(it.id, {studioRedo:false, redoAt:0, fix:""});
   else {
     if (!ownPhotos(it).length) return toast("Add a photo of the piece first: the new one is made from it");
     closetUpdate(it.id, {studioRedo:true, redoAt:Date.now(), studioOff:false, studioBad:0, studioAt:0, studioErr:"", nightBad:0});
@@ -5020,7 +5046,7 @@ function closetUpdate(id, patch){
 async function closetRemove(id){
   const it = CLOSET.find((x) => x.id === id); if (!it) return;
   S.modal = {title:"Remove " + (it.name || "this piece") + "?", body:"It leaves your closet and its photos are deleted from this phone.", ok:"Remove", async run(){
-    for (const n of [...Array(it.photos || 0).keys(), "cut"]) try{ await IDB.del(cKey(it, n)); await IDB.del(cKey(it, n) + "|t1"); await IDB.del(cKey(it, n) + "|t2"); }catch(e){}
+    for (const n of [...Array(it.photos || 0).keys(), "cut", "prev"]) try{ await IDB.del(cKey(it, n)); await IDB.del(cKey(it, n) + "|t1"); await IDB.del(cKey(it, n) + "|t2"); }catch(e){}
     CLOSET = CLOSET.filter((x) => x.id !== id); save("closet", CLOSET); cloudDirty(); S.citem = null; toast("Removed"); render();
   }};
   render();
@@ -5393,6 +5419,7 @@ async function claudeApply(){
       if (alone ? packN(it).length >= 4 : (it.web || []).length >= 4) break;
       try{ await addWebPhoto(it, url); it.webSrc.push(url); ph++; if (alone) it.pack = uniq((it.pack || []).concat([it.photos - 1])); }catch(e){ bad++; it.webErr = e.message; }
     }
+    if (packN(it).length && photoRefused(it)) it.refusedOk = nightSig(it);
     it.claude = "done"; it.improvedAt = Date.now(); n++; if (x.redo_studio !== true) fillNote(it, "Claude's update");
     // 1.30: "redo_studio":true takes a bad studio photo out; a new, checked one is made in its place
     // 1.33: "redo_studio":"keep": a new one is made, and the old one stays (its colour put right) until it's there
@@ -5443,13 +5470,14 @@ function renderCloset(){
     <div class="c-head"><div><h1 class="h1">${who} closet</h1><p class="sub">${CLOSET.length ? CLOSET.length + " piece" + (CLOSET.length === 1 ? "" : "s") : "Add the clothes you have: a photo of a piece, a photo of you wearing an outfit, or type it in."}</p></div><button type="button" class="c-add" data-act="closet-ways">Add</button></div>
     ${S.inboxNote && Date.now() - S.inboxNote.at < 30 * 60000 ? `<p class="insight-line" style="margin:0">${ICON.check}<span>Claude's update came in: ${esc(S.inboxNote.names.join(", "))}. Open ${S.inboxNote.names.length === 1 ? "it" : "them"} to see.</span></p>` : ""}
     ${S.nightNote && Date.now() - S.nightNote.at < 6 * 3600e3 ? `<p class="insight-line" style="margin:0">${ICON.check}<span>New from the night: ${esc(S.nightNote.names.join(", "))}.</span></p>` : ""}
-    ${(() => { const n = CLOSET.filter(photoWaits).length, you = noPhoto().filter((it) => !photoWaits(it)).length; return n && !WORK.on ? `<div class="c-note c-marked"><span class="clk" aria-hidden="true">${ICON.clock}</span><span>${n} photo${n === 1 ? "" : "s"} pending${nightOn() ? ", made at night" : ""}.${you ? ` ${you} more need${you === 1 ? "s" : ""} a photo from you.` : ""}</span></div>` : ""; })()}
-    ${!WORK.on && noPhoto().length && aiOn() && !CLOSET.some(photoWaits) ? `<div class="c-note"><span>${noPhoto().length} without a photo: ${esc(workRest())}.</span></div>` : ""}
+    ${(() => { const n = CLOSET.filter(photoWaits).length, you = noPhoto().filter((it) => !photoWaits(it) && !photoRefused(it)).length; return n && !WORK.on ? `<div class="c-note c-marked"><span class="clk" aria-hidden="true">${ICON.clock}</span><span>${n} photo${n === 1 ? "" : "s"} pending${nightOn() ? ", made at night" : ""}.${you ? ` ${you} more need${you === 1 ? "s" : ""} a photo from you.` : ""}</span></div>` : ""; })()}
+    ${(() => { const n = CLOSET.filter(photoRefused).length; return n ? `<div class="c-note c-refused"><span class="clk no" aria-hidden="true">${ICON.refused}</span><span>${n} photo${n === 1 ? "" : "s"} refused. Open the piece to see what helps.</span></div>` : ""; })()}
+    ${!WORK.on && noPhoto().length && aiOn() && !CLOSET.some(photoWaits) && !CLOSET.some(photoRefused) ? `<div class="c-note"><span>${noPhoto().length} without a photo: ${esc(workRest())}.</span></div>` : ""}
     ${dups.length ? `<section aria-label="Already in your closet"><button type="button" class="c-note" data-act="dups-toggle" aria-expanded="${!!S.cdups}"><span>Already in your closet? Claude found ${dups.length === 1 ? "a piece" : dups.length + " pieces"} you have twice.</span>${ICON.fwd}</button>
       ${S.cdups ? `<ul class="dup-list">${dups.map((it) => `<li>${cover(it) ? `<img src="${esc(cover(it))}" alt="" class="dup-img">` : `<span class="dup-img c-ph">${ICON.hanger}</span>`}<span class="dup-t"><b>${esc(it.name)}</b><small>Same as your ${esc(CLOSET.find((y) => y.id === it.sameAs).name)}</small></span>
         <button type="button" class="outline-btn" data-act="dup-remove" data-v="${esc(it.id)}">Remove</button><button type="button" class="link-btn" data-act="dup-keep" data-v="${esc(it.id)}">Keep</button></li>`).join("")}</ul>` : ""}</section>` : ""}
     ${CLOSET.length ? `<nav class="c-tabs" aria-label="Show">${tab("All", CLOSET.length)}${CLOSET_GROUPS.filter(([g]) => by[g]).map(([g]) => tab(g, by[g])).join("")}${by.Other ? tab("Other", by.Other) : ""}</nav>
-    <div class="cl-cols"><ul class="sv-grid">${closetRows(list).flat().map(({it, r}) => `<li><button type="button" class="sv-card" data-act="closet-open" data-v="${esc(it.id)}">${photoWaits(it) ? `<span class="clk" role="img" aria-label="Photo pending">${ICON.clock}</span>` : ""}<span class="sv-ph${cover(it) ? " own" : ""}" style="--r:${r}">${cover(it) ? `<img src="${esc(cover(it))}" alt="" loading="lazy">` : `<span class="c-ph c-pend"><i>${esc(pieceLabel(it))}</i>${it.readWait && !(it.quick > 0) ? `<small>${aiOut() ? "To be read" : "To be read"}</small>` : S.studioNow === it.id ? `<small>Making its photo</small>` : photoWaits(it) ? `<small>Photo pending</small>` : aiOn() ? `<small>Needs a photo from you</small>` : ""}</span>`}</span><span class="sv-b">${it.brand ? esc(it.brand) : "&nbsp;"}</span><span class="sv-t">${esc(pieceLabel(it))}</span>${it.colour && !String(it.name || "").toLowerCase().includes(String(it.colour).toLowerCase().split(/[ ,]/)[0]) ? `<span class="sv-s">${esc(it.colour)}</span>` : ""}</button></li>`).join("")}</ul></div>` : ""}
+    <div class="cl-cols"><ul class="sv-grid">${closetRows(list).flat().map(({it, r}) => `<li><button type="button" class="sv-card" data-act="closet-open" data-v="${esc(it.id)}">${photoRefused(it) ? `<span class="clk no" role="img" aria-label="Photo refused">${ICON.refused}</span>` : photoWaits(it) ? `<span class="clk" role="img" aria-label="Photo pending">${ICON.clock}</span>` : ""}<span class="sv-ph${cover(it) ? " own" : ""}" style="--r:${r}">${cover(it) ? `<img src="${esc(cover(it))}" alt="" loading="lazy">` : `<span class="c-ph c-pend"><i>${esc(pieceLabel(it))}</i>${it.readWait && !(it.quick > 0) ? `<small>${aiOut() ? "To be read" : "To be read"}</small>` : S.studioNow === it.id ? `<small>Making its photo</small>` : photoRefused(it) ? `<small>Photo refused</small>` : photoWaits(it) ? `<small>Photo pending</small>` : aiOn() ? `<small>Needs a photo from you</small>` : ""}</span>`}</span><span class="sv-b">${it.brand ? esc(it.brand) : "&nbsp;"}</span><span class="sv-t">${esc(pieceLabel(it))}</span>${it.colour && !String(it.name || "").toLowerCase().includes(String(it.colour).toLowerCase().split(/[ ,]/)[0]) ? `<span class="sv-s">${esc(it.colour)}</span>` : ""}</button></li>`).join("")}</ul></div>` : ""}
     <section class="c-care">
       <div class="c-care-row" aria-label="Backup"><h2>Backup</h2><p class="${CLOUD.err ? "bad-text" : ""}">${esc(cloudLine())}</p>
         <div class="acts2"><button type="button" class="link-btn" data-act="cloud-now"${cloudOn() && !S.cloudBusy ? "" : " disabled"}>Back up now</button><button type="button" class="link-btn" data-act="cloud-list"${dis}>Bring one back</button><button type="button" class="link-btn" data-act="closet-export"${CLOSET.length ? "" : " disabled"}>Save a file</button><button type="button" class="link-btn" data-act="closet-import">Open a file</button></div>
@@ -5529,6 +5557,8 @@ function closetRows(list, shape = (it) => cover(it) ? Math.max(.42, coverRatio(i
   }
   return rows;
 }
+// 1.36: its studio photo can be corrected: you say what's wrong, the rest of it stays
+const canFix = (it) => studioOn() && serverAtLeast("1.17.0") && Number.isInteger(it.studio) && ownPhotos(it).length > 0;
 function renderClosetItem(){
   const it = CLOSET.find((x) => x.id === S.citem);
   if (!it){ S.citem = null; return ""; }
@@ -5554,10 +5584,17 @@ function renderClosetItem(){
     ${it.match ? `<p class="insight-line" style="margin:0">${ICON.check}<span>Linked: <a href="${esc(it.match.url)}" target="_blank" rel="noopener">${esc(it.match.title)} · ${esc(it.match.store)}</a> · <button type="button" class="link-btn" data-act="closet-unlink">unlink</button></span></p>` : ""}
     ${S.cbusy ? `<p class="insight-line" style="margin:0">${ICON.sliders}<span>${esc(S.cbusy)}</span></p>` : ""}
     ${S.studioNow === it.id ? `<p class="insight-line pc-studio" role="status" style="margin:0">${ICON.sliders}<span>Making its studio photo… up to a minute</span></p>`
-      : photoWaits(it) ? `<p class="pc-wait pc-studio" role="status"><span class="clk" aria-hidden="true">${ICON.clock}</span><span>${hasPic(it) ? "New photo" : "Photo"} pending: ${nightOn() ? "made in one of the next nights" : aiOut() ? "made when the free AI is back" : "made the next time it can be"}.</span></p>`
+      : photoRefused(it) ? `<div class="pc-wait pc-refused pc-studio" role="status"><span class="clk no" aria-hidden="true">${ICON.refused}</span><span>${isRefused(it.studioErr) ? "The image model refused to draw it" : esc(it.studioErr || "Its studio photo didn't come out right")}. ${nightWanted(it) && nightOn() ? "It's tried again at night; another photo of the piece can help." : "Another photo of the piece can help, or tap Studio photo to try again."}${!nightWanted(it) && hasPic(it) ? ` <button type="button" class="link-btn" data-act="refused-ok">Keep the photo it has</button>` : ""}</span></div>`
+      : photoWaits(it) ? `<p class="pc-wait pc-studio" role="status"><span class="clk" aria-hidden="true">${ICON.clock}</span><span>${hasPic(it) ? "New photo" : "Photo"} pending: ${nightOn() ? "made in one of the next nights" : aiOut() ? "made when the free AI is back" : "made the next time it can be"}.${it.fix ? ` To change: <bdi>${esc(it.fix)}</bdi>` : ""}</span></p>`
       : S.studioNow && S.studioTap === it.id ? `<p class="small-note pc-studio" role="status" style="text-align:left;margin:0">Another piece's photo is being made. Try this one in a minute.</p>`
       : it.studioErr ? `<p class="small-note pc-studio" role="status" style="text-align:left;margin:0">${/used up|allowance/i.test(it.studioErr) ? "Studio photo: today's free AI is used up" + (aiOut() ? " (next try at " + aiBackAt() + ")" : "") + "." : /didn't (look|come out) right/i.test(it.studioErr) ? esc(it.studioErr) + "." : "The studio photo didn't work: " + esc(it.studioErr)}</p>` : ""}
-    <div class="pc-acts">${studioOn() && ownPhotos(it).length ? `<button type="button" data-act="closet-studio" aria-pressed="${!!it.studioRedo}"${S.studioNow === it.id ? " aria-busy=\"true\"" : ""}>${S.studioNow === it.id ? `${ICON.spark}Making it…` : it.studioRedo ? `${ICON.clock}<span>Studio photo<small>Pending. Tap to undo</small></span>` : `${ICON.spark}Studio photo`}</button>` : ""}<button type="button" data-act="closet-more">${ICON.camera}Add photos</button>${it.match || it.model || (it.links || []).length ? "" : `<button type="button" data-act="closet-find">${ICON.sliders}${f && f.state === "busy" ? "Looking…" : "Find it online"}</button>`}${tryOk ? `<button type="button" data-act="closet-tryon">${ICON.person}See it on ${youName() === "you" ? "you" : esc(youName())}</button>` : `<button type="button" data-act="outfits-with">${ICON.spark}Looks with it</button>`}</div>
+    <div class="pc-acts">${studioOn() && ownPhotos(it).length ? `<button type="button" data-act="closet-studio" aria-pressed="${!!it.studioRedo}"${canFix(it) && !it.studioRedo ? ` aria-expanded="${S.pcFix === it.id}"` : ""}${S.studioNow === it.id ? " aria-busy=\"true\"" : ""}>${S.studioNow === it.id ? `${ICON.spark}Making it…` : it.studioRedo ? `${ICON.clock}<span>Studio photo<small>Pending. Tap to undo</small></span>` : canFix(it) ? `${ICON.spark}<span>Studio photo<small>Say what to change</small></span>` : `${ICON.spark}Studio photo`}</button>` : ""}<button type="button" data-act="closet-more">${ICON.camera}Add photos</button>${it.match || it.model || (it.links || []).length ? "" : `<button type="button" data-act="closet-find">${ICON.sliders}${f && f.state === "busy" ? "Looking…" : "Find it online"}</button>`}${tryOk ? `<button type="button" data-act="closet-tryon">${ICON.person}See it on ${youName() === "you" ? "you" : esc(youName())}</button>` : `<button type="button" data-act="outfits-with">${ICON.spark}Looks with it</button>`}</div>
+    ${S.pcFix === it.id && canFix(it) && !it.studioRedo && S.studioNow !== it.id ? `<div class="pc-fix"><label class="mono-label" for="fix-t">What should change in the photo?</label>
+      <textarea id="fix-t" rows="2" maxlength="300" dir="auto" placeholder="e.g. no heel, the sole is flat">${esc(S.pcFixT || "")}</textarea>
+      <p class="small-note">The rest of the photo stays as it is. Leave it empty for a whole new photo.</p>
+      ${(it.told || []).length ? `<p class="small-note">Already told: ${it.told.map((t) => `<bdi>${esc(t)}</bdi>`).join("; ")} <button type="button" class="link-btn" data-act="fix-forget">Forget</button></p>` : ""}
+      <button type="button" class="cta" data-act="studio-fix">Make the photo</button></div>` : ""}
+    ${it.prev && Number.isInteger(it.studio) && S.studioNow !== it.id ? `<button type="button" class="link-btn pc-undo" data-act="studio-prev">Bring back the photo before the change</button>` : ""}
     ${f ? `<div class="st-sec"><span class="mono-label">${f.state === "busy" && !f.cat.length ? "Looking in the catalog and the stores…" : "Is it one of these?"}</span>
       ${f.cat.length || f.web.length ? `<ul class="cm-list">${f.cat.map((p, k) => prod(p, k, "cat")).join("")}${f.web.map((p, k) => prod(p, k, "web")).join("")}</ul>` : f.state === "done" ? `<p class="small-note" style="text-align:left;margin:0">Nothing close${f.searched ? " in the catalog or at " + esc(f.searched.join(", ")) : " in the catalog"}. Add its brand, or a photo of its label, and look again.</p>` : ""}
       ${f.err ? `<p class="small-note" style="text-align:left;margin:0">The stores' search didn't answer: ${esc(f.err)}</p>` : ""}</div>` : ""}
@@ -5643,7 +5680,7 @@ function render(){
   if (S.place) html += renderPlaceSheet();
   if (S.tdEdit && S.screen === "hub") html += renderTodayEdit();
   if (S.tryon) html += renderTryon();
-  if (S.lightbox) html += `<div class="lightbox" data-act="lightbox-close" role="dialog" aria-label="Photo"><img src="${esc(S.lightbox)}" alt="" referrerpolicy="no-referrer"><span class="lb-x">${ICON.close}</span>${S.lbOwn ? `<div class="lb-acts"><button type="button" data-act="lb-zoom">Zoom in</button>${S.lbOwn.n !== coverN(CLOSET.find((x) => x.id === S.lbOwn.id) || {}) ? `<button type="button" data-act="cphoto-main">Make it the main photo</button>` : `<span>The main photo</span>`}<button type="button" data-act="cphoto-del">Remove this photo</button></div>` : S.lbWeb ? `<div class="lb-acts"><button type="button" data-act="web-main">Make it the main photo</button></div>` : ""}</div>`;
+  if (S.lightbox) html += `<div class="lightbox" data-act="lightbox-close" role="dialog" aria-label="Photo"><img src="${esc(S.lightbox)}" alt="" referrerpolicy="no-referrer"><span class="lb-x">${ICON.close}</span>${S.lbOwn ? `<div class="lb-acts"><button type="button" data-act="lb-zoom">Zoom in</button>${S.lbOwn.n !== coverN(CLOSET.find((x) => x.id === S.lbOwn.id) || {}) ? `<button type="button" data-act="cphoto-main">Make it the main photo</button>` : `<span>The main photo</span>`}${(() => { const x = CLOSET.find((y) => y.id === S.lbOwn.id); return x && x.studio === S.lbOwn.n && canFix(x) && !x.studioRedo ? `<button type="button" data-act="fix-open">Fix it</button>` : ""; })()}<button type="button" data-act="cphoto-del">Remove this photo</button></div>` : S.lbWeb ? `<div class="lb-acts"><button type="button" data-act="web-main">Make it the main photo</button></div>` : ""}</div>`;
   if (S.moods && S.screen === "start") html += renderMoods();
   if (S.cways && S.screen === "closet") html += renderClosetWays();
   if (S.cupd) html += renderClaudeUpdate();
@@ -5980,11 +6017,25 @@ const ACTIONS = {
   "closet-about"(){ S.pcMore = S.pcMore === S.citem ? null : S.citem; render(); },
   // 1.35: the one photo button. It draws now when the AI can; when it can't, or the drawing isn't good, the piece
   // waits for the next night (the clock). A second tap takes it off the list.
-  async "closet-studio"(){ const it = CLOSET.find((x) => x.id === S.citem); if (!it || S.studioNow === it.id) return; S.studioTap = it.id;
-    if (it.studioRedo) return nightMark(it);
+  // 1.36: a piece that has a studio photo is first asked what to change in it.
+  "closet-studio"(){ const it = CLOSET.find((x) => x.id === S.citem); if (!it || S.studioNow === it.id) return;
+    if (it.studioRedo){ S.studioTap = it.id; return nightMark(it); }
+    if (!canFix(it)) return ACTIONS["studio-draw"]();
+    if (S.pcFix === it.id){ S.pcFix = null; return render(); }
+    ACTIONS["fix-open"](); },
+  "fix-open"(){ const it = CLOSET.find((x) => x.id === S.citem); if (!it) return; S.lightbox = null; S.lbOwn = null; S.pcFix = it.id; S.pcFixT = it.fix || ""; render(); const t = document.getElementById("fix-t"); if (t){ t.focus({preventScroll:true}); t.scrollIntoView({block:"center"}); } },
+  "studio-fix"(){ const it = CLOSET.find((x) => x.id === S.citem), t = document.getElementById("fix-t"); if (!it || !t) return; closetUpdate(it.id, {fix:t.value.replace(/\s+/g, " ").trim().slice(0, 300)}); S.pcFix = null; S.pcFixT = ""; return ACTIONS["studio-draw"](); },
+  "fix-forget"(){ closetUpdate(S.citem, {told:[]}); render(); },
+  "refused-ok"(){ const it = CLOSET.find((x) => x.id === S.citem); if (it){ closetUpdate(it.id, {refusedOk:nightSig(it), studioErr:""}); render(); } },
+  // The two photos change places, so a second tap goes back again.
+  async "studio-prev"(){ const it = CLOSET.find((x) => x.id === S.citem); if (!it || !Number.isInteger(it.studio)) return; const k = cKey(it, it.studio), p = cKey(it, "prev"), a = await IDB.get(p), b = await IDB.get(k);
+    if (!a || !b){ closetUpdate(it.id, {prev:0}); toast("The photo before isn't on this phone any more"); return render(); }
+    imgForget(k); await IDB.put(k, a); await IDB.put(p, b); closetUpdate(it.id, {prev:Date.now()}); await closetImgs([it]); toast("The two photos changed places"); render(); },
+  async "studio-draw"(){ const it = CLOSET.find((x) => x.id === S.citem); if (!it || S.studioNow === it.id) return; S.studioTap = it.id;
     if (S.studioNow || aiOut()) return cloudOn() ? nightMark(it) : render();
     try{ await studioMake(Object.assign(it, {studioManual:true})).finally(() => { delete it.studioManual; }); const cur = CLOSET.find((x) => x.id === it.id); if (cur && (cur.web || []).length && !Number.isInteger(cur.cover)) closetUpdate(cur.id, {cover:cur.studio}); toast("Studio photo made: it's the main photo now"); }
-    catch(e){ const cur = CLOSET.find((x) => x.id === it.id); if (cur && nightOn() && !cur.studioRedo) nightMark(cur, aiOut() ? "" : "It didn't come out right: made again at night"); else render(); } },
+    catch(e){ const cur = CLOSET.find((x) => x.id === it.id); const no = cur && photoRefused(cur);
+      if (cur && nightOn() && !cur.studioRedo){ nightMark(cur, aiOut() ? "" : no ? "The image model refused it: tried again at night" : "It didn't come out right: made again at night"); if (no) closetUpdate(cur.id, {refused:nightSig(cur), studioErr:REFUSED}); } render(); } },
   "closet-ways-close"(){ S.cways = false; render(); },
   "cadd-more"(){ CLOSET_IN.dataset.mode = "extra"; CLOSET_IN.multiple = true; CLOSET_IN.click(); },
   "pweb-open"(el){ const it = CLOSET.find((x) => x.id === S.citem); if (!it) return; S.lbOwn = null; S.lbWeb = {id:it.id, url:el.dataset.v}; S.lightbox = el.dataset.v; render(); },
@@ -6057,6 +6108,7 @@ document.addEventListener("submit", (e) => {
 document.addEventListener("input", (e) => {
   if (e.target.id === "txt"){ Q.text = e.target.value; save("query", Q); }
 });
+document.addEventListener("input", (e) => { if (e.target.id === "fix-t") S.pcFixT = e.target.value; });
 document.addEventListener("change", (e) => {
   if ((e.target.id === "tr-from" || e.target.id === "tr-to") && S.tripNew){ S.tripNew[e.target.id === "tr-from" ? "from" : "to"] = e.target.value; if (S.tripNew.from && (!S.tripNew.to || S.tripNew.to < S.tripNew.from)) S.tripNew.to = S.tripNew.from; render(); return; }
   if (e.target.classList && e.target.classList.contains("person-name")){ renamePerson(e.target.dataset.id, e.target.value); return; }
@@ -6255,7 +6307,7 @@ function askSnapshot(){
   if (S.lastUpdate) L.push(`  LAST UPDATE: ${JSON.stringify(S.lastUpdate)}`);
   L.push(`AI USE (calls that run a model, phone time):\n${aiLogLines() || "  none yet"}`);
   { const l = fillList(); L.push(`STILL TO FILL IN: ${l.length}${l.map(({it, why}) => "\n  " + it.name + " | id " + it.id + " | " + why).join("")}\nFILLED IN, BY DAY: ${JSON.stringify(FILL.slice(0, 7))}`); }
-  L.push(`NIGHT RUN: ${nightOn() ? "on" : "off"}   last ${NIGHT.last ? new Date(NIGHT.last).toISOString() : "never"} (drawn ${NIGHT.drawn}, good ${NIGHT.made})   waiting on the server: ${NIGHT.jobs.join(", ") || "none"}   marked: ${CLOSET.filter((x) => x.studioRedo).map((x) => x.id).join(", ") || "none"}${NIGHT.err ? "   last error: " + NIGHT.err : ""}`);
+  L.push(`NIGHT RUN: ${nightOn() ? "on" : "off"}   last ${NIGHT.last ? new Date(NIGHT.last).toISOString() : "never"} (drawn ${NIGHT.drawn}, good ${NIGHT.made})   waiting on the server: ${NIGHT.jobs.join(", ") || "none"}   marked: ${CLOSET.filter((x) => x.studioRedo).map((x) => x.id).join(", ") || "none"}   refused: ${CLOSET.filter(photoRefused).map((x) => x.id).join(", ") || "none"}${CLOSET.filter((x) => x.fix || (x.told || []).length).map((x) => `\n  photo of ${x.id}, your words: ${[...(x.told || []), x.fix ? "(waiting) " + x.fix : ""].filter(Boolean).join("; ")}`).join("")}${NIGHT.err ? "   last error: " + NIGHT.err : ""}`);
   L.push(`CUT-OUTS: ${CLOSET.filter(cutWanted).length} to make${CUT_RUN ? ", running now" : ""}${S.cutErr ? "   last error: " + S.cutErr : ""}   photos still with their background: ${CLOSET.filter((x) => coverN(x) >= 0 && cleanN(x).includes(coverN(x)) && !S.tight[cKey(x, coverN(x))]).map((x) => x.id).join(", ") || "none"}${S.boxErr ? " (" + S.boxErr + ")" : ""}`);
   L.push(`CLOUD: ${cloudLine()}   INBOX: ${S.inboxAt ? "looked " + ago(S.inboxAt) + (S.inboxErr ? ", error: " + S.inboxErr : ", ok") : "not yet"}${S.inboxNote ? ", last came in: " + S.inboxNote.names.join(", ") : ""}`);
   if (S.claudeTask) L.push(S.claudeTask);
