@@ -38,7 +38,7 @@
 // On the free plan Cloudflare blocks requests past that instead of charging.
 
 // Bump with the app version so a report shows whether the server was redeployed.
-const SERVER_VERSION = "1.17.0";
+const SERVER_VERSION = "1.17.1";
 const APP_ORIGIN = "https://israeltoledano.github.io";
 // Gemma 4 26B (4B active) is fast and costs about a sixth of Llama 3.3 70B per idea in the free allowance.
 const TEXT_MODEL = "@cf/google/gemma-4-26b-a4b-it";
@@ -178,6 +178,7 @@ async function handle(req, env) {
           body.photoFile = fd.get("photo");
           const sw = fd.get("swatch_file"); body.swatch = sw && typeof sw === "object" && sw.size > 500 && sw.size < 400000 ? sw : null;
           const bf = fd.get("base_file"); body.base = bf && typeof bf === "object" && bf.size > 500 && bf.size < 400000 ? bf : null;
+          body.real = fd.getAll("real_files").filter((f) => f && typeof f === "object" && f.size > 500 && f.size < 400000).slice(0, 2);
         } else {
           try { body = JSON.parse(await req.text()); } catch (e) { throw new HttpError(400, "Request isn't valid JSON"); }
         }
@@ -1065,6 +1066,7 @@ async function nightRun(env, who, skip, show) {
   const sw = fd.get("swatch_file"), small = fd.getAll("small").map(String).slice(0, 2); b.swatch = sw && typeof sw === "object" && sw.size > 500 ? sw : null;
   // 1.17: his words on the photo it has: two nights that photo is corrected, the third a new one is drawn
   const bf = fd.get("base_file"); b.base = bf && typeof bf === "object" && bf.size > 500 && (m.tries || 0) < 2 ? bf : null;
+  b.real = fd.getAll("real_files").filter((f) => f && typeof f === "object" && f.size > 500).slice(0, 2);
   let look = null, solid = fd.get("solid") === "1";
   // Not made: kept for another night, and after three the phone is told why.
   const fail = async (err) => {
@@ -1138,7 +1140,7 @@ async function fixRead(env, b) {
   return { fix: now, known: old };   // his own words, as they are
 }
 async function studio(env, b, origin) {
-  const files = (b.photoFiles || []).slice(0, 2);
+  let files = (b.photoFiles || []).slice(0, 2);
   if (!files.length) throw new HttpError(400, "Missing a photo of the piece");
   const type = clip(b.type, 30), shape = STUDIO_SHAPE[type] || "flat";
   // 1.15: its colour and fabric as read from the owner's photo (/piece-look), plus a close-up of the cloth itself
@@ -1146,9 +1148,11 @@ async function studio(env, b, origin) {
   const what = clip([seen || b.colour, b.kind && b.kind.toLowerCase() !== type.toLowerCase() ? b.kind : "", b.title].filter(Boolean).join(" · "), 200);
   const more = clip([b.fabric, b.pattern && b.pattern !== "solid" ? b.pattern : "", b.details].filter(Boolean).join("; "), 260);
   const { fix, known } = await fixRead(env, b), base = fix && b.base ? b.base : null, facts = [base ? "" : fix, known].filter(Boolean).join(" ");
+  // 1.17.1: for a correction his photos go without the plain margin: its frame showed faintly in the corrected photo (seen live)
+  if (base && (b.real || []).length) files = b.real.slice(0, files.length);
   // 1.17: his photo is good but for one thing: that photo is edited, not drawn anew, so the rest stays
   const edit = base && `Image 0 is a studio photo of ${shape === "shoes" ? "a shoe" : "a piece of men's clothing"}${what ? " (" + what + ")" : ""}. It is right except for this. Edit image 0: ${fix} ` +
-    `Change only that. Everything else in image 0 stays exactly as it is: the same piece, shape, angle, size and place in the frame, colour, fabric, pattern, logo, stitching, light, shadow and plain background. ` +
+    `Change only that. Everything else in image 0 stays exactly as it is: the same piece, shape, angle, size and place in the frame, colour, fabric, pattern, logo, stitching, light, shadow, and the background one plain even tone from edge to edge, with no frame or box in it. ` +
     `${files.length > 1 ? "Images 1 and 2 are real photos" : "Image 1 is a real photo"} of the piece: look there only for how that part really is, and take nothing else from it (not its background, framing or light, and no person). ` +
     (known ? `Also true of the real piece: ${known} ` : "") +
     `The whole piece stays in frame with an empty margin on all sides. No person, no hands, no mannequin, no props, no text, no watermark.`;

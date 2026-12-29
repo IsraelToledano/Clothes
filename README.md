@@ -85,6 +85,7 @@ AI-drawn photos on the free plan were too generic and too slow, so Drape shows r
   a whole new photo. What you said counts for every later drawing of the piece (`told`, up to 4; "Forget" clears it), and the photo
   before the change can be brought back.
 - By day, a drawing the model refused is tried once more without the piece's name and with one photo, as at night.
+- 1.36.1 (server 1.17.1): for a correction his photos go without the plain margin, whose frame showed faintly in the result (seen live).
 - `only=fix` runs this alone in the live test (one drawing).
 
 ### 1.35.5: small shoes too

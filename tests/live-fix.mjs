@@ -44,6 +44,7 @@ const r = await page.evaluate(async (src) => {
     const q = async (x) => { const p = await photoCanvas(x, 1152), k = p.w / 864; return (x, y) => [...p.g.getImageData(Math.round(x * k), Math.round(y * k), 1, 1).data].slice(0, 3); }, A = await q(heel), B = await q(done);
     const px = (f) => [60, 90, 120].map((d) => f(HX + d, Y + H + 45)); out.heelBefore = px(A)[1]; out.heelAfter = px(B)[1]; out.heelGone = px(B).every((v) => Math.min(...v) > 150);
     let s = 0, n = 0; for (let y = 0; y < H - 36; y += 12) for (let x = 0; x < W; x += 12) { const a = A(X + x, Y + y), e = B(X + x, Y + y); s += Math.abs(a[0] - e[0]) + Math.abs(a[1] - e[1]) + Math.abs(a[2] - e[2]); n += 3; } out.restMoved = Math.round(s / n);
+    const bg = []; for (let x = 20; x < 860; x += 8) for (const y of [60, 200, 1000]) bg.push(B(x, y)[1]); out.background = [Math.min(...bg), Math.max(...bg)]; await closetImgs([cur]); out.trimmed = !!S.tight[cKey(cur, cur.studio)];
   } catch (e) { out.err = e.message; }
   return { ...out, urls };
 }, src);

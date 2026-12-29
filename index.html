@@ -1029,7 +1029,7 @@ body.working .screen{padding-top:calc(72px + var(--safe-t))}
    ideas, FLUX draws the photos, Google Shopping finds real products). It turns
    on once the access code is entered in the taste profile. Without it, ideas
    come from the SAMPLE_IDEAS list below and still adapt to your votes. */
-const APP_VERSION = "1.36.0";
+const APP_VERSION = "1.36.1";
 const DEFAULT_WORKER = "https://clothes.srul7022.workers.dev";
 const SERVER_EXPECTED = "1.8.0"; // 1.8.0: /studio, a shop's photo of a piece from your own photos // the worker/worker.js version this app was built with
 
@@ -3692,7 +3692,9 @@ const REFUSED = "The image model refused this photo", isRefused = (m) => /refuse
 async function fixForm(fd, it){
   if (it.fix) fd.append("note", it.fix);
   if ((it.told || []).length) fd.append("told", it.told.join("; "));
-  const b = it.fix && Number.isInteger(it.studio) ? await IDB.get(cKey(it, it.studio)) : null; if (b) fd.append("base_file", await refBlob(b), "made.jpg");
+  const b = it.fix && Number.isInteger(it.studio) ? await IDB.get(cKey(it, it.studio)) : null; if (!b) return;
+  fd.append("base_file", await refBlob(b), "made.jpg");
+  for (const n of ownPhotos(it).slice(0, 2)){ const o = await IDB.get(cKey(it, n)); if (o) fd.append("real_files", await refBlob(o), "real.jpg"); }
 }
 // again: once more after a lost connection; "plain": after the model refused it, without its name and with one photo
 async function studioFetch(it, again){
