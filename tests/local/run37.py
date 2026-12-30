@@ -70,7 +70,7 @@ async def main():
         o = SEEN["outfits"][-1]; print("5. liked:", o["liked"][:1], "styles:", o["styles"]); assert o["liked"][0].startswith("a look he saved for inspiration: Camel wool overcoat") and "classic" in o["styles"]
         # 6. Wear my version today: Home shows it
         await page.click('.idx [data-act="inspo"]'); await page.click('[data-act="inspo-wear"]'); await page.wait_for_timeout(400)
-        print("6. Home:", await page.inner_text(".td-t"), await page.evaluate("TODAY.looks[0].ids")); assert await page.inner_text(".td-t") == "Camel over grey" and await page.evaluate("TODAY.looks[0].ids") == ["wo", "sc"]
+        print("6. Home:", await page.inner_text(".td-t"), await page.evaluate("TODAY.looks[0].ids")); assert await page.inner_text(".td-t") == "Camel over grey" and await page.evaluate("TODAY.looks[0].ids") == ["wo", "sc", "nb"]
         # 7. backup carries it and its photo; remove
         bk = await page.evaluate("backupData().then((d) => [d.more.inspo.length, Object.keys(d.photos).filter((k) => k.startsWith('inspo-')).length])"); print("7. backup:", bk); assert bk == [1, 1]
         await page.click('.idx [data-act="inspo"]'); await page.click('[data-act="inspo-del"]'); await page.wait_for_timeout(300)

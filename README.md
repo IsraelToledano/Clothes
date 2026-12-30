@@ -74,6 +74,12 @@ On the phone, tap the version badge next to the logo (or **Update app** in the t
 
 AI-drawn photos on the free plan were too generic and too slow, so Drape shows real products: real photos, prices and links.
 
+### 1.37 (server 1.17.2): a look always has shoes
+
+- Every suggested look (today's, Looks, Packing, a saved inspiration) has shoes whenever the closet has a pair with a photo. If the AI stylist leaves them out, or none of them suits the weather, the app adds the closest match.
+- On cool and cold days a look that came without anything warm on top gets a layer.
+- Editing today's look: it can't be saved without shoes.
+
 ### 1.36 (server 1.17): refused photos have their own mark; say what to change in a photo
 
 - **Refused isn't waiting**: a piece the image model refused to draw (its filter), or whose three nights didn't come out right, has a

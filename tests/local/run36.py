@@ -88,7 +88,7 @@ async def main():
         await page.wait_for_function("S.wx && TODAY && TODAY.looks.length && !S.todayBusy", timeout=8000); await page.wait_for_timeout(300)
         line = await page.inner_text(".td-wx"); o = CALLS["outfits"][-1]; print("4. weather line:", line, "| sent:", o["weather"], "| pieces:", [x["id"] for x in o["pieces"]])
         assert line.startswith("Tel Aviv. 15° and light rain, 9° at night. Rain likely.") and "high 15°C (feels like 13°C), low 9°C, light rain, 70% chance of rain" in o["weather"]
-        assert "sh" not in [x["id"] for x in o["pieces"]] and "nb" not in [x["id"] for x in o["pieces"]], "no shorts on a cool day, no suede in the rain"
+        assert "sh" not in [x["id"] for x in o["pieces"]] and "nb" in [x["id"] for x in o["pieces"]], "no shorts on a cool day; the only shoes stay even in rain (1.37)"
         assert "latitude=32.081" in CALLS["wx"][-1] and await page.evaluate("PLACE.by") == "city"
         await page.screenshot(path=OUT + "t4-home-weather.png", full_page=True)
         # 5. the AI off: rules. A hot day: no knit, jacket or cords; a cool one: a layer

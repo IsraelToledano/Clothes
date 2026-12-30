@@ -30,3 +30,4 @@ Screenshots and logs go to `tests/local/out/` (not in git). Look at the screensh
 | run41 | Today's look: Love it (saved, again to undo), Not for me (another look), Edit (swap pieces, a top is needed, kept after a reload and once worn) |
 | run42 | Studio photos (1.27): Claude first, every one checked (a bad one drawn again, then left out), old ones checked, 4 a day, Ask Claude again |
 | run53 | 1.36: the mark of a refused photo, and saying what to change in a studio photo (real worker code, made-up AI) |
+| run54 | 1.37: every look has shoes (and a layer on a cool day) |
