@@ -1029,7 +1029,7 @@ body.working .screen{padding-top:calc(72px + var(--safe-t))}
    ideas, FLUX draws the photos, Google Shopping finds real products). It turns
    on once the access code is entered in the taste profile. Without it, ideas
    come from the SAMPLE_IDEAS list below and still adapt to your votes. */
-const APP_VERSION = "1.37";
+const APP_VERSION = "1.38";
 const DEFAULT_WORKER = "https://clothes.srul7022.workers.dev";
 const SERVER_EXPECTED = "1.8.0"; // 1.8.0: /studio, a shop's photo of a piece from your own photos // the worker/worker.js version this app was built with
 
@@ -3746,6 +3746,8 @@ async function refBlob(b){
     return await dataBlob(fitDataUrl(c, 480000));   // 480,000 characters of base64 is about 360 KB
   }catch(e){ return b; }
 }
+// 1.38: the server holds back part of the day's free AI for FitBite's food log; past Drape's share, photos wait.
+const isShare = (m) => /Drape's share/.test(m || "");
 // The picture kept as a JPEG of up to 900 px (the model may answer with a big PNG).
 async function studioJpeg(blob){
   const u = URL.createObjectURL(blob), img = new Image(); img.src = u; await img.decode();
@@ -3896,7 +3898,7 @@ async function studioAll(){
   for (const it of list){
     if (aiOut()) break;   // the rest carry over to when it's back
     if (!CLOSET.includes(it) || !studioWanted(it) || (studioToday() >= STUDIO_DAY && !it.studioRedo)){ STUDIO_RUN.done++; continue; }
-    const t = Date.now(); try{ await studioMake(it); workPace("studio", Date.now() - t); }catch(e){ STUDIO_RUN.failed++; STUDIO_RUN.err = e.message; }
+    const t = Date.now(); try{ await studioMake(it); workPace("studio", Date.now() - t); }catch(e){ STUDIO_RUN.failed++; STUDIO_RUN.err = e.message; if (isShare(e.message)) break; }
     STUDIO_RUN.done++; render();
   }
   const r = STUDIO_RUN; STUDIO_RUN = null; fillLeft();
@@ -5618,7 +5620,7 @@ function renderClosetItem(){
       : photoRefused(it) ? `<div class="pc-wait pc-refused pc-studio" role="status"><span class="clk no" aria-hidden="true">${ICON.refused}</span><span>${isRefused(it.studioErr) ? "The image model refused to draw it" : esc(it.studioErr || "Its studio photo didn't come out right")}. ${nightWanted(it) && nightOn() ? "It's tried again at night; another photo of the piece can help." : "Another photo of the piece can help, or tap Studio photo to try again."}${!nightWanted(it) && hasPic(it) ? ` <button type="button" class="link-btn" data-act="refused-ok">Keep the photo it has</button>` : ""}</span></div>`
       : photoWaits(it) ? `<p class="pc-wait pc-studio" role="status"><span class="clk" aria-hidden="true">${ICON.clock}</span><span>${hasPic(it) ? "New photo" : "Photo"} pending: ${nightOn() ? "made in one of the next nights" : aiOut() ? "made when the free AI is back" : "made the next time it can be"}.${it.fix ? ` To change: <bdi>${esc(it.fix)}</bdi>` : ""}</span></p>`
       : S.studioNow && S.studioTap === it.id ? `<p class="small-note pc-studio" role="status" style="text-align:left;margin:0">Another piece's photo is being made. Try this one in a minute.</p>`
-      : it.studioErr ? `<p class="small-note pc-studio" role="status" style="text-align:left;margin:0">${/used up|allowance/i.test(it.studioErr) ? "Studio photo: today's free AI is used up" + (aiOut() ? " (next try at " + aiBackAt() + ")" : "") + "." : /didn't (look|come out) right/i.test(it.studioErr) ? esc(it.studioErr) + "." : "The studio photo didn't work: " + esc(it.studioErr)}</p>` : ""}
+      : it.studioErr ? `<p class="small-note pc-studio" role="status" style="text-align:left;margin:0">${isShare(it.studioErr) ? esc(it.studioErr) : /used up|allowance/i.test(it.studioErr) ? "Studio photo: today's free AI is used up" + (aiOut() ? " (next try at " + aiBackAt() + ")" : "") + "." : /didn't (look|come out) right/i.test(it.studioErr) ? esc(it.studioErr) + "." : "The studio photo didn't work: " + esc(it.studioErr)}</p>` : ""}
     <div class="pc-acts">${studioOn() && ownPhotos(it).length ? `<button type="button" data-act="closet-studio" aria-pressed="${!!it.studioRedo}"${canFix(it) && !it.studioRedo ? ` aria-expanded="${S.pcFix === it.id}"` : ""}${S.studioNow === it.id ? " aria-busy=\"true\"" : ""}>${S.studioNow === it.id ? `${ICON.spark}Making it…` : it.studioRedo ? `${ICON.clock}<span>Studio photo<small>Pending. Tap to undo</small></span>` : canFix(it) ? `${ICON.spark}<span>Studio photo<small>Say what to change</small></span>` : `${ICON.spark}Studio photo`}</button>` : ""}<button type="button" data-act="closet-more">${ICON.camera}Add photos</button>${it.match || it.model || (it.links || []).length ? "" : `<button type="button" data-act="closet-find">${ICON.sliders}${f && f.state === "busy" ? "Looking…" : "Find it online"}</button>`}${tryOk ? `<button type="button" data-act="closet-tryon">${ICON.person}See it on ${youName() === "you" ? "you" : esc(youName())}</button>` : `<button type="button" data-act="outfits-with">${ICON.spark}Looks with it</button>`}</div>
     ${S.pcFix === it.id && canFix(it) && !it.studioRedo && S.studioNow !== it.id ? `<div class="pc-fix"><label class="mono-label" for="fix-t">What should change in the photo?</label>
       <textarea id="fix-t" rows="2" maxlength="300" dir="auto" placeholder="e.g. no heel, the sole is flat">${esc(S.pcFixT || "")}</textarea>
@@ -6066,7 +6068,7 @@ const ACTIONS = {
     if (S.studioNow || aiOut()) return cloudOn() ? nightMark(it) : render();
     try{ await studioMake(Object.assign(it, {studioManual:true})).finally(() => { delete it.studioManual; }); const cur = CLOSET.find((x) => x.id === it.id); if (cur && (cur.web || []).length && !Number.isInteger(cur.cover)) closetUpdate(cur.id, {cover:cur.studio}); toast("Studio photo made: it's the main photo now"); }
     catch(e){ const cur = CLOSET.find((x) => x.id === it.id); const no = cur && photoRefused(cur);
-      if (cur && nightOn() && !cur.studioRedo){ nightMark(cur, aiOut() ? "" : no ? "The image model refused it: tried again at night" : "It didn't come out right: made again at night"); if (no) closetUpdate(cur.id, {refused:nightSig(cur), studioErr:REFUSED}); } render(); } },
+      if (cur && nightOn() && !cur.studioRedo){ nightMark(cur, isShare(e.message) ? "Pending: today's photo share is used up, so it's made at night" : aiOut() ? "" : no ? "The image model refused it: tried again at night" : "It didn't come out right: made again at night"); if (no) closetUpdate(cur.id, {refused:nightSig(cur), studioErr:REFUSED}); } render(); } },
   "closet-ways-close"(){ S.cways = false; render(); },
   "cadd-more"(){ CLOSET_IN.dataset.mode = "extra"; CLOSET_IN.multiple = true; CLOSET_IN.click(); },
   "pweb-open"(el){ const it = CLOSET.find((x) => x.id === S.citem); if (!it) return; S.lbOwn = null; S.lbWeb = {id:it.id, url:el.dataset.v}; S.lightbox = el.dataset.v; render(); },

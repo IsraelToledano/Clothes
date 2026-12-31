@@ -4,9 +4,11 @@ import fs from "node:fs";
 import http from "node:http";
 const worker = (await import("../../worker/worker.js")).default, [, , port, photo] = process.argv;
 const IMG = fs.readFileSync(photo).toString("base64"), kv = new Map(), S = { ok: true, mode: "" }, LOG = [];
-const D0 = Date; globalThis.Date = class extends D0 { constructor(...a) { a.length ? super(...a) : super(D0.now() + (S.days || 0) * 864e5); } };   // {"days":1}: the next night
+const D0 = Date; globalThis.Date = class extends D0 { constructor(...a) { a.length ? super(...a) : super(D0.now() + (S.days || 0) * 864e5); } static now() { return D0.now() + (S.days || 0) * 864e5; } };   // {"days":1}: the next night
 const env = {
   ACCESS_CODE: "x",
+  NIGHT_MAX: 5,
+  get IMAGE_SHARE() { return S.share || 1e9; },   // run55 sets a small one
   DRAPE: {
     async get(k, o) { const v = kv.get(k); if (!v) return null; const t = typeof o === "string" ? o : (o || {}).type; const b = v.b; return t === "arrayBuffer" ? b.buffer.slice(b.byteOffset, b.byteOffset + b.length) : t === "stream" ? new Response(b).body : b.toString(); },
     async put(k, v, o) { kv.set(k, { b: Buffer.from(typeof v === "string" ? v : new Uint8Array(v)), m: (o || {}).metadata }); },

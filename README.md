@@ -74,6 +74,12 @@ On the phone, tap the version badge next to the logo (or **Update app** in the t
 
 AI-drawn photos on the free plan were too generic and too slow, so Drape shows real products: real photos, prices and links.
 
+### 1.38 (server 1.18.0): part of the free AI is kept for FitBite
+
+- Drape's pictures get at most 7,500 of the 10,000 free neurons in any 24 hours (`IMAGE_SHARE`), so FitBite's food log always has room. Text calls aren't limited.
+- Past that, a studio photo waits for the night; a try-on says when there's more.
+- The night draws up to 4 photos (was 5), leaving room for one asked for by day.
+
 ### 1.37 (server 1.17.2): a look always has shoes
 
 - Every suggested look (today's, Looks, Packing, a saved inspiration) has shoes whenever the closet has a pair with a photo. If the AI stylist leaves them out, or none of them suits the weather, the app adds the closest match.

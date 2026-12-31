@@ -38,7 +38,7 @@
 // On the free plan Cloudflare blocks requests past that instead of charging.
 
 // Bump with the app version so a report shows whether the server was redeployed.
-const SERVER_VERSION = "1.17.2";
+const SERVER_VERSION = "1.18.0";
 const APP_ORIGIN = "https://israeltoledano.github.io";
 // Gemma 4 26B (4B active) is fast and costs about a sixth of Llama 3.3 70B per idea in the free allowance.
 const TEXT_MODEL = "@cf/google/gemma-4-26b-a4b-it";
@@ -367,13 +367,38 @@ function timeLimit(promise, ms, what) {
   return Promise.race([promise, new Promise((_, no) => { t = setTimeout(() => no(new HttpError(503, what + " took longer than " + Math.round(ms / 1000) + "s")), ms); })]).finally(() => clearTimeout(t));
 }
 
+// 1.18: the free allowance is one per Cloudflare account, so Drape's pictures and FitBite's food log share it. The
+// pictures (the expensive calls) get at most IMAGE_SHARE of it in any 24 hours, so about 2,500 neurons are always left
+// for food (about 40 a meal) and the other text calls. 24 hours back, not since 00:00 UTC: after late-night drawing the
+// allowance was seen to stay used up all the next day.
+const IMAGE_SHARE = 7500, DAY_MS = 86400e3;
+const imageCost = (model) => /klein-9b/.test(model) ? 1500 : /klein-4b/.test(model) ? 150 : /flux/.test(model) ? 60 : 0;
+async function takeShare(env, cost) {
+  if (!cost || !env.DRAPE) return async () => {};
+  const read = async () => { try { return JSON.parse((await env.DRAPE.get("spend")) || "[]").filter((x) => Date.now() - x[0] < DAY_MS); } catch (e) { return []; } };
+  const save = async (l) => { try { await env.DRAPE.put("spend", JSON.stringify(l)); } catch (e) {} };
+  const log = await read(), share = +env.IMAGE_SHARE || IMAGE_SHARE;
+  let used = log.reduce((s, x) => s + x[1], 0);
+  if (used + cost > share) {
+    let at = Date.now();
+    for (const x of log) { used -= x[1]; at = x[0] + DAY_MS; if (used + cost <= share) break; }
+    const when = new Date(at).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Jerusalem" });
+    throw new HttpError(429, "Drape's share of the free AI for photos is used up, so food logging keeps working. More at " + when + ".");
+  }
+  const mine = [Date.now(), cost, Math.random()];
+  await save(log.concat([mine]));
+  return async () => save((await read()).filter((x) => x[2] !== mine[2]));   // nothing was drawn: give it back
+}
+
 // Workers AI errors: turn "used up the daily free allocation" into a clear message.
 async function runAI(env, model, input) {
   if (!env.AI) throw new HttpError(503, "The Workers AI binding isn't set up");
+  const giveBack = await takeShare(env, imageCost(model));
   try {
     return await env.AI.run(model, input);
   } catch (e) {
     const msg = String((e && e.message) || e).replace(/\s+/g, " ").trim();
+    if (!/3030|flagged|timed? ?out/i.test(msg)) await giveBack();
     const said = " (Cloudflare: " + msg.slice(0, 160) + ")";
     // Only the daily free allocation is "used up". Busy / rate-limited is temporary, and the caller
     // tries the backup model instead.
@@ -1046,7 +1071,7 @@ async function tryon(env, b, origin) {
 // checks it; the phone picks it up the next time the app opens, puts its colour right and shows it. A bad drawing isn't
 // kept: the piece is tried again another night, three times in all. At most NIGHT_MAX drawings a night: about 1,500 of
 // the 10,000 free neurons each, so some of the day's share is left for the day.
-const NIGHT_MAX = 5, NIGHT_TRIES = 3;
+const NIGHT_MAX = 4, NIGHT_TRIES = 3;
 // show: the live test gets a refused drawing back too, to see what was wrong with it.
 async function nightRun(env, who, skip, show) {
   const day = new Date().toISOString().slice(0, 10), lk = "nl:" + who;
@@ -1057,7 +1082,7 @@ async function nightRun(env, who, skip, show) {
   const todo = all.filter((k) => !skip.includes(k.metadata.id)).sort((a, b) => a.metadata.p - b.metadata.p || (a.metadata.tries || 0) - (b.metadata.tries || 0) || a.metadata.at - b.metadata.at);
   const say = (did, x) => ({ did, waiting: all.length, drawn: log.drawn, made: log.made, ...(x || {}) });
   if (!todo.length) { await note(); return say("nothing"); }
-  if (log.drawn >= NIGHT_MAX) return say("enough");
+  if (log.drawn >= (+env.NIGHT_MAX || NIGHT_MAX)) return say("enough");
   const key = todo[0].name, m = todo[0].metadata, buf = await env.DRAPE.get(key, { type: "arrayBuffer" });
   if (!buf) return say("gone", { id: m.id });
   const fd = await new Response(buf, { headers: { "Content-Type": m.ct } }).formData(), b = {};
