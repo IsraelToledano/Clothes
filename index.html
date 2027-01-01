@@ -1031,7 +1031,7 @@ body.working .screen{padding-top:calc(72px + var(--safe-t))}
    ideas, FLUX draws the photos, Google Shopping finds real products). It turns
    on once the access code is entered in the taste profile. Without it, ideas
    come from the SAMPLE_IDEAS list below and still adapt to your votes. */
-const APP_VERSION = "1.40";
+const APP_VERSION = "1.41";
 const DEFAULT_WORKER = "https://clothes.srul7022.workers.dev";
 const SERVER_EXPECTED = "1.8.0"; // 1.8.0: /studio, a shop's photo of a piece from your own photos // the worker/worker.js version this app was built with
 
@@ -3385,6 +3385,11 @@ function coverN(it){
 const cover = (it) => coverN(it) >= 0 ? pImg(it, coverN(it)) : it.cut ? pImg(it, "cut") : "";
 // What the closet shows, for the report: pack / studio / shop / mine / none.
 const coverKind = (it) => { const c = coverN(it); return c < 0 ? (it.cut ? "cut" : "none") : packN(it).includes(c) ? "pack" : c === it.studio ? "studio" : (it.web || []).includes(c) ? "shop" : "mine"; };
+// How good the photo a piece is shown with is (1.41, the owner's wish: pieces with a nice photo come first). 3: a clean catalogue
+// photo (the shop's own of the piece alone, or a studio photo). 2: one you picked yourself, or a studio photo from before they
+// were checked. 1: a cut-out of your own photo, or a photo you asked to have made again. 0: none.
+const photoRank = (it) => { const k = coverKind(it); return k === "none" ? 0 : k === "cut" || it.studioRedo ? 1 : k === "pack" || (k === "studio" && (it.studioV || 0) >= 3) ? 3 : 2; };
+const nicestFirst = (l) => l.slice().sort((a, b) => photoRank(b) - photoRank(a));   // within a rank, the order they had
 // A name without the brand in front (the brand sits above it, like in a shop).
 const pieceLabel = (it) => (it.readWait && !it.name && !it.type && !it.kind ? "A new piece" : shortName(it));
 function shortName(it){
@@ -4343,7 +4348,8 @@ function todayEditSave(){
 }
 function renderTodayEdit(){
   const E = S.tdEdit, P = lookPieces(), ok = lookOk(E.ids) && !needsShoes(E.ids);
-  const groups = EDIT_ROWS.map(([r, name]) => [name, P.filter((it) => slotOf(it) === r)]).filter(([, l]) => l.length);
+  // each row: what the look came with, then the nicest photos (`from` doesn't change, so a tap never moves the row)
+  const groups = EDIT_ROWS.map(([r, name]) => [name, nicestFirst(P.filter((it) => slotOf(it) === r)).sort((a, b) => E.from.includes(b.id) - E.from.includes(a.id))]).filter(([, l]) => l.length);
   return `<div class="scrim" data-act="scrim"><section class="sheet td-edit" role="dialog" aria-modal="true" aria-labelledby="te-h">
     <h2 id="te-h">Edit the look</h2>
     ${load("peeked", false) ? "" : `<p class="small-note te-hint">Tap a piece to add it or take it off. Hold it to see it bigger.</p>`}
@@ -5527,7 +5533,7 @@ const closetDoubles = () => CLOSET.filter((it) => it.sameAs && CLOSET.some((y) =
 function renderCloset(){
   closetImgs(CLOSET);
   const by = closetSummary(), grp = S.cgroup || "All";
-  const list = CLOSET.filter((it) => grp === "All" || groupOf(it.type) === grp).sort((a, b) => hasPic(b) - hasPic(a));   // with a photo first, else in the order they had
+  const list = nicestFirst(CLOSET.filter((it) => grp === "All" || groupOf(it.type) === grp));
   const tab = (g, n) => `<button type="button" class="c-tab" data-act="closet-group" data-v="${g}" aria-pressed="${grp === g}">${g}<small>${n}</small></button>`;
   const who = youName() === "you" ? "Your" : esc(youName()) + "'s";
   const dups = closetDoubles();
@@ -5612,12 +5618,12 @@ function renderClosetAdd(){
 }
 // 1.35.4: the closet in rows of two: both photos of a row take the same height, so tops, bottoms and names line up. Next to each
 // piece goes the one closest to it in shape out of the next few (a tee by a tee, trousers by trousers), so little stays empty
-// around them. The ones with a photo still come first. Gives [{it, r}] a row, r: the row's width / height.
+// around them. The ones with the nicest photos still come first (`photoRank`). Gives [{it, r}] a row, r: the row's width / height.
 function closetRows(list, shape = (it) => cover(it) ? Math.max(.42, coverRatio(it)) : 0){
   const left = list.slice(), rows = [];
   while (left.length){
     const a = left.shift(), ra = shape(a); let k = 0, best = 9;
-    left.slice(0, 8).forEach((x, i) => { const rx = shape(x); if (!!rx !== !!ra) return; const d = Math.floor(Math.abs(Math.log((rx || 1) / (ra || 1))) / .1); if (d < best){ best = d; k = i; } });
+    left.slice(0, 8).forEach((x, i) => { const rx = shape(x); if (photoRank(x) !== photoRank(a)) return; const d = Math.floor(Math.abs(Math.log((rx || 1) / (ra || 1))) / .1); if (d < best){ best = d; k = i; } });
     const b = left.splice(k, 1)[0], rs = [ra, b ? shape(b) : 0].filter(Boolean), lo = Math.min(...rs), hi = Math.max(...rs);
     const r = !rs.length ? .75 : hi / lo < 1.35 ? lo : Math.max(lo, .62);
     rows.push([a, b].filter(Boolean).map((it) => ({it, r:+r.toFixed(4)})));
