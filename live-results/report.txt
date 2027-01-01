@@ -1,0 +1,41 @@
+app: 1.43.0   when: 2027-01-01T15:18:38.611Z   person: Me (2 on this phone: Me, Dan)
+screen: closet
+ua: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/130.0.6723.31 Safari/537.36
+ai: on   server: https://clothes.srul7022.workers.dev   health: {"ideas":true,"images":true,"version":"1.18.5","textModel":"gemma-4-26b-a4b-it","imageModel":"schnell for the first cards, klein after"}
+ai request: idle   last error: none   waiting ideas: 0
+server version: 1.18.5   (app expects 1.8.0 or newer)
+idea model: - (last reply)   server says: gemma-4-26b-a4b-it
+catalog: 104 stores, updated 2027-01-01T09:48:53.296Z, {"Shirts":7944,"Jackets":3892,"Accessories":10858,"Knitwear":4589,"Coats":650,"Trousers":4409,"Overshirts":881,"T-shirts":4276,"Polos":4181,"Sweatshirts":2416,"Shorts":1442,"Blazers":693,"Shoes":3995,"Suits":307,"Jeans":1326,"Swimwear":1119}   pool for this search: 0   AI words: -
+last photo error: none
+
+SEARCH: mode=find a style  type=Blazers (Blazers & sport coats)  styles=-  text=""
+ANSWERED BEFORE: 9 answers; 0 of this search's pieces not shown again
+YOUR WORDS READ AS: brands -; styles -; look for -; avoid -; store styles +- --; stores -
+LIKED: Italian Dayshawl Jacket; Poplin Utility Shirt; Brushed Poplin Camp Collar Shirt
+PREFS: {"budget":"any","size":"M","shoe":"43","shipIL":true,"me":{"height":"short","build":"slim","fit":"","skin":"fair"}}
+ON ME: off   drawn 0, drawing 0, failed 0   stylist: -
+CLOSET: 1 pieces {"Tops":1}, linked 1
+  Sage green long sleeve button-down shirt / Shirts / sage green / Test brand / size M | id cmyd4yxed0 | added piece | claude done | model Inbox model 2 | info yes | photos 7 (web kept 4, alone 0, web shown 4) | main none | studio waiting | cut-out not made yet | shop photos: https://images.laced.com/products/11c39876-db31-4d2e-92b1-b26381496225.jpg?fm=jpg&fit=max&w=1200&q=80 https://images.laced.com/products/f0ce63e8-54f2-4cdf-a67f-4e8bd3b6427b.jpg?fm=jpg&fit=max&w=1200&q=80 https://images.laced.com/products/8a48b31c-5b68-4eaf-a36a-9784c3085500.jpg?width=1200 https://cdn.shopify.com/s/files/1/0314/3765/2012/files/f24_102-1935_melange-shrimp-boat-cypress-shirt_dark-denim_1.jpg?v=1762199848
+  LAST UPDATE: {"at":1798816710431,"pieces":1,"kept":0,"failed":0,"err":""}
+AI USE (calls that run a model, phone time):
+  2027-01-01: /keywords 17, /night 8, /closet 5, /cutout 2, /studio-check 2, /outfits 1
+    by hour: /closet 17h 5, /cutout 17h 2, /keywords 17h 17, /night 17h 8, /outfits 17h 1, /studio-check 17h 2
+STILL TO FILL IN: 1
+  Sage green long sleeve button-down shirt | id cmyd4yxed0 | Photo: made in the next night runs
+FILLED IN, BY DAY: [{"d":"2027-01-01","done":[{"id":"cmyd4yxed0","name":"Sage green long sleeve button-down shirt","what":"Cut-out photo"},{"id":"cmyd4yxed0","name":"Sage green long sleeve button-down shirt","what":"Claude's update"}],"left":1,"out":true}]
+NIGHT RUN: on   last 2026-12-28T18:11:21.166Z (drawn 3, good 1)   waiting on the server: cmyd4yxed0   marked: none   refused: none
+CUT-OUTS: 1 to make   photos still with their background: none
+CLOUD: In the cloud: backed up just now (1 piece, 112 KB); changes since go up in a few minutes   INBOX: looked now, ok, last came in: Sage green long sleeve button-down shirt
+PHOTOS: none   LOOKS saved: 0
+FOR YOU: +1.5 a slimmer cut for your build   cut: T
+
+ON SCREEN: Italian Dayshawl Jacket — Todd Snyder at Todd Snyder, $998 [Light Brown, Blazers] https://toddsnyder.com/products/dayshawl-jacketlight-brown
+  why: "A slimmer cut for your build"   search: "Italian Dayshawl Jacket"   photo 1 of 2
+
+THIS ROUND (1 votes, oldest first):
+  LOVE  Italian Dayshawl Jacket
+AI insight: focusing on proportional slim tailoring
+
+TASTE: more of: Relaxed fit, Todd Snyder, Western & work   less of: -
+PICKS: Italian Dayshawl Jacket
+SAVED: MTO - Work Shirt (Lichen Cotton Poplin); Italian Dayshawl Jacket

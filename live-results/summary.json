@@ -1,0 +1,1480 @@
+{
+  "started": "2027-01-01T15:15:44.222Z",
+  "worker": "https://clothes.srul7022.workers.dev",
+  "log": [
+    "server version 1.18.5 (as expected)",
+    "health {\"ok\":true,\"ms\":269,\"status\":200,\"body\":{\"ok\":true,\"ideas\":true,\"images\":true,\"version\":\"1.18.5\",\"textModel\":\"gemma-4-26b-a4b-it\",\"imageModel\":\"schnell for the first cards, klein after\"}}",
+    "keywords (API) {\"ok\":true,\"ms\":2,\"status\":200,\"body\":{\"keywords\":[\"oxford\",\"button down\",\"madras\",\"gingham\",\"chambray\",\"rugby stripe\",\"poplin\",\"linen\",\"navy\",\"garment-dyed\"],\"avoid\":[\"oversized\",\"streetwear\",\"technical\",\"minimalist\",\"avant-garde\",\"black\"],\"stores\":[\"Rowing Blazers\",\"Todd Snyder\",\"Drake's\",\"Alex Mill\",\"Percival\"],\"why\":\"classic preppy american heritage\",\"model\":\"gemma\"}}",
+    "food (API) {\"ok\":true,\"ms\":0,\"status\":200,\"body\":{\"model\":\"gemma-4-26b-a4b-it\",\"ms\":13590,\"mode\":\"text\",\"title\":\"Fried eggs with salad and pita\",\"note\":\"\",\"items\":[{\"name\":\"fried eggs\",\"key\":\"\",\"g\":110,\"kcal\":155,\"p\":13,\"c\":1,\"f\":11,\"veg\":0,\"fruit\":0},{\"name\":\"olive oil\",\"key\":\"\",\"g\":5,\"kcal\":884,\"p\":0,\"c\":0,\"f\":100,\"veg\":0,\"fruit\":0},{\"name\":\"Israeli salad\",\"key\":\"\",\"g\":150,\"kcal\":20,\"p\":0.8,\"c\":3.5,\"f\":0.2,\"veg\":1,\"fruit\":0},{\"name\":\"whole-wheat pita\",\"key\":\"\",\"g\":80,\"kcal\":220,\"p\":8,\"c\":42,\"f\":1.5,\"veg\":0,\"fruit\":0}]}}",
+    "first card 665ms",
+    "card 1 Garment-Dyed Slim Lightweight Oxford Shirt | photo 14ms | swipe later",
+    "card 2 Brushed Poplin Camp Collar Shirt | photo 8ms | swipe like",
+    "card 3 Mill Shirt In Stripe Portuguese Poplin | photo 7ms | swipe later",
+    "card 4 Cotton Poplin Button-Down Collar Dress Shirt | photo 6ms | swipe later",
+    "card 5 White St James' Collar Classic Fit Single Cuff Poplin Shirt | photo 7ms | swipe later",
+    "card 6 Poplin Utility Shirt | photo 412ms | swipe like",
+    "card 7 Tonal Plaid Lightweight Flannel Shirt | photo 6ms | swipe later",
+    "card 8 CPO Shirt (Olive/Poplin Mix) | photo 6ms | swipe later",
+    "gallery & details {\"card\":{\"title\":\"MTO - Work Shirt (Lichen Cotton Poplin)\",\"store\":\"Stoffa\",\"photos\":1,\"onPhoto\":0,\"layout\":{\"photoBottom\":650,\"titleBottom\":748,\"screen\":844}},\"flipMs\":null,\"tapVoted\":false,\"cardZoom\":{\"opened\":true,\"photo\":1,\"opensAt\":{\"scale\":1.44,\"fill\":1.44,\"shown\":\"1\"},\"sharpMs\":314,\"closed\":true},\"zoomScale\":2.2,\"moreMs\":2,\"details\":{\"thumbs\":0,\"desc\":\"Features\\n• Straight fit\\n• Semi-spread collar\\n• Two breast pockets with button through closure\\n• Double-needle reinforced stitching\\n• Curved hem\\n• Natural mother of pearl buttons\",\"sizes\":[\"44 (sold out)\",\"46 (sold out)\",\"48 (sold out)\",\"50 (sold out)\",\"52 (sold out)\",\"54 (sold out)\"],\"specs\":[\"FABRIC: Poplin\",\"KIND: Western & work\"]},\"back\":{\"was\":\"MTO - Work Shirt (Lichen Cotton Poplin)\",\"nowShowing\":\"CPO Shirt (Olive/Poplin Mix)\",\"expected\":\"CPO Shirt (Olive/Poplin Mix)\",\"ok\":true,\"thenNext\":\"MTO - Work Shirt (Lichen Cotton Poplin)\"},\"saved\":{\"screen\":\"saved\",\"cards\":1,\"photos\":1},\"liked\":{\"cards\":[\"Poplin Utility Shirt\",\"Brushed Poplin Camp Collar Shirt\"],\"hearted\":[\"Brushed Poplin Camp Collar Shirt\",\"Poplin Utility Shirt\"]}}",
+    "shoes {\"cards\":[\"Drake's | Running sneakers | New Balance ‘Luxury Leather’ Chocolate Plum and Caramel Made in UK 991v1 Trainers\",\"New & Lingwood | Loafers | Tobacco Calf Suede Tassel Loafers\",\"Drake's | Oxfords | Sabah Oxford Navy Suede Shoes\",\"Todd Snyder | Loafers | CQP Debonair Loafer\",\"Anglo-Italian | Chukkas & desert boots | Desert Boot Crepe Sole Chocolate Suede\",\"New & Lingwood | Mules & clogs | Navy Suede All Day Slipper\",\"Drake's | Loafers | Black Suede Charles Mk II Goodyear Welted Penny Loafer\",\"Todd Snyder | Running sneakers | New Balance 990V4 Sneaker\",\"Anglo-Italian | Loafers | Crockett & Jones Studridge Loafer Brown Suede City Sole\",\"Thursday Boots | Sneakers | Vista | Frost\",\"Drake's | Loafers | Sand Suede Henri Summer Loafer\",\"Todd Snyder | Running sneakers | New Balance Made in USA U992 Sneaker\",\"Huntsman | Mules & clogs | Blue Devon Four Point Star Cashmere Slippers\",\"Thursday Boots | Suede | [S] Legacy Statesman | Camel\",\"Drake's | Loafers | Sabah for Drake's Black Suede Bolo Shoe\",\"Todd Snyder | Running sneakers | New Balance 574 Sneaker\",\"Frescobol Carioca | Sneakers | LAPA SUEDE SNEAKERS\",\"New & Lingwood | Loafers | Brown Suede Butterfly Loafers\",\"Quoddy | Mules & clogs | In Stock Men’s Hearth ESQ Slipper: Linen Suede\",\"Turnbull & Asser | Derbies | Blue Weekend Fit Linen Finch Shirt With Derby Collar And Chest Pocket\"],\"sameModel\":[],\"kinds\":8,\"topMaker\":[\"new balance\",4]}",
+    "categories {\"Suits\":{\"pool\":307,\"first\":[\"J.Press | Made-in-Canada Charcoal Chalkstripe Wool Flannel 1902 Model Suit | Preppy: stripe\",\"Haspel | LIMITED EDITION Americana Red, White & Blue Seersucker Suit | Preppy: seersucker\",\"Percival | Tailored Two Piece Suit | Herringbone Wool | Navy | Navy suits fair skin\",\"Todd Snyder | Italian Linen Sutton Jacket | Navy suits fair skin\",\"Oliver Brown | Eaton Classic Fit Suit - Navy Flannel Wool | Navy suits fair skin\"]},\"Swimwear\":{\"pool\":1119,\"first\":[\"Orlebar Brown | Bulldog | Preppy: stripe, boat\",\"Sunspel | Men's Seersucker Swim Shorts in Navy/White | Preppy: seersucker, stripe\",\"Todd Snyder | 5\\\" Montauk Swim Trunk | Trunks\",\"Drake's | Blue Stripe Print Nylon Drawstring Swim Shorts | Preppy: stripe\",\"Orlebar Brown | Bulldog Drawcord Seersucker | Preppy: seersucker, stripe\"]},\"Coats\":{\"pool\":650,\"first\":[\"Todd Snyder | Italian Houndstooth Car Coat | Charcoal suits fair skin\",\"Cordings | Navy Rugby Reefer Coat | Preppy: rugby\",\"J.Press | Made-in-USA Navy Wool/Cashmere Topcoat | Navy suits fair skin\",\"Drake's | Navy Wool Raglan Coat | Blue suits fair skin\",\"A.P.C. | Auster Raincoat | Navy suits fair skin\"]},\"Sneakers\":{\"pool\":1063,\"first\":[\"Todd Snyder | New Balance 204V Sneaker | Running sneakers\",\"Kith | Jordan Air Jordan 11 Retro - Multi Color / White / Black / Varsity Royal | Preppy: varsity\",\"Thursday Boots | [S] Court | White & Navy | Court & canvas sneakers\",\"Johnnie-O | LaRosa Sneaker | Sneakers\",\"Todd Snyder | Todd Snyder & New Balance 1906R Sneaker | Running sneakers\"]},\"Hats\":{\"pool\":2487,\"first\":[\"Todd Snyder | Selvedge Chino Dad Cap | Preppy: chino\",\"Drake's | Red and Orange Multi Stripe Geelongora Purl Stitch Knit Cap | Preppy: stripe\",\"Aimé Leon Dore | Chalk Stripe Logo Hat | Preppy: stripe\",\"Rowing Blazers | Paddington Corduroy Baseball Cap White | Hats & caps\",\"Todd Snyder | Seersucker Baseball Cap in Tan | Preppy: seersucker\"]}}",
+    "about you {\"notSet\":{\"long\":0,\"suitYou\":0,\"first\":[\"Todd Snyder | Cashmere-Wool Stable Jacket | Cashmere\",\"Stoffa | Sweat Blouson (Bone Cotton Terry) | Terry\",\"Noah | Cotton Varsity Jacket | Bomber\",\"Ministry of Supply | Men's Velocity Merino Harrington Jacket - Chambray (MPS) | Harrington\",\"Todd Snyder | Brushed Plaid Full-Zip Jacket in Stone | Jackets\",\"Kith | by Parra Wavy Puffer Jacket - Dark Red | Quilted & down\"]},\"shortSlim\":{\"long\":0,\"suitYou\":20,\"first\":[\"Stoffa | Flight Jacket (Black Plongé Leather) | Cropped, good for your height\",\"John Elliott | Heritage Denim Jacket Type III / Char | Cropped, good for your height\",\"Taylor Stitch | The Short Sleeve Hawthorne in Port Shell | Cropped, good for your height\",\"Todd Snyder | Lambskin Dylan Jacket | A slimmer cut for your build\",\"New & Lingwood | Brown Suede Jacket | Cropped, good for your height\",\"Kith | Kith Wax Cotton Darcy Cropped Hunting Jacket - Kalamon | Cropped, good for your height\"]}}",
+    "1.8 {\"again\":{\"answered\":8,\"waiting\":38,\"shownAgain\":[]},\"words\":{\"read\":\"184 cm (over 182) · 95 kg (broad build) · fair skin · for a wedding\",\"styles\":[\"Tailored\",\"Wedding\"],\"first\":[\"Huntsman | Ecru Barathea Shawl Lapel Dinner Jacket | Wedding: tuxedo, dinner | \",\"Richard James | Chapman Jacket – Grey Summer Sharkskin | Tailored: tailored, suit | Grey suits fair skin\",\"Todd Snyder | Italian Wool Sutton Tuxedo | Tailored: wool, slim | \",\"Drake's | Black Barathea Wool Double-Breasted Dinner Jacket | Tailored: wool, blazer | \",\"Huntsman | Black Wool Single Breasted Morning Suit | Tailored: wool, suit | \",\"Richard James | Hepworth Jacket – Olive Wool & Cashmere Flannel | Tailored: tailored, wool | \"]},\"style\":{\"pool\":307,\"soldInPool\":22,\"cards\":38,\"soldOut\":7,\"notShipping\":8},\"shop\":{\"pool\":307,\"soldInPool\":22,\"cards\":38,\"soldOut\":0,\"notShipping\":0},\"brief\":{\"saved\":true,\"text\":\"Like this: Italian Dayshawl Jacket (Todd Snyder)\\nPhotos: https://toddsnyder.com/products/dayshawl-jacketlight-brown\\n\\nPiece: Blazers\\nCloth: Light Brown\\nDetails: shawl collar, side vents\\nCut for me: jacket length just covering the seat, a slightly higher button stance and moderate lapels, so the line stays long; close through the chest and waist without pulling; a little structure in the shoulder\\n\\nFrom the store: Cheers. Suit up for your next special occasion in this shawl collar jacket, the perfect pick for weddings, cocktail parties, and more. Cut with a little bit of structure to the shoulders, it has a tailored fit. It’s surprisingly versatile, too; wear it for formal occasions, or try it \"}}",
+    "people {\"before\":{\"votes\":9,\"saved\":2},\"dan\":{\"name\":\"Dan\",\"screen\":\"profile\",\"votes\":0,\"saved\":0,\"about\":\"About Dan\",\"header\":\"DAN · SUITS · 0 VOTES\",\"first\":\"Richard James | Ivory Peak Lapel Evening Suit | Tuxedo & dinner\"},\"back\":{\"name\":\"Me\",\"votes\":9,\"saved\":2,\"people\":[\"Me\",\"Dan\"]},\"same\":true}",
+    "1.11 {\"portrait\":{\"ok\":true,\"ms\":189,\"status\":429,\"bytes\":109,\"error\":\"{\\\"error\\\":\\\"Drape's share of the free AI for photos is used up, so food logging keeps working. More at 03:36.\\\"}\"}}",
+    "1.12 {\"pieceSource\":\"Ministry of Supply | Men's AeroZero 2.0 Dress Shirt - Oxford Blue\",\"piece\":{\"model\":\"gemma-4-26b-a4b-it\",\"err\":\"\",\"items\":[\"Sage green long sleeve button-down shirt | Shirts | button-down shirt | sage green | cotton |  | 3 | -\"],\"wallMs\":156},\"closet\":{\"n\":1,\"groups\":{\"Tops\":1},\"photos\":1},\"idbPhotos\":1,\"sheetPhotos\":1,\"more\":{\"before\":{\"photos\":1,\"brand\":\"\",\"size\":\"\",\"fabric\":\"cotton\"},\"files\":1,\"ms\":502,\"photos\":2,\"brand\":\"\",\"size\":\"\",\"fabric\":\"cotton\",\"claude\":\"\",\"strip\":2,\"stripH\":406},\"labelRead\":{\"ms\":85,\"photos\":3,\"brand\":\"HACKETT LONDON\",\"size\":\"M\",\"fabric\":\"100% COTTON\",\"notes\":\"Made in PORTUGAL\\nCare: MACHINE WASH 30°\",\"labels\":[2],\"waiting\":0},\"find\":{\"catalog\":[\"Billy Reid | Bold Plaid Tuscumbia Shirt Button Down\",\"Wool&Prince | 130 Button-Down Shirt\",\"Anglo-Italian | Button Down Sport Shirt Brushed Cotton Twill Green\",\"Drake's | Green and Burgundy Madras Check Cotton Button-Down Shirt\"],\"stores\":[\"Southern Tide | Diamond Cove Heather Skipjack Sport Shirt\",\"P Johnson | Marlin Trouser - Sage\",\"Saturdays NYC | Hester Palaka Shirt\",\"A.P.C. | Theon button-down shirt\"],\"searched\":[\"Southern Tide\",\"P Johnson\",\"Saturdays NYC\",\"A.P.C.\",\"Noah\"],\"err\":\"\",\"wallMs\":427},\"linked\":\"Bold Plaid Tuscumbia Shirt Button Down\",\"report\":\"CLOSET: 1 pieces {\\\"Tops\\\":1}, linked 1\"}",
+    "1.18 {\"withoutPhotos\":\"0 of 1 could be worn without counting photos\",\"home\":[\"Closet: 1 piece\",\"Looks\",\"Inspiration\",\"Packing\",\"What's missing: 6 ideas\",\"Find something new: Carry on\",\"Saved: 4\"],\"looks\":null,\"wallMs\":75036,\"collages\":0}",
+    "1.19 {\"made\":[],\"wanted\":0,\"after\":[{\"name\":\"Sage green long sleeve button-down shirt\",\"studio\":null,\"cover\":-1,\"err\":\"\"}]}",
+    "1.30 {\"piece\":{\"ms\":3601,\"type\":\"image/webp\",\"size\":\"675x900\",\"clear\":0.67,\"whole\":true,\"check\":{\"ok\":true,\"count\":1,\"problems\":[],\"model\":\"gemma-4-26b-a4b-it\",\"ms\":1374}},\"person\":\"no photo\",\"closet\":[\"Sage green long sleeve button-down shirt: cut\"],\"err\":\"\"}",
+    "1.21 {\"ms\":98,\"sent\":[{\"weather\":\"high 19°C (feels like 18°C), low 9°C, partly cloudy, 0% chance of rain, wind up to 8 km/h\",\"count\":3,\"pieces\":1}],\"today\":{\"wxLine\":\"Tel Aviv. 19° and partly cloudy, 9° at night.\",\"wxErr\":\"\",\"day\":{\"date\":\"2027-01-01\",\"code\":2,\"max\":19,\"min\":8.6,\"fmax\":17.6,\"fmin\":7.2,\"rain\":0,\"wind\":7.9},\"src\":\"rules\",\"model\":\"\",\"err\":\"Add at least two pieces to the closet first\",\"looks\":[],\"plate\":1},\"missing\":[\"Stone chinos: 1 looks. Looks need a pair of trousers to stand on. Goes with 1 of your pieces.\",\"Navy trousers: 1 looks. Goes with 1 of your pieces.\",\"Grey wool trousers: 1 looks. Goes with 1 of your pieces.\",\"Dark jeans: 1 looks. Goes with 1 of your pieces.\",\"Chino shorts: 1 looks. Goes with 1 of your pieces.\",\"White sneakers: 0 looks. No shoes in the closet yet: every look needs a pair.\"]}",
+    "1.22 {\"skipped\":\"no portrait\"}",
+    "1.23 {\"soon\":{\"wxSrc\":\"forecast\",\"days\":[\"01-03 15-17 rain 13\",\"01-04 12-17 rain 3\",\"01-05 10-17 rain 0\",\"01-06 9-15 rain 0\"],\"packed\":[],\"looks\":[0,0,0,0],\"miss\":[\"navy-blazer\"],\"err\":\"\",\"ms\":25},\"far\":{\"wxSrc\":\"last year\",\"days\":[\"03-02 11-19 rain 10\",\"03-03 12-20 rain 10\",\"03-04 9-15 rain 70\",\"03-05 9-12 rain 10\"],\"packed\":[],\"looks\":[0,0,0,0],\"miss\":[\"light-jacket\",\"short-coat\",\"swim\",\"chino-shorts\"],\"err\":\"\",\"ms\":653}}",
+    "1.24 {\"r\":{\"piece\":\"Sage green long sleeve button-down shirt\",\"photos\":3,\"ms\":82,\"read\":{\"name\":\"Mint green long sleeve button-down shirt\",\"type\":\"Shirts\",\"kind\":\"button-down shirt\",\"colour\":\"mint green\",\"colours\":[\"mint green\"],\"brand\":\"NIKE\",\"size\":\"S\",\"fabric\":\"cotton\",\"pattern\":\"solid\",\"formality\":3,\"seasons\":[\"spring\",\"summer\",\"autumn\"]},\"best\":0,\"labels\":[2],\"model\":\"gemma-4-26b-a4b-it\"}}",
+    "1.13 {\"screenStart\":\"hub\",\"task\":{\"pending\":0,\"inReport\":0,\"withPhoto\":0,\"morePhotos\":0,\"kb\":0},\"update\":{\"before\":3,\"after\":7,\"web\":[3,4,5,6],\"webShown\":4,\"webErr\":\"\",\"model\":\"Test model 1\",\"last\":{\"at\":1798816710121,\"pieces\":1,\"kept\":4,\"failed\":0,\"err\":\"\"}},\"inbox\":{\"put\":\"200 {\\\"ok\\\":true,\\\"key\\\":\\\"1798816710187\\\",\\\"waiting\\\":1}\",\"ms\":269,\"applied\":\"Inbox model 2\",\"err\":\"\",\"leftAfter\":0},\"screenBefore\":\"hub\",\"sheetPhotos\":4,\"webShownLoaded\":[804,825,336,348],\"mainPhoto\":{\"cover\":-1,\"web\":[3,4,5,6],\"photos\":7},\"aboutAboveFields\":true,\"tryon\":\"no button (no photo of the person)\",\"backup\":{\"line\":\"In the cloud: backed up just now (1 piece, 112 KB)\",\"bytes\":114653,\"err\":\"\",\"ms\":459},\"list\":{\"state\":\"done\",\"list\":[{\"at\":\"2027-01-01T15:18:34.547Z\",\"bytes\":114653,\"items\":1,\"app\":\"1.43.0\",\"key\":\"latest\"},{\"at\":\"2027-01-01T15:17:04.126Z\",\"bytes\":44900,\"items\":1,\"app\":\"1.43.0\",\"key\":\"2027-01-01\"},{\"at\":\"2026-12-31T17:31:17.862Z\",\"bytes\":35996,\"items\":1,\"app\":\"1.38\",\"key\":\"2026-12-31\"},{\"at\":\"2026-12-30T19:14:14.642Z\",\"bytes\":392995,\"items\":1,\"app\":\"1.37\",\"key\":\"2026-12-30\"},{\"at\":\"2026-12-29T23:57:16.891Z\",\"bytes\":105667,\"items\":1,\"app\":\"1.36.1\",\"key\":\"2026-12-29\"},{\"at\":\"2026-12-28T18:11:18.974Z\",\"bytes\":20344,\"items\":1,\"app\":\"1.35.2\",\"key\":\"2026-12-28\"},{\"at\":\"2026-12-26T18:04:14.482Z\",\"bytes\":208160,\"items\":4,\"app\":\"1.32.2\",\"key\":\"2026-12-26\"},{\"at\":\"2026-12-25T15:04:53.676Z\",\"bytes\":282125,\"items\":4,\"app\":\"1.31.3\",\"key\":\"2026-12-25\"},{\"at\":\"2026-12-24T16:50:20.853Z\",\"bytes\":392998,\"items\":4,\"app\":\"1.31.1\",\"key\":\"2026-12-24\"},{\"at\":\"2026-12-23T15:49:07.134Z\",\"bytes\":44686,\"items\":1,\"app\":\"1.30.0\",\"key\":\"2026-12-23\"},{\"at\":\"2026-12-19T15:09:38.329Z\",\"bytes\":383335,\"items\":4,\"app\":\"1.28.0\",\"key\":\"2026-12-19\"},{\"at\":\"2026-12-18T14:32:59.926Z\",\"bytes\":412235,\"items\":4,\"app\":\"1.27.1\",\"key\":\"2026-12-18\"},{\"at\":\"2026-12-17T09:50:50.807Z\",\"bytes\":656350,\"items\":4,\"app\":\"1.24.0\",\"key\":\"2026-12-17\"},{\"at\":\"2026-12-16T23:58:01.091Z\",\"bytes\":560130,\"items\":4,\"app\":\"1.21.0\",\"key\":\"2026-12-16\"},{\"at\":\"2026-12-03T18:03:38.944Z\",\"bytes\":558662,\"items\":4,\"app\":\"1.19.1\",\"key\":\"2026-12-03\"}]},\"restored\":{\"before\":[1,7],\"after\":[1,7],\"idb\":7}}",
+    "deployed {\"version\":\"1.43.0\",\"home\":\"hub\",\"firstCardMs\":853,\"base\":\"https://raw.githubusercontent.com/IsraelToledano/Clothes/catalog-data/catalog/\",\"pool\":307,\"catalogFiles\":[{\"file\":\"stores.json\",\"status\":200,\"bytes\":94355},{\"file\":\"suits.json\",\"status\":200,\"bytes\":146030},{\"file\":\"details/058.json\",\"status\":200,\"bytes\":223665},{\"file\":\"details/054.json\",\"status\":200,\"bytes\":245223}],\"first\":\"Richard James | Hepworth Jacket – Grey Wool Chalk Stripe\"}"
+  ],
+  "expectedServer": "1.18.5",
+  "deployed": "1.18.5",
+  "health": {
+    "ok": true,
+    "ms": 269,
+    "status": 200,
+    "body": {
+      "ok": true,
+      "ideas": true,
+      "images": true,
+      "version": "1.18.5",
+      "textModel": "gemma-4-26b-a4b-it",
+      "imageModel": "schnell for the first cards, klein after"
+    }
+  },
+  "catalog": {
+    "updated": "2027-01-01T09:48:53.296Z",
+    "counts": {
+      "Shirts": 7944,
+      "Jackets": 3892,
+      "Accessories": 10858,
+      "Knitwear": 4589,
+      "Coats": 650,
+      "Trousers": 4409,
+      "Overshirts": 881,
+      "T-shirts": 4276,
+      "Polos": 4181,
+      "Sweatshirts": 2416,
+      "Shorts": 1442,
+      "Blazers": 693,
+      "Shoes": 3995,
+      "Suits": 307,
+      "Jeans": 1326,
+      "Swimwear": 1119
+    },
+    "failedStores": [
+      "bonobos.com: gave up after retries"
+    ],
+    "format": 2,
+    "photosPerShirt": {
+      "median": 2,
+      "min": 1,
+      "max": 3,
+      "oneOnly": 2183,
+      "of": 7944
+    },
+    "details": {
+      "files": 128,
+      "pieces": 52978,
+      "withDescription": 50698,
+      "withSoldOutSizes": 31881,
+      "onSale": "2944 shirts"
+    }
+  },
+  "photosApi": [
+    {
+      "title": "Men's AeroZero 2.0 Dress Shirt - Dark Navy",
+      "store": "Ministry of Supply",
+      "width": 900,
+      "ok": true,
+      "ms": 267,
+      "status": 200,
+      "bytes": 32475
+    },
+    {
+      "title": "Men's AeroZero 2.0 Dress Shirt - Dark Navy",
+      "store": "Ministry of Supply",
+      "width": 2000,
+      "ok": true,
+      "ms": 232,
+      "status": 200,
+      "bytes": 44386
+    },
+    {
+      "title": "Blue Lord Collar Standard Fit Mid Wash Denim Shirt",
+      "store": "New & Lingwood",
+      "width": 900,
+      "ok": true,
+      "ms": 197,
+      "status": 200,
+      "bytes": 195173
+    },
+    {
+      "title": "Blue Lord Collar Standard Fit Mid Wash Denim Shirt",
+      "store": "New & Lingwood",
+      "width": 2000,
+      "ok": true,
+      "ms": 378,
+      "status": 200,
+      "bytes": 338181
+    },
+    {
+      "title": "Raglan Shirt - Black Microstripe",
+      "store": "Folk",
+      "width": 900,
+      "ok": true,
+      "ms": 274,
+      "status": 200,
+      "bytes": 176362
+    },
+    {
+      "title": "Raglan Shirt - Black Microstripe",
+      "store": "Folk",
+      "width": 2000,
+      "ok": true,
+      "ms": 217,
+      "status": 200,
+      "bytes": 382226
+    },
+    {
+      "title": "Crest Oxford Shirt",
+      "store": "Aimé Leon Dore",
+      "width": 900,
+      "ok": true,
+      "ms": 110,
+      "status": 200,
+      "bytes": 33673
+    },
+    {
+      "title": "Crest Oxford Shirt",
+      "store": "Aimé Leon Dore",
+      "width": 2000,
+      "ok": true,
+      "ms": 294,
+      "status": 200,
+      "bytes": 252663
+    },
+    {
+      "title": "Relaxed Basketweave Camp Collar Shirt",
+      "store": "Todd Snyder",
+      "width": 900,
+      "ok": true,
+      "ms": 323,
+      "status": 200,
+      "bytes": 88132
+    },
+    {
+      "title": "Relaxed Basketweave Camp Collar Shirt",
+      "store": "Todd Snyder",
+      "width": 2000,
+      "ok": true,
+      "ms": 197,
+      "status": 200,
+      "bytes": 315386
+    },
+    {
+      "title": "Sky Blue Shadow Pinstripe Mayfair Shirt",
+      "store": "Turnbull & Asser",
+      "width": 900,
+      "ok": true,
+      "ms": 209,
+      "status": 200,
+      "bytes": 93020
+    },
+    {
+      "title": "Sky Blue Shadow Pinstripe Mayfair Shirt",
+      "store": "Turnbull & Asser",
+      "width": 2000,
+      "ok": true,
+      "ms": 231,
+      "status": 200,
+      "bytes": 225172
+    }
+  ],
+  "keywordsApi": {
+    "ok": true,
+    "ms": 2,
+    "status": 200,
+    "body": {
+      "keywords": [
+        "oxford",
+        "button down",
+        "madras",
+        "gingham",
+        "chambray",
+        "rugby stripe",
+        "poplin",
+        "linen",
+        "navy",
+        "garment-dyed"
+      ],
+      "avoid": [
+        "oversized",
+        "streetwear",
+        "technical",
+        "minimalist",
+        "avant-garde",
+        "black"
+      ],
+      "stores": [
+        "Rowing Blazers",
+        "Todd Snyder",
+        "Drake's",
+        "Alex Mill",
+        "Percival"
+      ],
+      "why": "classic preppy american heritage",
+      "model": "gemma"
+    }
+  },
+  "foodApi": {
+    "ok": true,
+    "ms": 0,
+    "status": 200,
+    "body": {
+      "model": "gemma-4-26b-a4b-it",
+      "ms": 13590,
+      "mode": "text",
+      "title": "Fried eggs with salad and pita",
+      "note": "",
+      "items": [
+        {
+          "name": "fried eggs",
+          "key": "",
+          "g": 110,
+          "kcal": 155,
+          "p": 13,
+          "c": 1,
+          "f": 11,
+          "veg": 0,
+          "fruit": 0
+        },
+        {
+          "name": "olive oil",
+          "key": "",
+          "g": 5,
+          "kcal": 884,
+          "p": 0,
+          "c": 0,
+          "f": 100,
+          "veg": 0,
+          "fruit": 0
+        },
+        {
+          "name": "Israeli salad",
+          "key": "",
+          "g": 150,
+          "kcal": 20,
+          "p": 0.8,
+          "c": 3.5,
+          "f": 0.2,
+          "veg": 1,
+          "fruit": 0
+        },
+        {
+          "name": "whole-wheat pita",
+          "key": "",
+          "g": 80,
+          "kcal": 220,
+          "p": 8,
+          "c": 42,
+          "f": 1.5,
+          "veg": 0,
+          "fruit": 0
+        }
+      ]
+    }
+  },
+  "app": {
+    "requests": [
+      {
+        "kind": "/health",
+        "status": 200,
+        "ms": 384,
+        "at": 1798816549490
+      },
+      {
+        "kind": "/keywords",
+        "status": 200,
+        "ms": 17,
+        "at": 1798816550750
+      },
+      {
+        "kind": "/inbox",
+        "status": 200,
+        "ms": 125,
+        "at": 1798816551722
+      },
+      {
+        "kind": "/keywords",
+        "status": 200,
+        "ms": 7,
+        "at": 1798816555199
+      },
+      {
+        "kind": "/night",
+        "status": 200,
+        "ms": 317,
+        "at": 1798816555414
+      },
+      {
+        "kind": "/keywords",
+        "status": 200,
+        "ms": 7,
+        "at": 1798816564498
+      },
+      {
+        "kind": "/keywords",
+        "status": 200,
+        "ms": 15,
+        "at": 1798816595008
+      },
+      {
+        "kind": "/keywords",
+        "status": 200,
+        "ms": 15,
+        "at": 1798816596272
+      },
+      {
+        "kind": "/keywords",
+        "status": 200,
+        "ms": 20,
+        "at": 1798816597264
+      },
+      {
+        "kind": "/keywords",
+        "status": 200,
+        "ms": 10,
+        "at": 1798816598307
+      },
+      {
+        "kind": "/keywords",
+        "status": 200,
+        "ms": 21,
+        "at": 1798816599908
+      },
+      {
+        "kind": "/keywords",
+        "status": 200,
+        "ms": 8,
+        "at": 1798816601188
+      },
+      {
+        "kind": "/keywords",
+        "status": 200,
+        "ms": 8,
+        "at": 1798816602236
+      },
+      {
+        "kind": "/keywords",
+        "status": 200,
+        "ms": 9,
+        "at": 1798816603187
+      },
+      {
+        "kind": "/keywords",
+        "status": 200,
+        "ms": 6,
+        "at": 1798816604385
+      },
+      {
+        "kind": "/keywords",
+        "status": 200,
+        "ms": 10,
+        "at": 1798816605424
+      },
+      {
+        "kind": "/keywords",
+        "status": 200,
+        "ms": 11,
+        "at": 1798816606416
+      },
+      {
+        "kind": "/keywords",
+        "status": 200,
+        "ms": 7,
+        "at": 1798816607058
+      },
+      {
+        "kind": "/keywords",
+        "status": 200,
+        "ms": 8,
+        "at": 1798816607742
+      },
+      {
+        "kind": "/health",
+        "status": 200,
+        "ms": 33,
+        "at": 1798816612421
+      },
+      {
+        "kind": "/keywords",
+        "status": 200,
+        "ms": 20,
+        "at": 1798816613902
+      },
+      {
+        "kind": "/inbox",
+        "status": 200,
+        "ms": 462,
+        "at": 1798816615459
+      },
+      {
+        "kind": "/health",
+        "status": 200,
+        "ms": 35,
+        "at": 1798816616139
+      },
+      {
+        "kind": "/inbox",
+        "status": 200,
+        "ms": 119,
+        "at": 1798816617270
+      },
+      {
+        "kind": "/night",
+        "status": 200,
+        "ms": 184,
+        "at": 1798816617336
+      },
+      {
+        "kind": "/closet",
+        "status": 200,
+        "ms": 2,
+        "at": 1798816617693
+      },
+      {
+        "kind": "/inbox",
+        "status": 200,
+        "ms": 37,
+        "at": 1798816618642
+      },
+      {
+        "kind": "/closet",
+        "status": 200,
+        "ms": 3,
+        "at": 1798816619314
+      },
+      {
+        "kind": "/closet",
+        "status": 200,
+        "ms": 5,
+        "at": 1798816619993
+      },
+      {
+        "kind": "/closet",
+        "status": 200,
+        "ms": 2,
+        "at": 1798816619999
+      },
+      {
+        "kind": "/night",
+        "status": 200,
+        "ms": 94,
+        "at": 1798816620102
+      },
+      {
+        "kind": "/find",
+        "status": 200,
+        "ms": 335,
+        "at": 1798816620416
+      },
+      {
+        "kind": "/night",
+        "status": 200,
+        "ms": 381,
+        "at": 1798816620749
+      },
+      {
+        "kind": "/night",
+        "status": 200,
+        "ms": 47,
+        "at": 1798816622151
+      },
+      {
+        "kind": "/night",
+        "status": 200,
+        "ms": 297,
+        "at": 1798816623064
+      },
+      {
+        "kind": "/backup",
+        "status": 200,
+        "ms": 515,
+        "at": 1798816624632
+      },
+      {
+        "kind": "/inbox",
+        "status": 200,
+        "ms": 132,
+        "at": 1798816696762
+      },
+      {
+        "kind": "/night",
+        "status": 200,
+        "ms": 138,
+        "at": 1798816696769
+      },
+      {
+        "kind": "/cutout",
+        "status": 200,
+        "ms": 4218,
+        "at": 1798816702062
+      },
+      {
+        "kind": "/studio-check",
+        "status": 200,
+        "ms": 2,
+        "at": 1798816702233
+      },
+      {
+        "kind": "/night",
+        "status": 200,
+        "ms": 47,
+        "at": 1798816702356
+      },
+      {
+        "kind": "/cutout",
+        "status": 200,
+        "ms": 3557,
+        "at": 1798816702788
+      },
+      {
+        "kind": "/studio-check",
+        "status": 200,
+        "ms": 2,
+        "at": 1798816703008
+      },
+      {
+        "kind": "/outfits",
+        "status": 400,
+        "ms": 17,
+        "at": 1798816703109
+      },
+      {
+        "kind": "/closet",
+        "status": 200,
+        "ms": 3,
+        "at": 1798816706526
+      },
+      {
+        "kind": "/img",
+        "status": 200,
+        "ms": 616,
+        "at": 1798816707161
+      },
+      {
+        "kind": "/img",
+        "status": 200,
+        "ms": 553,
+        "at": 1798816708432
+      },
+      {
+        "kind": "/img",
+        "status": 200,
+        "ms": 504,
+        "at": 1798816709720
+      },
+      {
+        "kind": "/img",
+        "status": 200,
+        "ms": 42,
+        "at": 1798816710040
+      },
+      {
+        "kind": "/inbox",
+        "status": 200,
+        "ms": 22,
+        "at": 1798816710430
+      },
+      {
+        "kind": "/inbox",
+        "status": 200,
+        "ms": 234,
+        "at": 1798816710669
+      },
+      {
+        "kind": "/backup",
+        "status": 200,
+        "ms": 387,
+        "at": 1798816714916
+      },
+      {
+        "kind": "/backups",
+        "status": 200,
+        "ms": 140,
+        "at": 1798816715099
+      },
+      {
+        "kind": "/backup",
+        "status": 200,
+        "ms": 24,
+        "at": 1798816715167
+      }
+    ],
+    "errors": [
+      "console: Failed to load resource: the server responded with a status of 400 ()"
+    ],
+    "cards": [
+      {
+        "n": 1,
+        "id": "p-clubmonaco-6935006085192",
+        "title": "Garment-Dyed Slim Lightweight Oxford Shirt",
+        "why": "Like Ralph Lauren: oxford, stripe",
+        "colour": "",
+        "fabric": "Oxford",
+        "store": "Club Monaco",
+        "brand": "Club Monaco",
+        "price": 69,
+        "currency": "USD",
+        "url": "https://clubmonaco.com/products/garment-dyed-slim-lightweight-oxford-shirt-795101360-144",
+        "boost": 0,
+        "waitedMs": 665,
+        "photoMs": 14,
+        "swipe": "later"
+      },
+      {
+        "n": 2,
+        "id": "p-toddsnyder-7263296880711",
+        "title": "Brushed Poplin Camp Collar Shirt",
+        "why": "Like Club Monaco: poplin, camp collar",
+        "colour": "White",
+        "fabric": "Poplin",
+        "store": "Todd Snyder",
+        "brand": "Todd Snyder",
+        "price": 54,
+        "currency": "USD",
+        "url": "https://toddsnyder.com/products/boxy-dobby-stripe-poplin-ls-shirtwhite",
+        "boost": 0,
+        "waitedMs": 511,
+        "photoMs": 8,
+        "swipe": "like"
+      },
+      {
+        "n": 3,
+        "id": "p-alexmill-7355619147835",
+        "title": "Mill Shirt In Stripe Portuguese Poplin",
+        "why": "Like Club Monaco: poplin, stripe",
+        "colour": "Blue/White",
+        "fabric": "Poplin",
+        "store": "Alex Mill",
+        "brand": "Alex Mill",
+        "price": 78,
+        "currency": "USD",
+        "url": "https://alexmill.com/products/mill-shirt-in-stripe-portuguese-poplin",
+        "boost": 0,
+        "waitedMs": 535,
+        "photoMs": 7,
+        "swipe": "later"
+      },
+      {
+        "n": 4,
+        "id": "p-toddsnyder-7651452387399",
+        "title": "Cotton Poplin Button-Down Collar Dress Shirt",
+        "why": "More like: Brushed Poplin Camp Collar Shirt",
+        "colour": "White",
+        "fabric": "Poplin",
+        "store": "Todd Snyder",
+        "brand": "Todd Snyder",
+        "price": 198,
+        "currency": "USD",
+        "url": "https://toddsnyder.com/products/poplin-button-down-collar-dress-shirt-white",
+        "boost": 10,
+        "waitedMs": 702,
+        "photoMs": 6,
+        "swipe": "later"
+      },
+      {
+        "n": 5,
+        "id": "p-newandlingwood-8336280682646",
+        "title": "White St James' Collar Classic Fit Single Cuff Poplin Shirt",
+        "why": "More like: Brushed Poplin Camp Collar Shirt",
+        "colour": "White",
+        "fabric": "Poplin",
+        "store": "New & Lingwood",
+        "brand": "New & Lingwood",
+        "price": 225,
+        "currency": "GBP",
+        "url": "https://newandlingwood.com/products/white-poplin-st-james-s-collar-classic-fit-single-cuff-shirt",
+        "boost": 10,
+        "waitedMs": 515,
+        "photoMs": 7,
+        "swipe": "later"
+      },
+      {
+        "n": 6,
+        "id": "p-toddsnyder-7329851899975",
+        "title": "Poplin Utility Shirt",
+        "why": "More like: Brushed Poplin Camp Collar Shirt",
+        "colour": "White",
+        "fabric": "Poplin",
+        "store": "Todd Snyder",
+        "brand": "Todd Snyder",
+        "price": 54,
+        "currency": "USD",
+        "url": "https://toddsnyder.com/products/poplin-welt-pocket-big-shirt-pinstripewhite",
+        "boost": 10,
+        "waitedMs": 506,
+        "photoMs": 412,
+        "swipe": "like"
+      },
+      {
+        "n": 7,
+        "id": "p-clubmonaco-6935009460296",
+        "title": "Tonal Plaid Lightweight Flannel Shirt",
+        "why": "Like Ralph Lauren: madras, flannel",
+        "colour": "",
+        "fabric": "Flannel",
+        "store": "Club Monaco",
+        "brand": "Club Monaco",
+        "price": 69,
+        "currency": "USD",
+        "url": "https://clubmonaco.com/products/tonal-plaid-lightweight-flannel-shirt-795102306-410",
+        "boost": 0,
+        "waitedMs": 533,
+        "photoMs": 6,
+        "swipe": "later"
+      },
+      {
+        "n": 8,
+        "id": "p-stanray-14885308268923",
+        "title": "CPO Shirt (Olive/Poplin Mix)",
+        "why": "More like: Poplin Utility Shirt",
+        "colour": "Olive",
+        "fabric": "Poplin",
+        "store": "Stan Ray",
+        "brand": "Stan Ray",
+        "price": 65,
+        "currency": "GBP",
+        "url": "https://stanray.com/products/cpo-shirt-olive-rs-poplin-mix-25-1",
+        "boost": 10,
+        "waitedMs": 509,
+        "photoMs": 6,
+        "swipe": "later"
+      }
+    ],
+    "home": {
+      "screen": "hub",
+      "tiles": [
+        "Closet",
+        "Looks",
+        "Inspiration",
+        "Packing",
+        "What's missing",
+        "Find something new",
+        "Saved"
+      ]
+    },
+    "firstCardMs": 665,
+    "samePiece": [],
+    "gallery": {
+      "card": {
+        "title": "MTO - Work Shirt (Lichen Cotton Poplin)",
+        "store": "Stoffa",
+        "photos": 1,
+        "onPhoto": 0,
+        "layout": {
+          "photoBottom": 650,
+          "titleBottom": 748,
+          "screen": 844
+        }
+      },
+      "flipMs": null,
+      "tapVoted": false,
+      "cardZoom": {
+        "opened": true,
+        "photo": 1,
+        "opensAt": {
+          "scale": 1.44,
+          "fill": 1.44,
+          "shown": "1"
+        },
+        "sharpMs": 314,
+        "closed": true
+      },
+      "zoomScale": 2.2,
+      "moreMs": 2,
+      "details": {
+        "thumbs": 0,
+        "desc": "Features\n• Straight fit\n• Semi-spread collar\n• Two breast pockets with button through closure\n• Double-needle reinforced stitching\n• Curved hem\n• Natural mother of pearl buttons",
+        "sizes": [
+          "44 (sold out)",
+          "46 (sold out)",
+          "48 (sold out)",
+          "50 (sold out)",
+          "52 (sold out)",
+          "54 (sold out)"
+        ],
+        "specs": [
+          "FABRIC: Poplin",
+          "KIND: Western & work"
+        ]
+      },
+      "back": {
+        "was": "MTO - Work Shirt (Lichen Cotton Poplin)",
+        "nowShowing": "CPO Shirt (Olive/Poplin Mix)",
+        "expected": "CPO Shirt (Olive/Poplin Mix)",
+        "ok": true,
+        "thenNext": "MTO - Work Shirt (Lichen Cotton Poplin)"
+      },
+      "saved": {
+        "screen": "saved",
+        "cards": 1,
+        "photos": 1
+      },
+      "liked": {
+        "cards": [
+          "Poplin Utility Shirt",
+          "Brushed Poplin Camp Collar Shirt"
+        ],
+        "hearted": [
+          "Brushed Poplin Camp Collar Shirt",
+          "Poplin Utility Shirt"
+        ]
+      }
+    },
+    "shoes": {
+      "cards": [
+        "Drake's | Running sneakers | New Balance ‘Luxury Leather’ Chocolate Plum and Caramel Made in UK 991v1 Trainers",
+        "New & Lingwood | Loafers | Tobacco Calf Suede Tassel Loafers",
+        "Drake's | Oxfords | Sabah Oxford Navy Suede Shoes",
+        "Todd Snyder | Loafers | CQP Debonair Loafer",
+        "Anglo-Italian | Chukkas & desert boots | Desert Boot Crepe Sole Chocolate Suede",
+        "New & Lingwood | Mules & clogs | Navy Suede All Day Slipper",
+        "Drake's | Loafers | Black Suede Charles Mk II Goodyear Welted Penny Loafer",
+        "Todd Snyder | Running sneakers | New Balance 990V4 Sneaker",
+        "Anglo-Italian | Loafers | Crockett & Jones Studridge Loafer Brown Suede City Sole",
+        "Thursday Boots | Sneakers | Vista | Frost",
+        "Drake's | Loafers | Sand Suede Henri Summer Loafer",
+        "Todd Snyder | Running sneakers | New Balance Made in USA U992 Sneaker",
+        "Huntsman | Mules & clogs | Blue Devon Four Point Star Cashmere Slippers",
+        "Thursday Boots | Suede | [S] Legacy Statesman | Camel",
+        "Drake's | Loafers | Sabah for Drake's Black Suede Bolo Shoe",
+        "Todd Snyder | Running sneakers | New Balance 574 Sneaker",
+        "Frescobol Carioca | Sneakers | LAPA SUEDE SNEAKERS",
+        "New & Lingwood | Loafers | Brown Suede Butterfly Loafers",
+        "Quoddy | Mules & clogs | In Stock Men’s Hearth ESQ Slipper: Linen Suede",
+        "Turnbull & Asser | Derbies | Blue Weekend Fit Linen Finch Shirt With Derby Collar And Chest Pocket"
+      ],
+      "sameModel": [],
+      "kinds": 8,
+      "topMaker": [
+        "new balance",
+        4
+      ]
+    },
+    "categories": {
+      "Suits": {
+        "pool": 307,
+        "first": [
+          "J.Press | Made-in-Canada Charcoal Chalkstripe Wool Flannel 1902 Model Suit | Preppy: stripe",
+          "Haspel | LIMITED EDITION Americana Red, White & Blue Seersucker Suit | Preppy: seersucker",
+          "Percival | Tailored Two Piece Suit | Herringbone Wool | Navy | Navy suits fair skin",
+          "Todd Snyder | Italian Linen Sutton Jacket | Navy suits fair skin",
+          "Oliver Brown | Eaton Classic Fit Suit - Navy Flannel Wool | Navy suits fair skin"
+        ]
+      },
+      "Swimwear": {
+        "pool": 1119,
+        "first": [
+          "Orlebar Brown | Bulldog | Preppy: stripe, boat",
+          "Sunspel | Men's Seersucker Swim Shorts in Navy/White | Preppy: seersucker, stripe",
+          "Todd Snyder | 5\" Montauk Swim Trunk | Trunks",
+          "Drake's | Blue Stripe Print Nylon Drawstring Swim Shorts | Preppy: stripe",
+          "Orlebar Brown | Bulldog Drawcord Seersucker | Preppy: seersucker, stripe"
+        ]
+      },
+      "Coats": {
+        "pool": 650,
+        "first": [
+          "Todd Snyder | Italian Houndstooth Car Coat | Charcoal suits fair skin",
+          "Cordings | Navy Rugby Reefer Coat | Preppy: rugby",
+          "J.Press | Made-in-USA Navy Wool/Cashmere Topcoat | Navy suits fair skin",
+          "Drake's | Navy Wool Raglan Coat | Blue suits fair skin",
+          "A.P.C. | Auster Raincoat | Navy suits fair skin"
+        ]
+      },
+      "Sneakers": {
+        "pool": 1063,
+        "first": [
+          "Todd Snyder | New Balance 204V Sneaker | Running sneakers",
+          "Kith | Jordan Air Jordan 11 Retro - Multi Color / White / Black / Varsity Royal | Preppy: varsity",
+          "Thursday Boots | [S] Court | White & Navy | Court & canvas sneakers",
+          "Johnnie-O | LaRosa Sneaker | Sneakers",
+          "Todd Snyder | Todd Snyder & New Balance 1906R Sneaker | Running sneakers"
+        ]
+      },
+      "Hats": {
+        "pool": 2487,
+        "first": [
+          "Todd Snyder | Selvedge Chino Dad Cap | Preppy: chino",
+          "Drake's | Red and Orange Multi Stripe Geelongora Purl Stitch Knit Cap | Preppy: stripe",
+          "Aimé Leon Dore | Chalk Stripe Logo Hat | Preppy: stripe",
+          "Rowing Blazers | Paddington Corduroy Baseball Cap White | Hats & caps",
+          "Todd Snyder | Seersucker Baseball Cap in Tan | Preppy: seersucker"
+        ]
+      }
+    },
+    "aboutYou": {
+      "notSet": {
+        "long": 0,
+        "suitYou": 0,
+        "first": [
+          "Todd Snyder | Cashmere-Wool Stable Jacket | Cashmere",
+          "Stoffa | Sweat Blouson (Bone Cotton Terry) | Terry",
+          "Noah | Cotton Varsity Jacket | Bomber",
+          "Ministry of Supply | Men's Velocity Merino Harrington Jacket - Chambray (MPS) | Harrington",
+          "Todd Snyder | Brushed Plaid Full-Zip Jacket in Stone | Jackets",
+          "Kith | by Parra Wavy Puffer Jacket - Dark Red | Quilted & down"
+        ]
+      },
+      "shortSlim": {
+        "long": 0,
+        "suitYou": 20,
+        "first": [
+          "Stoffa | Flight Jacket (Black Plongé Leather) | Cropped, good for your height",
+          "John Elliott | Heritage Denim Jacket Type III / Char | Cropped, good for your height",
+          "Taylor Stitch | The Short Sleeve Hawthorne in Port Shell | Cropped, good for your height",
+          "Todd Snyder | Lambskin Dylan Jacket | A slimmer cut for your build",
+          "New & Lingwood | Brown Suede Jacket | Cropped, good for your height",
+          "Kith | Kith Wax Cotton Darcy Cropped Hunting Jacket - Kalamon | Cropped, good for your height"
+        ]
+      }
+    },
+    "v18": {
+      "again": {
+        "answered": 8,
+        "waiting": 38,
+        "shownAgain": []
+      },
+      "words": {
+        "read": "184 cm (over 182) · 95 kg (broad build) · fair skin · for a wedding",
+        "styles": [
+          "Tailored",
+          "Wedding"
+        ],
+        "first": [
+          "Huntsman | Ecru Barathea Shawl Lapel Dinner Jacket | Wedding: tuxedo, dinner | ",
+          "Richard James | Chapman Jacket – Grey Summer Sharkskin | Tailored: tailored, suit | Grey suits fair skin",
+          "Todd Snyder | Italian Wool Sutton Tuxedo | Tailored: wool, slim | ",
+          "Drake's | Black Barathea Wool Double-Breasted Dinner Jacket | Tailored: wool, blazer | ",
+          "Huntsman | Black Wool Single Breasted Morning Suit | Tailored: wool, suit | ",
+          "Richard James | Hepworth Jacket – Olive Wool & Cashmere Flannel | Tailored: tailored, wool | "
+        ]
+      },
+      "style": {
+        "pool": 307,
+        "soldInPool": 22,
+        "cards": 38,
+        "soldOut": 7,
+        "notShipping": 8
+      },
+      "shop": {
+        "pool": 307,
+        "soldInPool": 22,
+        "cards": 38,
+        "soldOut": 0,
+        "notShipping": 0
+      },
+      "brief": {
+        "saved": true,
+        "text": "Like this: Italian Dayshawl Jacket (Todd Snyder)\nPhotos: https://toddsnyder.com/products/dayshawl-jacketlight-brown\n\nPiece: Blazers\nCloth: Light Brown\nDetails: shawl collar, side vents\nCut for me: jacket length just covering the seat, a slightly higher button stance and moderate lapels, so the line stays long; close through the chest and waist without pulling; a little structure in the shoulder\n\nFrom the store: Cheers. Suit up for your next special occasion in this shawl collar jacket, the perfect pick for weddings, cocktail parties, and more. Cut with a little bit of structure to the shoulders, it has a tailored fit. It’s surprisingly versatile, too; wear it for formal occasions, or try it "
+      }
+    },
+    "people": {
+      "before": {
+        "votes": 9,
+        "saved": 2
+      },
+      "dan": {
+        "name": "Dan",
+        "screen": "profile",
+        "votes": 0,
+        "saved": 0,
+        "about": "About Dan",
+        "header": "DAN · SUITS · 0 VOTES",
+        "first": "Richard James | Ivory Peak Lapel Evening Suit | Tuxedo & dinner"
+      },
+      "back": {
+        "name": "Me",
+        "votes": 9,
+        "saved": 2,
+        "people": [
+          "Me",
+          "Dan"
+        ]
+      },
+      "same": true
+    },
+    "v111": {
+      "portrait": {
+        "ok": true,
+        "ms": 189,
+        "status": 429,
+        "bytes": 109,
+        "error": "{\"error\":\"Drape's share of the free AI for photos is used up, so food logging keeps working. More at 03:36.\"}"
+      }
+    },
+    "v112": {
+      "pieceSource": "Ministry of Supply | Men's AeroZero 2.0 Dress Shirt - Oxford Blue",
+      "piece": {
+        "model": "gemma-4-26b-a4b-it",
+        "err": "",
+        "items": [
+          "Sage green long sleeve button-down shirt | Shirts | button-down shirt | sage green | cotton |  | 3 | -"
+        ],
+        "wallMs": 156
+      },
+      "closet": {
+        "n": 1,
+        "groups": {
+          "Tops": 1
+        },
+        "photos": 1
+      },
+      "idbPhotos": 1,
+      "sheetPhotos": 1,
+      "more": {
+        "before": {
+          "photos": 1,
+          "brand": "",
+          "size": "",
+          "fabric": "cotton"
+        },
+        "files": 1,
+        "ms": 502,
+        "photos": 2,
+        "brand": "",
+        "size": "",
+        "fabric": "cotton",
+        "claude": "",
+        "strip": 2,
+        "stripH": 406
+      },
+      "labelRead": {
+        "ms": 85,
+        "photos": 3,
+        "brand": "HACKETT LONDON",
+        "size": "M",
+        "fabric": "100% COTTON",
+        "notes": "Made in PORTUGAL\nCare: MACHINE WASH 30°",
+        "labels": [
+          2
+        ],
+        "waiting": 0
+      },
+      "find": {
+        "catalog": [
+          "Billy Reid | Bold Plaid Tuscumbia Shirt Button Down",
+          "Wool&Prince | 130 Button-Down Shirt",
+          "Anglo-Italian | Button Down Sport Shirt Brushed Cotton Twill Green",
+          "Drake's | Green and Burgundy Madras Check Cotton Button-Down Shirt"
+        ],
+        "stores": [
+          "Southern Tide | Diamond Cove Heather Skipjack Sport Shirt",
+          "P Johnson | Marlin Trouser - Sage",
+          "Saturdays NYC | Hester Palaka Shirt",
+          "A.P.C. | Theon button-down shirt"
+        ],
+        "searched": [
+          "Southern Tide",
+          "P Johnson",
+          "Saturdays NYC",
+          "A.P.C.",
+          "Noah"
+        ],
+        "err": "",
+        "wallMs": 427
+      },
+      "linked": "Bold Plaid Tuscumbia Shirt Button Down",
+      "report": "CLOSET: 1 pieces {\"Tops\":1}, linked 1"
+    },
+    "v118": {
+      "withoutPhotos": "0 of 1 could be worn without counting photos",
+      "home": [
+        "Closet: 1 piece",
+        "Looks",
+        "Inspiration",
+        "Packing",
+        "What's missing: 6 ideas",
+        "Find something new: Carry on",
+        "Saved: 4"
+      ],
+      "looks": null,
+      "wallMs": 75036,
+      "collages": 0
+    },
+    "v119": {
+      "made": [],
+      "wanted": 0,
+      "after": [
+        {
+          "name": "Sage green long sleeve button-down shirt",
+          "studio": null,
+          "cover": -1,
+          "err": ""
+        }
+      ]
+    },
+    "v130": {
+      "piece": {
+        "ms": 3601,
+        "type": "image/webp",
+        "size": "675x900",
+        "clear": 0.67,
+        "whole": true,
+        "check": {
+          "ok": true,
+          "count": 1,
+          "problems": [],
+          "model": "gemma-4-26b-a4b-it",
+          "ms": 1374
+        }
+      },
+      "person": "no photo",
+      "closet": [
+        "Sage green long sleeve button-down shirt: cut"
+      ],
+      "err": ""
+    },
+    "v121": {
+      "ms": 98,
+      "sent": [
+        {
+          "weather": "high 19°C (feels like 18°C), low 9°C, partly cloudy, 0% chance of rain, wind up to 8 km/h",
+          "count": 3,
+          "pieces": 1
+        }
+      ],
+      "today": {
+        "wxLine": "Tel Aviv. 19° and partly cloudy, 9° at night.",
+        "wxErr": "",
+        "day": {
+          "date": "2027-01-01",
+          "code": 2,
+          "max": 19,
+          "min": 8.6,
+          "fmax": 17.6,
+          "fmin": 7.2,
+          "rain": 0,
+          "wind": 7.9
+        },
+        "src": "rules",
+        "model": "",
+        "err": "Add at least two pieces to the closet first",
+        "looks": [],
+        "plate": 1
+      },
+      "missing": [
+        "Stone chinos: 1 looks. Looks need a pair of trousers to stand on. Goes with 1 of your pieces.",
+        "Navy trousers: 1 looks. Goes with 1 of your pieces.",
+        "Grey wool trousers: 1 looks. Goes with 1 of your pieces.",
+        "Dark jeans: 1 looks. Goes with 1 of your pieces.",
+        "Chino shorts: 1 looks. Goes with 1 of your pieces.",
+        "White sneakers: 0 looks. No shoes in the closet yet: every look needs a pair."
+      ]
+    },
+    "v122": {
+      "skipped": "no portrait"
+    },
+    "v123": {
+      "soon": {
+        "wxSrc": "forecast",
+        "days": [
+          "01-03 15-17 rain 13",
+          "01-04 12-17 rain 3",
+          "01-05 10-17 rain 0",
+          "01-06 9-15 rain 0"
+        ],
+        "packed": [],
+        "looks": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "miss": [
+          "navy-blazer"
+        ],
+        "err": "",
+        "ms": 25
+      },
+      "far": {
+        "wxSrc": "last year",
+        "days": [
+          "03-02 11-19 rain 10",
+          "03-03 12-20 rain 10",
+          "03-04 9-15 rain 70",
+          "03-05 9-12 rain 10"
+        ],
+        "packed": [],
+        "looks": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "miss": [
+          "light-jacket",
+          "short-coat",
+          "swim",
+          "chino-shorts"
+        ],
+        "err": "",
+        "ms": 653
+      }
+    },
+    "v124": {
+      "r": {
+        "piece": "Sage green long sleeve button-down shirt",
+        "photos": 3,
+        "ms": 82,
+        "read": {
+          "name": "Mint green long sleeve button-down shirt",
+          "type": "Shirts",
+          "kind": "button-down shirt",
+          "colour": "mint green",
+          "colours": [
+            "mint green"
+          ],
+          "brand": "NIKE",
+          "size": "S",
+          "fabric": "cotton",
+          "pattern": "solid",
+          "formality": 3,
+          "seasons": [
+            "spring",
+            "summer",
+            "autumn"
+          ]
+        },
+        "best": 0,
+        "labels": [
+          2
+        ],
+        "model": "gemma-4-26b-a4b-it"
+      }
+    },
+    "v113": {
+      "screenStart": "hub",
+      "task": {
+        "pending": 0,
+        "inReport": 0,
+        "withPhoto": 0,
+        "morePhotos": 0,
+        "kb": 0
+      },
+      "update": {
+        "before": 3,
+        "after": 7,
+        "web": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "webShown": 4,
+        "webErr": "",
+        "model": "Test model 1",
+        "last": {
+          "at": 1798816710121,
+          "pieces": 1,
+          "kept": 4,
+          "failed": 0,
+          "err": ""
+        }
+      },
+      "inbox": {
+        "put": "200 {\"ok\":true,\"key\":\"1798816710187\",\"waiting\":1}",
+        "ms": 269,
+        "applied": "Inbox model 2",
+        "err": "",
+        "leftAfter": 0
+      },
+      "screenBefore": "hub",
+      "sheetPhotos": 4,
+      "webShownLoaded": [
+        804,
+        825,
+        336,
+        348
+      ],
+      "mainPhoto": {
+        "cover": -1,
+        "web": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "photos": 7
+      },
+      "aboutAboveFields": true,
+      "tryon": "no button (no photo of the person)",
+      "backup": {
+        "line": "In the cloud: backed up just now (1 piece, 112 KB)",
+        "bytes": 114653,
+        "err": "",
+        "ms": 459
+      },
+      "list": {
+        "state": "done",
+        "list": [
+          {
+            "at": "2027-01-01T15:18:34.547Z",
+            "bytes": 114653,
+            "items": 1,
+            "app": "1.43.0",
+            "key": "latest"
+          },
+          {
+            "at": "2027-01-01T15:17:04.126Z",
+            "bytes": 44900,
+            "items": 1,
+            "app": "1.43.0",
+            "key": "2027-01-01"
+          },
+          {
+            "at": "2026-12-31T17:31:17.862Z",
+            "bytes": 35996,
+            "items": 1,
+            "app": "1.38",
+            "key": "2026-12-31"
+          },
+          {
+            "at": "2026-12-30T19:14:14.642Z",
+            "bytes": 392995,
+            "items": 1,
+            "app": "1.37",
+            "key": "2026-12-30"
+          },
+          {
+            "at": "2026-12-29T23:57:16.891Z",
+            "bytes": 105667,
+            "items": 1,
+            "app": "1.36.1",
+            "key": "2026-12-29"
+          },
+          {
+            "at": "2026-12-28T18:11:18.974Z",
+            "bytes": 20344,
+            "items": 1,
+            "app": "1.35.2",
+            "key": "2026-12-28"
+          },
+          {
+            "at": "2026-12-26T18:04:14.482Z",
+            "bytes": 208160,
+            "items": 4,
+            "app": "1.32.2",
+            "key": "2026-12-26"
+          },
+          {
+            "at": "2026-12-25T15:04:53.676Z",
+            "bytes": 282125,
+            "items": 4,
+            "app": "1.31.3",
+            "key": "2026-12-25"
+          },
+          {
+            "at": "2026-12-24T16:50:20.853Z",
+            "bytes": 392998,
+            "items": 4,
+            "app": "1.31.1",
+            "key": "2026-12-24"
+          },
+          {
+            "at": "2026-12-23T15:49:07.134Z",
+            "bytes": 44686,
+            "items": 1,
+            "app": "1.30.0",
+            "key": "2026-12-23"
+          },
+          {
+            "at": "2026-12-19T15:09:38.329Z",
+            "bytes": 383335,
+            "items": 4,
+            "app": "1.28.0",
+            "key": "2026-12-19"
+          },
+          {
+            "at": "2026-12-18T14:32:59.926Z",
+            "bytes": 412235,
+            "items": 4,
+            "app": "1.27.1",
+            "key": "2026-12-18"
+          },
+          {
+            "at": "2026-12-17T09:50:50.807Z",
+            "bytes": 656350,
+            "items": 4,
+            "app": "1.24.0",
+            "key": "2026-12-17"
+          },
+          {
+            "at": "2026-12-16T23:58:01.091Z",
+            "bytes": 560130,
+            "items": 4,
+            "app": "1.21.0",
+            "key": "2026-12-16"
+          },
+          {
+            "at": "2026-12-03T18:03:38.944Z",
+            "bytes": 558662,
+            "items": 4,
+            "app": "1.19.1",
+            "key": "2026-12-03"
+          }
+        ]
+      },
+      "restored": {
+        "before": [
+          1,
+          7
+        ],
+        "after": [
+          1,
+          7
+        ],
+        "idb": 7
+      }
+    },
+    "deployed": {
+      "version": "1.43.0",
+      "home": "hub",
+      "firstCardMs": 853,
+      "base": "https://raw.githubusercontent.com/IsraelToledano/Clothes/catalog-data/catalog/",
+      "pool": 307,
+      "catalogFiles": [
+        {
+          "file": "stores.json",
+          "status": 200,
+          "bytes": 94355
+        },
+        {
+          "file": "suits.json",
+          "status": 200,
+          "bytes": 146030
+        },
+        {
+          "file": "details/058.json",
+          "status": 200,
+          "bytes": 223665
+        },
+        {
+          "file": "details/054.json",
+          "status": 200,
+          "bytes": 245223
+        }
+      ],
+      "first": "Richard James | Hepworth Jacket – Grey Wool Chalk Stripe"
+    },
+    "report": "app: 1.43.0   when: 2027-01-01T15:18:38.611Z   person: Me (2 on this phone: Me, Dan)\nscreen: closet\nua: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/130.0.6723.31 Safari/537.36\nai: on   server: https://clothes.srul7022.workers.dev   health: {\"ideas\":true,\"images\":true,\"version\":\"1.18.5\",\"textModel\":\"gemma-4-26b-a4b-it\",\"imageModel\":\"schnell for the first cards, klein after\"}\nai request: idle   last error: none   waiting ideas: 0\nserver version: 1.18.5   (app expects 1.8.0 or newer)\nidea model: - (last reply)   server says: gemma-4-26b-a4b-it\ncatalog: 104 stores, updated 2027-01-01T09:48:53.296Z, {\"Shirts\":7944,\"Jackets\":3892,\"Accessories\":10858,\"Knitwear\":4589,\"Coats\":650,\"Trousers\":4409,\"Overshirts\":881,\"T-shirts\":4276,\"Polos\":4181,\"Sweatshirts\":2416,\"Shorts\":1442,\"Blazers\":693,\"Shoes\":3995,\"Suits\":307,\"Jeans\":1326,\"Swimwear\":1119}   pool for this search: 0   AI words: -\nlast photo error: none\n\nSEARCH: mode=find a style  type=Blazers (Blazers & sport coats)  styles=-  text=\"\"\nANSWERED BEFORE: 9 answers; 0 of this search's pieces not shown again\nYOUR WORDS READ AS: brands -; styles -; look for -; avoid -; store styles +- --; stores -\nLIKED: Italian Dayshawl Jacket; Poplin Utility Shirt; Brushed Poplin Camp Collar Shirt\nPREFS: {\"budget\":\"any\",\"size\":\"M\",\"shoe\":\"43\",\"shipIL\":true,\"me\":{\"height\":\"short\",\"build\":\"slim\",\"fit\":\"\",\"skin\":\"fair\"}}\nON ME: off   drawn 0, drawing 0, failed 0   stylist: -\nCLOSET: 1 pieces {\"Tops\":1}, linked 1\n  Sage green long sleeve button-down shirt / Shirts / sage green / Test brand / size M | id cmyd4yxed0 | added piece | claude done | model Inbox model 2 | info yes | photos 7 (web kept 4, alone 0, web shown 4) | main none | studio waiting | cut-out not made yet | shop photos: https://images.laced.com/products/11c39876-db31-4d2e-92b1-b26381496225.jpg?fm=jpg&fit=max&w=1200&q=80 https://images.laced.com/products/f0ce63e8-54f2-4cdf-a67f-4e8bd3b6427b.jpg?fm=jpg&fit=max&w=1200&q=80 https://images.laced.com/products/8a48b31c-5b68-4eaf-a36a-9784c3085500.jpg?width=1200 https://cdn.shopify.com/s/files/1/0314/3765/2012/files/f24_102-1935_melange-shrimp-boat-cypress-shirt_dark-denim_1.jpg?v=1762199848\n  LAST UPDATE: {\"at\":1798816710431,\"pieces\":1,\"kept\":0,\"failed\":0,\"err\":\"\"}\nAI USE (calls that run a model, phone time):\n  2027-01-01: /keywords 17, /night 8, /closet 5, /cutout 2, /studio-check 2, /outfits 1\n    by hour: /closet 17h 5, /cutout 17h 2, /keywords 17h 17, /night 17h 8, /outfits 17h 1, /studio-check 17h 2\nSTILL TO FILL IN: 1\n  Sage green long sleeve button-down shirt | id cmyd4yxed0 | Photo: made in the next night runs\nFILLED IN, BY DAY: [{\"d\":\"2027-01-01\",\"done\":[{\"id\":\"cmyd4yxed0\",\"name\":\"Sage green long sleeve button-down shirt\",\"what\":\"Cut-out photo\"},{\"id\":\"cmyd4yxed0\",\"name\":\"Sage green long sleeve button-down shirt\",\"what\":\"Claude's update\"}],\"left\":1,\"out\":true}]\nNIGHT RUN: on   last 2026-12-28T18:11:21.166Z (drawn 3, good 1)   waiting on the server: cmyd4yxed0   marked: none   refused: none\nCUT-OUTS: 1 to make   photos still with their background: none\nCLOUD: In the cloud: backed up just now (1 piece, 112 KB); changes since go up in a few minutes   INBOX: looked now, ok, last came in: Sage green long sleeve button-down shirt\nPHOTOS: none   LOOKS saved: 0\nFOR YOU: +1.5 a slimmer cut for your build   cut: T\n\nON SCREEN: Italian Dayshawl Jacket — Todd Snyder at Todd Snyder, $998 [Light Brown, Blazers] https://toddsnyder.com/products/dayshawl-jacketlight-brown\n  why: \"A slimmer cut for your build\"   search: \"Italian Dayshawl Jacket\"   photo 1 of 2\n\nTHIS ROUND (1 votes, oldest first):\n  LOVE  Italian Dayshawl Jacket\nAI insight: focusing on proportional slim tailoring\n\nTASTE: more of: Relaxed fit, Todd Snyder, Western & work   less of: -\nPICKS: Italian Dayshawl Jacket\nSAVED: MTO - Work Shirt (Lichen Cotton Poplin); Italian Dayshawl Jacket"
+  }
+}
