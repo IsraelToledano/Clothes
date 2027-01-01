@@ -23,10 +23,10 @@ const rows = await page.evaluate(async ([url, code, version]) => {
   for (const [day, weather] of [["half with plain photos", "high 20°C (feels like 20°C), low 14°C, clear, 0% chance of rain, wind up to 10 km/h"], ["mild", "high 20°C (feels like 20°C), low 14°C, clear, 0% chance of rain, wind up to 10 km/h"], ["hot", "high 32°C (feels like 33°C), low 24°C, clear, 0% chance of rain, wind up to 10 km/h"]]) {
     const row = { day }; for (const x of CLOSET) x.studioRedo = day[3] === "f" && PLAIN.includes(x.id);
     try {
-      const call = aiCall; let raw; aiCall = async (...a) => (raw = await call(...a));
+      const t0 = Date.now(), call = aiCall; let raw; aiCall = async (...a) => (raw = await call(...a));
       const r = await composeAI("Any day", { weather, count: 4 }); aiCall = call;
       const layered = (ids) => ids.some((x) => /^s/.test(x)) && ids.some((x) => /^t/.test(x));
-      Object.assign(row, { model: r.model, came: raw.looks.length, kept: r.looks.length, plainUsed: r.looks.map((l) => l.ids.filter((x) => PLAIN.includes(x)).length + " of " + l.ids.length), saysSo: r.looks.filter((l) => /second choice|photo/i.test(l.why)).length, layered: r.looks.filter((l) => layered(l.ids)).length, looks: r.looks.map((l) => ({ title: l.title, pieces: l.ids.map(name), why: l.why })), dropped: raw.looks.filter((l) => !lookOk(lookOrder(l.ids).map((x) => x.id)) || oddUnder(l.ids)).map((l) => l.ids) });
+      Object.assign(row, { ms: Date.now() - t0, cameUsed: raw.looks.map((l) => l.ids.filter((x) => PLAIN.includes(x)).length + " of " + l.ids.length), model: r.model, came: raw.looks.length, kept: r.looks.length, plainUsed: r.looks.map((l) => l.ids.filter((x) => PLAIN.includes(x)).length + " of " + l.ids.length), saysSo: r.looks.filter((l) => /second choice|photo/i.test(l.why)).length, layered: r.looks.filter((l) => layered(l.ids)).length, looks: r.looks.map((l) => ({ title: l.title, pieces: l.ids.map(name), why: l.why })), dropped: raw.looks.filter((l) => !lookOk(lookOrder(l.ids).map((x) => x.id)) || oddUnder(l.ids)).map((l) => l.ids) });
     } catch (e) { row.err = e.message; }
     out.push(row);
   }

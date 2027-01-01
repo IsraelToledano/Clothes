@@ -20,9 +20,12 @@ async def main():
         # 2. shoes added to a look that came without: the nicer pair
         assert await page.evaluate("completeLook(['ntee', 'nchinos'], null, null)") == ["ntee", "nchinos", "nshoes"]
         # 3. the AI: the nice ones listed first, the others flagged; the look that looks best shown first
-        r = await page.evaluate("""async () => { let sent; aiCall = async (u, b) => { sent = b; return {looks:[{ids:['ptee', 'pjeans', 'pshoes'], title:'plain'}, {ids:['ntee', 'nchinos', 'pshoes'], title:'mixed'}, {ids:['nshirt', 'njeans', 'nshoes'], title:'nice'}]}; };
+        r = await page.evaluate("""async () => { let sent; aiCall = async (u, b) => { sent = b; return {looks:[{ids:['ptee', 'pjeans', 'pshoes'], title:'plain'}, {ids:['ntee', 'nchinos', 'pshoes'], title:'mixed'}, {ids:['nshirt', 'njeans', 'nshoes'], title:'nice'}].slice(-(b.count - 3))}; };
           const l = await composeAI('Any day', {}); return {order:l.looks.map((x) => x.title), sent}; }"""); S = r["sent"]; f = [x["photo"] for x in S["pieces"]]; print("3.", r["order"], f)
-        assert r["order"] == ["nice", "mixed", "plain"] and f == [""] * 6 + ["plain"] * 7
+        assert S["count"] == 6 and r["order"] == ["nice", "mixed", "plain"] and f == [""] * 6 + ["plain"] * 7
+        r = await page.evaluate("""async () => { const keep = CLOSET, L = [['ptee', 'pjeans', 'pshoes'], ['ptee2', 'pjeans', 'pshoes'], ['ntee', 'nchinos', 'nshoes'], ['ntee2', 'njeans', 'nshoes'], ['nshirt', 'njeans', 'nshoes']]; let n; aiCall = async (u, b) => { n = b.count; return {looks:L.map((ids) => ({ids}))}; };
+          const t = (await composeAI('Any day', {today:true, count:3})).looks.map((l) => l.ids.filter((i) => i[0] === 'p').length), a = n; CLOSET = keep.filter((x) => x.id[0] === 'n'); await composeAI('Any day', {count:3}); CLOSET = keep; return [t, a, n]; }"""); print("   ", r)
+        assert r == [[0, 0, 0], 5, 3], "two more asked for, the plainest dropped; no more than needed when all are nice"
         # 4. what the server asks the stylist: the mark and its rule; neither when all are alike, nor on the piece every look must have
         q = prompt(S); assert q["status"] != 401 and q["asked"], q; sys_, user = q["asked"]; L = user.split("\n"); mark = lambda i: next(x for x in L if x.startswith(i + ": ")).endswith("second choice")
         assert 'Pieces marked "second choice"' in sys_ and mark("ptee") and mark("pcoat") and not mark("ntee")

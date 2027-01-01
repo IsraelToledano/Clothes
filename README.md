@@ -77,7 +77,7 @@ AI-drawn photos on the free plan were too generic and too slow, so Drape shows r
 ### 1.42 (server 1.18.2): looks lean to pieces with a nice photo
 
 - Today's look, Looks and Packing prefer pieces with a clean photo (`photoRank`, `photoCost`). The others are still offered when they fit better, or when nothing else does the job (the only coat on a cold day).
-- The AI stylist gets the nice ones first and the rest marked "second choice"; of its looks, the one with the nicest photos is shown first.
+- The AI stylist gets the nice ones first and the rest marked "second choice"; it's asked for two looks more than are shown, the plainest are left out, and the one with the nicest photos is shown first (1.42.1).
 - "Looks with this piece" keeps the piece, whatever its photo.
 
 ### 1.41: nice photos first

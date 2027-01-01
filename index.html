@@ -1031,7 +1031,7 @@ body.working .screen{padding-top:calc(72px + var(--safe-t))}
    ideas, FLUX draws the photos, Google Shopping finds real products). It turns
    on once the access code is entered in the taste profile. Without it, ideas
    come from the SAMPLE_IDEAS list below and still adapt to your votes. */
-const APP_VERSION = "1.42";
+const APP_VERSION = "1.42.1";
 const DEFAULT_WORKER = "https://clothes.srul7022.workers.dev";
 const SERVER_EXPECTED = "1.8.0"; // 1.8.0: /studio, a shop's photo of a piece from your own photos // the worker/worker.js version this app was built with
 
@@ -4097,15 +4097,17 @@ async function composeAI(occ, opt){
   opt = opt || {};
   const P = nicestFirst(opt.pieces || lookPieces()).slice(0, 80), nm = (id) => (CLOSET.find((x) => x.id === id) || {}).name, inP = new Set(P.map((x) => x.id)), skip = opt.skip || new Set();
   const said = (v) => OUTFITS.votes.filter((x) => x.v === v).slice(-8).map((x) => x.ids.map(nm).filter(Boolean).join(" + ")).filter(Boolean);
+  // told to prefer the nice ones, the stylist still mixes the rest in (seen live): two looks more are asked for, and the plainest left out
+  const some = P.some((p) => photoRank(p) < 2) && P.some((p) => photoRank(p) >= 2);
   const j = await aiCall("/outfits", {occasion:occ, pieces:P.map((p) => ({id:p.id, name:p.name, type:p.type, kind:p.kind, colour:p.colour, pattern:p.pattern, fabric:p.fabric, formality:p.formality, brand:p.brand, photo:photoRank(p) < 2 ? "plain" : ""})),
-    liked:INSPO.slice(0, 3).map((x) => "a look he saved for inspiration: " + x.pieces.map((p) => p.name).slice(0, 5).join(" + ")).concat(said(1).slice(-5)), disliked:said(-1), me:textMeLine(), styles:uniq((Q.styles || []).concat(INSPO.slice(0, 5).flatMap((x) => x.words || []))).slice(0, 8), must:opt.today ? "" : S.lkWith || "", weather:opt.weather || "", count:opt.count || 4, worn:opt.worn || []}, 60000);
+    liked:INSPO.slice(0, 3).map((x) => "a look he saved for inspiration: " + x.pieces.map((p) => p.name).slice(0, 5).join(" + ")).concat(said(1).slice(-5)), disliked:said(-1), me:textMeLine(), styles:uniq((Q.styles || []).concat(INSPO.slice(0, 5).flatMap((x) => x.words || []))).slice(0, 8), must:opt.today ? "" : S.lkWith || "", weather:opt.weather || "", count:(opt.count || 4) + (some ? 2 : 0), worn:opt.worn || []}, 60000);
   const no = new Set(OUTFITS.votes.filter((v) => v.v < 0).map((v) => v.key)), seen = new Set();
   const looks = (j.looks || []).map((l) => ({ids:completeLook(lookOrder(uniq((l.ids || []).map(String))).map((x) => x.id), opt.pieces, opt.day), title:String(l.title || "").slice(0, 60), why:String(l.why || "").slice(0, 240)}))
     .filter((l) => lookOk(l.ids) && !oddUnder(l.ids) && l.ids.every((id) => inP.has(id)) && (opt.today || !S.lkWith || l.ids.includes(S.lkWith)) && !no.has(outfitKey(l.ids)) && !skip.has(outfitKey(l.ids)) && !seen.has(outfitKey(l.ids)) && seen.add(outfitKey(l.ids)));
   for (const l of looks) if (!l.title) l.title = lookTitle(lookOrder(l.ids));
   const plain = (l) => { const c = lookOrder(l.ids).map(photoCost); return c.reduce((a, b) => a + b, 0) / c.length; };
   looks.sort((a, b) => plain(a) - plain(b));   // the one that looks best is shown first
-  return {looks, model:j.model || ""};
+  return {looks:looks.slice(0, opt.count || 4), model:j.model || ""};
 }
 async function composeLooksNow(){
   if (!looksReady()) return;
