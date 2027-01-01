@@ -71,7 +71,7 @@ looks from that closet, and a swipe search through real products from real store
    (screenshots are in the same folder). Check the deployed version shown there is the new one.
    It asks the real AI only for calls whose code changed or that never passed (the owner's rule: no AI on tests already
    done); the summary's `AI:` line says which. `-f "inputs[ai]=all"` repeats everything: only if he asks. `ai=none`: no AI.
-   With the day's free AI used up, `-f "inputs[only]=cutout"` tests the cut-outs alone (no AI allowance); `only=colour`: a studio photo's colour (one drawing); `only=fix`: a photo corrected by his words (one drawing).
+   With the day's free AI used up, `-f "inputs[only]=cutout"` tests the cut-outs alone (no AI allowance); `only=colour`: a studio photo's colour (one drawing); `only=fix`: a photo corrected by his words (one drawing); `only=looks`: the AI stylist's looks on a made-up closet (two text calls).
 7. Then tell the owner, in Hebrew.
 
 ## "Drape report"

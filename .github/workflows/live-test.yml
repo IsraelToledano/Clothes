@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       only:
-        description: "Empty: everything. cutout: only the cut-outs (uses none of the free AI). colour: a studio photo's colour (one drawing). fix: a studio photo corrected by your words (one drawing)"
+        description: "Empty: everything. cutout: only the cut-outs (uses none of the free AI). colour: a studio photo's colour (one drawing). fix: a studio photo corrected by your words (one drawing). looks: layered looks from the AI stylist (two short text calls)"
         required: false
         default: ""
       ai:
@@ -48,7 +48,7 @@ jobs:
           mkdir -p results
           git fetch -q origin live-results && git archive origin/live-results live-results/ai 2>/dev/null | tar x --strip-components=1 -C results || echo "none yet"
       - name: Run the live test
-        run: node ${{ inputs.only == 'cutout' && 'tests/live-cut.mjs' || inputs.only == 'colour' && 'tests/live-colour.mjs' || inputs.only == 'fix' && 'tests/live-fix.mjs' || 'tests/live.mjs' }}
+        run: node ${{ inputs.only == 'cutout' && 'tests/live-cut.mjs' || inputs.only == 'colour' && 'tests/live-colour.mjs' || inputs.only == 'fix' && 'tests/live-fix.mjs' || inputs.only == 'looks' && 'tests/live-looks.mjs' || 'tests/live.mjs' }}
         env:
           WORKER: https://clothes.srul7022.workers.dev
           AI: ${{ inputs.ai || 'changed' }}
