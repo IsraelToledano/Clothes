@@ -74,6 +74,10 @@ On the phone, tap the version badge next to the logo (or **Update app** in the t
 
 AI-drawn photos on the free plan were too generic and too slow, so Drape shows real products: real photos, prices and links.
 
+### Server 1.18.3: judgement about layers
+
+- The AI stylist weighs each layer (how hot it feels, the evening, how heavy the cloth is) instead of a flat ban on hot days: in the heat one piece on top is the normal answer, a thin shirt open over a T-shirt only with a reason it gives. Nothing is blocked in the app.
+
 ### 1.42 (server 1.18.2): looks lean to pieces with a nice photo
 
 - Today's look, Looks and Packing prefer pieces with a clean photo (`photoRank`, `photoCost`). The others are still offered when they fit better, or when nothing else does the job (the only coat on a cold day).
