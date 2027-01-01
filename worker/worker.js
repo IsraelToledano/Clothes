@@ -38,7 +38,7 @@
 // On the free plan Cloudflare blocks requests past that instead of charging.
 
 // Bump with the app version so a report shows whether the server was redeployed.
-const SERVER_VERSION = "1.18.2";
+const SERVER_VERSION = "1.18.3";
 const APP_ORIGIN = "https://israeltoledano.github.io";
 // Gemma 4 26B (4B active) is fast and costs about a sixth of Llama 3.3 70B per idea in the free allowance.
 const TEXT_MODEL = "@cf/google/gemma-4-26b-a4b-it";
@@ -1537,8 +1537,9 @@ async function outfits(env, b) {
   // 1.9: the day's weather (from the app) and how many looks; the app has already left out pieces wrong for the weather.
   const weather = s(b.weather, 300), count = Math.max(1, Math.min(6, Math.round(+b.count) || 4));
   const sys = `You are a menswear stylist dressing one man from his own closet, for ${occasion === "Any day" ? "everyday wear" : occasion.toLowerCase()}${weather ? ", today" : ""}. Put together ${count} look${count === 1 ? "" : "s"} using only the pieces listed, by their ids.${weather ? `
-Dress for the weather: ${weather}. Hot (28°C and up): light, breathable pieces, no layer. Cool (under 17°C): a knit or a layer on top. Cold (under 11°C): a jacket or coat. Rain: no suede, a layer that copes with it. Say in "why" how the look suits the weather.` : ""}
-Each look: one top (shirt, tee, polo or knit) and one bottom, or a suit; on a cool day a knit can go over a shirt or tee; a casual button-down shirt can be worn open over a T-shirt (list both ids, and say so in "why"), never over a polo, never on a hot day, never two patterns; when the closet has both and it isn't hot, dress one of the looks this way; always one pair of shoes if the list has any (never a look without them); at most one layer on top (overshirt, jacket, blazer or coat) when it helps.
+Dress for the weather: ${weather}. Hot (28°C and up): light, breathable pieces, as few as it takes. Cool (under 17°C): a knit or a layer on top. Cold (under 11°C): a jacket or coat. Rain: no suede, a layer that copes with it. Say in "why" how the look suits the weather.` : ""}
+Each look: one top (shirt, tee, polo or knit) and one bottom, or a suit; on a cool day a knit can go over a shirt or tee; a casual button-down shirt can be worn open over a T-shirt (list both ids, and say so in "why"), never over a polo, never two patterns; when the closet has both and the day suits it, dress one of the looks this way; always one pair of shoes if the list has any (never a look without them); at most one layer on top (overshirt, jacket, blazer or coat) when it helps.
+Use judgement about layers, as a man who has to walk around in them all day would: how hot it feels, how much it cools by evening, how heavy each cloth is. Every layer must earn its place. In real heat a second layer usually only makes him hotter, so one piece on top is the normal answer; a thin, airy shirt (linen, light cotton) open over a T-shirt can still be right when there's a reason, like a cool evening, and then give that reason in "why". Heavy cloth (twill, flannel, oxford, denim, wool) over a T-shirt in the heat is wrong.
 Colours that sit together: tonal, or quiet neutrals (navy, white, grey, olive, beige, brown, black) with at most one stronger colour. Keep every piece within one step of the same dress level. Make the ${count} looks different from each other; use a piece in at most two looks.${must ? ` Every look must include ${must}.` : ""}${second ? `
 Pieces marked "second choice": use one only when no other piece does its job in the look (the weather, the colours, the dress level). Never mention this in "why".` : ""}
 Answer JSON only: {"looks":[{"title":"3 to 5 plain words","ids":["..."],"why":"one sentence on why it works: colour, texture, proportion"}]}`;

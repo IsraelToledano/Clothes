@@ -1,5 +1,5 @@
 // Layered looks from the real AI stylist (1.39), on a made-up closet: a mild day, where a shirt may go open over a T-shirt, and a
-// hot one, where it may not. 1.42: and a mild day where half the pieces have no nice photo: the looks should lean to the others. Run by .github/workflows/live-test.yml with only=looks: three short text calls, no photos.
+// hot one, where the stylist should judge (1.18.3): hardly ever, and only in thin cloth, with a reason. 1.42: and a mild day where half the pieces have no nice photo: the looks should lean to the others. Run by .github/workflows/live-test.yml with only=looks: five short text calls, no photos.
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
@@ -16,11 +16,11 @@ const rows = await page.evaluate(async ([url, code, version]) => {
   localStorage.setItem("clothes:studio-auto", '"off"'); Object.assign(AI, { url, code, on: true, health: { version } });
   hasPic = () => true;
   const P = (id, name, type, colour, fabric, formality, pattern = "solid") => ({ id, name, type, colour, fabric, formality, pattern, photos: 1, studio: 0, studioV: 3, claude: "done" }), PLAIN = ["s2", "t2", "k1", "b2", "h2"];
-  CLOSET.push(P("s1", "Light blue oxford shirt", "Shirts", "light blue", "cotton oxford", 3), P("s2", "Olive overdyed button-down shirt", "Shirts", "olive", "cotton twill", 2), P("s3", "Blue striped shirt", "Shirts", "blue", "cotton", 3, "striped"),
+  CLOSET.push(P("s1", "Light blue oxford shirt", "Shirts", "light blue", "cotton oxford", 3), P("s2", "Olive overdyed button-down shirt", "Shirts", "olive", "cotton twill", 2), P("s4", "White linen shirt", "Shirts", "white", "thin linen", 2), P("s3", "Blue striped shirt", "Shirts", "blue", "cotton", 3, "striped"),
     P("t1", "White T-shirt", "T-shirts", "white", "cotton", 1), P("t2", "Grey T-shirt", "T-shirts", "grey", "cotton", 1), P("p1", "Navy polo", "Polos", "navy", "cotton pique", 2), P("k1", "Navy merino crew neck", "Knitwear", "navy", "merino", 3),
     P("b1", "Stone chinos", "Trousers", "stone", "cotton twill", 3), P("b2", "Dark jeans", "Jeans", "indigo", "denim", 2), P("h1", "White sneakers", "Shoes", "white", "leather", 2), P("h2", "Brown suede loafers", "Shoes", "brown", "suede", 3));
   const out = [], name = (id) => CLOSET.find((x) => x.id === id).name;
-  for (const [day, weather] of [["half with plain photos", "high 20°C (feels like 20°C), low 14°C, clear, 0% chance of rain, wind up to 10 km/h"], ["mild", "high 20°C (feels like 20°C), low 14°C, clear, 0% chance of rain, wind up to 10 km/h"], ["hot", "high 32°C (feels like 33°C), low 24°C, clear, 0% chance of rain, wind up to 10 km/h"]]) {
+  for (const [day, weather] of [["half with plain photos", "high 20°C (feels like 20°C), low 14°C, clear, 0% chance of rain, wind up to 10 km/h"], ["mild", "high 20°C (feels like 20°C), low 14°C, clear, 0% chance of rain, wind up to 10 km/h"], ...["hot", "hot again"].map((d) => [d, "high 32°C (feels like 33°C), low 24°C, clear, 0% chance of rain, wind up to 10 km/h"]), ["hot, cool evening", "high 29°C (feels like 29°C), low 15°C, clear, 0% chance of rain, wind up to 20 km/h"]]) {
     const row = { day }; for (const x of CLOSET) x.studioRedo = day[3] === "f" && PLAIN.includes(x.id);
     try {
       const t0 = Date.now(), call = aiCall; let raw; aiCall = async (...a) => (raw = await call(...a));
