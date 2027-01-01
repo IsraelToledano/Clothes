@@ -38,7 +38,7 @@
 // On the free plan Cloudflare blocks requests past that instead of charging.
 
 // Bump with the app version so a report shows whether the server was redeployed.
-const SERVER_VERSION = "1.18.1";
+const SERVER_VERSION = "1.18.2";
 const APP_ORIGIN = "https://israeltoledano.github.io";
 // Gemma 4 26B (4B active) is fast and costs about a sixth of Llama 3.3 70B per idea in the free allowance.
 const TEXT_MODEL = "@cf/google/gemma-4-26b-a4b-it";
@@ -1528,9 +1528,10 @@ async function closetRead(env, b) {
 // Looks from his own closet: the stylist may only use the ids it's given; anything else is dropped.
 async function outfits(env, b) {
   const s = (x, n) => clip(typeof x === "string" ? x : x == null ? "" : String(x), n || 60);
-  const pieces = (Array.isArray(b.pieces) ? b.pieces : []).slice(0, 80).map((p) => ({ id: s(p.id, 40), name: s(p.name, 80), type: s(p.type, 30), kind: s(p.kind, 40), colour: s(p.colour, 40), pattern: s(p.pattern, 30), fabric: s(p.fabric, 60), brand: s(p.brand, 40), formality: Math.max(0, Math.min(5, +p.formality || 0)) })).filter((p) => p.id && p.type);
+  const pieces = (Array.isArray(b.pieces) ? b.pieces : []).slice(0, 80).map((p) => ({ id: s(p.id, 40), name: s(p.name, 80), type: s(p.type, 30), kind: s(p.kind, 40), colour: s(p.colour, 40), pattern: s(p.pattern, 30), fabric: s(p.fabric, 60), brand: s(p.brand, 40), formality: Math.max(0, Math.min(5, +p.formality || 0)), plain: p.photo === "plain" })).filter((p) => p.id && p.type);
   if (pieces.length < 2) throw new HttpError(400, "Add at least two pieces to the closet first");
   const ids = new Set(pieces.map((p) => p.id)), occasion = s(b.occasion, 30) || "Any day", must = ids.has(s(b.must, 40)) ? s(b.must, 40) : "";
+  const second = pieces.some((p) => p.plain && p.id !== must) && pieces.some((p) => !p.plain);   // 1.18.2: pieces without a nice photo of their own
   const list = (v, n) => (Array.isArray(v) ? v : []).map((x) => s(x, 160)).filter(Boolean).slice(0, n);
   const liked = list(b.liked, 8), disliked = list(b.disliked, 8), styles = list(b.styles, 8), worn = list(b.worn, 10);
   // 1.9: the day's weather (from the app) and how many looks; the app has already left out pieces wrong for the weather.
@@ -1538,9 +1539,10 @@ async function outfits(env, b) {
   const sys = `You are a menswear stylist dressing one man from his own closet, for ${occasion === "Any day" ? "everyday wear" : occasion.toLowerCase()}${weather ? ", today" : ""}. Put together ${count} look${count === 1 ? "" : "s"} using only the pieces listed, by their ids.${weather ? `
 Dress for the weather: ${weather}. Hot (28°C and up): light, breathable pieces, no layer. Cool (under 17°C): a knit or a layer on top. Cold (under 11°C): a jacket or coat. Rain: no suede, a layer that copes with it. Say in "why" how the look suits the weather.` : ""}
 Each look: one top (shirt, tee, polo or knit) and one bottom, or a suit; on a cool day a knit can go over a shirt or tee; a casual button-down shirt can be worn open over a T-shirt (list both ids, and say so in "why"), never over a polo, never on a hot day, never two patterns; when the closet has both and it isn't hot, dress one of the looks this way; always one pair of shoes if the list has any (never a look without them); at most one layer on top (overshirt, jacket, blazer or coat) when it helps.
-Colours that sit together: tonal, or quiet neutrals (navy, white, grey, olive, beige, brown, black) with at most one stronger colour. Keep every piece within one step of the same dress level. Make the ${count} looks different from each other; use a piece in at most two looks.${must ? ` Every look must include ${must}.` : ""}
+Colours that sit together: tonal, or quiet neutrals (navy, white, grey, olive, beige, brown, black) with at most one stronger colour. Keep every piece within one step of the same dress level. Make the ${count} looks different from each other; use a piece in at most two looks.${must ? ` Every look must include ${must}.` : ""}${second ? `
+Pieces marked "second choice": use one only when no other piece does its job in the look (the weather, the colours, the dress level). Never mention this in "why".` : ""}
 Answer JSON only: {"looks":[{"title":"3 to 5 plain words","ids":["..."],"why":"one sentence on why it works: colour, texture, proportion"}]}`;
-  const user = `His closet:\n${pieces.map((p) => p.id + ": " + [p.name, p.type, p.kind, p.colour, p.pattern, p.fabric, p.brand, p.formality ? "dress level " + p.formality + "/5" : ""].filter(Boolean).join(" | ")).join("\n")}${b.me ? "\nAbout him: " + s(b.me, 300) : ""}${styles.length ? "\nStyles he likes: " + styles.join(", ") : ""}${liked.length ? "\nLooks he loved: " + liked.join("; ") : ""}${disliked.length ? "\nLooks he turned down: " + disliked.join("; ") : ""}${worn.length ? "\nWorn lately (don't repeat these exact looks): " + worn.join("; ") : ""}`;
+  const user = `His closet:\n${pieces.map((p) => p.id + ": " + [p.name, p.type, p.kind, p.colour, p.pattern, p.fabric, p.brand, p.formality ? "dress level " + p.formality + "/5" : "", second && p.plain && p.id !== must ? "second choice" : ""].filter(Boolean).join(" | ")).join("\n")}${b.me ? "\nAbout him: " + s(b.me, 300) : ""}${styles.length ? "\nStyles he likes: " + styles.join(", ") : ""}${liked.length ? "\nLooks he loved: " + liked.join("; ") : ""}${disliked.length ? "\nLooks he turned down: " + disliked.join("; ") : ""}${worn.length ? "\nWorn lately (don't repeat these exact looks): " + worn.join("; ") : ""}`;
   const messages = [{ role: "system", content: sys }, { role: "user", content: user }];
   let out = null, model = TEXT_MODEL;
   try { out = await mainText(env, messages); } catch (e) { if (e instanceof HttpError && e.status === 429) throw e; }

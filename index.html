@@ -1031,7 +1031,7 @@ body.working .screen{padding-top:calc(72px + var(--safe-t))}
    ideas, FLUX draws the photos, Google Shopping finds real products). It turns
    on once the access code is entered in the taste profile. Without it, ideas
    come from the SAMPLE_IDEAS list below and still adapt to your votes. */
-const APP_VERSION = "1.41";
+const APP_VERSION = "1.42";
 const DEFAULT_WORKER = "https://clothes.srul7022.workers.dev";
 const SERVER_EXPECTED = "1.8.0"; // 1.8.0: /studio, a shop's photo of a piece from your own photos // the worker/worker.js version this app was built with
 
@@ -3390,6 +3390,9 @@ const coverKind = (it) => { const c = coverN(it); return c < 0 ? (it.cut ? "cut"
 // were checked. 1: a cut-out of your own photo, or a photo you asked to have made again. 0: none.
 const photoRank = (it) => { const k = coverKind(it); return k === "none" ? 0 : k === "cut" || it.studioRedo ? 1 : k === "pack" || (k === "studio" && (it.studioV || 0) >= 3) ? 3 : 2; };
 const nicestFirst = (l) => l.slice().sort((a, b) => photoRank(b) - photoRank(a));   // within a rank, the order they had
+// 1.42 (the owner's yes): looks lean to those pieces too. What a piece costs a look: nothing with a clean photo, a bit more the plainer
+// it is. Less than the weather, clashing colours or the dress level cost, so a piece you need is still offered.
+const photoCost = (it) => (3 - photoRank(it)) * 0.35;
 // A name without the brand in front (the brand sits above it, like in a shop).
 const pieceLabel = (it) => (it.readWait && !it.name && !it.type && !it.kind ? "A new piece" : shortName(it));
 function shortName(it){
@@ -4021,7 +4024,7 @@ function completeLook(ids, pool, day){
   if (!items.length) return ids;
   pool = pool || lookPieces();
   const loud = (l) => uniq(l.map(pieceColour).filter((c) => c && !NEUTRALS.has(c) && c !== "blue")).length;
-  const best = (list) => { const lv = items.map(dressLevel), avg = lv.reduce((a, b) => a + b, 0) / lv.length, cost = (x) => (loud(items.concat(x)) > 1 ? 3 : 0) + Math.abs(dressLevel(x) - avg); return list.slice().sort((a, b) => cost(a) - cost(b))[0]; };
+  const best = (list) => { const lv = items.map(dressLevel), avg = lv.reduce((a, b) => a + b, 0) / lv.length, cost = (x) => (loud(items.concat(x)) > 1 ? 3 : 0) + Math.abs(dressLevel(x) - avg) + photoCost(x); return list.slice().sort((a, b) => cost(a) - cost(b))[0]; };
   const added = [];
   if (!has("shoes")){
     let l = pool.filter((x) => roleOf(x) === "shoes"); if (!l.length) l = lookPieces().filter((x) => roleOf(x) === "shoes");
@@ -4069,6 +4072,7 @@ function composeLooks(occ, count, opt){
     const lv = (open ? items.filter((x) => x !== base[0]) : items).map(dressLevel), avg = lv.reduce((a, b) => a + b, 0) / lv.length;
     let s = Math.random() * 0.9 - (open ? 0.6 : 0) - (loud.length > 1 ? 3 : 0) - (Math.max(...lv) - Math.min(...lv)) * 0.7 - (want ? Math.abs(avg - want) * 0.8 : 0);
     s += items.filter((x) => loved.has(x.id)).length * 0.6 + (ly && (occ === "Work" || occ === "Evening" || occ === "Travel") ? 0.5 : 0) + (ly && occ === "Weekend" ? -0.2 : 0);
+    s -= items.reduce((t, x) => t + (x.id === must ? 0 : photoCost(x)), 0);
     // the weather (1.21): a cool day wants a layer or a knit, a cold one a jacket or coat
     if (lay === "need" && (layers.length || mids.length)) s += ly ? 1.6 : mid && knitLike(mid) ? 1.2 : mid ? 0.4 : base.some(knitLike) ? 0.4 : -2.2;
     if (lay === "coat" && layers.length) s += (ly && (ly.type === "Coats" || ly.type === "Jackets") ? 2.4 : ly ? 0.6 : -3) + (mid ? 0.5 : 0);
@@ -4091,14 +4095,16 @@ function composeLooks(occ, count, opt){
 const oddUnder = (ids) => { const t = lookOrder(ids).map((x) => x.type); return t.includes("Shirts") && t.includes("Polos"); };
 async function composeAI(occ, opt){
   opt = opt || {};
-  const P = (opt.pieces || lookPieces()).slice(0, 80), nm = (id) => (CLOSET.find((x) => x.id === id) || {}).name, inP = new Set(P.map((x) => x.id)), skip = opt.skip || new Set();
+  const P = nicestFirst(opt.pieces || lookPieces()).slice(0, 80), nm = (id) => (CLOSET.find((x) => x.id === id) || {}).name, inP = new Set(P.map((x) => x.id)), skip = opt.skip || new Set();
   const said = (v) => OUTFITS.votes.filter((x) => x.v === v).slice(-8).map((x) => x.ids.map(nm).filter(Boolean).join(" + ")).filter(Boolean);
-  const j = await aiCall("/outfits", {occasion:occ, pieces:P.map((p) => ({id:p.id, name:p.name, type:p.type, kind:p.kind, colour:p.colour, pattern:p.pattern, fabric:p.fabric, formality:p.formality, brand:p.brand})),
+  const j = await aiCall("/outfits", {occasion:occ, pieces:P.map((p) => ({id:p.id, name:p.name, type:p.type, kind:p.kind, colour:p.colour, pattern:p.pattern, fabric:p.fabric, formality:p.formality, brand:p.brand, photo:photoRank(p) < 2 ? "plain" : ""})),
     liked:INSPO.slice(0, 3).map((x) => "a look he saved for inspiration: " + x.pieces.map((p) => p.name).slice(0, 5).join(" + ")).concat(said(1).slice(-5)), disliked:said(-1), me:textMeLine(), styles:uniq((Q.styles || []).concat(INSPO.slice(0, 5).flatMap((x) => x.words || []))).slice(0, 8), must:opt.today ? "" : S.lkWith || "", weather:opt.weather || "", count:opt.count || 4, worn:opt.worn || []}, 60000);
   const no = new Set(OUTFITS.votes.filter((v) => v.v < 0).map((v) => v.key)), seen = new Set();
   const looks = (j.looks || []).map((l) => ({ids:completeLook(lookOrder(uniq((l.ids || []).map(String))).map((x) => x.id), opt.pieces, opt.day), title:String(l.title || "").slice(0, 60), why:String(l.why || "").slice(0, 240)}))
     .filter((l) => lookOk(l.ids) && !oddUnder(l.ids) && l.ids.every((id) => inP.has(id)) && (opt.today || !S.lkWith || l.ids.includes(S.lkWith)) && !no.has(outfitKey(l.ids)) && !skip.has(outfitKey(l.ids)) && !seen.has(outfitKey(l.ids)) && seen.add(outfitKey(l.ids)));
   for (const l of looks) if (!l.title) l.title = lookTitle(lookOrder(l.ids));
+  const plain = (l) => { const c = lookOrder(l.ids).map(photoCost); return c.reduce((a, b) => a + b, 0) / c.length; };
+  looks.sort((a, b) => plain(a) - plain(b));   // the one that looks best is shown first
   return {looks, model:j.model || ""};
 }
 async function composeLooksNow(){
@@ -4713,7 +4719,7 @@ async function tripWeather(tr){
 // The capsule: bottoms that go with the most tops, tops that go with them, shoes that go with most, a layer when a
 // day is cool or wet. Then a look for each day from it, for that day's weather.
 function tripPack(tr){
-  const W = tr.days, P = lookPieces().filter((it) => W.some((d) => wxOk(it, d)));
+  const W = tr.days, P = nicestFirst(lookPieces().filter((it) => W.some((d) => wxOk(it, d))));   // of pieces as useful, the one with the nicer photo
   const n = W.length, by = (r) => P.filter((it) => roleOf(it) === r);
   const fits = (a, b) => { const items = [a, b], loud = uniq(items.map(pieceColour).filter((c) => c && !NEUTRALS.has(c) && c !== "blue")), lv = items.map(dressLevel); return loud.length <= 1 && Math.abs(lv[0] - lv[1]) <= 2; };
   const dressy = tr.for.includes("Work") || tr.for.includes("Evening"), beach = tr.for.includes("Beach");

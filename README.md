@@ -74,11 +74,17 @@ On the phone, tap the version badge next to the logo (or **Update app** in the t
 
 AI-drawn photos on the free plan were too generic and too slow, so Drape shows real products: real photos, prices and links.
 
+### 1.42 (server 1.18.2): looks lean to pieces with a nice photo
+
+- Today's look, Looks and Packing prefer pieces with a clean photo (`photoRank`, `photoCost`). The others are still offered when they fit better, or when nothing else does the job (the only coat on a cold day).
+- The AI stylist gets the nice ones first and the rest marked "second choice"; of its looks, the one with the nicest photos is shown first.
+- "Looks with this piece" keeps the piece, whatever its photo.
+
 ### 1.41: nice photos first
 
 - In the closet (and each tab), and in every row of Edit the look, pieces come by how good their photo is (`photoRank`): clean shop or studio
   photos, then photos you picked yourself and old unchecked studio photos, then cut-outs and photos marked to be made again, then pieces with no photo. Within each, the order stays.
-- Edit starts each row with what the look came with. Which pieces a look suggests hasn't changed.
+- Edit starts each row with what the look came with.
 
 ### 1.40: edit any look
 
