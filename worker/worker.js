@@ -38,7 +38,7 @@
 // On the free plan Cloudflare blocks requests past that instead of charging.
 
 // Bump with the app version so a report shows whether the server was redeployed.
-const SERVER_VERSION = "1.18.4";
+const SERVER_VERSION = "1.18.5";
 const APP_ORIGIN = "https://israeltoledano.github.io";
 // Gemma 4 26B (4B active) is fast and costs about a sixth of Llama 3.3 70B per idea in the free allowance.
 const TEXT_MODEL = "@cf/google/gemma-4-26b-a4b-it";
@@ -1535,9 +1535,9 @@ async function outfits(env, b) {
   const list = (v, n) => (Array.isArray(v) ? v : []).map((x) => s(x, 160)).filter(Boolean).slice(0, n);
   const liked = list(b.liked, 8), disliked = list(b.disliked, 8), styles = list(b.styles, 8), worn = list(b.worn, 10);
   // 1.9: the day's weather (from the app) and how many looks; the app has already left out pieces wrong for the weather.
-  const weather = s(b.weather, 300), count = Math.max(1, Math.min(6, Math.round(+b.count) || 4));
+  const weather = s(b.weather, 300), asked = Math.max(1, Math.min(6, Math.round(+b.count) || 4));
   // 1.18.4: what the stylist needs to judge layers by. It took "low 24°C" for a cool evening (seen live), so it's told how the evening is.
-  const deg = (k) => { const m = new RegExp(k + " (-?\\d+)").exec(weather); return m ? +m[1] : null; }, hi = deg("high"), lo = deg("low"), hot = hi !== null && hi >= 28;
+  const deg = (k) => { const m = new RegExp(k + " (-?\\d+)").exec(weather); return m ? +m[1] : null; }, hi = deg("high"), lo = deg("low"), hot = hi !== null && hi >= 28, count = asked + (hot ? 1 : 0);   // one to spare, for the second look below
   const evening = !hot || lo === null ? "" : lo >= 20 ? ` It stays warm all evening and night (${lo}°C at the lowest): there is no cool evening to dress for.` : ` It cools down to ${lo}°C at night: a light extra layer for the evening can make sense in one of the looks.`;
   const sys = `You are a menswear stylist dressing one man from his own closet, for ${occasion === "Any day" ? "everyday wear" : occasion.toLowerCase()}${weather ? ", today" : ""}. Put together ${count} look${count === 1 ? "" : "s"} using only the pieces listed, by their ids.${weather ? `
 Dress for the weather: ${weather}. Hot (28°C and up): light, breathable pieces, as few as it takes.${evening} Cool (under 17°C): a knit or a layer on top. Cold (under 11°C): a jacket or coat. Rain: no suede, a layer that copes with it. Say in "why" how the look suits the weather.` : ""}
@@ -1551,8 +1551,22 @@ Answer JSON only: {"looks":[{"title":"3 to 5 plain words","ids":["..."],"why":"o
   let out = null, model = TEXT_MODEL;
   try { out = await mainText(env, messages); } catch (e) { if (e instanceof HttpError && e.status === 429) throw e; }
   if (!out || !Array.isArray(out.looks)) { model = TEXT_BACKUP; out = parseJSON(textOf(await timeLimit(runAI(env, TEXT_BACKUP, { messages, max_tokens: 1600, temperature: 0.7 }), 40000, "Llama"))); }
-  const looks = (out && Array.isArray(out.looks) ? out.looks : []).map((l) => ({ title: s(l && l.title, 60), why: s(l && l.why, 240), ids: [...new Set((l && Array.isArray(l.ids) ? l.ids : []).map((x) => s(x, 40)).filter((x) => ids.has(x)))].slice(0, 7) })).filter((l) => l.ids.length >= 2).slice(0, 6);
-  return { looks, model: model.replace("@cf/", "") };
+  const looks = (out && Array.isArray(out.looks) ? out.looks : []).map((l) => ({ title: s(l && l.title, 60), why: s(l && l.why, 240), ids: [...new Set((l && Array.isArray(l.ids) ? l.ids : []).map((x) => s(x, 40)).filter((x) => ids.has(x)))].slice(0, 7) })).filter((l) => l.ids.length >= 2).slice(0, 7);
+  return { looks: (hot ? await heatSense(env, looks, pieces, weather, evening) : looks).slice(0, asked), model: model.replace("@cf/", "") };
+}
+
+// 1.18.5: while composing, the stylist puts a twill shirt over a T-shirt at 32°C and finds a reason for it (seen live). Asked about that one
+// look alone it judges well, so on a hot day every look with two pieces on top is weighed once more. No answer: the look stays.
+async function heatSense(env, looks, pieces, weather, evening) {
+  const by = new Map(pieces.map((p) => [p.id, p])), low = new Set(["Trousers", "Jeans", "Shorts", "Shoes", "Suits", "Accessories", "Swimwear"]);
+  const tops = (l) => l.ids.map((id) => by.get(id)).filter((p) => !low.has(p.type)), two = looks.filter((l) => tops(l).length > 1);
+  if (!two.length) return looks;
+  const messages = [{ role: "system", content: `You are a sensible man deciding what to put on. The weather: ${weather}.${evening} For each numbered outfit, think about wearing all of it from noon to night: does the extra layer on top do something for him in this weather (a really cool evening, sun cover in thin, airy cloth such as linen), or does it only make him hotter? Style or "texture" alone is no reason in the heat. Answer JSON only: {"outfits":[{"n":1,"because":"a few words","sensible":true}]}` },
+    { role: "user", content: two.map((l, k) => (k + 1) + ". " + tops(l).map((p) => [p.name, p.fabric].filter(Boolean).join(", ")).join(" + ")).join("\n") }];
+  try {
+    const r = await mainText(env, messages), no = new Set((Array.isArray(r && r.outfits) ? r.outfits : []).filter((x) => x && x.sensible === false).map((x) => two[x.n - 1]));
+    return looks.filter((l) => !no.has(l));
+  } catch (e) { return looks; }
 }
 
 async function findPiece(b) {
