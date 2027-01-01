@@ -21,7 +21,8 @@ looks from that closet, and a swipe search through real products from real store
   give the outcome, not a recap of steps.
 - **Design**: the "Maison" look (1.18, warmed in 1.20) — a warm ivory page (`#F7F2E9`), near-black ink, warm
   greys, Libre Bodoni (names, headings) + Jost (text), square edges, a lot of air. Clean, prestigious, minimal (Dior, Chanel, Vogue), never utilitarian or crowded. Text must
-  be easy to read.
+  be easy to read. Since 1.43: text and icons on the page's 20px margin, `--ink` and never pure black, nothing to press under the
+  round Claude button or a message (`run60` checks).
 - **A piece's page stays short** (1.35): one photo button ("Studio photo"), "Add photos" (labels too), little text. Send to Claude is only
   the round button over every screen (`askFabInit`). A photo on its way shows a clock (`photoWaits`), never a red dot; a refused one its own mark (`photoRefused`, 1.36). His words on a studio photo (`fix`, then `told`) go with every drawing.
 - **True colour and cloth.** An AI photo of a piece must match the owner's own photo of it in shade and fabric, before

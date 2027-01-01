@@ -35,3 +35,4 @@ Screenshots and logs go to `tests/local/out/` (not in git). Look at the screensh
 | run57 | 1.40: Edit on the Looks screen: a suggested look, a kept one, one shown in both places |
 | run58 | 1.41: nice photos first, in the closet and in the rows of Edit the look |
 | run59 | 1.42: looks lean to pieces with a nice photo (the app's own, the AI stylist's with the real worker's prompt, Packing) |
+| run60 | 1.43: the design pass: nothing under the round button or a message, the chosen tab's line, rows that fit narrow phones, a sheet comes up once |

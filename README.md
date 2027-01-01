@@ -74,6 +74,15 @@ On the phone, tap the version badge next to the logo (or **Update app** in the t
 
 AI-drawn photos on the free plan were too generic and too slow, so Drape shows real products: real photos, prices and links.
 
+### 1.43: a design pass
+
+- **On the margins**: the icons at the top, the closet's names, "Find it" and "Change" line up with the text of the page. Names and headings have room between their words.
+- **The chosen tab** in the closet and in Looks has its line (the scrolling row cut it off). The heart on Looks is empty until you love the look, as on Home.
+- **Nothing under the round Claude button or under a message**: messages ("Added to your closet") are a line at the bottom, beside it; the swipe card shows its name and its buttons at once, all clear of it.
+- **About you**: each row of choices fills the width, no single size left on a line of its own. Inspiration: both captions on one line.
+- One black (the warm ink) in every button, a control answers when pressed, and a sheet comes up once when it opens (not with "reduce motion").
+- No empty line above names in a closet row where neither piece has a brand; "1 piece", not "1 pieces", in Backup.
+
 ### 1.42 (server 1.18.2): looks lean to pieces with a nice photo
 
 - Today's look, Looks and Packing prefer pieces with a clean photo (`photoRank`, `photoCost`). The others are still offered when they fit better, or when nothing else does the job (the only coat on a cold day).

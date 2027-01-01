@@ -496,9 +496,9 @@ details summary{cursor:pointer;font-size:14px;color:var(--muted);min-height:32px
   --cannage:repeating-linear-gradient(45deg,transparent 0 27px,rgba(0,0,0,.075) 27px 28px),repeating-linear-gradient(-45deg,transparent 0 27px,rgba(0,0,0,.075) 27px 28px);
 }
 html,body{font-weight:400;letter-spacing:.005em}
-::selection{background:#000;color:#fff}
+::selection{background:var(--ink);color:#fff}
 svg{stroke-width:1.45}
-button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible{outline:1.5px solid #000;outline-offset:3px}
+button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible{outline:1.5px solid var(--ink);outline-offset:3px}
 .screen{padding-left:20px;padding-right:20px;gap:18px}
 .screen.roomy{gap:26px}
 .top{min-height:48px}
@@ -512,14 +512,14 @@ button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible,
 .label{font-size:13px;font-weight:500;letter-spacing:.02em}
 .mono-label{font-family:var(--body);font-size:12px;letter-spacing:.02em;text-transform:none;color:var(--muted)}
 .chip{height:40px;border-radius:0;border:1px solid var(--line);font-size:14px;padding:0 15px;font-weight:400}
-.chip[aria-pressed="true"]{background:#000;border-color:#000;font-weight:400}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);font-weight:400}
 .chips.small .chip{height:36px;border-radius:0;font-size:13.5px;padding:0 12px}
 textarea{border-radius:0;border:0;border-bottom:1px solid var(--line);padding:10px 0;min-height:0;background:transparent;font-size:16px}
 textarea::placeholder,input::placeholder{color:#9A958F}
 .field,.select{border-radius:0}
-.cta{height:54px;border-radius:0;background:#000;font-family:var(--body);font-size:12.5px;font-weight:500;letter-spacing:.24em;text-transform:uppercase}
+.cta{height:54px;border-radius:0;background:var(--ink);font-family:var(--body);font-size:12.5px;font-weight:500;letter-spacing:.24em;text-transform:uppercase}
 .cta svg{display:none}
-.outline-btn{min-height:48px;border-radius:0;border:1px solid #000;font-weight:500;font-size:14px;letter-spacing:.01em}
+.outline-btn{min-height:48px;border-radius:0;border:1px solid var(--ink);font-weight:500;font-size:14px;letter-spacing:.01em}
 .outline-btn.filled{background:var(--soft);border-color:var(--soft)}
 .link-btn{text-decoration-thickness:1px;text-underline-offset:4px;font-size:14.5px}
 .btn{border-radius:0;font-weight:500}
@@ -527,7 +527,7 @@ textarea::placeholder,input::placeholder{color:#9A958F}
 .card h2{font-family:var(--display);font-weight:400;font-size:22px}
 .card p{font-size:14.5px}
 .banner{border-radius:0}
-.toast{border-radius:0;background:#000;font-size:14px}
+.toast{border-radius:0;background:var(--ink);font-size:14px}
 .toast button{border-radius:0;font-weight:500}
 /* 1.27.1: a toast shows above an open sheet (it was behind it), and a long one wraps */
 .toast{z-index:95}
@@ -535,7 +535,7 @@ textarea::placeholder,input::placeholder{color:#9A958F}
 .toast.plain span{white-space:normal;line-height:1.4}
 .scrim{background:rgba(0,0,0,.38);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .sheet{border-radius:0;padding:10px 20px calc(26px + var(--safe-b));gap:20px}
-.grab{width:36px;height:2px;border-radius:0;background:#000;opacity:.25}
+.grab{width:36px;height:2px;border-radius:0;background:var(--ink);opacity:.25}
 .modal{border-radius:0;padding:26px}
 .modal h2,.picked h2,.ctx h1{font-family:var(--display);font-weight:400}
 .thumb,.thumb.sm{border-radius:0}
@@ -544,8 +544,8 @@ textarea::placeholder,input::placeholder{color:#9A958F}
 .store.sm{border-radius:0}
 .tchip{border-radius:0}
 .ver{border:0;border-radius:0;background:transparent;font-family:var(--body);font-size:11.5px;letter-spacing:.04em;padding:0}
-.badge{background:#000;border-radius:0;font-family:var(--body)}
-.dot.on{background:#000}
+.badge{background:var(--ink);border-radius:0;font-family:var(--body)}
+.dot.on{background:var(--ink)}
 .about-line{font-size:13.5px}
 .small-note{font-size:12.5px}
 .insight-line{font-size:13px}
@@ -561,7 +561,7 @@ textarea::placeholder,input::placeholder{color:#9A958F}
 .bars i.on{background:#fff;box-shadow:none}
 .bars i{background:rgba(255,255,255,.45);box-shadow:none}
 .vote,.rbtn .c{border-radius:0}
-.vote.like,.vote.love,.rbtn.like .c{background:#000}
+.vote.like,.vote.love,.rbtn.like .c{background:var(--ink)}
 .rbtn .c{box-shadow:none;border:1px solid var(--line);background:#fff}
 .rbtn.sv .c{border-radius:0}
 .card-zoom,.info-btn,.z-btn{border-radius:0}
@@ -570,14 +570,14 @@ textarea::placeholder,input::placeholder{color:#9A958F}
 .stamp{border-radius:0;font-family:var(--display);font-weight:500}
 .seg{border-radius:0;background:transparent;padding:0;gap:22px;display:flex;border-bottom:1px solid var(--line)}
 .seg-btn{border-radius:0;height:42px;padding:0;font-size:14px;font-weight:400;color:var(--muted);border-bottom:1.5px solid transparent;margin-bottom:-1px}
-.seg-btn[aria-selected="true"]{background:none;box-shadow:none;color:#000;border-bottom-color:#000}
+.seg-btn[aria-selected="true"]{background:none;box-shadow:none;color:var(--ink);border-bottom-color:var(--ink)}
 .seg-n{background:none;font-family:var(--body);padding:0 0 0 2px;color:var(--muted)}
 .sv-grid{gap:26px 10px}
 .sv-ph{border-radius:0;aspect-ratio:3/4;background:var(--soft)}
 .sv-t{font-family:var(--body);font-size:14px;font-weight:400;line-height:1.3}
 .sv-s{font-size:12px;color:var(--muted)}
-.sv-b{font-size:10.5px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#000;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sv-flag{border-radius:0;background:#000}
+.sv-b{font-size:10.5px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sv-flag{border-radius:0;background:var(--ink)}
 /* 1.35: a clock on every piece whose photo is on its way: never made, or made and not good */
 .sv-card,.pc-gal{position:relative}
 .clk{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg)}
@@ -611,12 +611,12 @@ textarea::placeholder,input::placeholder{color:#9A958F}
 .ci-pics img,.ci-pics .web-ph img{border-radius:0}
 .cm img,.dup-img{border-radius:0}
 .lightbox img{border-radius:0}
-.lb-acts button{border-radius:0;background:#fff;color:#000}
+.lb-acts button{border-radius:0;background:#fff;color:var(--ink)}
 .lb-acts span{color:#fff}
 .lb-acts{bottom:calc(92px + env(safe-area-inset-bottom))}   /* above the round Claude button */
 .person,.who-btn,.add-person input,.people-edit input{border-radius:0}
 .ph-thumb,.ph-add,.ph-row.small .ph-thumb,.ph-row.small .ph-add{border-radius:0}
-.ph-thumb.main{box-shadow:0 0 0 1.5px #000}
+.ph-thumb.main{box-shadow:0 0 0 1.5px var(--ink)}
 .to-img{border-radius:0}
 .brief{border-radius:0}
 .sold{border-radius:0;font-family:var(--body)}
@@ -629,7 +629,7 @@ textarea::placeholder,input::placeholder{color:#9A958F}
 .person .pt b,.cadd-head b,.store b,.sv-open .t,.ai-status{font-weight:500}
 .av{font-family:var(--display);font-weight:500}
 .price,.card-price,.dt-price{font-weight:500}
-.bars i{background:rgba(0,0,0,.14)}.bars i.on{background:#000}
+.bars i{background:rgba(0,0,0,.14)}.bars i.on{background:var(--ink)}
 /* ---- 1.19: easier to read. Darker greys, bigger small text, Bodoni heavier and cut for its size ---- */
 :root{--muted:#5C5752}
 html,body{font-size:16px}
@@ -654,18 +654,18 @@ textarea::placeholder,input::placeholder{color:#7E7973}
 .ver{font-size:12.5px}
 .pc-brand{font-size:12px;font-weight:600}
 .because{font-size:13px}
-.pc-ai{position:absolute;left:10px;top:10px;background:rgba(255,255,255,.92);color:#000;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:4px 8px}
+.pc-ai{position:absolute;left:10px;top:10px;background:rgba(255,255,255,.92);color:var(--ink);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:4px 8px}
 .pc-acts button:last-child:nth-child(odd){grid-column:1/-1}
 /* ---- Home ---- */
 .hub-top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:48px}
 .hub-top .hb-l{justify-self:start;display:flex;align-items:center}
 .hub-top .hbtns{justify-self:end}
 .av-btn{width:40px;height:40px;border:0;background:transparent;padding:0;display:grid;place-items:center}
-.av-btn .av{width:30px;height:30px;background:transparent;color:#000;border:1px solid #000;font-family:var(--display);font-weight:500;font-size:14px}
+.av-btn .av{width:30px;height:30px;background:transparent;color:var(--ink);border:1px solid var(--ink);font-family:var(--display);font-weight:500;font-size:14px}
 .hub-h{margin-top:6px}
 .hub-tiles{display:grid;grid-template-columns:1fr 1fr;gap:28px 12px}
 .hub-tile{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:10px;min-width:0}
-.hub-tile:focus-visible{outline:1.5px solid #000;outline-offset:4px}
+.hub-tile:focus-visible{outline:1.5px solid var(--ink);outline-offset:4px}
 .hub-tile.wide{grid-column:1/-1}
 .ht-pic{position:relative;display:block;width:100%;aspect-ratio:3/4;background:var(--grey);overflow:hidden}
 .hub-tile.wide .ht-pic{aspect-ratio:4/3}
@@ -682,8 +682,8 @@ textarea::placeholder,input::placeholder{color:#7E7973}
 .ht-cap b{font-family:var(--display);font-weight:400;font-size:22px;line-height:1.1;letter-spacing:0}
 .hub-tile.wide .ht-cap b{font-size:27px}
 .ht-cap small{font-size:13px;color:var(--muted);line-height:1.35}
-.ht-cap em{font-style:normal;font-size:12px;color:#000;letter-spacing:.02em}
-.hub-row{display:flex;align-items:center;gap:14px;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0;background:none;width:100%;text-align:left;color:#000}
+.ht-cap em{font-style:normal;font-size:12px;color:var(--ink);letter-spacing:.02em}
+.hub-row{display:flex;align-items:center;gap:14px;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0;background:none;width:100%;text-align:left;color:var(--ink)}
 .hub-row b{font-family:var(--display);font-weight:400;font-size:20px;flex:1}
 .hub-row small{font-size:12.5px;color:var(--muted)}
 .hub-row .ht-thumbs{display:flex;gap:4px}
@@ -695,10 +695,10 @@ textarea::placeholder,input::placeholder{color:#7E7973}
 /* ---- Find something new ---- */
 .tabs{display:flex;gap:26px;border-bottom:1px solid var(--line)}
 .tab{height:44px;padding:0;border:0;background:none;color:var(--muted);font-size:15px;border-bottom:1.5px solid transparent;margin-bottom:-1px}
-.tab[aria-pressed="true"]{color:#000;border-bottom-color:#000}
+.tab[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--ink)}
 .tab-note{margin:10px 0 0;font-size:13px;line-height:1.45;color:var(--muted)}
 .rows{display:flex;flex-direction:column;border-top:1px solid var(--line)}
-.rowx{position:relative;display:flex;align-items:center;gap:14px;min-height:60px;padding:10px 0;border:0;border-bottom:1px solid var(--line);background:none;width:100%;text-align:left;color:#000}
+.rowx{position:relative;display:flex;align-items:center;gap:14px;min-height:60px;padding:10px 0;border:0;border-bottom:1px solid var(--line);background:none;width:100%;text-align:left;color:var(--ink)}
 .rowx > span:first-child{flex:none;width:72px;font-size:13px;color:var(--muted)}
 .rowx .rv{flex:1;min-width:0;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rowx .rv.ph{color:#9A958F}
@@ -708,20 +708,20 @@ textarea::placeholder,input::placeholder{color:#7E7973}
 .rowx.note{align-items:flex-start;padding-top:18px}
 .rowx .inline{display:flex;gap:18px;flex:1}
 .rowx .inline button{border:0;background:none;padding:6px 0;font-size:15px;color:var(--muted);border-bottom:1px solid transparent}
-.rowx .inline button[aria-pressed="true"]{color:#000;border-bottom-color:#000}
+.rowx .inline button[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--ink)}
 .rowx-sub{padding:12px 0 14px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
 .mood-g{display:flex;flex-direction:column;gap:10px}
 .mood-g h3{margin:0;font-family:var(--display);font-weight:400;font-size:19px}
 
 /* ---- Closet: a shop of your own clothes ---- */
 .c-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
-.c-add{flex:none;height:40px;padding:0 14px;border:1px solid #000;background:#000;color:#fff;font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase}
+.c-add{flex:none;height:40px;padding:0 14px;border:1px solid var(--ink);background:var(--ink);color:#fff;font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase}
 .c-tabs{display:flex;gap:20px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line);margin:0 -20px;padding:0 20px}
 .c-tabs::-webkit-scrollbar{display:none}
 .c-tab{flex:none;height:42px;border:0;background:none;padding:0;font-size:14px;color:var(--muted);border-bottom:1.5px solid transparent;margin-bottom:-1px;white-space:nowrap}
-.c-tab[aria-pressed="true"]{color:#000;border-bottom-color:#000}
+.c-tab[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--ink)}
 .c-tab small{font-size:11px;margin-left:3px;color:var(--muted)}
-.c-note{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--soft);border:0;width:100%;text-align:left;color:#000}
+.c-note{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--soft);border:0;width:100%;text-align:left;color:var(--ink)}
 .c-note span{flex:1;font-size:14px;line-height:1.4}
 .c-note svg{width:15px;height:15px;flex:none}
 .c-care{display:flex;flex-direction:column;border-top:1px solid var(--line);margin-top:10px}
@@ -731,7 +731,7 @@ textarea::placeholder,input::placeholder{color:#7E7973}
 .c-care-row .acts2{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
 .c-care-row .acts2 .link-btn{min-height:36px;padding:0;font-size:14px}
 .add-list{display:flex;flex-direction:column;border-top:1px solid var(--line)}
-.add-way{display:flex;align-items:center;gap:16px;padding:18px 0;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;color:#000;width:100%}
+.add-way{display:flex;align-items:center;gap:16px;padding:18px 0;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;color:var(--ink);width:100%}
 .add-way svg{width:22px;height:22px;flex:none}
 .add-way b{display:block;font-family:var(--display);font-weight:400;font-size:20px}
 .add-way small{display:block;font-size:13px;color:var(--muted);margin-top:2px}
@@ -741,16 +741,16 @@ textarea::placeholder,input::placeholder{color:#7E7973}
 .pc-gal button{flex:0 0 78%;scroll-snap-align:start;border:0;padding:0;background:var(--soft);aspect-ratio:3/4;position:relative}
 .pc-gal button:only-child{flex-basis:100%}
 .pc-gal.ci-pics .web-ph img,.pc-gal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0}
-.pc-gal .pc-main{position:absolute;left:10px;bottom:10px;background:#fff;color:#000;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;padding:4px 8px}
+.pc-gal .pc-main{position:absolute;left:10px;bottom:10px;background:#fff;color:var(--ink);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;padding:4px 8px}
 .pc-brand{margin:0;font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase}
 .pc-name{margin:4px 0 0;font-family:var(--display);font-weight:400;font-size:28px;line-height:1.1}
 .pc-model{margin:6px 0 0;font-size:13.5px;color:var(--muted)}
 .pc-acts{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);border-left:1px solid var(--line)}
-.pc-acts button{display:flex;align-items:center;gap:10px;min-height:54px;padding:0 14px;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff;color:#000;font-size:14px;text-align:left}
+.pc-acts button{display:flex;align-items:center;gap:10px;min-height:54px;padding:0 14px;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff;color:var(--ink);font-size:14px;text-align:left}
 .pc-acts svg{width:18px;height:18px;flex:none}
 .pc-acts small{display:block;font-size:12.5px;font-weight:400;color:var(--muted)}
 details.pc-edit{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-details.pc-edit summary{min-height:52px;font-size:14.5px;color:#000;list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.pc-edit summary{min-height:52px;font-size:14.5px;color:var(--ink);list-style:none;display:flex;justify-content:space-between;align-items:center}
 details.pc-edit summary::-webkit-details-marker{display:none}
 details.pc-edit summary::after{content:"+";font-size:20px;font-weight:300}
 details.pc-edit[open] summary::after{content:"–"}
@@ -765,11 +765,11 @@ details.pc-edit .cf-grid{padding:0 0 18px}
 .lk-occ{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line);margin:0 -20px;padding:0 20px}
 .lk-occ::-webkit-scrollbar{display:none}
 .lk-occ button{flex:none;height:42px;border:0;background:none;padding:0;font-size:14px;color:var(--muted);border-bottom:1.5px solid transparent;margin-bottom:-1px}
-.lk-occ button[aria-pressed="true"]{color:#000;border-bottom-color:#000}
+.lk-occ button[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--ink)}
 .looks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:40px}
 .look{display:flex;flex-direction:column;gap:12px}
 .look-col{display:grid;grid-template-columns:3fr 2fr;grid-auto-rows:1fr;gap:2px;aspect-ratio:4/5;background:#fff;margin:0 -20px}
-.look-col > *{position:relative;background:var(--soft);overflow:hidden;min-height:0;border:0;padding:0;margin:0;color:#000}
+.look-col > *{position:relative;background:var(--soft);overflow:hidden;min-height:0;border:0;padding:0;margin:0;color:var(--ink)}
 .look-col > :first-child{grid-row:span 3}
 .look-col.n2{grid-template-columns:1fr 1fr;aspect-ratio:4/3}
 .look-col.n2 > :first-child{grid-row:auto}
@@ -778,11 +778,11 @@ details.pc-edit .cf-grid{padding:0 0 18px}
 .look-col img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .look-col .lk-name{position:absolute;inset:0;display:grid;place-items:center;padding:10px;text-align:center;font-family:var(--display);font-size:15px;line-height:1.2}
 .look-t{margin:4px 0 0;font-family:var(--display);font-weight:400;font-size:26px;line-height:1.1}
-.look-why{margin:0;font-size:14.5px;line-height:1.5;color:#000}
+.look-why{margin:0;font-size:14.5px;line-height:1.5;color:var(--ink)}
 .look-items{margin:0;padding:0;list-style:none;font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:3px}
 .look-acts{display:flex;gap:10px}
-.look-acts button{flex:1;min-height:46px;border:1px solid #000;background:#fff;color:#000;font-size:14px;display:flex;align-items:center;justify-content:center;gap:8px}
-.look-acts button.on{background:#000;color:#fff}
+.look-acts button{flex:1;min-height:46px;border:1px solid var(--ink);background:#fff;color:var(--ink);font-size:14px;display:flex;align-items:center;justify-content:center;gap:8px}
+.look-acts button.on{background:var(--ink);color:#fff}
 .look-acts svg{width:16px;height:16px}
 .lk-own{display:flex;gap:20px}
 .lk-own .link-btn{min-height:44px;padding:0}
@@ -1018,6 +1018,61 @@ body.working .screen{padding-top:calc(72px + var(--safe-t))}
 .cadd-shots.busy img{opacity:.55}
 .cs-x{position:absolute;top:4px;right:4px;width:30px;height:30px;border:0;background:rgba(20,17,14,.72);color:#fff;font-size:18px;line-height:30px;padding:0;cursor:pointer}
 .cs-x:focus-visible{outline:2px solid #fff;outline-offset:-3px}
+/* ---- 1.43: a design pass. One ink everywhere; icons, captions and links on the page's own margins; the chosen tab has its line;
+   messages and the swipe buttons sit beside the round Claude button, not under it ---- */
+.cta,.c-add,.toast,.badge,.sv-flag{color:var(--bg)}
+.toast button{background:var(--bg)}
+/* Libre Bodoni's own space is narrow: words ran together ("Friday1January") */
+.h1,.td-date,.td-t,.td-worn,.pc-name,.look-t,.idx b,.hub-row b,.card h2,.c-care-row h2,.add-way b,.mood-g h3,.sheet h2,.idea-title,.dt-title,.modal h2,.picked h2,.ctx h1,.lk-name,.gp-h h2,.pk-h h2,.insp-t,.pd-t,.plate i,.c-pend i,.peek-card figcaption{word-spacing:.09em}
+.peek-card figcaption small{word-spacing:0}
+.h1,.td-date,.td-t,.pc-name,.look-t,.insp-t,.sheet h2,.idea-title,.dt-title,.plate i{text-wrap:balance}
+.sub,.td-why,.look-why,.gap p,.card p{text-wrap:pretty}
+/* the icons at the top end on the margins, like the text under them (their 40px touch area stays) */
+.top > .icon-btn:first-child{margin-left:-11px}
+.top .hbtns,.hub-top .hbtns{margin-right:-10px}
+.explore > .top > .icon-btn:first-child,.screen.fixed > .top > .icon-btn:first-child{margin-left:-4px}
+.explore > .top .hbtns,.screen.fixed > .top .hbtns{margin-right:-3px}
+.hub-top .who{margin:0 0 0 -5px}
+.hub-top .wordmark{line-height:1;padding-top:3px}
+/* the chosen tab's line: a row that scrolls cut it off */
+.c-tabs,.lk-occ{border-bottom:0;box-shadow:inset 0 -1px 0 var(--line)}
+.c-tab,.lk-occ button{margin-bottom:0}
+/* the closet's photos reach past the margin, its words keep it */
+.cl-cols .sv-b,.cl-cols .sv-t,.cl-cols .sv-s{padding-left:10px}
+.look-acts button[aria-pressed="false"] svg{fill:none}
+.insp-ps .link-btn,.rowx .link-btn{padding-right:0}
+.insp-pair figure{justify-content:space-between}
+.insp-pair figure > .plate.packed{margin:auto 8px auto 0}
+/* About you: each row of choices fills the width, nothing left over on a line of its own */
+#about fieldset + fieldset{margin-top:8px}
+#about .chips{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:6px}
+#about .chip{padding:0 2px;white-space:nowrap}
+.cf select{-webkit-appearance:none;appearance:none;padding-right:20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%2314110E' stroke-width='1.2'%3E%3Cpath d='M2 4.2 6 8.2 10 4.2'/%3E%3C/svg%3E") no-repeat right center/12px}
+.c-care-row .acts2{gap:4px 22px}
+.add-person .row2{align-items:stretch}
+.add-person .row2 > *{min-height:48px}
+/* a message is a line at the bottom, left of the round button; nothing to press is under it */
+.toast.plain{left:max(20px,calc(50% - 240px));right:auto;transform:none;bottom:calc(14px + var(--safe-b));width:auto;max-width:min(calc(100vw - 100px),400px);min-height:52px;padding:8px 18px;box-shadow:0 0 0 1.5px var(--bg),0 4px 18px rgba(40,30,15,.28)}
+.explore ~ .toast.plain{bottom:calc(80px + var(--safe-b))}
+/* the swipe card: its name and buttons are all in sight, the buttons beside the round one */
+.idea.flat .idea-img{height:calc(100dvh - var(--safe-t) - var(--safe-b) - 268px)}
+.card-info .idea-title{line-height:1.16}
+.explore .acts.three{padding-right:66px}
+.explore .acts .outline-btn{white-space:nowrap}
+@media (max-width:375px){.card-info .idea-title{font-size:21px}.explore .acts .save-btn{padding:0 12px}}
+@media (max-width:350px){#about .chip{font-size:13px}.explore .acts .outline-btn[data-act="pick"]{padding:0 6px}.explore .acts .outline-btn[data-act="pick"] svg{display:none}}
+.seg ~ .card:not(.card ~ .card){border-top:0;padding-top:0}
+/* a pressed control answers */
+.cta:active,.c-add:active{background:#332D27}
+.outline-btn:active,.look-acts button:active,.pc-acts button:active,.add-way:active,.idx button:active,.rowx:active{background:var(--soft)}
+.look-acts button.on:active{background:#332D27}
+/* a sheet comes up once when it opens (`.in` is set by render), not at every redraw */
+@media (prefers-reduced-motion:no-preference){
+  .scrim.in{animation:scrim-in .24s ease-out}
+  .scrim.in > .sheet{animation:sheet-up .34s cubic-bezier(.16,1,.3,1)}
+}
+@keyframes scrim-in{from{background-color:transparent;-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0)}}
+@keyframes sheet-up{from{transform:translateY(36px)}}
 </style>
 </head>
 <body>
@@ -1031,7 +1086,7 @@ body.working .screen{padding-top:calc(72px + var(--safe-t))}
    ideas, FLUX draws the photos, Google Shopping finds real products). It turns
    on once the access code is entered in the taste profile. Without it, ideas
    come from the SAMPLE_IDEAS list below and still adapt to your votes. */
-const APP_VERSION = "1.42.1";
+const APP_VERSION = "1.43.0";
 const DEFAULT_WORKER = "https://clothes.srul7022.workers.dev";
 const SERVER_EXPECTED = "1.8.0"; // 1.8.0: /studio, a shop's photo of a piece from your own photos // the worker/worker.js version this app was built with
 
@@ -2939,12 +2994,12 @@ function aboutCard(){
   return `<section class="card" id="about" aria-labelledby="about-h">
     <h2 id="about-h">${youName() === "you" ? "About you" : "About " + esc(youName())}</h2>
     <p>So Drape suggests what suits ${youName() === "you" ? "you" : "them"}. Only on this phone.</p>
-    <fieldset><legend class="mono-label" style="margin-bottom:8px">Height</legend><div class="chips">${chips("height")}</div></fieldset>
-    <fieldset><legend class="mono-label" style="margin-bottom:8px">Build</legend><div class="chips">${chips("build")}</div></fieldset>
-    <fieldset><legend class="mono-label" style="margin-bottom:8px">Fit you like</legend><div class="chips">${chips("fit")}</div></fieldset>
-    <fieldset><legend class="mono-label" style="margin-bottom:8px">Skin</legend><div class="chips">${chips("skin")}</div></fieldset>
-    <fieldset><legend class="mono-label" style="margin-bottom:8px">Your size</legend><div class="chips">${["XS", "S", "M", "L", "XL", "XXL"].map((v) => `<button type="button" class="chip" data-act="me-size" data-v="${v}" aria-pressed="${!!PREFS.sizeSet && PREFS.size === v}">${v}</button>`).join("")}</div></fieldset>
-    <fieldset><legend class="mono-label" style="margin-bottom:8px">Shoe size (EU)</legend><div class="chips">${SHOE_SIZES.map((v) => `<button type="button" class="chip" data-act="me-shoe" data-v="${v}" aria-pressed="${PREFS.shoe === v}">${v}</button>`).join("")}</div></fieldset>
+    <fieldset><legend class="mono-label" style="margin-bottom:8px">Height</legend><div class="chips" style="--n:3">${chips("height")}</div></fieldset>
+    <fieldset><legend class="mono-label" style="margin-bottom:8px">Build</legend><div class="chips" style="--n:4">${chips("build")}</div></fieldset>
+    <fieldset><legend class="mono-label" style="margin-bottom:8px">Fit you like</legend><div class="chips" style="--n:3">${chips("fit")}</div></fieldset>
+    <fieldset><legend class="mono-label" style="margin-bottom:8px">Skin</legend><div class="chips" style="--n:4">${chips("skin")}</div></fieldset>
+    <fieldset><legend class="mono-label" style="margin-bottom:8px">Your size</legend><div class="chips" style="--n:6">${["XS", "S", "M", "L", "XL", "XXL"].map((v) => `<button type="button" class="chip" data-act="me-size" data-v="${v}" aria-pressed="${!!PREFS.sizeSet && PREFS.size === v}">${v}</button>`).join("")}</div></fieldset>
+    <fieldset><legend class="mono-label" style="margin-bottom:8px">Shoe size (EU)</legend><div class="chips" style="--n:${SHOE_SIZES.length > 8 ? 6 : SHOE_SIZES.length}">${SHOE_SIZES.map((v) => `<button type="button" class="chip" data-act="me-shoe" data-v="${v}" aria-pressed="${PREFS.shoe === v}">${v}</button>`).join("")}</div></fieldset>
     ${eff.length ? `<p style="color:var(--ink)"><b>What changes:</b> ${esc(eff.join("; "))}. Pieces not in your size come last.</p>` : `<p>Pick what fits you; pieces not in your size come last.</p>`}
   </section>`;
 }
@@ -5382,7 +5437,7 @@ function cloudLine(){
   if (!aiOn()) return "Turn the AI on in the profile to keep your closet in the cloud as well.";
   if (S.cloudBusy) return "Backing up to the cloud…";
   if (CLOUD.err) return "The last backup didn't go up: " + CLOUD.err + (CLOUD.err === "No connection to the AI server" ? ". It's tried again by itself" : "");
-  if (CLOUD.at) return "In the cloud: backed up " + (ago(CLOUD.at) === "now" ? "just now" : ago(CLOUD.at) + " ago") + " (" + CLOUD.items + " pieces, " + (CLOUD.bytes > 1e6 ? (CLOUD.bytes / 1e6).toFixed(1) + " MB" : Math.round(CLOUD.bytes / 1024) + " KB") + ")" + (CLOUD.dirty ? "; changes since go up in a few minutes" : "");
+  if (CLOUD.at) return "In the cloud: backed up " + (ago(CLOUD.at) === "now" ? "just now" : ago(CLOUD.at) + " ago") + " (" + CLOUD.items + (CLOUD.items === 1 ? " piece, " : " pieces, ") + (CLOUD.bytes > 1e6 ? (CLOUD.bytes / 1e6).toFixed(1) + " MB" : Math.round(CLOUD.bytes / 1024) + " KB") + ")" + (CLOUD.dirty ? "; changes since go up in a few minutes" : "");
   return "Not in the cloud yet: it goes up by itself a little after a change.";
 }
 
@@ -5558,11 +5613,11 @@ function renderCloset(){
       ${S.cdups ? `<ul class="dup-list">${dups.map((it) => `<li>${cover(it) ? `<img src="${esc(cover(it))}" alt="" class="dup-img">` : `<span class="dup-img c-ph">${ICON.hanger}</span>`}<span class="dup-t"><b>${esc(it.name)}</b><small>Same as your ${esc(CLOSET.find((y) => y.id === it.sameAs).name)}</small></span>
         <button type="button" class="outline-btn" data-act="dup-remove" data-v="${esc(it.id)}">Remove</button><button type="button" class="link-btn" data-act="dup-keep" data-v="${esc(it.id)}">Keep</button></li>`).join("")}</ul>` : ""}</section>` : ""}
     ${CLOSET.length ? `<nav class="c-tabs" aria-label="Show">${tab("All", CLOSET.length)}${CLOSET_GROUPS.filter(([g]) => by[g]).map(([g]) => tab(g, by[g])).join("")}${by.Other ? tab("Other", by.Other) : ""}</nav>
-    <div class="cl-cols"><ul class="sv-grid">${closetRows(list).flat().map(({it, r}) => `<li><button type="button" class="sv-card" data-act="closet-open" data-v="${esc(it.id)}">${photoRefused(it) ? `<span class="clk no" role="img" aria-label="Photo refused">${ICON.refused}</span>` : photoWaits(it) ? `<span class="clk" role="img" aria-label="Photo pending">${ICON.clock}</span>` : ""}<span class="sv-ph${cover(it) ? " own" : ""}" style="--r:${r}">${cover(it) ? `<img src="${esc(cover(it))}" alt="" loading="lazy">` : `<span class="c-ph c-pend"><i>${esc(pieceLabel(it))}</i>${it.readWait && !(it.quick > 0) ? `<small>${aiOut() ? "To be read" : "To be read"}</small>` : S.studioNow === it.id ? `<small>Making its photo</small>` : photoRefused(it) ? `<small>Photo refused</small>` : photoWaits(it) ? `<small>Photo pending</small>` : aiOn() ? `<small>Needs a photo from you</small>` : ""}</span>`}</span><span class="sv-b">${it.brand ? esc(it.brand) : "&nbsp;"}</span><span class="sv-t">${esc(pieceLabel(it))}</span>${it.colour && !String(it.name || "").toLowerCase().includes(String(it.colour).toLowerCase().split(/[ ,]/)[0]) ? `<span class="sv-s">${esc(it.colour)}</span>` : ""}</button></li>`).join("")}</ul></div>` : ""}
+    <div class="cl-cols"><ul class="sv-grid">${closetRows(list).flat().map(({it, r, brand}) => `<li><button type="button" class="sv-card" data-act="closet-open" data-v="${esc(it.id)}">${photoRefused(it) ? `<span class="clk no" role="img" aria-label="Photo refused">${ICON.refused}</span>` : photoWaits(it) ? `<span class="clk" role="img" aria-label="Photo pending">${ICON.clock}</span>` : ""}<span class="sv-ph${cover(it) ? " own" : ""}" style="--r:${r}">${cover(it) ? `<img src="${esc(cover(it))}" alt="" loading="lazy">` : `<span class="c-ph c-pend"><i>${esc(pieceLabel(it))}</i>${it.readWait && !(it.quick > 0) ? `<small>To be read</small>` : S.studioNow === it.id ? `<small>Making its photo</small>` : photoRefused(it) ? `<small>Photo refused</small>` : photoWaits(it) ? `<small>Photo pending</small>` : aiOn() ? `<small>Needs a photo from you</small>` : ""}</span>`}</span>${brand ? `<span class="sv-b">${it.brand ? esc(it.brand) : "&nbsp;"}</span>` : ""}<span class="sv-t">${esc(pieceLabel(it))}</span>${it.colour && !String(it.name || "").toLowerCase().includes(String(it.colour).toLowerCase().split(/[ ,]/)[0]) ? `<span class="sv-s">${esc(it.colour)}</span>` : ""}</button></li>`).join("")}</ul></div>` : ""}
     <section class="c-care">
       <div class="c-care-row" aria-label="Backup"><h2>Backup</h2><p class="${CLOUD.err ? "bad-text" : ""}">${esc(cloudLine())}</p>
         <div class="acts2"><button type="button" class="link-btn" data-act="cloud-now"${cloudOn() && !S.cloudBusy ? "" : " disabled"}>Back up now</button><button type="button" class="link-btn" data-act="cloud-list"${dis}>Bring one back</button><button type="button" class="link-btn" data-act="closet-export"${CLOSET.length ? "" : " disabled"}>Save a file</button><button type="button" class="link-btn" data-act="closet-import">Open a file</button></div>
-        ${S.cloudList ? `<div class="st-sec">${S.cloudList.state === "busy" ? `<p class="small-note" style="text-align:left;margin:0">Looking…</p>` : S.cloudList.err ? `<p class="fit-note bad" style="margin:0">${esc(S.cloudList.err)}</p>` : S.cloudList.list.length ? `<ul class="cl-list">${S.cloudList.list.map((b) => `<li><button type="button" class="link-btn" data-act="cloud-restore" data-v="${esc(b.key)}">${b.key === "latest" ? "The latest" : esc(b.key)}</button><small>${b.items || 0} pieces · ${b.bytes > 1e6 ? (b.bytes / 1e6).toFixed(1) + " MB" : Math.round((b.bytes || 0) / 1024) + " KB"}${b.at ? " · " + esc(new Date(b.at).toLocaleString()) : ""}</small></li>`).join("")}</ul>` : `<p class="small-note" style="text-align:left;margin:0">No backup in the cloud yet.</p>`}</div>` : ""}
+        ${S.cloudList ? `<div class="st-sec">${S.cloudList.state === "busy" ? `<p class="small-note" style="text-align:left;margin:0">Looking…</p>` : S.cloudList.err ? `<p class="fit-note bad" style="margin:0">${esc(S.cloudList.err)}</p>` : S.cloudList.list.length ? `<ul class="cl-list">${S.cloudList.list.map((b) => `<li><button type="button" class="link-btn" data-act="cloud-restore" data-v="${esc(b.key)}">${b.key === "latest" ? "The latest" : esc(b.key)}</button><small>${b.items || 0} piece${b.items === 1 ? "" : "s"} · ${b.bytes > 1e6 ? (b.bytes / 1e6).toFixed(1) + " MB" : Math.round((b.bytes || 0) / 1024) + " KB"}${b.at ? " · " + esc(new Date(b.at).toLocaleString()) : ""}</small></li>`).join("")}</ul>` : `<p class="small-note" style="text-align:left;margin:0">No backup in the cloud yet.</p>`}</div>` : ""}
         <p class="small-note" style="text-align:left;margin:0">Kept in Cloudflare by your Drape AI server, under your access code.</p></div>
     </section>
   </main>`;
@@ -5634,7 +5689,8 @@ function closetRows(list, shape = (it) => cover(it) ? Math.max(.42, coverRatio(i
     left.slice(0, 8).forEach((x, i) => { const rx = shape(x); if (photoRank(x) !== photoRank(a)) return; const d = Math.floor(Math.abs(Math.log((rx || 1) / (ra || 1))) / .1); if (d < best){ best = d; k = i; } });
     const b = left.splice(k, 1)[0], rs = [ra, b ? shape(b) : 0].filter(Boolean), lo = Math.min(...rs), hi = Math.max(...rs);
     const r = !rs.length ? .75 : hi / lo < 1.35 ? lo : Math.max(lo, .62);
-    rows.push([a, b].filter(Boolean).map((it) => ({it, r:+r.toFixed(4)})));
+    const row = [a, b].filter(Boolean), brand = row.some((it) => it.brand);
+    rows.push(row.map((it) => ({it, r:+r.toFixed(4), brand})));
   }
   return rows;
 }
@@ -5775,6 +5831,7 @@ function render(){
   const sh = app.querySelector(".sheet"), was = sh && {key:app.dataset.sheet, top:sh.scrollTop, rows:[...sh.querySelectorAll(".te-row")].map((x) => x.scrollLeft)};
   app.innerHTML = html;
   app.dataset.sheet = sheetKey();
+  if (app.dataset.sheet && (!was || was.key.split(",")[0] !== app.dataset.sheet.split(",")[0])){ const e = app.querySelector(".sheet"); if (e.parentNode.classList.contains("scrim")) e.parentNode.classList.add("in"); }
   if (was && was.key && was.key === app.dataset.sheet){ const e = app.querySelector(".sheet"); e.querySelectorAll(".te-row").forEach((x, i) => { x.scrollLeft = was.rows[i] || 0; }); e.scrollTop = was.top; }
   else app.querySelectorAll(".te-row").forEach((x) => { const on = x.querySelector('[aria-pressed="true"]'); if (on) x.scrollLeft = on.offsetLeft - x.offsetLeft - 20; });
   document.body.classList.toggle("lock", !!(S.sheet || S.people || S.place || (S.tdEdit && S.screen === S.tdEdit.on) || S.tryon || S.cadd || S.citem || S.cupd || S.modal || S.detail || Z.open || (S.moods && S.screen === "start") || (S.cways && S.screen === "closet")));
