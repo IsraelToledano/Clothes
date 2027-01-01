@@ -74,6 +74,11 @@ On the phone, tap the version badge next to the logo (or **Update app** in the t
 
 AI-drawn photos on the free plan were too generic and too slow, so Drape shows real products: real photos, prices and links.
 
+### 1.39 (server 1.18.1): layers
+
+- Edit on today's look has a row for each layer: jackets and coats, overshirts and blazers, knits, shirts, T-shirts and polos. One piece from each row, in any mix: a shirt open over a T-shirt, a knit over both, a coat over a blazer. Before, a shirt always took the T-shirt's place.
+- Suggested looks (the AI stylist's and the app's own) can have an everyday shirt worn open over a T-shirt, when it isn't hot. Never over a polo, never two patterns.
+
 ### 1.38 (server 1.18.0): part of the free AI is kept for FitBite
 
 - Drape's pictures get at most 7,500 of the 10,000 free neurons in any 24 hours (`IMAGE_SHARE`), so FitBite's food log always has room. Text calls aren't limited.

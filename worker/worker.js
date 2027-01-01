@@ -38,7 +38,7 @@
 // On the free plan Cloudflare blocks requests past that instead of charging.
 
 // Bump with the app version so a report shows whether the server was redeployed.
-const SERVER_VERSION = "1.18.0";
+const SERVER_VERSION = "1.18.1";
 const APP_ORIGIN = "https://israeltoledano.github.io";
 // Gemma 4 26B (4B active) is fast and costs about a sixth of Llama 3.3 70B per idea in the free allowance.
 const TEXT_MODEL = "@cf/google/gemma-4-26b-a4b-it";
@@ -1537,7 +1537,7 @@ async function outfits(env, b) {
   const weather = s(b.weather, 300), count = Math.max(1, Math.min(6, Math.round(+b.count) || 4));
   const sys = `You are a menswear stylist dressing one man from his own closet, for ${occasion === "Any day" ? "everyday wear" : occasion.toLowerCase()}${weather ? ", today" : ""}. Put together ${count} look${count === 1 ? "" : "s"} using only the pieces listed, by their ids.${weather ? `
 Dress for the weather: ${weather}. Hot (28°C and up): light, breathable pieces, no layer. Cool (under 17°C): a knit or a layer on top. Cold (under 11°C): a jacket or coat. Rain: no suede, a layer that copes with it. Say in "why" how the look suits the weather.` : ""}
-Each look: one top (shirt, tee, polo or knit) and one bottom, or a suit; on a cool day a knit can go over a shirt or tee; always one pair of shoes if the list has any (never a look without them); at most one layer on top (overshirt, jacket, blazer or coat) when it helps.
+Each look: one top (shirt, tee, polo or knit) and one bottom, or a suit; on a cool day a knit can go over a shirt or tee; a casual button-down shirt can be worn open over a T-shirt (list both ids, and say so in "why"), never over a polo, never on a hot day, never two patterns; when the closet has both and it isn't hot, dress one of the looks this way; always one pair of shoes if the list has any (never a look without them); at most one layer on top (overshirt, jacket, blazer or coat) when it helps.
 Colours that sit together: tonal, or quiet neutrals (navy, white, grey, olive, beige, brown, black) with at most one stronger colour. Keep every piece within one step of the same dress level. Make the ${count} looks different from each other; use a piece in at most two looks.${must ? ` Every look must include ${must}.` : ""}
 Answer JSON only: {"looks":[{"title":"3 to 5 plain words","ids":["..."],"why":"one sentence on why it works: colour, texture, proportion"}]}`;
   const user = `His closet:\n${pieces.map((p) => p.id + ": " + [p.name, p.type, p.kind, p.colour, p.pattern, p.fabric, p.brand, p.formality ? "dress level " + p.formality + "/5" : ""].filter(Boolean).join(" | ")).join("\n")}${b.me ? "\nAbout him: " + s(b.me, 300) : ""}${styles.length ? "\nStyles he likes: " + styles.join(", ") : ""}${liked.length ? "\nLooks he loved: " + liked.join("; ") : ""}${disliked.length ? "\nLooks he turned down: " + disliked.join("; ") : ""}${worn.length ? "\nWorn lately (don't repeat these exact looks): " + worn.join("; ") : ""}`;
@@ -1545,7 +1545,7 @@ Answer JSON only: {"looks":[{"title":"3 to 5 plain words","ids":["..."],"why":"o
   let out = null, model = TEXT_MODEL;
   try { out = await mainText(env, messages); } catch (e) { if (e instanceof HttpError && e.status === 429) throw e; }
   if (!out || !Array.isArray(out.looks)) { model = TEXT_BACKUP; out = parseJSON(textOf(await timeLimit(runAI(env, TEXT_BACKUP, { messages, max_tokens: 1600, temperature: 0.7 }), 40000, "Llama"))); }
-  const looks = (out && Array.isArray(out.looks) ? out.looks : []).map((l) => ({ title: s(l && l.title, 60), why: s(l && l.why, 240), ids: [...new Set((l && Array.isArray(l.ids) ? l.ids : []).map((x) => s(x, 40)).filter((x) => ids.has(x)))].slice(0, 6) })).filter((l) => l.ids.length >= 2).slice(0, 6);
+  const looks = (out && Array.isArray(out.looks) ? out.looks : []).map((l) => ({ title: s(l && l.title, 60), why: s(l && l.why, 240), ids: [...new Set((l && Array.isArray(l.ids) ? l.ids : []).map((x) => s(x, 40)).filter((x) => ids.has(x)))].slice(0, 7) })).filter((l) => l.ids.length >= 2).slice(0, 6);
   return { looks, model: model.replace("@cf/", "") };
 }
 

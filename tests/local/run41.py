@@ -75,7 +75,7 @@ async def main():
         # 4. Edit: swap the trousers, take the tee out, the shirt in; without a top Done is off
         before = await page.evaluate("todayLook().ids"); print("4. before:", before)
         await page.click('[data-act="td-edit"]'); await page.wait_for_selector(".td-edit")
-        heads = await page.locator(".te-g h3").all_inner_texts(); print("   groups:", heads); assert heads == ["JACKET OR LAYER", "TOP", "TROUSERS AND SHORTS", "SHOES"] or [h.upper() for h in heads] == ["JACKET OR LAYER", "TOP", "TROUSERS AND SHORTS", "SHOES"]
+        heads = await page.locator(".te-g h3").all_inner_texts(); print("   groups:", heads); assert heads == ["JACKETS AND COATS", "KNITS AND SWEATSHIRTS", "SHIRTS", "T-SHIRTS AND POLOS", "TROUSERS AND SHORTS", "SHOES"] or [h.upper() for h in heads] == ["JACKETS AND COATS", "KNITS AND SWEATSHIRTS", "SHIRTS", "T-SHIRTS AND POLOS", "TROUSERS AND SHORTS", "SHOES"]
         on = await page.evaluate("[...document.querySelectorAll('.te-pc[aria-pressed=true]')].map((b) => b.dataset.v).sort()"); assert on == sorted(before), on
         await page.screenshot(path=OUT + "u3-edit.png", full_page=True)
         await page.click('.te-pc[data-v="sc"]'); await page.wait_for_timeout(100)   # stone chinos replace the cords
@@ -86,9 +86,9 @@ async def main():
         await page.click('.te-pc[data-v="hm"]'); await page.wait_for_timeout(100)   # the shirt in
         await page.click('.te-pc[data-v="kn"]'); await page.wait_for_timeout(100)   # the knit over it
         ids = await page.evaluate("S.tdEdit.ids"); print("   draft:", ids); assert set(ids) == {"sc", "hm", "kn", "nb"}
-        await page.click('.te-pc[data-v="nt"]'); await page.wait_for_timeout(100)   # the tee in: it takes the shirt's place, the knit stays
-        ids = await page.evaluate("S.tdEdit.ids"); assert set(ids) == {"sc", "nt", "kn", "nb"}, ids
-        await page.click('.te-pc[data-v="hm"]'); await page.wait_for_timeout(100)
+        await page.click('.te-pc[data-v="nt"]'); await page.wait_for_timeout(100)   # 1.39: the tee in, under the shirt and the knit
+        ids = await page.evaluate("S.tdEdit.ids"); assert set(ids) == {"sc", "hm", "nt", "kn", "nb"}, ids
+        await page.click('.te-pc[data-v="nt"]'); await page.wait_for_timeout(100)
         await page.click('.te-pc[data-v="jk"]'); await page.wait_for_timeout(100)   # and the jacket
         await page.screenshot(path=OUT + "u4-edit-changed.png")
         await page.click('[data-act="te-save"]'); await page.wait_for_timeout(300)

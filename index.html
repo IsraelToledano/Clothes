@@ -1029,7 +1029,7 @@ body.working .screen{padding-top:calc(72px + var(--safe-t))}
    ideas, FLUX draws the photos, Google Shopping finds real products). It turns
    on once the access code is entered in the taste profile. Without it, ideas
    come from the SAMPLE_IDEAS list below and still adapt to your votes. */
-const APP_VERSION = "1.38";
+const APP_VERSION = "1.39";
 const DEFAULT_WORKER = "https://clothes.srul7022.workers.dev";
 const SERVER_EXPECTED = "1.8.0"; // 1.8.0: /studio, a shop's photo of a piece from your own photos // the worker/worker.js version this app was built with
 
@@ -3974,7 +3974,19 @@ let OUTFITS = load("outfits", null) || {saved:[], votes:[]};
 const OCCASIONS = ["Any day", "Work", "Evening", "Weekend", "Travel"];
 const ROLES = {Shirts:"top", "T-shirts":"top", Polos:"top", Knitwear:"top", Sweatshirts:"top", Overshirts:"layer", Blazers:"layer", Jackets:"layer", Coats:"layer", Suits:"suit", Trousers:"bottom", Jeans:"bottom", Shorts:"bottom", Shoes:"shoes"};
 const roleOf = (it) => ROLES[it.type] || "";
-const ROLE_ORDER = ["layer", "suit", "top", "bottom", "shoes"];
+// 1.39 (owner's wish): layers. A look takes one piece of each of these, from the outside in: a coat over a blazer, a knit
+// over a shirt, a shirt worn open over a T-shirt. The order is also how a look is laid out and how Edit lists the rows.
+const SLOTS = {Coats:"outer", Jackets:"outer", Overshirts:"mid", Blazers:"mid", Suits:"suit", Knitwear:"knit", Sweatshirts:"knit", Shirts:"shirt", "T-shirts":"tee", Polos:"tee", Trousers:"bottom", Jeans:"bottom", Shorts:"bottom", Shoes:"shoes"};
+const SLOT_ORDER = ["outer", "mid", "suit", "knit", "shirt", "tee", "bottom", "shoes"];
+const slotOf = (it) => SLOTS[it.type] || "";
+// A look put together for him: an everyday shirt over a T-shirt (not a dress shirt, not over a polo, not two patterns).
+const patterned = (it) => !!it.pattern && !/plain|solid|none/i.test(it.pattern);
+const openOver = (shirt, tee) => shirt.type === "Shirts" && tee.type === "T-shirts" && dressLevel(shirt) <= 3 && !/\b(dress|formal|tuxedo)\b/.test(pieceText(shirt)) && !(patterned(shirt) && patterned(tee));
+// How a shirt and a T-shirt are worn together, in words ("" when they aren't, or a knit or a suit covers them).
+function openLine(items){
+  const of = (s) => items.find((x) => slotOf(x) === s), shirt = of("shirt"), tee = of("tee");
+  return shirt && tee && !of("knit") && !of("suit") ? `The ${shortName(shirt).toLowerCase()}, open over the ${shortName(tee).toLowerCase()}.` : "";
+}
 const outfitKey = (ids) => ids.slice().sort().join("+");
 const NEUTRALS = new Set("white cream ecru beige stone sand khaki grey charcoal black navy brown tan camel olive".split(" "));
 const pieceColour = (it) => (colourWords(it.colour + " " + it.name)[0] || "") || (it.type === "Jeans" ? "blue" : "");
@@ -3987,13 +3999,12 @@ function lookPieces(){ return allPieces().filter(hasPic); }
 // A top and trousers are there, only their photos are still missing.
 const picsMissing = () => !looksReady() && readyOf(allPieces());
 function looksReady(){ const p = lookPieces(), has = (r) => p.some((it) => roleOf(it) === r); return has("suit") || (has("top") && has("bottom")); }
-function lookOrder(ids){ return ids.map((id) => CLOSET.find((x) => x.id === id)).filter(Boolean).sort((a, b) => ROLE_ORDER.indexOf(roleOf(a)) - ROLE_ORDER.indexOf(roleOf(b))); }
+function lookOrder(ids){ return ids.map((id) => CLOSET.find((x) => x.id === id)).filter(Boolean).sort((a, b) => SLOT_ORDER.indexOf(slotOf(a)) - SLOT_ORDER.indexOf(slotOf(b))); }
 function lookOk(ids){
   const items = ids.map((id) => CLOSET.find((x) => x.id === id)).filter(Boolean), r = items.map(roleOf);
   const n = (x) => r.filter((y) => y === x).length;
-  // a knit can go over a shirt or tee (1.21: cool days)
-  const tops = items.filter((x) => roleOf(x) === "top"), topsOk = tops.length <= 1 || (tops.length === 2 && tops.filter(knitLike).length === 1);
-  return items.length >= 2 && (n("suit") === 1 ? n("bottom") === 0 : n("top") >= 1 && n("bottom") === 1) && n("shoes") <= 1 && n("layer") <= 1 && topsOk;
+  const slots = items.map(slotOf); // one of each: layers go over each other, two of the same kind don't
+  return items.length >= 2 && (n("suit") === 1 ? n("bottom") === 0 : n("top") >= 1 && n("bottom") === 1) && uniq(slots).length === slots.length;
 }
 // 1.37 (owner's rule): a look always has its essentials. Shoes go with every look when he has a pair with a photo;
 // on a cool or cold day there's something warm on top. Whatever a look came without is added here (no dice: the
@@ -4041,16 +4052,20 @@ function composeLooks(occ, count, opt){
   const want = OCC_LEVEL[occ] || 0, cands = [], must = S.lkWith && P.some((x) => x.id === S.lkWith) ? S.lkWith : "";
   const bases = suits.map((s) => [s]).concat(tops.flatMap((t) => bottoms.map((b) => [t, b])));
   const mids = lay === "need" || lay === "coat" ? tops.filter(knitLike) : [];
-  for (const base of bases) for (const sh of shoes.length ? shoes : [null]) for (const ly of [null].concat(base.length === 1 ? [] : layers)) for (const mid of [null].concat(base.length === 2 && !knitLike(base[0]) ? mids : [])){
+  // over a T-shirt, unless it's hot: a shirt worn open (a few for each tee, so a big closet stays quick)
+  const opens = new Map(lay === "none" ? [] : tops.filter((t) => t.type === "T-shirts").map((t) => [t, tops.filter((x) => openOver(x, t)).map((x) => [x.id === must ? -1 : Math.random(), x]).sort((a, b) => a[0] - b[0]).slice(0, 3).map((x) => x[1])]));
+  for (const base of bases) for (const sh of shoes.length ? shoes : [null]) for (const ly of [null].concat(base.length === 1 ? [] : layers)) for (const mid of [null].concat(base.length === 2 && !knitLike(base[0]) ? mids.concat(opens.get(base[0]) || []) : [])){
     const items = [ly, mid, ...base, sh].filter(Boolean), key = outfitKey(items.map((x) => x.id));
     if (no.has(key) || skip.has(key) || (must && !items.some((x) => x.id === must)) || (lay === "none" && ly)) continue;
     const loud = uniq(items.map(pieceColour).filter((c) => c && !NEUTRALS.has(c) && c !== "blue"));
-    const lv = items.map(dressLevel), avg = lv.reduce((a, b) => a + b, 0) / lv.length;
-    let s = Math.random() * 0.9 - (loud.length > 1 ? 3 : 0) - (Math.max(...lv) - Math.min(...lv)) * 0.7 - (want ? Math.abs(avg - want) * 0.8 : 0);
+    const open = mid && !knitLike(mid); // the T-shirt under an open shirt isn't what sets how dressed the look is
+    const lv = (open ? items.filter((x) => x !== base[0]) : items).map(dressLevel), avg = lv.reduce((a, b) => a + b, 0) / lv.length;
+    let s = Math.random() * 0.9 - (open ? 0.6 : 0) - (loud.length > 1 ? 3 : 0) - (Math.max(...lv) - Math.min(...lv)) * 0.7 - (want ? Math.abs(avg - want) * 0.8 : 0);
     s += items.filter((x) => loved.has(x.id)).length * 0.6 + (ly && (occ === "Work" || occ === "Evening" || occ === "Travel") ? 0.5 : 0) + (ly && occ === "Weekend" ? -0.2 : 0);
     // the weather (1.21): a cool day wants a layer or a knit, a cold one a jacket or coat
-    if (lay === "need" && (layers.length || mids.length)) s += ly ? 1.6 : mid ? 1.2 : base.some(knitLike) ? 0.4 : -2.2;
+    if (lay === "need" && (layers.length || mids.length)) s += ly ? 1.6 : mid && knitLike(mid) ? 1.2 : mid ? 0.4 : base.some(knitLike) ? 0.4 : -2.2;
     if (lay === "coat" && layers.length) s += (ly && (ly.type === "Coats" || ly.type === "Jackets") ? 2.4 : ly ? 0.6 : -3) + (mid ? 0.5 : 0);
+    if (open && (occ === "Work" || occ === "Evening")) s -= 1;
     cands.push({items, s, key});
   }
   cands.sort((a, b) => b.s - a.s);
@@ -4063,8 +4078,10 @@ function composeLooks(occ, count, opt){
     for (const x of c.items) used[x.id] = (used[x.id] || 0) + 1;
     out.push(c);
   }
-  return out.map((c) => ({ids:lookOrder(c.items.map((x) => x.id)).map((x) => x.id), title:lookTitle(c.items), why:lookWhy(c.items) + (opt.day ? wxWhy(c.items, opt.day) : "")}));
+  return out.map((c) => ({ids:lookOrder(c.items.map((x) => x.id)).map((x) => x.id), title:lookTitle(c.items), why:[openLine(c.items), lookWhy(c.items)].filter(Boolean).join(" ") + (opt.day ? wxWhy(c.items, opt.day) : "")}));
 }
+// A suggested look with a polo under a shirt: no. (In Edit it's yours to choose.)
+const oddUnder = (ids) => { const t = lookOrder(ids).map((x) => x.type); return t.includes("Shirts") && t.includes("Polos"); };
 async function composeAI(occ, opt){
   opt = opt || {};
   const P = (opt.pieces || lookPieces()).slice(0, 80), nm = (id) => (CLOSET.find((x) => x.id === id) || {}).name, inP = new Set(P.map((x) => x.id)), skip = opt.skip || new Set();
@@ -4073,7 +4090,7 @@ async function composeAI(occ, opt){
     liked:INSPO.slice(0, 3).map((x) => "a look he saved for inspiration: " + x.pieces.map((p) => p.name).slice(0, 5).join(" + ")).concat(said(1).slice(-5)), disliked:said(-1), me:textMeLine(), styles:uniq((Q.styles || []).concat(INSPO.slice(0, 5).flatMap((x) => x.words || []))).slice(0, 8), must:opt.today ? "" : S.lkWith || "", weather:opt.weather || "", count:opt.count || 4, worn:opt.worn || []}, 60000);
   const no = new Set(OUTFITS.votes.filter((v) => v.v < 0).map((v) => v.key)), seen = new Set();
   const looks = (j.looks || []).map((l) => ({ids:completeLook(lookOrder(uniq((l.ids || []).map(String))).map((x) => x.id), opt.pieces, opt.day), title:String(l.title || "").slice(0, 60), why:String(l.why || "").slice(0, 240)}))
-    .filter((l) => lookOk(l.ids) && l.ids.every((id) => inP.has(id)) && (opt.today || !S.lkWith || l.ids.includes(S.lkWith)) && !no.has(outfitKey(l.ids)) && !skip.has(outfitKey(l.ids)) && !seen.has(outfitKey(l.ids)) && seen.add(outfitKey(l.ids)));
+    .filter((l) => lookOk(l.ids) && !oddUnder(l.ids) && l.ids.every((id) => inP.has(id)) && (opt.today || !S.lkWith || l.ids.includes(S.lkWith)) && !no.has(outfitKey(l.ids)) && !skip.has(outfitKey(l.ids)) && !seen.has(outfitKey(l.ids)) && seen.add(outfitKey(l.ids)));
   for (const l of looks) if (!l.title) l.title = lookTitle(lookOrder(l.ids));
   return {looks, model:j.model || ""};
 }
@@ -4205,7 +4222,7 @@ function layerNeed(d){
 }
 // A short clause for looks put together without the AI.
 function wxWhy(items, d){
-  const b = wxBand(d), ly = items.find((x) => roleOf(x) === "layer") || (items.filter((x) => roleOf(x) === "top").length === 2 ? items.find(knitLike) : null);
+  const b = wxBand(d), ly = items.find((x) => roleOf(x) === "layer") || (items.filter((x) => roleOf(x) === "top").length >= 2 ? items.find(knitLike) : null);
   if (ly && (b === "cool" || b === "cold" || b === "mild")) return ` The ${shortName(ly).toLowerCase()} is for the ${deg(d.min)} morning and evening.`;
   if (b === "hot") return ` Light pieces for ${deg(d.max)}.`;
   if (d.rain >= 50) return " Nothing that minds the rain.";
@@ -4281,18 +4298,16 @@ function todayNo(){
   if (wornToday()) return render();
   todayNext();
 }
-const EDIT_ROLES = [["layer", "Jacket or layer"], ["top", "Top"], ["bottom", "Trousers and shorts"], ["suit", "Suit"], ["shoes", "Shoes"]];
+const EDIT_ROWS = [["outer", "Jackets and coats"], ["mid", "Overshirts and blazers"], ["knit", "Knits and sweatshirts"], ["shirt", "Shirts"], ["tee", "T-shirts and polos"], ["bottom", "Trousers and shorts"], ["suit", "Suits"], ["shoes", "Shoes"]];
 function todayEditOpen(){ const l = hubLook(); if (!l) return; closetImgs(CLOSET); S.tdEdit = {ids:l.ids.slice(), from:l.ids.slice()}; render(); }
 function todayEditPick(id){
   const E = S.tdEdit, it = CLOSET.find((x) => x.id === id); if (!E || !it) return;
-  const r = roleOf(it), of = (x) => roleOf(CLOSET.find((y) => y.id === x) || {});
+  const r = slotOf(it), of = (x) => slotOf(CLOSET.find((y) => y.id === x) || {});
   if (E.ids.includes(id)) E.ids = E.ids.filter((x) => x !== id);
   else {
-    // one of each, except a knit can go over a shirt or tee; a suit takes the place of trousers
-    if (r === "top"){ const tops = E.ids.filter((x) => of(x) === "top").map((x) => CLOSET.find((y) => y.id === x)); const keep = tops.filter((t) => knitLike(t) !== knitLike(it)).slice(0, 1).map((t) => t.id); E.ids = E.ids.filter((x) => of(x) !== "top" || keep.includes(x)); }
-    else E.ids = E.ids.filter((x) => of(x) !== r);
-    if (r === "suit") E.ids = E.ids.filter((x) => of(x) !== "bottom");
-    if (r === "bottom") E.ids = E.ids.filter((x) => of(x) !== "suit");
+    // one from each row, so a new one takes its own row's place and goes with the rest; a suit takes the place of trousers
+    const out = r === "suit" ? "bottom" : r === "bottom" ? "suit" : "";
+    E.ids = E.ids.filter((x) => of(x) !== r && of(x) !== out);
     E.ids.push(id);
   }
   render();
@@ -4302,7 +4317,7 @@ function todayEditSave(){
   S.tdEdit = null;
   const ids = lookOrder(E.ids).map((x) => x.id);
   if (outfitKey(ids) === outfitKey(E.from)) return render();
-  const items = lookOrder(ids), look = {ids, title:lookTitle(items), why:"", edited:true}, w = wornToday();
+  const items = lookOrder(ids), look = {ids, title:lookTitle(items), why:openLine(items), edited:true}, w = wornToday();
   if (w){ Object.assign(w, {ids, title:look.title}); save("worn", WORN); cloudDirty(); }
   else if (TODAY && TODAY.d === dayKey()){ TODAY.looks.splice(TODAY.k, 1, look); save("today", TODAY); }
   else { TODAY = {d:dayKey(), looks:[look], k:0, src:"edit", model:""}; save("today", TODAY); }
@@ -4310,10 +4325,11 @@ function todayEditSave(){
 }
 function renderTodayEdit(){
   const E = S.tdEdit, P = lookPieces(), ok = lookOk(E.ids) && !needsShoes(E.ids);
-  const groups = EDIT_ROLES.map(([r, name]) => [name, P.filter((it) => roleOf(it) === r)]).filter(([, l]) => l.length);
+  const groups = EDIT_ROWS.map(([r, name]) => [name, P.filter((it) => slotOf(it) === r)]).filter(([, l]) => l.length);
   return `<div class="scrim" data-act="scrim"><section class="sheet td-edit" role="dialog" aria-modal="true" aria-labelledby="te-h">
     <h2 id="te-h">Edit the look</h2>
     ${load("peeked", false) ? "" : `<p class="small-note te-hint">Tap a piece to add it or take it off. Hold it to see it bigger.</p>`}
+    <p class="small-note te-hint">To layer, pick from more than one row: a shirt goes open over a T-shirt.</p>
     ${lookPlate(E.ids.length ? E.ids : [], .85, true)}
     ${groups.map(([name, l]) => `<div class="te-g"><h3>${esc(name)}</h3><div class="te-row">${l.map((it) => { const on = E.ids.includes(it.id); return `<button type="button" class="te-pc${roleOf(it) === "shoes" ? " shoes" : ""}" data-act="te-pick" data-v="${esc(it.id)}" data-peek="${esc(it.id)}" aria-pressed="${on}" aria-label="${esc(it.name)}">${cover(it) ? lookImg(it) : `<i>${esc(shortName(it))}</i>`}${on ? `<span class="te-x" aria-hidden="true">${ICON.close}</span>` : ""}<small>${esc(shortName(it))}</small></button>`; }).join("")}</div></div>`).join("")}
     ${ok ? "" : `<p class="small-note" role="status">${lookOk(E.ids) ? "A look needs shoes too." : "A look needs a top and trousers, or a suit."}</p>`}
