@@ -83,9 +83,9 @@ AI-drawn photos on the free plan were too generic and too slow, so Drape shows r
 - One black (the warm ink) in every button, a control answers when pressed, and a sheet comes up once when it opens (not with "reduce motion").
 - No empty line above names in a closet row where neither piece has a brand; "1 piece", not "1 pieces", in Backup.
 
-### Server 1.18.3: judgement about layers
+### Server 1.18.4: judgement about layers
 
-- The AI stylist weighs each layer (how hot it feels, the evening, how heavy the cloth is) instead of a flat ban on hot days: in the heat one piece on top is the normal answer, a thin shirt open over a T-shirt only with a reason it gives. Nothing is blocked in the app.
+- The AI stylist weighs each layer (how hot it feels, the evening, how heavy the cloth is) instead of a flat ban on hot days: in the heat one piece on top is the normal answer, a thin shirt open over a T-shirt only with a reason it gives. On a hot day it's told how the evening really is, and isn't asked for a layered look. Nothing is blocked in the app.
 
 ### 1.42 (server 1.18.2): looks lean to pieces with a nice photo
 

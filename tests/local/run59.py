@@ -32,6 +32,9 @@ async def main():
         s2, u2 = prompt({**S, "must": "ptee"})["asked"]; assert "ptee: ptee | T-shirts" in u2 and not [x for x in u2.split("\n") if x.startswith("ptee: ")][0].endswith("second choice") and "pjeans" in u2
         s3, u3 = prompt({**S, "pieces": [{**x, "photo": "plain"} for x in S["pieces"]]})["asked"]; assert "second choice" not in s3 + u3
         s4, u4 = prompt({**S, "pieces": [{k: v for k, v in x.items() if k != "photo"} for x in S["pieces"]]})["asked"]; assert "second choice" not in s4 + u4, "an older app"
+        # 1.18.4: a hot day: how the evening is, and no push for a layered look; on a mild one the push stays
+        W = lambda hi, lo: prompt({**S, "weather": f"high {hi}°C (feels like {hi}°C), low {lo}°C, clear"})["asked"][0]; push = "dress one of the looks this way"
+        assert "no cool evening" in W(32, 24) and push not in W(32, 24) and "cools down to 15°C" in W(29, 15) and push in W(20, 14) and "no cool evening" not in W(20, 14) and "cools down" not in W(20, 14) and push in sys_
         # 5. Packing: of two alike, the nicer one
         r = await page.evaluate("""() => { const d = (k) => ({date:'2027-05-0' + k, code:0, max:25, min:18, fmax:25, fmin:18, rain:0, wind:5}), t = tripPack({days:[1, 2].map(d), for:['City']}); return t.ids || t.pick.map((x) => x.id || x); }"""); print("5.", r)
         assert r and not [i for i in r if i[0] == "p"]
