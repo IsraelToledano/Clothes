@@ -32,3 +32,4 @@ Screenshots and logs go to `tests/local/out/` (not in git). Look at the screensh
 | run53 | 1.36: the mark of a refused photo, and saying what to change in a studio photo (real worker code, made-up AI) |
 | run54 | 1.37: every look has shoes (and a layer on a cool day) |
 | run56 | 1.39: layers in a look: Edit has a row per layer, a shirt goes open over a tee, suggested looks do it too |
+| run57 | 1.40: Edit on the Looks screen: a suggested look, a kept one, one shown in both places |

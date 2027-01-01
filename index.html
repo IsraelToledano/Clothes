@@ -784,6 +784,8 @@ details.pc-edit .cf-grid{padding:0 0 18px}
 .look-acts button{flex:1;min-height:46px;border:1px solid #000;background:#fff;color:#000;font-size:14px;display:flex;align-items:center;justify-content:center;gap:8px}
 .look-acts button.on{background:#000;color:#fff}
 .look-acts svg{width:16px;height:16px}
+.lk-own{display:flex;gap:20px}
+.lk-own .link-btn{min-height:44px;padding:0}
 .lk-saved{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:22px 10px}
 .lk-saved .look-col{margin:0;aspect-ratio:3/4}
 .lk-saved .look-t{font-size:17px}
@@ -1029,7 +1031,7 @@ body.working .screen{padding-top:calc(72px + var(--safe-t))}
    ideas, FLUX draws the photos, Google Shopping finds real products). It turns
    on once the access code is entered in the taste profile. Without it, ideas
    come from the SAMPLE_IDEAS list below and still adapt to your votes. */
-const APP_VERSION = "1.39";
+const APP_VERSION = "1.40";
 const DEFAULT_WORKER = "https://clothes.srul7022.workers.dev";
 const SERVER_EXPECTED = "1.8.0"; // 1.8.0: /studio, a shop's photo of a piece from your own photos // the worker/worker.js version this app was built with
 
@@ -4152,10 +4154,10 @@ function renderLooks(){
     <nav class="lk-occ" aria-label="For">${OCCASIONS.map((o) => `<button type="button" data-act="lk-occ" data-v="${o}" aria-pressed="${o === occ}">${o}</button>`).join("")}</nav>
     ${busy ? `<div class="lk-wait" role="status"><span class="ht-mark">Composing</span><span>Putting looks together from your clothes…</span></div>` : ""}
     ${L && L.state === "done" && L.list.length ? `<ul class="looks">${L.list.map((l, k) => { const on = savedKey.has(outfitKey(l.ids)); return `<li class="look">${lookCollage(l.ids)}<h2 class="look-t">${esc(l.title)}</h2>${l.why ? `<p class="look-why">${esc(l.why)}</p>` : ""}${names(l.ids)}
-        <div class="look-acts"><button type="button" class="${on ? "on" : ""}" data-act="lk-love" data-v="${k}" aria-pressed="${on}">${ICON.heart}${on ? "Saved" : "Love it"}</button><button type="button" data-act="lk-skip" data-v="${k}">Not for me</button></div></li>`; }).join("")}</ul>
+        <div class="look-acts"><button type="button" class="${on ? "on" : ""}" data-act="lk-love" data-v="${k}" aria-pressed="${on}">${ICON.heart}${on ? "Saved" : "Love it"}</button><button type="button" data-act="lk-skip" data-v="${k}">Not for me</button><button type="button" data-act="lk-edit" data-v="${esc(outfitKey(l.ids))}">${ICON.pen}Edit</button></div></li>`; }).join("")}</ul>
       <p class="small-note" style="text-align:left">${L.src === "ai" ? "Put together by the AI stylist." : "Put together by colour and dress level" + (L.err ? " (the AI stylist didn't answer: " + esc(L.err) + ")" : "") + "."}</p>` : !busy ? `<div class="lk-hero"><span>${esc(occ === "Any day" ? "Looks" : occ)}</span></div>` : ""}
     <button type="button" class="cta" data-act="lk-go"${busy ? " disabled" : ""}>${L && L.list.length ? "Compose new looks" : "Compose looks"}</button>`}
-    ${OUTFITS.saved.length ? `<section class="card" aria-label="Your looks"><h2>Your looks</h2><ul class="lk-saved">${OUTFITS.saved.map((l) => `<li class="look">${lookCollage(l.ids)}<h3 class="look-t">${esc(l.title)}</h3><button type="button" class="link-btn" style="align-self:flex-start;min-height:30px;padding:0" data-act="lk-unsave" data-v="${esc(l.id)}">Remove</button></li>`).join("")}</ul></section>` : ""}
+    ${OUTFITS.saved.length ? `<section class="card" aria-label="Your looks"><h2>Your looks</h2><ul class="lk-saved">${OUTFITS.saved.map((l) => `<li class="look">${lookCollage(l.ids)}<h3 class="look-t">${esc(l.title)}</h3><div class="lk-own"><button type="button" class="link-btn" data-act="lk-edit" data-v="${esc(outfitKey(l.ids))}">Edit</button><button type="button" class="link-btn" data-act="lk-unsave" data-v="${esc(l.id)}">Remove</button></div></li>`).join("")}</ul></section>` : ""}
   </main>`;
 }
 
@@ -4299,7 +4301,22 @@ function todayNo(){
   todayNext();
 }
 const EDIT_ROWS = [["outer", "Jackets and coats"], ["mid", "Overshirts and blazers"], ["knit", "Knits and sweatshirts"], ["shirt", "Shirts"], ["tee", "T-shirts and polos"], ["bottom", "Trousers and shorts"], ["suit", "Suits"], ["shoes", "Shoes"]];
-function todayEditOpen(){ const l = hubLook(); if (!l) return; closetImgs(CLOSET); S.tdEdit = {ids:l.ids.slice(), from:l.ids.slice()}; render(); }
+function todayEditOpen(){ const l = hubLook(); if (!l) return; closetImgs(CLOSET); S.tdEdit = {on:"hub", ids:l.ids.slice(), from:l.ids.slice()}; render(); }
+// 1.40: the same for a look on the Looks screen, suggested or kept (found by its pieces, so one shown in both places changes in both).
+function lookEditOpen(key){
+  const l = ((S.looks && S.looks.list) || []).concat(OUTFITS.saved).find((x) => outfitKey(x.ids) === key); if (!l) return;
+  const ids = lookOrder(l.ids).map((x) => x.id);
+  closetImgs(CLOSET); S.tdEdit = {on:"outfits", key, ids, from:ids.slice()}; render();
+}
+function lookEditSave(key, look){
+  const now = outfitKey(look.ids), swap = (list) => { const k = list.findIndex((x) => outfitKey(x.ids) === key); return k < 0 ? list : list.map((x, i) => (i === k ? Object.assign({}, x, look) : x)).filter((x, i) => i === k || outfitKey(x.ids) !== now); };
+  if (S.looks) S.looks.list = swap(S.looks.list);
+  if (!OUTFITS.saved.some((x) => outfitKey(x.ids) === key)) return;
+  // a look you kept: what you love is now the changed one
+  OUTFITS.saved = swap(OUTFITS.saved);
+  OUTFITS.votes = OUTFITS.votes.filter((v) => v.key !== key && v.key !== now).concat([{key:now, ids:look.ids, v:1, at:Date.now()}]).slice(-200);
+  save("outfits", OUTFITS); cloudDirty();
+}
 function todayEditPick(id){
   const E = S.tdEdit, it = CLOSET.find((x) => x.id === id); if (!E || !it) return;
   const r = slotOf(it), of = (x) => slotOf(CLOSET.find((y) => y.id === x) || {});
@@ -4318,7 +4335,8 @@ function todayEditSave(){
   const ids = lookOrder(E.ids).map((x) => x.id);
   if (outfitKey(ids) === outfitKey(E.from)) return render();
   const items = lookOrder(ids), look = {ids, title:lookTitle(items), why:openLine(items), edited:true}, w = wornToday();
-  if (w){ Object.assign(w, {ids, title:look.title}); save("worn", WORN); cloudDirty(); }
+  if (E.on === "outfits") lookEditSave(E.key, look);
+  else if (w){ Object.assign(w, {ids, title:look.title}); save("worn", WORN); cloudDirty(); }
   else if (TODAY && TODAY.d === dayKey()){ TODAY.looks.splice(TODAY.k, 1, look); save("today", TODAY); }
   else { TODAY = {d:dayKey(), looks:[look], k:0, src:"edit", model:""}; save("today", TODAY); }
   toast("Look changed"); render();
@@ -5727,7 +5745,7 @@ function render(){
   if (S.sheet && S.current) html += renderSheet();
   if (S.people) html += renderPeopleSheet();
   if (S.place) html += renderPlaceSheet();
-  if (S.tdEdit && S.screen === "hub") html += renderTodayEdit();
+  if (S.tdEdit && S.screen === S.tdEdit.on) html += renderTodayEdit();
   if (S.tryon) html += renderTryon();
   if (S.lightbox) html += `<div class="lightbox" data-act="lightbox-close" role="dialog" aria-label="Photo"><img src="${esc(S.lightbox)}" alt="" referrerpolicy="no-referrer"><span class="lb-x">${ICON.close}</span>${S.lbOwn ? `<div class="lb-acts"><button type="button" data-act="lb-zoom">Zoom in</button>${S.lbOwn.n !== coverN(CLOSET.find((x) => x.id === S.lbOwn.id) || {}) ? `<button type="button" data-act="cphoto-main">Make it the main photo</button>` : `<span>The main photo</span>`}${(() => { const x = CLOSET.find((y) => y.id === S.lbOwn.id); return x && x.studio === S.lbOwn.n && canFix(x) && !x.studioRedo ? `<button type="button" data-act="fix-open">Fix it</button>` : ""; })()}<button type="button" data-act="cphoto-del">Remove this photo</button></div>` : S.lbWeb ? `<div class="lb-acts"><button type="button" data-act="web-main">Make it the main photo</button></div>` : ""}</div>`;
   if (S.moods && S.screen === "start") html += renderMoods();
@@ -5745,7 +5763,7 @@ function render(){
   app.dataset.sheet = sheetKey();
   if (was && was.key && was.key === app.dataset.sheet){ const e = app.querySelector(".sheet"); e.querySelectorAll(".te-row").forEach((x, i) => { x.scrollLeft = was.rows[i] || 0; }); e.scrollTop = was.top; }
   else app.querySelectorAll(".te-row").forEach((x) => { const on = x.querySelector('[aria-pressed="true"]'); if (on) x.scrollLeft = on.offsetLeft - x.offsetLeft - 20; });
-  document.body.classList.toggle("lock", !!(S.sheet || S.people || S.place || (S.tdEdit && S.screen === "hub") || S.tryon || S.cadd || S.citem || S.cupd || S.modal || S.detail || Z.open || (S.moods && S.screen === "start") || (S.cways && S.screen === "closet")));
+  document.body.classList.toggle("lock", !!(S.sheet || S.people || S.place || (S.tdEdit && S.screen === S.tdEdit.on) || S.tryon || S.cadd || S.citem || S.cupd || S.modal || S.detail || Z.open || (S.moods && S.screen === "start") || (S.cways && S.screen === "closet")));
   if (S.detail){ const d2 = document.getElementById("detail"); if (d2) d2.scrollTop = keepTop; bindDetail(); }
   if (S.screen === "explore"){ tryAhead(); bindSwipe(); if (S.current){ preloadUrl(photoAt(S.current, curPh() + 1, 900)); loadCardMore(S.current); } }
   trimShoes();
@@ -6099,6 +6117,7 @@ const ACTIONS = {
   "lk-go"(){ composeLooksNow(); },
   "lk-love"(el){ const l = S.looks && S.looks.list[+el.dataset.v]; if (!l) return; const on = OUTFITS.saved.some((x) => outfitKey(x.ids) === outfitKey(l.ids)); if (on){ OUTFITS.saved = OUTFITS.saved.filter((x) => outfitKey(x.ids) !== outfitKey(l.ids)); save("outfits", OUTFITS); } else { lookVote(l, 1); toast("Saved to your looks"); } render(); },
   "lk-skip"(el){ const k = +el.dataset.v, l = S.looks && S.looks.list[k]; if (!l) return; lookVote(l, -1); S.looks.list.splice(k, 1); toast("Noted: fewer like that"); render(); },
+  "lk-edit"(el){ lookEditOpen(el.dataset.v); },
   "lk-unsave"(el){ OUTFITS.saved = OUTFITS.saved.filter((x) => x.id !== el.dataset.v); save("outfits", OUTFITS); cloudDirty(); render(); },
   "dup-keep"(el){ closetUpdate(el.dataset.v, {sameAs:""}); render(); },
   async "closet-tryon"(){ const it = CLOSET.find((x) => x.id === S.citem); if (it) tryOnCloset(it); },

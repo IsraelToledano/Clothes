@@ -74,6 +74,10 @@ On the phone, tap the version badge next to the logo (or **Update app** in the t
 
 AI-drawn photos on the free plan were too generic and too slow, so Drape shows real products: real photos, prices and links.
 
+### 1.40: edit any look
+
+- Every look on the Looks screen has Edit, the suggested ones and the ones you kept: the same sheet as today's look, with a row for each layer. A look you kept stays kept, with its new pieces.
+
 ### 1.39 (server 1.18.1): layers
 
 - Edit on today's look has a row for each layer: jackets and coats, overshirts and blazers, knits, shirts, T-shirts and polos. One piece from each row, in any mix: a shirt open over a T-shirt, a knit over both, a coat over a blazer. Before, a shirt always took the T-shirt's place.
